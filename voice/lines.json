@@ -1,0 +1,1196 @@
+{
+ "voice": "af_bella",
+ "speed": 0.9,
+ "lines": [
+  {
+   "id": "308d5f1b",
+   "text": "Let's do this one together.",
+   "say": "Let's do this one together."
+  },
+  {
+   "id": "12906c59",
+   "text": "Now you try.",
+   "say": "Now you try."
+  },
+  {
+   "id": "82a19a1a",
+   "text": "Yes.",
+   "say": "Yes."
+  },
+  {
+   "id": "6ead1c7a",
+   "text": "That's right.",
+   "say": "That's right."
+  },
+  {
+   "id": "90a2ebaf",
+   "text": "You got it.",
+   "say": "You got it."
+  },
+  {
+   "id": "544ccd0d",
+   "text": "Correct.",
+   "say": "Correct."
+  },
+  {
+   "id": "a3b87d81",
+   "text": "Three in a row.",
+   "say": "Three in a row."
+  },
+  {
+   "id": "271174ef",
+   "text": "Five in a row.",
+   "say": "Five in a row."
+  },
+  {
+   "id": "1b77f0c2",
+   "text": "Eight in a row.",
+   "say": "Eight in a row."
+  },
+  {
+   "id": "dc4aaed0",
+   "text": "Not that one. Look again.",
+   "say": "Not that one. Look again."
+  },
+  {
+   "id": "d2065225",
+   "text": "Not yet. Look again.",
+   "say": "Not yet. Look again."
+  },
+  {
+   "id": "994c6ddb",
+   "text": "You fixed it.",
+   "say": "You fixed it."
+  },
+  {
+   "id": "b8400987",
+   "text": "Now you have it.",
+   "say": "Now you have it."
+  },
+  {
+   "id": "15422736",
+   "text": "You got it with help.",
+   "say": "You got it with help."
+  },
+  {
+   "id": "4093358e",
+   "text": "Here is the answer.",
+   "say": "Here is the answer."
+  },
+  {
+   "id": "9f41b2f9",
+   "text": "Pick it to go on.",
+   "say": "Pick it to go on."
+  },
+  {
+   "id": "d9cba173",
+   "text": "That's it.",
+   "say": "That's it."
+  },
+  {
+   "id": "95f55345",
+   "text": "Good. Now you try the next ones.",
+   "say": "Good. Now you try the next ones."
+  },
+  {
+   "id": "cc096603",
+   "text": "Slow down. Look first.",
+   "say": "Slow down. Look first."
+  },
+  {
+   "id": "4ef30478",
+   "text": "Take your time.",
+   "say": "Take your time."
+  },
+  {
+   "id": "91448394",
+   "text": "Let's look at this one together.",
+   "say": "Let's look at this one together."
+  },
+  {
+   "id": "5f82ec61",
+   "text": "Let's practice the ones you missed.",
+   "say": "Let's practice the ones you missed."
+  },
+  {
+   "id": "6959528c",
+   "text": "Let's practice the one you missed.",
+   "say": "Let's practice the one you missed."
+  },
+  {
+   "id": "4272a436",
+   "text": "You met your goal. Great work.",
+   "say": "You met your goal. Great work."
+  },
+  {
+   "id": "a1e878ad",
+   "text": "Every one on the first try. Great work.",
+   "say": "Every one on the first try. Great work."
+  },
+  {
+   "id": "4db556ad",
+   "text": "So close. One more star for your goal.",
+   "say": "So close. One more star for your goal."
+  },
+  {
+   "id": "78723d9e",
+   "text": "Keep practicing. You can try again.",
+   "say": "Keep practicing. You can try again."
+  },
+  {
+   "id": "3b48f879",
+   "text": "That is your best score.",
+   "say": "That is your best score."
+  },
+  {
+   "id": "60ce2c91",
+   "text": "Sound is on.",
+   "say": "Sound is on."
+  },
+  {
+   "id": "2156d72e",
+   "text": "Pick a sheet.",
+   "say": "Pick a sheet."
+  },
+  {
+   "id": "1bf3c60d",
+   "text": "Read. Find the answer. Pick one sentence.",
+   "say": "Read. Find the answer. Pick one sentence."
+  },
+  {
+   "id": "0b4d8b20",
+   "text": "Owen has a job after school.",
+   "say": "Owen has a job after school."
+  },
+  {
+   "id": "308e7b77",
+   "text": "His aunt drives him there at 3:00.",
+   "say": "His aunt drives him there at three o'clock."
+  },
+  {
+   "id": "c0a2a7d4",
+   "text": "Owen works at the grocery store.",
+   "say": "Owen works at the grocery store."
+  },
+  {
+   "id": "e691610b",
+   "text": "He puts cans on the shelf.",
+   "say": "He puts cans on the shelf."
+  },
+  {
+   "id": "68ba1b23",
+   "text": "On his break he sits in the park.",
+   "say": "On his break he sits in the park."
+  },
+  {
+   "id": "6848290f",
+   "text": "He gets home at 6:00.",
+   "say": "He gets home at six o'clock."
+  },
+  {
+   "id": "f6b59dec",
+   "text": "Where does Owen work?",
+   "say": "Where does Owen work?"
+  },
+  {
+   "id": "02737412",
+   "text": "Where tells a place.",
+   "say": "Where tells a place."
+  },
+  {
+   "id": "b38f4992",
+   "text": "You found the place.",
+   "say": "You found the place."
+  },
+  {
+   "id": "fc0532bd",
+   "text": "Lena likes to run.",
+   "say": "Lena likes to run."
+  },
+  {
+   "id": "3b3d7b7f",
+   "text": "On Friday her dad drives her into town.",
+   "say": "On Friday her dad drives her into town."
+  },
+  {
+   "id": "d7576c26",
+   "text": "He stops at the gas station first.",
+   "say": "He stops at the gas station first."
+  },
+  {
+   "id": "1912c8cb",
+   "text": "Then Lena runs at the track.",
+   "say": "Then Lena runs at the track."
+  },
+  {
+   "id": "75797c6e",
+   "text": "Her cousin runs with her.",
+   "say": "Her cousin runs with her."
+  },
+  {
+   "id": "2778b8e9",
+   "text": "They eat nachos at 7:00.",
+   "say": "They eat nachos at seven o'clock."
+  },
+  {
+   "id": "a870c2d5",
+   "text": "Where does Lena run?",
+   "say": "Where does Lena run?"
+  },
+  {
+   "id": "cfe8fb3a",
+   "text": "Troy needs new glasses.",
+   "say": "Troy needs new glasses."
+  },
+  {
+   "id": "5613f021",
+   "text": "His grandpa drives him to the mall.",
+   "say": "His grandpa drives him to the mall."
+  },
+  {
+   "id": "e96711b1",
+   "text": "They park next to the movie theater.",
+   "say": "They park next to the movie theater."
+  },
+  {
+   "id": "5e78a3d9",
+   "text": "Troy gets his eyes checked at the clinic.",
+   "say": "Troy gets his eyes checked at the clinic."
+  },
+  {
+   "id": "59b9530d",
+   "text": "It takes thirty minutes.",
+   "say": "It takes thirty minutes."
+  },
+  {
+   "id": "e1bfe84e",
+   "text": "Troy picks black frames.",
+   "say": "Troy picks black frames."
+  },
+  {
+   "id": "4d9c18d1",
+   "text": "Where does Troy get his eyes checked?",
+   "say": "Where does Troy get his eyes checked?"
+  },
+  {
+   "id": "2acdbfcd",
+   "text": "Tess works at a car wash.",
+   "say": "Tess works at a car wash."
+  },
+  {
+   "id": "b2f8e3df",
+   "text": "She dries cars with towels.",
+   "say": "She dries cars with towels."
+  },
+  {
+   "id": "ade9e067",
+   "text": "She puts her lunch in the fridge.",
+   "say": "She puts her lunch in the fridge."
+  },
+  {
+   "id": "562992aa",
+   "text": "She eats at a picnic table.",
+   "say": "She eats at a picnic table."
+  },
+  {
+   "id": "e0aa3074",
+   "text": "After work she gets tacos at the food truck.",
+   "say": "After work she gets tacos at the food truck."
+  },
+  {
+   "id": "a2d24d54",
+   "text": "She gets home at 6:30.",
+   "say": "She gets home at six thirty."
+  },
+  {
+   "id": "f6f6e599",
+   "text": "Where does Tess put her lunch?",
+   "say": "Where does Tess put her lunch?"
+  },
+  {
+   "id": "e78c10f5",
+   "text": "Gus likes to cook.",
+   "say": "Gus likes to cook."
+  },
+  {
+   "id": "b7661c31",
+   "text": "His grandma teaches him new recipes.",
+   "say": "His grandma teaches him new recipes."
+  },
+  {
+   "id": "9c43dada",
+   "text": "On Sunday they shop at the market.",
+   "say": "On Sunday they shop at the market."
+  },
+  {
+   "id": "ff4a21e0",
+   "text": "Gus makes dinner every Wednesday night.",
+   "say": "Gus makes dinner every Wednesday night."
+  },
+  {
+   "id": "d58c7822",
+   "text": "He makes rice and chicken.",
+   "say": "He makes rice and chicken."
+  },
+  {
+   "id": "a77147c3",
+   "text": "His whole family eats it all.",
+   "say": "His whole family eats it all."
+  },
+  {
+   "id": "596d2516",
+   "text": "When does Gus make dinner?",
+   "say": "When does Gus make dinner?"
+  },
+  {
+   "id": "aa71880f",
+   "text": "When tells a time.",
+   "say": "When tells a time."
+  },
+  {
+   "id": "18f1655a",
+   "text": "You found the time.",
+   "say": "You found the time."
+  },
+  {
+   "id": "3d1dd713",
+   "text": "Rita has a job at the zoo.",
+   "say": "Rita has a job at the zoo."
+  },
+  {
+   "id": "ad0e1805",
+   "text": "She sells tickets at the front gate.",
+   "say": "She sells tickets at the front gate."
+  },
+  {
+   "id": "dfd0ef98",
+   "text": "Her shift starts at 9:00.",
+   "say": "Her shift starts at nine o'clock."
+  },
+  {
+   "id": "eb637f37",
+   "text": "At 11:30 she feeds the goats.",
+   "say": "At eleven thirty she feeds the goats."
+  },
+  {
+   "id": "4a508f4d",
+   "text": "She goes home at 3:00.",
+   "say": "She goes home at three o'clock."
+  },
+  {
+   "id": "2e06e79c",
+   "text": "Rita likes the baby goats best.",
+   "say": "Rita likes the baby goats best."
+  },
+  {
+   "id": "01a56a24",
+   "text": "When does Rita feed the goats?",
+   "say": "When does Rita feed the goats?"
+  },
+  {
+   "id": "be3906f8",
+   "text": "Noah has a dog named Bo.",
+   "say": "Noah has a dog named Bo."
+  },
+  {
+   "id": "bb12ad28",
+   "text": "Bo likes to run in the yard.",
+   "say": "Bo likes to run in the yard."
+  },
+  {
+   "id": "bd0d5455",
+   "text": "Every morning Noah takes him for a walk.",
+   "say": "Every morning Noah takes him for a walk."
+  },
+  {
+   "id": "68f5fcb0",
+   "text": "Noah gives Bo a bath on Tuesday.",
+   "say": "Noah gives Bo a bath on Tuesday."
+  },
+  {
+   "id": "5e6739c6",
+   "text": "Bo shakes water everywhere.",
+   "say": "Bo shakes water everywhere."
+  },
+  {
+   "id": "805fb675",
+   "text": "Then he sleeps by the door.",
+   "say": "Then he sleeps by the door."
+  },
+  {
+   "id": "6ad259f5",
+   "text": "When does Noah give Bo a bath?",
+   "say": "When does Noah give Bo a bath?"
+  },
+  {
+   "id": "12b5f190",
+   "text": "Cara is on the soccer team.",
+   "say": "Cara is on the soccer team."
+  },
+  {
+   "id": "a8f79d94",
+   "text": "The team practices on Monday after school.",
+   "say": "The team practices on Monday after school."
+  },
+  {
+   "id": "d5613e3f",
+   "text": "They sell candy for a trip.",
+   "say": "They sell candy for a trip."
+  },
+  {
+   "id": "3ea74502",
+   "text": "The big tournament is on Sunday afternoon.",
+   "say": "The big tournament is on Sunday afternoon."
+  },
+  {
+   "id": "ec7a952d",
+   "text": "Cara scores two goals.",
+   "say": "Cara scores two goals."
+  },
+  {
+   "id": "57f4b693",
+   "text": "Her dad takes her out for pizza.",
+   "say": "Her dad takes her out for pizza."
+  },
+  {
+   "id": "07439a32",
+   "text": "When is the big tournament?",
+   "say": "When is the big tournament?"
+  },
+  {
+   "id": "9c8a5ba2",
+   "text": "Jon is in the chess club.",
+   "say": "Jon is in the chess club."
+  },
+  {
+   "id": "bf4ac4cb",
+   "text": "The club meets in the school library.",
+   "say": "The club meets in the school library."
+  },
+  {
+   "id": "303ea226",
+   "text": "On Saturday they play at the town hall.",
+   "say": "On Saturday they play at the town hall."
+  },
+  {
+   "id": "04e955d8",
+   "text": "Jon wins two games.",
+   "say": "Jon wins two games."
+  },
+  {
+   "id": "2e6cf135",
+   "text": "His mom takes a picture.",
+   "say": "His mom takes a picture."
+  },
+  {
+   "id": "4d67ddce",
+   "text": "Then they eat lunch at the diner.",
+   "say": "Then they eat lunch at the diner."
+  },
+  {
+   "id": "49a7b366",
+   "text": "Where does the club meet?",
+   "say": "Where does the club meet?"
+  },
+  {
+   "id": "e26daa7c",
+   "text": "Lucy goes to a wedding on Saturday.",
+   "say": "Lucy goes to a wedding on Saturday."
+  },
+  {
+   "id": "5aef7868",
+   "text": "She needs a new dress.",
+   "say": "She needs a new dress."
+  },
+  {
+   "id": "5fe7cfd7",
+   "text": "Her mom drives her to the mall.",
+   "say": "Her mom drives her to the mall."
+  },
+  {
+   "id": "7eea0e1f",
+   "text": "On Monday she buys a blue dress.",
+   "say": "On Monday she buys a blue dress."
+  },
+  {
+   "id": "cff7295a",
+   "text": "She wears it to the wedding.",
+   "say": "She wears it to the wedding."
+  },
+  {
+   "id": "ac887202",
+   "text": "She dances with her cousins.",
+   "say": "She dances with her cousins."
+  },
+  {
+   "id": "84513efe",
+   "text": "When does Lucy buy the dress?",
+   "say": "When does Lucy buy the dress?"
+  },
+  {
+   "id": "292f3d92",
+   "text": "Look at the sample grid. Say each number. Fill in the missing numbers.",
+   "say": "Look at the sample grid. Say each number. Fill in the missing numbers."
+  },
+  {
+   "id": "bd1ddd7a",
+   "text": "Count by 5s.",
+   "say": "Count by fives."
+  },
+  {
+   "id": "f0f03739",
+   "text": "What number goes here?",
+   "say": "What number goes here?"
+  },
+  {
+   "id": "bf14a734",
+   "text": "Count with me.",
+   "say": "Count with me."
+  },
+  {
+   "id": "85532ab8",
+   "text": "What comes next?",
+   "say": "What comes next?"
+  },
+  {
+   "id": "aeb44395",
+   "text": "5",
+   "say": "five"
+  },
+  {
+   "id": "bd01f454",
+   "text": "10",
+   "say": "ten"
+  },
+  {
+   "id": "07cc2b2a",
+   "text": "15",
+   "say": "fifteen"
+  },
+  {
+   "id": "00500da8",
+   "text": "20",
+   "say": "twenty"
+  },
+  {
+   "id": "825d8b1f",
+   "text": "25",
+   "say": "twenty-five"
+  },
+  {
+   "id": "1a956a35",
+   "text": "30",
+   "say": "thirty"
+  },
+  {
+   "id": "21ca3828",
+   "text": "35",
+   "say": "thirty-five"
+  },
+  {
+   "id": "8583378f",
+   "text": "40",
+   "say": "forty"
+  },
+  {
+   "id": "76cf0fe6",
+   "text": "45",
+   "say": "forty-five"
+  },
+  {
+   "id": "bd93ede1",
+   "text": "50",
+   "say": "fifty"
+  },
+  {
+   "id": "5461dbb5",
+   "text": "It is 15.",
+   "say": "It is fifteen."
+  },
+  {
+   "id": "59afd0b2",
+   "text": "It is 25.",
+   "say": "It is twenty-five."
+  },
+  {
+   "id": "4e151bea",
+   "text": "It is 40.",
+   "say": "It is forty."
+  },
+  {
+   "id": "6caec2db",
+   "text": "It is 10.",
+   "say": "It is ten."
+  },
+  {
+   "id": "2a8ca541",
+   "text": "It is 20.",
+   "say": "It is twenty."
+  },
+  {
+   "id": "8c02b412",
+   "text": "It is 30.",
+   "say": "It is thirty."
+  },
+  {
+   "id": "146b4dc3",
+   "text": "It is 35.",
+   "say": "It is thirty-five."
+  },
+  {
+   "id": "66af024b",
+   "text": "It is 45.",
+   "say": "It is forty-five."
+  },
+  {
+   "id": "2e178578",
+   "text": "It is 50.",
+   "say": "It is fifty."
+  },
+  {
+   "id": "ed0362e7",
+   "text": "Count by 10s.",
+   "say": "Count by tens."
+  },
+  {
+   "id": "6232229c",
+   "text": "60",
+   "say": "sixty"
+  },
+  {
+   "id": "914f96c5",
+   "text": "70",
+   "say": "seventy"
+  },
+  {
+   "id": "4f5dda2b",
+   "text": "80",
+   "say": "eighty"
+  },
+  {
+   "id": "c1faa93e",
+   "text": "90",
+   "say": "ninety"
+  },
+  {
+   "id": "2ba4b5cb",
+   "text": "100",
+   "say": "one hundred"
+  },
+  {
+   "id": "ed694c60",
+   "text": "110",
+   "say": "one hundred ten"
+  },
+  {
+   "id": "f5ddafdc",
+   "text": "120",
+   "say": "one hundred twenty"
+  },
+  {
+   "id": "14127f08",
+   "text": "It is 80.",
+   "say": "It is eighty."
+  },
+  {
+   "id": "18b89052",
+   "text": "It is 100.",
+   "say": "It is one hundred."
+  },
+  {
+   "id": "b87a46f8",
+   "text": "It is 70.",
+   "say": "It is seventy."
+  },
+  {
+   "id": "6719b11b",
+   "text": "It is 90.",
+   "say": "It is ninety."
+  },
+  {
+   "id": "c45146cb",
+   "text": "It is 110.",
+   "say": "It is one hundred ten."
+  },
+  {
+   "id": "76ba1703",
+   "text": "It is 60.",
+   "say": "It is sixty."
+  },
+  {
+   "id": "86ef85b1",
+   "text": "It is 120.",
+   "say": "It is one hundred twenty."
+  },
+  {
+   "id": "f9e5aa77",
+   "text": "Count the bills. Pick the total.",
+   "say": "Count the bills. Pick the total."
+  },
+  {
+   "id": "f3e9eb2f",
+   "text": "How much?",
+   "say": "How much?"
+  },
+  {
+   "id": "63bee0b2",
+   "text": "Touch each bill and count.",
+   "say": "Touch each bill and count."
+  },
+  {
+   "id": "39ebe19a",
+   "text": "$15. You counted by 5s.",
+   "say": "fifteen dollars. You counted by fives."
+  },
+  {
+   "id": "a15e7ae4",
+   "text": "It is $15.",
+   "say": "It is fifteen dollars."
+  },
+  {
+   "id": "84d5f188",
+   "text": "$30. You counted by 10s.",
+   "say": "thirty dollars. You counted by tens."
+  },
+  {
+   "id": "7fd57483",
+   "text": "It is $30.",
+   "say": "It is thirty dollars."
+  },
+  {
+   "id": "23fe7aec",
+   "text": "$10. You counted by 5s.",
+   "say": "ten dollars. You counted by fives."
+  },
+  {
+   "id": "3ca6cb6e",
+   "text": "It is $10.",
+   "say": "It is ten dollars."
+  },
+  {
+   "id": "f552c749",
+   "text": "$25. You counted by 5s.",
+   "say": "twenty-five dollars. You counted by fives."
+  },
+  {
+   "id": "044b7ea3",
+   "text": "It is $25.",
+   "say": "It is twenty-five dollars."
+  },
+  {
+   "id": "a63175fa",
+   "text": "$40. You counted by 10s.",
+   "say": "forty dollars. You counted by tens."
+  },
+  {
+   "id": "b784e78b",
+   "text": "It is $40.",
+   "say": "It is forty dollars."
+  },
+  {
+   "id": "0a24687c",
+   "text": "$50. You counted by 10s.",
+   "say": "fifty dollars. You counted by tens."
+  },
+  {
+   "id": "3277f7f5",
+   "text": "It is $50.",
+   "say": "It is fifty dollars."
+  },
+  {
+   "id": "9084e34c",
+   "text": "Count each bill. Pick the bill where you reach the price.",
+   "say": "Count each bill. Pick the bill where you reach the price."
+  },
+  {
+   "id": "61013bcb",
+   "text": "Pick the bill where you reach $10.",
+   "say": "Pick the bill where you reach ten dollars."
+  },
+  {
+   "id": "432a1ef0",
+   "text": "Touch the price.",
+   "say": "Touch the price."
+  },
+  {
+   "id": "c59908cb",
+   "text": "$10",
+   "say": "ten dollars"
+  },
+  {
+   "id": "5d0da8a8",
+   "text": "Stop at $10.",
+   "say": "Stop at ten dollars."
+  },
+  {
+   "id": "f1d956ed",
+   "text": "It is this bill.",
+   "say": "It is this bill."
+  },
+  {
+   "id": "3ba9072a",
+   "text": "$10. You stopped at the price.",
+   "say": "ten dollars. You stopped at the price."
+  },
+  {
+   "id": "2b6267cd",
+   "text": "Pick the bill where you reach $15.",
+   "say": "Pick the bill where you reach fifteen dollars."
+  },
+  {
+   "id": "5395716d",
+   "text": "$15",
+   "say": "fifteen dollars"
+  },
+  {
+   "id": "30a68746",
+   "text": "Stop at $15.",
+   "say": "Stop at fifteen dollars."
+  },
+  {
+   "id": "87e36b34",
+   "text": "$15. You stopped at the price.",
+   "say": "fifteen dollars. You stopped at the price."
+  },
+  {
+   "id": "49300a17",
+   "text": "Pick the bill where you reach $20.",
+   "say": "Pick the bill where you reach twenty dollars."
+  },
+  {
+   "id": "8717afdf",
+   "text": "$20",
+   "say": "twenty dollars"
+  },
+  {
+   "id": "4a57d9da",
+   "text": "Stop at $20.",
+   "say": "Stop at twenty dollars."
+  },
+  {
+   "id": "a877df26",
+   "text": "$20. You stopped at the price.",
+   "say": "twenty dollars. You stopped at the price."
+  },
+  {
+   "id": "d0a17f82",
+   "text": "Pick the bill where you reach $25.",
+   "say": "Pick the bill where you reach twenty-five dollars."
+  },
+  {
+   "id": "f2fbf1ac",
+   "text": "$25",
+   "say": "twenty-five dollars"
+  },
+  {
+   "id": "b1512321",
+   "text": "Stop at $25.",
+   "say": "Stop at twenty-five dollars."
+  },
+  {
+   "id": "c7a08eef",
+   "text": "$25. You stopped at the price.",
+   "say": "twenty-five dollars. You stopped at the price."
+  },
+  {
+   "id": "685b9698",
+   "text": "Look at the time now. Pick the first activity that comes later.",
+   "say": "Look at the time now. Pick the first activity that comes later."
+  },
+  {
+   "id": "70bc0b05",
+   "text": "Touch the clock.",
+   "say": "Touch the clock."
+  },
+  {
+   "id": "9ebca5c2",
+   "text": "The time now is 8:30.",
+   "say": "The time now is eight thirty."
+  },
+  {
+   "id": "286abbf5",
+   "text": "9:00 comes next.",
+   "say": "nine o'clock comes next."
+  },
+  {
+   "id": "7a96db9c",
+   "text": "English is next.",
+   "say": "English is next."
+  },
+  {
+   "id": "316020af",
+   "text": "English at 9:00. That comes next.",
+   "say": "English at nine o'clock. That comes next."
+  },
+  {
+   "id": "aa6deab2",
+   "text": "The time now is 8:00.",
+   "say": "The time now is eight o'clock."
+  },
+  {
+   "id": "7a89dbcc",
+   "text": "8:30 comes next.",
+   "say": "eight thirty comes next."
+  },
+  {
+   "id": "5dd38ef8",
+   "text": "Math is next.",
+   "say": "Math is next."
+  },
+  {
+   "id": "1144750e",
+   "text": "Math at 8:30. That comes next.",
+   "say": "Math at eight thirty. That comes next."
+  },
+  {
+   "id": "d67b11e2",
+   "text": "The time now is 11:30.",
+   "say": "The time now is eleven thirty."
+  },
+  {
+   "id": "e562f7c8",
+   "text": "12:00 comes next.",
+   "say": "twelve o'clock comes next."
+  },
+  {
+   "id": "dd294a6d",
+   "text": "Mata Mart is next.",
+   "say": "Mata Mart is next."
+  },
+  {
+   "id": "9df3d6a9",
+   "text": "Mata Mart at 12:00. That comes next.",
+   "say": "Mata Mart at twelve o'clock. That comes next."
+  },
+  {
+   "id": "ccac3f26",
+   "text": "The time now is 10:00.",
+   "say": "The time now is ten o'clock."
+  },
+  {
+   "id": "fe31d510",
+   "text": "10:30 comes next.",
+   "say": "ten thirty comes next."
+  },
+  {
+   "id": "d4f238fd",
+   "text": "PE is next.",
+   "say": "P E is next."
+  },
+  {
+   "id": "4648dec1",
+   "text": "PE at 10:30. That comes next.",
+   "say": "P E at ten thirty. That comes next."
+  },
+  {
+   "id": "1b620695",
+   "text": "Start time + 30 minutes. Pick the end time.",
+   "say": "Start time plus thirty minutes. Pick the end time."
+  },
+  {
+   "id": "d7b60ba5",
+   "text": "Add 30 minutes. Pick the end time.",
+   "say": "Add thirty minutes. Pick the end time."
+  },
+  {
+   "id": "275abfa2",
+   "text": "Touch the start time.",
+   "say": "Touch the start time."
+  },
+  {
+   "id": "7d11d2a7",
+   "text": "Start at 11:30.",
+   "say": "Start at eleven thirty."
+  },
+  {
+   "id": "93f922b5",
+   "text": "Hop 30 minutes.",
+   "say": "Hop thirty minutes."
+  },
+  {
+   "id": "9e667452",
+   "text": "It ends at 12:00.",
+   "say": "It ends at twelve o'clock."
+  },
+  {
+   "id": "12252800",
+   "text": "12:00. 30 minutes after 11:30.",
+   "say": "twelve o'clock. thirty minutes after eleven thirty."
+  },
+  {
+   "id": "1b56f97e",
+   "text": "Start at 1:00.",
+   "say": "Start at one o'clock."
+  },
+  {
+   "id": "d5101145",
+   "text": "It ends at 1:30.",
+   "say": "It ends at one thirty."
+  },
+  {
+   "id": "58a09bb6",
+   "text": "1:30. 30 minutes after 1:00.",
+   "say": "one thirty. thirty minutes after one o'clock."
+  },
+  {
+   "id": "bbc82bb7",
+   "text": "Start at 12:30.",
+   "say": "Start at twelve thirty."
+  },
+  {
+   "id": "2e21bb8f",
+   "text": "It ends at 1:00.",
+   "say": "It ends at one o'clock."
+  },
+  {
+   "id": "f045ae35",
+   "text": "1:00. 30 minutes after 12:30.",
+   "say": "one o'clock. thirty minutes after twelve thirty."
+  },
+  {
+   "id": "cc59eb42",
+   "text": "Start at 3:00.",
+   "say": "Start at three o'clock."
+  },
+  {
+   "id": "39def751",
+   "text": "It ends at 3:30.",
+   "say": "It ends at three thirty."
+  },
+  {
+   "id": "75a86a56",
+   "text": "3:30. 30 minutes after 3:00.",
+   "say": "three thirty. thirty minutes after three o'clock."
+  },
+  {
+   "id": "8877002d",
+   "text": "Type what the box shows. Press =. Pick how much.",
+   "say": "Type what the box shows. Press =. Pick how much."
+  },
+  {
+   "id": "32adbeb7",
+   "text": "How much for a hamburger at $5 and a soda at $3?",
+   "say": "How much for a hamburger at five dollars and a soda at three dollars?"
+  },
+  {
+   "id": "a3aecb66",
+   "text": "Look at the calculator.",
+   "say": "Look at the calculator."
+  },
+  {
+   "id": "57d6f7d2",
+   "text": "It is $8.",
+   "say": "It is eight dollars."
+  },
+  {
+   "id": "b5d4ca40",
+   "text": "$8. 5 plus 3 is 8.",
+   "say": "eight dollars. five plus three is eight."
+  },
+  {
+   "id": "2440511e",
+   "text": "Press 5.",
+   "say": "Press five."
+  },
+  {
+   "id": "c4adc675",
+   "text": "plus",
+   "say": "plus"
+  },
+  {
+   "id": "004294e6",
+   "text": "Press plus.",
+   "say": "Press plus."
+  },
+  {
+   "id": "888603c3",
+   "text": "3",
+   "say": "three"
+  },
+  {
+   "id": "c6fdf8ae",
+   "text": "Press 3.",
+   "say": "Press three."
+  },
+  {
+   "id": "513c8d94",
+   "text": "equals",
+   "say": "equals"
+  },
+  {
+   "id": "d49a8011",
+   "text": "Press equals.",
+   "say": "Press equals."
+  },
+  {
+   "id": "2b32ccb4",
+   "text": "How much for a hairbrush at $6 and a comb at $3?",
+   "say": "How much for a hairbrush at six dollars and a comb at three dollars?"
+  },
+  {
+   "id": "4bcab403",
+   "text": "It is $9.",
+   "say": "It is nine dollars."
+  },
+  {
+   "id": "2de196f2",
+   "text": "$9. 6 plus 3 is 9.",
+   "say": "nine dollars. six plus three is nine."
+  },
+  {
+   "id": "ca3007ab",
+   "text": "6",
+   "say": "six"
+  },
+  {
+   "id": "b8b86766",
+   "text": "Press 6.",
+   "say": "Press six."
+  },
+  {
+   "id": "a1e19e83",
+   "text": "How much for a kite at $7 and a beach ball at $4?",
+   "say": "How much for a kite at seven dollars and a beach ball at four dollars?"
+  },
+  {
+   "id": "35a6ac78",
+   "text": "It is $11.",
+   "say": "It is eleven dollars."
+  },
+  {
+   "id": "0763c9bb",
+   "text": "$11. 7 plus 4 is 11.",
+   "say": "eleven dollars. seven plus four is eleven."
+  },
+  {
+   "id": "3583acfe",
+   "text": "7",
+   "say": "seven"
+  },
+  {
+   "id": "451cced5",
+   "text": "Press 7.",
+   "say": "Press seven."
+  },
+  {
+   "id": "2f69f5a5",
+   "text": "4",
+   "say": "four"
+  },
+  {
+   "id": "4aad8b0a",
+   "text": "Press 4.",
+   "say": "Press four."
+  },
+  {
+   "id": "a73e4d61",
+   "text": "How much for a lamp at $6 and a cup at $4?",
+   "say": "How much for a lamp at six dollars and a cup at four dollars?"
+  },
+  {
+   "id": "401603c0",
+   "text": "$10. 6 plus 4 is 10.",
+   "say": "ten dollars. six plus four is ten."
+  }
+ ]
+}

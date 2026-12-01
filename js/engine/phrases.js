@@ -13,6 +13,7 @@ export const PHRASES = {
   streak8: 'Eight in a row.',
   wrong: ['Not that one. Look again.', 'Not yet. Look again.'],
   fixed: ['You fixed it.', 'Now you have it.'],
+  helped: 'You got it with help.',
   reveal: 'Here is the answer.',
   pickIt: 'Pick it to go on.',
   shownDone: "That's it.",

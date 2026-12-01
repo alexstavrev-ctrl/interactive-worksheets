@@ -5,10 +5,10 @@
 
 /* global WINFX, calm */
 import { el, esc } from '../util.js';
-import { history, streakAtGoal } from '../store.js';
+import { history, goalRun, metGoal, localDay, scoresUnsaved } from '../store.js';
 import { arm, disarmAll } from '../access.js';
 import * as UI from '../ui.js';
-import { celebrate } from '../runner.js';
+import { celebrate, later } from '../runner.js';
 import { say } from '../speech.js';
 import { live } from '../audio.js';
 import { PHRASES } from '../phrases.js';
@@ -18,23 +18,25 @@ const $ = id => document.getElementById(id);
 export function showResult(app, sheet, session, info, nav) {
   disarmAll();
   UI.show('result');
-  const h = history(sheet.id);
-  const before = h.slice(0, -1);
+  /* the finished sessions of this sheet, this one last (it is in the list also when the device could not store it) */
+  const before = history(sheet.id).filter(s => s.id !== session.id);
+  const h = [...before, session];
   const bestBefore = before.reduce((m, s) => Math.max(m, s.pct), -1);
   const isBest = before.length > 0 && session.pct > bestBefore;
-  const met = session.first >= info.goal, all = session.first === info.total;
-  const run = streakAtGoal(sheet.id);
+  const met = metGoal(session), all = session.first === info.total;
+  const run = goalRun(h);
   $('rname').textContent = sheet.title;
 
-  const marks = session.asks.length <= 14 ? session.asks.map(a =>
-    '<span class="stamp ' + (a.out === 'first' ? 'done art' : a.out === 'shown' || a.out === 'skip' ? 'shown' : 'fixed') + '">' +
-    (a.out === 'first' ? '<img class="ai" src="assets/star.png" alt="">' : a.out === 'shown' || a.out === 'skip' ? '<i class="mk dot"></i>' : '<i class="mk ck"></i>') + '</span>').join('') : '';
+  const outs = info.marks || session.asks.map(a => a.out);          // one stamp for every score
+  const marks = outs.length <= 14 ? outs.map(out =>
+    '<span class="stamp ' + (out === 'first' ? 'done art' : out === 'shown' || out === 'skip' ? 'shown' : 'fixed') + '">' +
+    (out === 'first' ? '<img class="ai" src="assets/star.png" alt="">' : out === 'shown' || out === 'skip' ? '<i class="mk dot"></i>' : '<i class="mk ck"></i>') + '</span>').join('') : '';
 
   const lastFew = h.slice(-6);
   const bars = lastFew.map((s, k) => {
     const isNow = k === lastFew.length - 1;
-    return '<span class="bar' + (isNow ? ' now' : '') + (s.pct >= (s.goalPct || 80) ? ' met' : '') + '" style="--p:' + s.pct + '"><b>' + s.first + '</b><i>' +
-      (isNow ? 'Today' : s.start.slice(5, 10).replace('-', '/')) + '</i></span>';
+    return '<span class="bar' + (isNow ? ' now' : '') + (metGoal(s) ? ' met' : '') + '" style="--p:' + s.pct + '"><b>' + s.first + '</b><i>' +
+      (isNow ? 'Today' : localDay(s).slice(5).replace('-', '/')) + '</i></span>';
   }).join('');
 
   const line = met ? (all ? PHRASES.goalMetAll : PHRASES.goalMet) : isBest ? PHRASES.best : info.goal - session.first === 1 ? PHRASES.close : PHRASES.keep;
@@ -47,6 +49,7 @@ export function showResult(app, sheet, session, info, nav) {
       (met && run >= 2 ? ' &middot; ' + Math.min(run, 3) + ' of 3 goal days in a row' : '') + '</p>' +
     (lastFew.length > 1 ? '<div class="rbars" style="--goal:' + (session.goalPct || 80) + '"><span class="goalline"><i>Goal</i></span>' + bars + '</div>' : '') +
     '<p class="rline">' + esc(line) + '</p>';
+  if (scoresUnsaved()) main.prepend(UI.unsavedNote());
 
   const kind = celebrate(session, info, isBest);
   if (kind === 'goal' && !calm) {
@@ -55,7 +58,7 @@ export function showResult(app, sheet, session, info, nav) {
       WINFX.play({ stage: w, spot: [.5, .42], text: [.5, .4], bills: [], calm, mute: true });
     } catch (e) { /* the win layer is a bonus */ }
   }
-  setTimeout(() => say(line, { caption: false }), kind === 'goal' ? 1500 : 500);
+  later(() => say(line, { caption: false }), kind === 'goal' ? 1500 : 500);      // not said if the page is left before
 
   const btns = $('rbtns'); btns.innerHTML = '';
   const at = app.order.indexOf(sheet.id), nextId = app.order[at + 1];

@@ -1,0 +1,86 @@
+/* Shared time parts: the digital clock and the timeline (js/parts/clock.js, js/parts/timeline.js).
+   Used by the sheet types schedule-next and time-add. Sizes are in --u; a clock's size follows --ck (the height
+   of its digits), so one rule set draws the big clock, the answer cards and the small chips.
+   Every class here starts with "ck-" or "tl-" (the bare "ck" is taken: it is the engine's check mark in a stamp). */
+
+/* ---------- the digital clock ---------- */
+.ck-clock{--ck:calc(var(--u)*11.5);position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.9);flex:0 0 auto}
+.ck-clock.ck-side{flex-direction:row;gap:calc(var(--u)*3)}
+.ck-clock.ck-mid{--ck:calc(var(--u)*9.6)}
+.ck-clock.ck-small{--ck:calc(var(--u)*5.4)}
+.ck-label{font:800 clamp(14px,calc(var(--u)*4),54px)/1 var(--display);color:var(--ink);white-space:nowrap}
+.ck-side .ck-label{font-size:clamp(18px,calc(var(--u)*5.6),76px)}
+/* the screen: dark, with light digits, like a clock radio or a phone */
+.ck-face{position:relative;display:grid;place-items:center;box-sizing:border-box;min-width:3.35em;height:1.38em;padding:0 .26em;border-radius:.22em;
+  font:800 var(--ck)/1 var(--display);color:#fff;background:var(--ink);white-space:nowrap;
+  box-shadow:inset 0 0 0 .055em #3A5F96,0 .07em 0 rgba(18,48,92,.28)}
+/* (the hold band and the "touched" tick use ::after on this element, so the glass shine is ::before) */
+.ck-face::before{content:"";position:absolute;left:.1em;right:.1em;top:.09em;height:34%;border-radius:.15em .15em .32em .32em;
+  background:linear-gradient(rgba(255,255,255,.17),rgba(255,255,255,0));pointer-events:none}
+.ck-time{display:inline-flex;align-items:center;justify-content:center;transform:translateY(.05em)}
+.ck-time b{font-weight:800}
+.ck-colon{font-style:normal;margin:0 .03em;transform:translateY(-.08em)}
+/* an empty clock: a white screen with "?" until the answer lands in it */
+.ck-empty .ck-face{background:#fff;color:var(--soft);box-shadow:inset 0 0 0 .07em var(--soft)}
+.ck-empty .ck-face::before{display:none}
+.ck-pulse .ck-face,.ck-fill .ck-face{animation:ck-pulse .7s cubic-bezier(.3,1.5,.5,1)}
+.ck-tick .ck-colon{animation:ck-blink .22s steps(1) 3}
+.ck-tick .ck-face{animation:ck-pulse .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes ck-pulse{35%{transform:scale(1.1)}70%{transform:scale(.98)}}
+@keyframes ck-blink{50%{opacity:0}}
+
+/* ---------- the timeline ----------
+   From the top: room for the hops (--air), room for the flags (--flagh), the line with one round mark per time
+   (--railh), the times (--labh). A type may change these four heights. */
+.tl-timeline{--air:calc(var(--u)*6);--flagh:calc(var(--u)*7.2);--railh:calc(var(--u)*3.2);--labh:calc(var(--u)*7.2);
+  position:relative;flex:0 0 auto;width:min(100%,calc(var(--u)*160));height:calc(var(--air) + var(--flagh) + var(--railh) + var(--labh))}
+.tl-line{position:absolute;left:0;right:0;top:calc(var(--air) + var(--flagh) + var(--railh)/2 - var(--u)*.4);height:calc(var(--u)*.8);border-radius:99px;background:var(--soft)}
+.tl-tick{position:absolute;top:calc(var(--air) + var(--flagh));width:0;height:calc(var(--railh) + var(--labh))}
+.tl-knob{position:absolute;left:0;top:calc(var(--railh)/2);width:calc(var(--u)*2.8);height:calc(var(--u)*2.8);margin:calc(var(--u)*-1.4) 0 0 calc(var(--u)*-1.4);
+  border-radius:50%;background:#fff;border:calc(var(--u)*.55) solid var(--ink);box-sizing:border-box;transition:transform .2s,background .2s,border-color .2s}
+.tl-lab{position:absolute;left:0;top:calc(var(--railh) + var(--u)*.5);transform:translateX(-50%);font:800 clamp(15px,calc(var(--u)*4.4),60px)/1 var(--display);
+  padding:.2em .42em .1em;border-radius:99px;white-space:nowrap;color:var(--ink);transition:background .2s,color .2s}
+/* where it starts ("Now", "Start") */
+.tl-from .tl-knob{background:var(--ink)}
+.tl-from .tl-lab{background:var(--ink);color:#fff}
+/* where a hop lands: the time beats three times and stays marked */
+.tl-lit .tl-knob{background:var(--blue);border-color:var(--blue);transform:scale(1.25)}
+.tl-lit .tl-lab{background:var(--blue);color:#fff;animation:tl-beat .9s ease-in-out 3}
+/* the right answer was picked */
+.tl-good .tl-knob{background:var(--go);border-color:var(--go);transform:scale(1.25)}
+/* (its own keyframes: a label that beat as a landing already would not beat again under the same name) */
+.tl-good .tl-lab{background:var(--go);color:#fff;animation:tl-win .6s ease-in-out 1}
+@keyframes tl-beat{50%{transform:translateX(-50%) scale(1.16)}}
+@keyframes tl-win{50%{transform:translateX(-50%) scale(1.16)}}
+
+/* a flag over a time */
+.tl-flag{position:absolute;top:var(--air);width:0;height:var(--flagh);pointer-events:none}
+.tl-flag b{position:absolute;left:0;bottom:calc(var(--u)*1.5);transform:translateX(-50%);background:var(--ink);color:#fff;
+  font:800 clamp(13px,calc(var(--u)*3.6),48px)/1 var(--display);padding:.32em .72em .2em;border-radius:99px;white-space:nowrap}
+.tl-flag i{position:absolute;left:0;bottom:calc(var(--u)*.15);margin-left:calc(var(--u)*-1.1);border-left:calc(var(--u)*1.1) solid transparent;border-right:calc(var(--u)*1.1) solid transparent;border-top:calc(var(--u)*1.5) solid var(--ink)}
+.tl-flag-b b{background:var(--blue)}
+.tl-flag-b i{border-top-color:var(--blue)}
+.tl-flag-b{animation:tl-drop .35s cubic-bezier(.3,1.5,.5,1) backwards}
+.tl-flag.tl-good b{background:var(--go)}
+.tl-flag.tl-good i{border-top-color:var(--go)}
+.tl-flag.tl-pulse{animation:tl-bob .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes tl-drop{from{transform:translateY(calc(var(--u)*-4));opacity:0}}
+@keyframes tl-bob{40%{transform:translateY(calc(var(--u)*-1.6))}}
+
+/* one hop, drawn as an arc from flag height to flag height; it wipes in from the start side */
+.tl-arc{position:absolute;top:0;height:var(--air);pointer-events:none;
+  -webkit-clip-path:inset(-90% 104% -40% -6%);clip-path:inset(-90% 104% -40% -6%);transition:clip-path .5s ease-in-out,-webkit-clip-path .5s ease-in-out}
+.tl-arc.tl-drawn{-webkit-clip-path:inset(-90% -8% -40% -6%);clip-path:inset(-90% -8% -40% -6%)}
+.tl-arc svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.tl-arc path{fill:none;stroke:var(--blue);stroke-width:calc(var(--u)*.9);stroke-linecap:round}
+.tl-arrow{position:absolute;right:calc(var(--u)*.1);bottom:calc(var(--u)*-1);border-left:calc(var(--u)*1.3) solid transparent;border-right:calc(var(--u)*1.3) solid transparent;border-top:calc(var(--u)*1.9) solid var(--blue);
+  transform:rotate(-42deg);transform-origin:50% 0}
+/* a hop with words on it ("+ 30 minutes"): the words sit on the top of the arc */
+.tl-arc-worded svg{top:30%;height:70%}
+.tl-arc-lab{position:absolute;left:50%;top:0;transform:translateX(-50%);background:var(--sun);color:var(--ink);
+  font:800 clamp(13px,calc(var(--u)*3.4),46px)/1 var(--display);padding:.32em .72em .2em;border-radius:99px;white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  .ck-face,.ck-colon,.tl-lab,.tl-flag,.tl-flag-b{animation:none!important}
+  .tl-arc{transition:none}
+}

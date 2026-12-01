@@ -12,7 +12,7 @@
    3. A second miss: the answer is shown, and the student picks it before going on (so the last thing done on every
       problem is the right answer, done by the student). A quiet "That's it."
    4. Help is always there: the Help button shows the same model before a pick. An answer after Help is marked
-      "with help" and is not a star.
+      "with help" and is not a star: a plain bell and "You got it with help."
    5. Looking comes first: where the sheet type has a look step (touch each bill, touch the clock), the answers open
       after it. It is an action, not a timer.
    6. Problems missed on the first try come back once at the end as practice, with the model shown first. Practice
@@ -20,16 +20,24 @@
    7. The celebration at the end is for the goal (80% right on the first try, the usual plan goal) or for a personal
       best. Finishing alone gets a calm, honest ending.
    8. Guessing fast and wrong three times in a row brings one calm "Slow down. Look first." pause. Fast guesses are
-      counted for the teacher (speed is measured against the student's own careful answers on this sheet).  */
+      counted for the teacher (speed is measured against the student's own careful answers on this sheet).
 
-/* global calm, burst */
+   THE AIDE
+   "Skip this problem" works at once, wherever the problem is (a line being said, the look step, a model, the
+   answers), and covers every response the problem still has: each one is written in the record as skipped.
+   "End sheet" leaves at once; what was answered stays in the scores. A sheet is finished when its last problem is
+   answered: leaving in the practice round does not change that.
+   While the Menu is open the sheet holds still (holdRun): no new line is said, no wait ends, no model step goes on
+   and nothing can be picked, until the Menu closes. The time under the Menu is not the student's time.  */
+
+/* global calm, burst, WINFX */
 import { sleep, el, rng, shuffle, Stopped } from './util.js';
-import { settings, addSession, profile, history } from './store.js';
-import { Snd } from './audio.js';
-import { say as speak, sayEach as speakEach, hush, warm, quick } from './speech.js';
+import { settings, addSession, profile, history, goalOf, metGoal } from './store.js';
+import { Snd, awake } from './audio.js';
+import { say as speak, sayEach as speakEach, hush, warm, forget, quick } from './speech.js';
 import { arm, disarmAll, pickOne } from './access.js';
 import * as UI from './ui.js';
-import { PHRASES, next as phrase } from './phrases.js';
+import { PHRASES, next as phrase, allPhrases } from './phrases.js';
 import { TYPES } from '../types/index.js';
 
 const $ = id => document.getElementById(id);
@@ -38,20 +46,62 @@ const LOOK = { short: 250, normal: 600, long: 1400 };
 const PRACTICE_MAX = 4;
 
 let run = null;
+const shows = new Set();   // what the end page still has to do (the party sounds, its spoken line)
+let held = false, heldAt = 0, heldSum = 0;   // the Menu is open; since when; all the time spent under it so far
 
 export const running = () => !!(run && run.alive);
 
-/* leave the sheet in the middle (the aide's "End sheet"): what was answered so far stays in the scores, marked not finished */
+/* A bell that can be rung again and again. Everything that waits inside a run also listens to it, so "End sheet"
+   and "Skip this problem" are heard at once, wherever the sheet is. */
+function signal() {
+  let ring, p = new Promise(f => { ring = f; });
+  return { get p() { return p; }, fire() { const f = ring; p = new Promise(g => { ring = g; }); f(); } };
+}
+
+/* THE MENU IS OPEN (true) OR HAS CLOSED (false). While it is open a sheet holds still: every ctx.say, ctx.wait and
+   ctx.sayEach waits here, so no new line is said, no wait ends and no model step goes on. A line that the Menu cut
+   off is not said again: the sheet goes on after it. "End sheet" still ends the sheet at once. */
+const gate = signal();
+export function holdRun(on) {
+  on = !!on;
+  if (on === held) return;
+  held = on;
+  if (on) heldAt = performance.now(); else { heldSum += performance.now() - heldAt; gate.fire(); }
+}
+const heldMs = () => heldSum + (held ? performance.now() - heldAt : 0);
+
+/* the end page does this a little later, unless the page has been left by then */
+export function later(fn, ms) {
+  const t = setTimeout(() => { shows.delete(t); fn(); }, ms);
+  shows.add(t);
+}
+function endShow() {
+  for (const t of shows) clearTimeout(t);
+  shows.clear();
+  try { const w = $('winstage'); if (w) WINFX.stop(w); } catch (e) { /* the win layer is a bonus */ }
+}
+
+/* leave the sheet in the middle (the aide's "End sheet"): what was answered so far stays in the scores, marked not
+   finished. It also ends the end page's show, so nothing of an old sheet is seen or heard in the next one. */
 export function stopRun() {
+  endShow();
   if (!run) return;
   const r = run; run = null; r.alive = false;
-  r.cancels.splice(0).forEach(f => { try { f(); } catch (e) { /* already gone */ } });
+  if (r.skip) r.skip();
+  r.sig.fire();
   hush(); disarmAll($('play')); Snd.holdStop();
   $('slow').hidden = true;
 }
 
-/* the aide's "Skip this problem" */
-export function skipNow() { if (run && run.skip) run.skip(); }
+/* the aide's "Skip this problem". It may be called again and again: once a problem is being skipped, more calls
+   change nothing, and between two problems there is nothing to skip. */
+export function skipNow() {
+  const r = run;
+  if (!r || !r.alive || !r.open) return;
+  if (!r.skipping) { r.skipping = true; hush(); }
+  if (r.skip) r.skip();
+  r.sig.fire();
+}
 
 export async function runSheet(sheet, o = {}) {
   stopRun();
@@ -59,37 +109,128 @@ export async function runSheet(sheet, o = {}) {
   if (!type) throw new Error('No sheet type "' + sheet.type + '"');
   const st = settings();
   const seed = o.seed != null ? o.seed : (Date.now() % 2147483647);
-  const r = run = { alive: true, cancels: [], skip: null, saidDirections: false, streak: 0, fastRun: 0, careful: [] };
+  const r = run = { alive: true, sig: signal(), skip: null, open: false, skipping: false, n: 0,
+    saidDirections: false, streak: 0, fastRun: 0, careful: [], responded: false, woke: false, counted: false };
   const items = sheet.items.slice(o.from || 0);
   const scoredItems = items.filter(i => !i.guided);
   const counts = scoredItems.map(i => type.count ? type.count(i) : 1);
   const total = counts.reduce((a, b) => a + b, 0);
   const goalPct = sheet.goalPct || 80;
-  const goal = Math.ceil(total * goalPct / 100 - 1e-9);
-  const supports = [];
-  if (st.countAloud) supports.push('count aloud on');
-  if (!st.voice || !st.sounds) supports.push('voice off'); else if (st.readAloud) supports.push('problems read aloud');
+  const goal = goalOf({ scored: total, goalPct });
   const session = r.session = {
     v: 1, id: Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36),
     sheet: sheet.id, title: sheet.title, type: sheet.type, packet: profile().packet || '', student: profile().name || '',
     start: new Date().toISOString(), end: null, secs: 0, done: false,
-    mode: st.hover ? 'hover' : 'click', dwellMs: st.dwellMs, supports, goalPct,
+    mode: st.hover ? 'hover' : 'click', dwellMs: st.dwellMs, supports: [], goalPct,
     scored: total, answered: 0, first: 0, helped: 0, fixed: 0, shown: 0, skipped: 0, pct: 0,
     fast: 0, slowDowns: 0, tts: 0, clicks: 0, holds: 0, missed: [], asks: [], seed
   };
-  const t0 = performance.now();
+  const t0 = performance.now(), h0 = heldMs();
   const stage = $('stage');
-  const outcomes = scoredItems.map(() => []);      // per scored problem: its asks' outcomes
+  const outcomes = scoredItems.map(() => []);      // per scored problem: the outcome of each of its scored responses
+  const closed = scoredItems.map(() => false);     // a problem with one score: that score has been written
+  const stamped = scoredItems.map(() => false);    // the problem has its stamp
+  const marks = [];                                // every score in order: the stamps of the end page
 
   const alive = () => { if (!r.alive) throw new Stopped(); };
-  const save = () => { session.secs = Math.round((performance.now() - t0) / 1000); session.pct = total ? Math.round(session.first / total * 100) : 0; addSession(session); };
+  /* the Menu is open: stay here until it closes */
+  const hold = async () => { while (held && r.alive) await Promise.race([gate.p, r.sig.p]); alive(); };
+
+  /* Wait for p, but never past "End sheet" (Stopped is thrown through the sheet type at once) or "Skip this
+     problem" (the wait ends at once, and so does every wait after it until the problem is over). A wait that ends
+     while the Menu is open goes on until the Menu closes. */
+  const until = async p => {
+    alive();
+    let over = false;
+    const q = Promise.resolve(p).then(v => { over = true; return v; });
+    q.catch(() => { over = true; });
+    while (!over && r.alive && !r.skipping) await Promise.race([q, r.sig.p]).catch(() => {});
+    await hold();
+    if (over) return q;
+  };
+
+  /* The record is written after every response. A sheet that was opened and left with no answer picked leaves no
+     record: that is not a session. How the answers were picked and which supports were on are worked out here,
+     so a change made in the Menu in the middle of a sheet is in the record. */
+  const save = () => {
+    if (!r.responded) return;
+    session.secs = Math.round((performance.now() - t0 - (heldMs() - h0)) / 1000);
+    session.pct = total ? Math.round(session.first / total * 100) : 0;
+    if (session.done) session.end = new Date().toISOString();
+    session.mode = session.holds && session.clicks ? 'both' : session.holds ? 'hover' : session.clicks ? 'click' : st.hover ? 'hover' : 'click';
+    session.dwellMs = st.dwellMs;
+    if (st.countAloud) r.counted = true;
+    if (awake()) r.woke = true;
+    session.supports = r.counted ? ['count aloud on'] : [];
+    if (!st.voice || !st.sounds) session.supports.push('voice off');
+    else if (!r.woke) session.supports.push('no sound');                // nobody ever tapped: the sheet was done with no sound at all
+    else if (st.readAloud) session.supports.push('problems read aloud');
+    addSession(session);
+  };
+
+  /* one score is written: the counters, the score strip and its bump */
+  function tally(out) {
+    session.answered++;
+    if (out === 'first') session.first++; else if (out === 'help') session.helped++; else if (out === 'fixed') session.fixed++;
+    else if (out === 'shown') session.shown++; else session.skipped++;
+    marks.push(out);
+    UI.scoreSet(session.first, goal, total);
+    if (out === 'first') UI.scoreBump();
+  }
+
+  /* A problem that counts once but asks several times (type the keys, then pick the total) gets its one score when
+     its last response is done: the worst thing that happened in it, in the same order as its stamp. */
+  const worst = list => list.includes('skip') ? 'skip' : list.includes('shown') ? 'shown' : list.includes('fixed') ? 'fixed' : list.includes('help') ? 'help' : 'first';
+  function close(k) { if (!closed[k]) { closed[k] = true; tally(worst(outcomes[k])); } }
+
+  /* One scored response is over: it goes into the record. w = {rt, how, picks, what, more, wrong}.
+     A problem with several scores (a grid: one for each blank) is scored response by response. */
+  function record(k, out, w = {}) {
+    const item = scoredItems[k], picks = w.picks || [];
+    outcomes[k].push(out);
+    if (picks.length) r.responded = true;
+    if (out === 'first') UI.streakSet(r.streak); else { r.streak = 0; UI.streakSet(0); }
+    /* "missed" lists the responses whose first pick was wrong, with what was picked */
+    if (w.wrong) session.missed.push((item.label || item.id) + (w.what ? ' ' + w.what : '') + ': picked ' + picks.join(', then '));
+    session.asks.push({ i: item.id, out, rt: w.rt || 0, how: w.how || '', picks: picks.slice() });
+    if (counts[k] !== 1) tally(out); else if (!w.more) close(k);
+    save();
+  }
+
+  /* the stamp for a finished problem: the worst thing that happened in it decides */
+  function finishProblem(k, fromEl) {
+    if (stamped[k]) return Promise.resolve();
+    stamped[k] = true;
+    const list = outcomes[k];
+    const state = list.includes('skip') || list.includes('shown') ? 'shown' : list.includes('fixed') ? 'fixed' : list.includes('help') ? 'help' : 'star';
+    if (state === 'star') return UI.flyStar(fromEl, k).then(() => { if (run === r) UI.stampSet(k, 'star'); });
+    UI.stampSet(k, state);
+    return Promise.resolve();
+  }
+
+  /* A problem is over. If it was skipped, every score it still has is written as skipped, also when its sheet type
+     asked for no more responses. Every problem that was answered or skipped has its stamp. */
+  function settle(k) {
+    const list = outcomes[k];
+    if (r.skipping) {
+      if (counts[k] !== 1) while (list.length < counts[k]) record(k, 'skip');
+      else if (!closed[k]) { if (list.includes('skip')) { close(k); save(); } else record(k, 'skip'); }
+    } else if (counts[k] === 1 && list.length && !closed[k]) { close(k); save(); }
+    if (list.length) finishProblem(k, null);
+  }
 
   const ctx = {
     sheet, settings: st, stage, rand: rng(seed), hover: !!st.hover, practice: false, item: null, el, snd: Snd,
     phrases: PHRASES,
-    async wait(ms) { await sleep(quick ? Math.min(ms, 20) : ms); alive(); },
-    async say(text, opt) { if (!text) return; await speak(text, opt); alive(); },
-    async sayEach(words, fn, gap) { await speakEach(words, fn, gap, () => r.alive); alive(); },
+    /* are the problems read aloud right now? ("Read problems aloud" is on, and so are the voice and the sounds) */
+    get reads() { return !!(st.readAloud && st.voice && st.sounds); },
+    async wait(ms) { alive(); if (r.skipping) return; await until(sleep(quick ? Math.min(ms, 20) : ms)); },
+    async say(text, opt) { alive(); if (!text) return; await hold(); if (r.skipping) return; await until(speak(text, opt)); },
+    async sayEach(words, fn, gap) {
+      alive(); await hold(); if (r.skipping) return;
+      const n = r.n;                                 // a count that is cut off must never go on in the next problem
+      await until(speakEach(words, fn, gap, async () => { await hold().catch(() => {}); return r.alive && r.n === n && !r.skipping; }));
+    },
     coach: UI.coach,
     confetti: UI.confettiAt,
     warm,
@@ -98,24 +239,32 @@ export async function runSheet(sheet, o = {}) {
     note(key, by) { session[key] = (session[key] || 0) + (by || 1); },
 
     /* LOOK STEP: every one of these things must be touched once before the lesson goes on (hover: a short hold on
-       each; a click counts too). Click-only students are not asked for the extra clicks: the step is skipped. */
+       each; a click counts too). Click-only students are not asked for the extra clicks: the step is skipped.
+       Resolves with true when every one was touched. */
     async touchAll(nodes, opt = {}) {
-      if (!st.hover || !st.touchFirst || ctx.item.guided || ctx.practice) return false;
-      let n = 0;
-      await new Promise(resolve => {
-        r.cancels.push(resolve);
-        nodes.forEach((node, k) => {
-          node.classList.add('touchme');
-          const off = arm(node, () => {
-            off(); node.classList.remove('touchme'); node.classList.add('touched'); n++;
-            if (opt.onTouch) opt.onTouch(node, k, n); else Snd.found(n);
-            if (n === nodes.length) resolve();
-          }, { dwellMs: TOUCH_MS, tone: false, gate: false });
-          r.cancels.push(off);
-        });
-      });
       alive();
-      return true;
+      if (!st.hover || !st.touchFirst || ctx.item.guided || ctx.practice) return false;
+      nodes = Array.from(nodes || []);
+      if (!nodes.length || r.skipping) return false;                    // nothing to touch: nothing to wait for
+      let n = 0;
+      const offs = [];
+      try {
+        await until(new Promise(resolve => {
+          nodes.forEach((node, k) => {
+            node.classList.add('touchme');
+            const off = arm(node, () => {
+              off(); node.classList.remove('touchme'); node.classList.add('touched'); n++;
+              if (opt.onTouch) opt.onTouch(node, k, n); else Snd.found(n);
+              if (n === nodes.length) resolve();
+            }, { dwellMs: TOUCH_MS, tone: false, gate: false });
+            offs.push(off);
+          });
+        }));
+      } finally {
+        offs.forEach(f => f());
+        nodes.forEach(node => node.classList.remove('touchme'));
+      }
+      return n === nodes.length;
     },
 
     /* ONE RESPONSE. spec:
@@ -130,43 +279,46 @@ export async function runSheet(sheet, o = {}) {
          light     true for many small responses in a row (a grid): quick feedback, no confetti, no long praise
          more      true when the same problem has another scored response after this one
          scored    false for a response that never counts
-       Resolves with {out: 'first'|'help'|'fixed'|'shown'|'skip'|'guided', tries, rt}. */
+       Resolves with {out: 'first'|'help'|'fixed'|'shown'|'skip'|'guided', tries, rt}.
+       While the aide's skip is on, it resolves with {out: 'skip'} at once. */
     async ask(spec) {
+      alive();
       const item = ctx.item, guided = !!(item.guided || ctx.practice), scored = !guided && spec.scored !== false;
-      const all = spec.targets;
+      const k = scoredItems.indexOf(item);
+      const all = spec.targets || [];
       all.forEach(t => { t.el.classList.add('tgt', 'locked'); t.el.classList.remove('yes', 'no', 'soft', 'show', 'rest', 'live'); });
       if (quick) all.forEach(t => { t.el.dataset.t = t.correct ? 'ok' : 'x'; });   // test mode only: lets a test robot find the right and wrong answers
       const help = $('helpbtn');
-      /* the sheet's directions once, then this problem's own line (not both in a row, unless the type asks for it) */
-      let said = false;
-      if (!r.saidDirections) { r.saidDirections = true; said = true; await ctx.say(sheet.directions); }
-      if (guided) {
-        if (!spec.again) await ctx.say(item.guided && !ctx.practice ? PHRASES.together : PHRASES.help);
-        if (spec.say && (!said || spec.sayAlways)) await ctx.say(spec.say);
-        if (spec.model) await spec.model({ guided: true });
-      } else {
-        if (spec.say && (!said || spec.sayAlways)) await ctx.say(spec.say);
-        if (spec.look) await spec.look();
+      if (!r.skipping) {
+        /* the sheet's directions once, then this problem's own line (not both in a row, unless the type asks for it).
+           With "Read problems aloud" off these two are only shown, for him to read. All the rest is still spoken. */
+        const read = st.readAloud === false ? { mute: true } : undefined;
+        let said = false;
+        if (!r.saidDirections) { said = true; await ctx.say(sheet.directions, read); r.saidDirections = !r.skipping; }
+        if (guided) {
+          if (!spec.again) await ctx.say(item.guided && !ctx.practice ? PHRASES.together : PHRASES.help);
+          if (spec.say && (!said || spec.sayAlways)) await ctx.say(spec.say, read);
+          if (spec.model && !r.skipping) await spec.model({ guided: true });
+        } else {
+          if (spec.say && (!said || spec.sayAlways)) await ctx.say(spec.say, read);
+          if (spec.look && !r.skipping) await spec.look();
+        }
+        await ctx.wait(spec.light ? 120 : LOOK[st.look] || LOOK.normal);
       }
-      await ctx.wait(spec.light ? 120 : LOOK[st.look] || LOOK.normal);
 
       let tries = 0, helped = false, shown = false, rt = 0, how = '', firstPick = null, out = '';
       const picks = [];
       let live = all.slice();
       while (true) {
-        live.forEach((t, k) => { t.el.classList.remove('locked'); t.el.classList.add('live'); t.el.style.setProperty('--i', k); });
+        if (r.skipping || !live.length) { out = 'skip'; break; }                // the aide skipped the problem (or there is nothing that could be picked: never wait for that)
+        live.forEach((t, i) => { t.el.classList.remove('locked'); t.el.classList.add('live'); t.el.style.setProperty('--i', i); });
         if (tries === 0 && !spec.light) Snd.open();
         const canHelp = !!spec.model && !shown && !guided && !helped;
         help.hidden = !canHelp;
         const set = live.map(t => ({ el: t.el, t }));
         if (canHelp) set.push({ el: help, t: 'help' });
-        const tOpen = performance.now();
-        const got = await new Promise(resolve => {
-          let offCancel = null;
-          pickOne(set, { onCancel: f => { offCancel = f; } }).then(resolve);
-          r.skip = () => { if (offCancel) offCancel(); };
-          r.cancels.push(() => { if (offCancel) offCancel(); });
-        });
+        const tOpen = performance.now(), hOpen = heldMs();
+        const got = await pickOne(set, { onCancel: f => { r.skip = f; } });
         r.skip = null; help.hidden = true;
         alive();
         all.forEach(t => t.el.classList.add('locked'));
@@ -178,7 +330,7 @@ export async function runSheet(sheet, o = {}) {
         }
         const t = got.target.t;
         tries++; picks.push(t.label != null ? t.label : '?');
-        if (tries === 1) { rt = Math.round(performance.now() - tOpen); how = got.how; firstPick = t; }
+        if (tries === 1) { rt = Math.round(performance.now() - tOpen - (heldMs() - hOpen)); how = got.how; firstPick = t; }
         session[got.how === 'hover' ? 'holds' : 'clicks']++;
 
         if (t.correct) {
@@ -192,13 +344,13 @@ export async function runSheet(sheet, o = {}) {
           } else if (out === 'guided') Snd.ding();
           else if (out === 'shown') Snd.shown();
           else Snd.fixed();
-          if (scored) record();
+          if (scored) record(k, out, { rt, how, picks, what: spec.what, more: spec.more, wrong: !firstPick.correct });
           const fx = spec.onRight ? spec.onRight(t, out) : null;
           const words = out === 'first' ? (spec.praise || phrase('right'))
             : out === 'guided' ? (ctx.practice ? phrase('right') : (spec.praise || PHRASES.guidedDone))
-              : out === 'shown' ? PHRASES.shownDone : phrase('fixed');
+              : out === 'shown' ? PHRASES.shownDone : out === 'help' ? PHRASES.helped : phrase('fixed');
           const kind = out === 'first' || out === 'guided' ? 'good' : '';
-          const star = scored && !spec.more ? finishProblem(t.el) : null;
+          const star = scored && !spec.more ? finishProblem(k, t.el) : null;
           await Promise.all([ctx.say(words, { kind }), fx, star]);
           if (out === 'first' && !spec.light && (r.streak === 3 || r.streak === 5 || r.streak === 8)) {
             Snd.streak(r.streak); await ctx.say(PHRASES['streak' + r.streak], { kind: 'good' });
@@ -214,51 +366,34 @@ export async function runSheet(sheet, o = {}) {
         await Promise.all([ctx.say(line, { kind: 'bad' }), ctx.wait(700)]);
         t.el.classList.add('soft');
         live = live.filter(x => x !== t);
+        if (r.skipping) continue;
         if (tries === 1 && live.length > 1) {
           if (spec.model) await spec.model({ guided: false, wrong: t });
         } else {
           shown = true; Snd.reveal();
           if (spec.reveal) await spec.reveal(); else await ctx.say(PHRASES.reveal);
           live = all.filter(x => x.correct);
+          if (r.skipping) continue;
           live.forEach(x => { x.el.classList.remove('soft', 'no'); x.el.classList.add('show'); });
           UI.coach(PHRASES.pickIt);
         }
       }
       all.forEach(t => t.el.classList.add('locked'));
 
-      if (out === 'skip' && scored) { record(); if (!spec.more) await finishProblem(null); }
+      if (out === 'skip' && scored) {
+        record(k, 'skip', { rt, how, picks, what: spec.what, more: spec.more, wrong: !!firstPick });
+        if (!spec.more) await finishProblem(k, null);
+      }
 
       /* guessing fast and wrong, several times in a row: one calm pause */
       if (scored && firstPick) {
         const fast = !firstPick.correct && isFast(rt, how);
         if (fast) { session.fast++; r.fastRun++; } else r.fastRun = 0;
-        if (r.fastRun >= 3) { r.fastRun = 0; await slowDown(); }
+        if (r.fastRun >= 3) { r.fastRun = 0; if (!r.skipping) await slowDown(); }
       }
       return { out, tries, rt };
-
-      function record() {
-        const k = scoredItems.indexOf(item);
-        outcomes[k].push(out);
-        session.answered++;
-        if (out === 'first') session.first++; else if (out === 'help') session.helped++; else if (out === 'fixed') session.fixed++;
-        else if (out === 'shown') session.shown++; else session.skipped++;
-        if (out !== 'first') session.missed.push((item.label || item.id) + (spec.what ? ' ' + spec.what : '') + ': picked ' + picks.join(', then '));
-        session.asks.push({ i: item.id, out, rt, how, picks: picks.slice() });
-        UI.scoreSet(session.first, goal, total);
-        if (out === 'first') { UI.scoreBump(); UI.streakSet(r.streak); }
-        save();
-      }
     }
   };
-
-  /* the stamp for a finished problem: the worst thing that happened in it decides */
-  function finishProblem(fromEl) {
-    const k = scoredItems.indexOf(ctx.item), o = outcomes[k];
-    const state = o.includes('skip') || o.includes('shown') ? 'shown' : o.includes('fixed') ? 'fixed' : o.includes('help') ? 'help' : 'star';
-    if (state === 'star') return UI.flyStar(fromEl, k).then(() => UI.stampSet(k, 'star'));
-    UI.stampSet(k, state);
-    return Promise.resolve();
-  }
 
   function isFast(rt, how) {
     const base = r.careful.length >= 3 ? r.careful.slice().sort((a, b) => a - b)[Math.floor(r.careful.length / 2)] : 0;
@@ -270,13 +405,21 @@ export async function runSheet(sheet, o = {}) {
     session.slowDowns++;
     const box = $('slow'); box.hidden = false; Snd.slow();
     box.classList.remove('go'); void box.offsetWidth; box.classList.add('go');
-    await Promise.all([ctx.say(PHRASES.slow), ctx.wait(4200)]);
-    box.hidden = true;
+    try { await Promise.all([ctx.say(PHRASES.slow), ctx.wait(4200)]); } finally { box.hidden = true; }
     UI.coach(PHRASES.slowBack);
   }
 
+  /* have the voice clips of a problem ready before they are needed */
+  const warmFor = item => {
+    if (!item) return;
+    try { if (type.lines) warm(type.lines(item)); } catch (e) { /* the voice is a bonus */ }
+    try { JSON.stringify(item, (k, v) => { if (k === 'picture' && typeof v === 'string' && /^[\w-]+$/.test(v)) new Image().src = 'assets/pictures/' + v + '.png'; return v; }); } catch (e) { /* so are the pictures */ }
+  };
+
   async function oneProblem(item, k) {
     ctx.item = item;
+    r.n++; r.open = true; r.skipping = false;
+    warmFor(item); if (!ctx.practice) warmFor(items[k + 1]);
     UI.together(!!item.guided || ctx.practice, ctx.practice ? 'Practice' : 'Do it together');
     const sk = scoredItems.indexOf(item);
     if (!ctx.practice) UI.stampNow(sk);
@@ -285,10 +428,14 @@ export async function runSheet(sheet, o = {}) {
     UI.coach('');
     if (k > 0 || ctx.practice) Snd.next();
     await type.run(ctx, item);
+    alive();
+    if (sk >= 0 && !ctx.practice) settle(sk);
+    r.open = false; r.skipping = false;
     await ctx.wait(450);
   }
 
   /* ---------- go ---------- */
+  forget(); warm([sheet.directions, ...allPhrases()]);
   UI.show('play');
   UI.setTop(sheet.title, sheet.strand || '');
   UI.stampsInit(scoredItems.length);
@@ -296,6 +443,8 @@ export async function runSheet(sheet, o = {}) {
   $('helpbtn').hidden = true;
   try {
     for (let k = 0; k < items.length; k++) await oneProblem(items[k], k);
+    /* every problem has been answered: the sheet is finished, whatever happens in the practice round */
+    session.done = true; save();
 
     /* the ones missed on the first try come back once, with the way shown first */
     if (type.practice !== false && !o.noPractice) {
@@ -306,12 +455,12 @@ export async function runSheet(sheet, o = {}) {
         await ctx.say(again.length === 1 ? PHRASES.practice1 : PHRASES.practice);
         for (let k = 0; k < again.length; k++) await oneProblem(again[k], k);
         session.practiced = again.length;
+        save();
       }
     }
-    session.done = true; session.end = new Date().toISOString(); save();
     const r0 = run; run = null; r0.alive = false;
     UI.together(false);
-    if (o.onDone) o.onDone(session, { goal, total });
+    if (o.onDone) o.onDone(session, { goal, total, marks });
   } catch (e) {
     if (!(e instanceof Stopped)) { console.error(e); throw e; }
     save();
@@ -320,12 +469,11 @@ export async function runSheet(sheet, o = {}) {
 
 /* the end-of-sheet show, sized to what was earned (rule 7) */
 export function celebrate(session, info, best) {
-  const met = session.first >= info.goal;
-  if (met) {
+  if (metGoal(session)) {
     Snd.goal();
-    setTimeout(() => {
+    later(() => {
       Snd.party();
-      if (!calm) [.15, .35, .5, .65, .85].forEach((f, k) => setTimeout(() => { try { burst(innerWidth * f, innerHeight * .6, 60); } catch (e) { /* no canvas */ } }, k * 220));
+      if (!calm) [.15, .35, .5, .65, .85].forEach((f, k) => later(() => { try { burst(innerWidth * f, innerHeight * .6, 60); } catch (e) { /* no canvas */ } }, k * 220));
     }, 500);
     return 'goal';
   }

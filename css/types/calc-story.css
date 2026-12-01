@@ -1,0 +1,112 @@
+/* SHEET TYPE calc-story: a story with two priced things and "the box" of keys on the left, a calculator on the right.
+   After "=" the three answers come in under the box. Sizes are in --u. The page fills the stage: the calculator
+   takes the stage's height (so its keys are as big as the screen allows) and the picture cards take up the slack.
+   The heights come from stretching and from flex sizes, never from a percentage (Safari is strict about those). */
+
+.t-calc-story{align-items:stretch}
+.cs-step{display:none}   /* one hidden mark per response, for the test robot (see the type's code) */
+.cs-page{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);
+  column-gap:calc(var(--u)*4);padding:0 calc(var(--u)*1)}
+
+/* ---------- left: story, the two things, the box, the answers (in the middle of the height; the auto margins
+   take the spare room, and take none when there is none, so nothing is pushed off the top) ---------- */
+.cs-left{min-width:0;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*2.2)}
+.cs-story{flex:0 0 auto;margin:auto 0 0;text-align:left;font-family:var(--display);font-weight:800;line-height:1.12;color:var(--ink);font-size:clamp(18px,calc(var(--u)*5),70px)}
+.cs-story b{color:var(--blue);white-space:nowrap}
+
+/* the two things: white cards with the picture, the name, and a price tag on the corner. They take the spare height. */
+.cs-things{flex:1 1 calc(var(--u)*20);min-height:calc(var(--u)*15);max-height:calc(var(--u)*34);display:flex;gap:calc(var(--u)*4.5);padding-top:calc(var(--u)*1.6);box-sizing:border-box}
+.cs-thing{position:relative;flex:0 1 calc(var(--u)*33);min-width:0;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.3);
+  background:var(--card);border-radius:calc(var(--u)*3);box-shadow:0 calc(var(--u)*.8) 0 rgba(18,48,92,.18);padding:calc(var(--u)*1) calc(var(--u)*1.6) calc(var(--u)*1.1);box-sizing:border-box}
+.cs-picbox{position:relative;flex:1 1 auto;min-height:0;align-self:stretch}
+.cs-picbox img.pic{position:absolute;inset:0;width:100%;height:100%}
+.cs-tname{flex:0 0 auto;font-family:var(--display);font-weight:800;line-height:1;white-space:nowrap;font-size:clamp(13px,calc(var(--u)*3.4),46px)}
+.cs-price{position:absolute;top:calc(var(--u)*-1.6);right:calc(var(--u)*-2.4);transform:rotate(6deg);background:var(--sun);color:var(--ink);border-radius:99px;
+  padding:.16em .5em .1em;font-family:var(--display);font-weight:800;line-height:1;font-size:clamp(17px,calc(var(--u)*4.8),66px);box-shadow:0 calc(var(--u)*.5) 0 #C7960F}
+
+/* the box: the keys to type, in order. The key to press now has a blue ring and an arrow under it; a typed key turns green with a tick. */
+.cs-box{flex:0 0 auto;align-self:flex-start;display:flex;align-items:center;gap:calc(var(--u)*2);padding:calc(var(--u)*1.7) calc(var(--u)*2.4) calc(var(--u)*3.3);
+  background:#F5FAFF;border:calc(var(--u)*.45) solid var(--ink);border-radius:calc(var(--u)*2.6)}
+.cs-box{flex-wrap:wrap;row-gap:calc(var(--u)*1.2);max-width:100%;box-sizing:border-box}
+/* the box's own label, as printed: "Type this:" */
+.cs-type{flex:0 0 auto;font:800 clamp(15px,calc(var(--u)*3.9),54px)/1 var(--body);color:var(--ink);white-space:nowrap}
+.cs-cap{position:relative;min-width:calc(var(--u)*10);height:calc(var(--u)*9.2);padding:0 calc(var(--u)*1);box-sizing:border-box;border-radius:calc(var(--u)*2);background:#fff;color:var(--ink);
+  display:grid;place-items:center;font-family:var(--display);font-weight:800;line-height:1;font-size:calc(var(--u)*6.4);box-shadow:0 calc(var(--u)*.7) 0 rgba(18,48,92,.3)}
+.cs-cap.cs-op{background:#CFE2FA}
+.cs-cap.cs-eq{background:var(--sun)}
+.cs-cap.cs-next{box-shadow:0 0 0 calc(var(--u)*.7) var(--blue),0 calc(var(--u)*.7) 0 calc(var(--u)*.7) rgba(18,48,92,.3)}
+.cs-cap.cs-next::after{content:"";position:absolute;left:50%;top:calc(100% + var(--u)*1.3);width:0;height:0;margin-left:calc(var(--u)*-1.3);
+  border-left:calc(var(--u)*1.3) solid transparent;border-right:calc(var(--u)*1.3) solid transparent;border-bottom:calc(var(--u)*1.5) solid var(--blue)}
+.cs-cap.cs-ok{background:#E6F8EE;color:#127A42;box-shadow:0 calc(var(--u)*.7) 0 rgba(18,122,66,.35)}
+.cs-cap.cs-ok::before{content:"\2713";position:absolute;top:calc(var(--u)*-1.5);right:calc(var(--u)*-1.5);width:calc(var(--u)*3.8);height:calc(var(--u)*3.8);border-radius:50%;background:var(--go);color:#fff;
+  border:calc(var(--u)*.35) solid #fff;box-sizing:border-box;display:grid;place-items:center;font-size:calc(var(--u)*2.4);line-height:1;animation:stampin .35s cubic-bezier(.3,1.7,.5,1) backwards}
+.cs-cap.cs-cue{animation:cs-pulse .9s ease-in-out infinite}
+@keyframes cs-pulse{50%{transform:scale(1.13)}}
+
+/* the answers: they keep their place from the start (nothing moves when they come in) and show after "=" */
+.cs-answer{flex:0 0 auto;margin:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*1.3)}
+.cs-answer.cs-off{visibility:hidden}
+.cs-answer.cs-on{animation:rise .4s cubic-bezier(.2,1.2,.4,1) backwards}
+.cs-q.ask{text-align:left;font-size:clamp(18px,calc(var(--u)*5),70px)}
+.cs-choices{display:flex;gap:calc(var(--u)*3)}
+.cs-choices .choice.cs-ans{min-width:calc(var(--u)*25);min-height:calc(var(--u)*15.5);box-sizing:border-box;justify-content:center;line-height:1;padding:calc(var(--u)*1) calc(var(--u)*2);font-size:clamp(26px,calc(var(--u)*8.6),120px)}
+
+/* ---------- right: the calculator. It is as tall as the stage, up to a limit, and sits in the middle. ---------- */
+.cs-right{min-width:0;min-height:0;display:flex;flex-direction:column}
+.cs-calc{flex:0 1 calc(var(--u)*96);min-height:0;margin:auto 0;box-sizing:border-box;display:flex;flex-direction:column;gap:calc(var(--u)*2);padding:calc(var(--u)*2.6);
+  background:#B9D5F4;border-radius:calc(var(--u)*4);box-shadow:0 calc(var(--u)*1) 0 rgba(18,48,92,.24)}
+.cs-display{flex:0 0 calc(var(--u)*13);box-sizing:border-box;min-width:0;border-radius:calc(var(--u)*2);background:#F3F8EA;box-shadow:inset 0 calc(var(--u)*.6) 0 rgba(18,48,92,.22);
+  display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:calc(var(--u)*.3);padding:0 calc(var(--u)*2.4);overflow:hidden}
+.cs-expr{min-height:1em;font-family:var(--body);font-weight:800;line-height:1;letter-spacing:.04em;color:#4A6A96;font-size:calc(var(--u)*3)}
+.cs-num{font-family:var(--display);font-weight:800;line-height:.95;color:var(--ink);font-variant-numeric:tabular-nums;font-size:calc(var(--u)*8.4)}
+.cs-display.cs-look{animation:cs-look 1s ease-in-out 3}
+@keyframes cs-look{50%{transform:scale(1.035);box-shadow:inset 0 calc(var(--u)*.6) 0 rgba(18,48,92,.22),0 0 0 calc(var(--u)*1.1) var(--sun)}}
+
+/* 16 keys. The rows share the height that is left, so the keys are as tall as the screen allows. */
+.cs-pad{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(4,calc(var(--u)*17));grid-template-rows:repeat(4,minmax(calc(var(--u)*11.5),1fr));gap:calc(var(--u)*1.8)}
+.cs-key{min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:calc(var(--u)*2.4);background:#fff;color:var(--ink);display:grid;place-items:center;
+  font-family:var(--display);font-weight:800;line-height:1;font-size:calc(var(--u)*8);box-shadow:0 calc(var(--u)*.9) 0 rgba(18,48,92,.32);transition:opacity .3s,box-shadow .07s}
+.cs-key.cs-op{background:#D6E7FC}
+.cs-key.cs-eq{background:var(--sun);box-shadow:0 calc(var(--u)*.9) 0 #C7960F}
+.cs-key.cs-clr{background:#E3EAF3}
+.cs-key.prs{--sink:calc(var(--u)*.7);box-shadow:0 calc(var(--u)*.15) 0 rgba(18,48,92,.32)}
+
+/* The engine's target states, fitted to the pad. The keys look steady from one press to the next: they do not dim
+   while the voice talks and do not deal in again each time. A wrong key still fades, the shown key still pulses.
+   The pad sets the opacity of its keys by itself (so !important: the engine's rules for other targets do not fit):
+   bright while typing; the key that was just pressed rests, a little dim (cs-rest); a wrong key that was tried is
+   faint; dim while the story is read and after "=" (cs-wait); after a second wrong key all but the shown key are
+   dim (cs-only). */
+.cs-pad .cs-key{opacity:1!important}
+.cs-pad .cs-key.cs-rest{opacity:.6!important}
+.cs-pad .cs-key.soft{opacity:.28!important}
+.cs-pad.cs-only .cs-key:not(.cs-cue):not(.soft){opacity:.5!important}
+.cs-pad.cs-wait .cs-key{opacity:.5!important}
+.cs-pad .cs-key.tgt.live{animation:none}
+.cs-pad .cs-key.tgt.cs-cue{animation:cs-pulse .9s ease-in-out infinite;box-shadow:0 0 0 calc(var(--u)*.8) var(--blue),0 calc(var(--u)*.9) 0 calc(var(--u)*.8) rgba(18,48,92,.32);z-index:1}
+.cs-pad .cs-key.tgt.show{animation:nudge 1s ease-in-out infinite;z-index:1}
+.cs-pad .cs-key.tgt.yes{animation:pop .55s cubic-bezier(.3,1.5,.5,1);z-index:1}
+.cs-pad .cs-key.tgt.no{animation:shake .45s}
+.cs-pad .cs-key.tgt.yes::before,.cs-pad .cs-key.tgt.no::before{top:calc(var(--u)*-1.7);right:calc(var(--u)*-1.7);width:calc(var(--u)*5.4);height:calc(var(--u)*5.4);border-width:calc(var(--u)*.45);font-size:calc(var(--u)*3.3)}
+
+/* ---------- a screen like the iPad (4:3) has height to spare: the box, the answers and the display get bigger ---------- */
+@media (min-aspect-ratio:1/1) and (max-aspect-ratio:3/2){
+  .cs-cap{min-width:calc(var(--u)*12);height:calc(var(--u)*11);font-size:calc(var(--u)*7.6)}
+  .cs-choices .choice.cs-ans{min-width:calc(var(--u)*26);min-height:calc(var(--u)*18);font-size:clamp(26px,calc(var(--u)*9.4),130px)}
+  .cs-calc{flex-basis:calc(var(--u)*100)}
+  .cs-display{flex-basis:calc(var(--u)*16)}
+  .cs-expr{font-size:calc(var(--u)*3.6)}
+  .cs-num{font-size:calc(var(--u)*10.5)}
+}
+
+/* ---------- a tall, narrow screen: the story part on top, the calculator under it ---------- */
+@media (max-aspect-ratio:1/1){
+  .cs-page{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);row-gap:calc(var(--u)*3.5)}
+  .cs-story{margin-top:0}
+  .cs-things{flex:0 0 calc(var(--u)*30)}
+  .cs-answer{margin-bottom:0}
+  .cs-right{align-items:center}
+  .cs-calc{flex-basis:calc(var(--u)*104);margin:0}
+  .cs-pad{grid-template-columns:repeat(4,calc(var(--u)*22))}
+}
+@media (prefers-reduced-motion:reduce){.cs-cap,.cs-key,.cs-display,.cs-answer,.cs-pad .cs-key.tgt.cs-cue,.cs-pad .cs-key.tgt.show,.cs-pad .cs-key.tgt.yes,.cs-pad .cs-key.tgt.no{animation:none!important}}

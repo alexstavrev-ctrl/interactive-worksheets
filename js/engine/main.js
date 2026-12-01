@@ -8,14 +8,15 @@
      ?sheet=M0121-G   straight into one sheet        ?item=3      start at that problem (0 = first)
      ?seed=7          the same order every time      ?test=1      no voice, tiny waits (for robots)
      ?hover=0|1       hover picking off or on        ?dwell=600   hold time in ms
+                      (these two are for this visit only: they are never saved on the device)
      ?screen=scores   straight to the Scores page                                                    */
 
-import { settings, saveSettings, profile, saveProfile, readShare, mergeSessions } from './store.js';
+import { settings, visitSettings, profile, saveProfile, cleanName, readShare, mergeSessions } from './store.js';
 import { initAccess, arm, disarmAll } from './access.js';
-import { unlock, applySoundSetting, awake, Snd } from './audio.js';
+import { unlock, resumeAudio, voicePrimed, applySoundSetting, awake, Snd } from './audio.js';
 import { loadVoice, onCaption, setQuick, say } from './speech.js';
 import * as UI from './ui.js';
-import { runSheet, stopRun } from './runner.js';
+import { runSheet, stopRun, running } from './runner.js';
 import { showHome } from './screens/home.js';
 import { showResult } from './screens/result.js';
 import { initMenu } from './screens/menu.js';
@@ -62,17 +63,29 @@ export function startSheet(id, o = {}) {
   }, o)).catch(e => { console.error(e); UI.coach('Something went wrong. Open the menu and go Home.'); });
 }
 
-export function openScores() { stopRun(); disarmAll(); showScores(app, goHome); }
+/* a "Share scores" link was opened: its scores are taken in. Resolves with one line for the Scores page. */
+let linkNote = '';
+async function takeScores(code) {
+  const list = await readShare(code);
+  if (!list) return 'This scores link could not be read.';
+  const n = mergeSessions(list);
+  return n ? n + ' session' + (n === 1 ? '' : 's') + ' added from the link.' : 'This link has no new sessions.';
+}
+
+export function openScores() { const note = linkNote; linkNote = ''; stopRun(); disarmAll(); showScores(app, goHome, note); }
 
 async function boot() {
   const q = app.q, h = readHash();
   if (q.get('test')) setQuick(true);
-  if (q.get('hover') != null) saveSettings({ hover: q.get('hover') !== '0' });
-  if (q.get('dwell')) saveSettings({ dwellMs: Math.max(200, +q.get('dwell') || 1500) });
-  if (h.n) saveProfile({ name: h.n.slice(0, 24) });
+  if (q.get('hover') != null) visitSettings({ hover: q.get('hover') !== '0' });
+  if (q.get('dwell')) visitSettings({ dwellMs: Math.max(200, +q.get('dwell') || 1500) });
+  /* The name in the link is taken when the link is new to this device. The same link opened again (the Home Screen
+     icon, every morning) does not put its name back over a name typed in the Menu since. */
+  const linkName = cleanName(h.n);
+  if (linkName && linkName !== profile().linkName) saveProfile({ name: linkName, linkName });
   if (h.p) saveProfile({ packet: h.p });
-  if (h.scores) { mergeSessions(readShare(h.scores)); history.replaceState(null, '', location.pathname + location.search + '#'); }
-  if (h.n || h.p) history.replaceState(null, '', location.pathname + location.search);   // keep the name out of the address bar
+  if (h.scores) { linkNote = await takeScores(h.scores); history.replaceState(null, '', location.pathname + location.search + '#'); }
+  /* the name and packet stay in the link (after #, which is never sent to the server), so "Add to Home Screen" keeps them */
   applySoundSetting();
   initAccess();
   onCaption((text, kind) => UI.coach(text, kind));
@@ -94,20 +107,38 @@ async function boot() {
     if (how !== 'hover') { unlock(); Snd.chime(); }
     $('open').classList.add('leave');
     setTimeout(() => { $('open').hidden = true; }, 240);
-    if (h.scores || q.get('screen') === 'scores') return openScores();
+    if (linkNote || q.get('screen') === 'scores') return openScores();
     if (q.get('sheet')) return startSheet(q.get('sheet'), { from: +q.get('item') || 0, seed: q.get('seed') != null ? +q.get('seed') : undefined });
     goHome();
   };
   arm($('startbtn'), (el, how) => go(how), { dwellMs: Math.max(settings().dwellMs, 1500) });
   if (h.scores) go('hover');
 
-  /* any later real click, tap or key press also wakes the sound, wherever it lands. The small "Tap or click once for
-     sound" note shows whenever the sound is wanted and asleep (before the first click, or after the device slept). */
-  const wake = () => { if (!awake()) unlock(); };
-  for (const ev of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(ev, wake, true);
+  /* a "Share scores" link opened while the app is already open here: its scores are taken in too. The Scores page
+     opens with them, unless a sheet is being worked on (then they wait there until the Scores page is opened). */
+  addEventListener('hashchange', async () => {
+    const code = readHash().scores;
+    if (!code) return;
+    linkNote = await takeScores(code);
+    history.replaceState(null, '', location.pathname + location.search + '#');
+    if (!started) go('hover'); else if (!running()) openScores();
+  });
+
+  /* any later real click, tap or key press also wakes the sound, wherever it lands, and the device's own voice with
+     it (an iPad lets a page speak only after it was asked from inside one of these; the first touch of a finger on
+     the glass is not one, so that is not listened for). The small "Tap or click once for sound" note shows whenever
+     the sound is wanted and asleep (before the first click, or after the device slept).
+     The first one also asks the browser to keep what this page stores (the scores), where a browser lets a page ask. */
+  let asked = false;
+  const wake = () => {
+    if (!awake() || !voicePrimed()) unlock();
+    if (!asked) { asked = true; try { const p = navigator.storage && navigator.storage.persist && navigator.storage.persist(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* an older browser */ } }
+  };
+  for (const ev of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(ev, wake, true);
   const note = () => document.body.classList.toggle('nosound', !!settings().sounds && !awake() && !q.get('test'));
   note(); setInterval(note, 800);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && !awake()) { try { unlock(); } catch (e) { /* needs a tap */ } } });
+  /* the page is in front again: the sound may go on by itself. (Waking the device voice needs a real tap.) */
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) resumeAudio(); });
 }
 
 boot().catch(e => { console.error(e); document.body.insertAdjacentHTML('beforeend', '<p class="bootfail">This page could not start. Check the internet connection and open it again.</p>'); });

@@ -10,16 +10,35 @@ import { settings } from './store.js';
 let unlocked = false;
 const waiters = [];
 
-/* call from inside a real click, tap or key press (it may be called again: a browser can put the sound back to sleep) */
+/* The device's own voice (an iPad) stays silent until one line is handed to it from inside a real tap, click or key
+   press. So a silent line is handed over at each of those, until the device shows that it took one (the line
+   starts or ends). A line handed over at any other moment is dropped by the device and proves nothing. */
 let primed = false;
+function prime() {
+  if (primed || !window.speechSynthesis) return;
+  const u = new SpeechSynthesisUtterance(' ');
+  u.volume = 0;
+  u.onstart = u.onend = () => { primed = true; };
+  speechSynthesis.speak(u);
+}
+/* has the device voice been woken (or is there none to wake)? */
+export const voicePrimed = () => primed || !window.speechSynthesis;
+
+/* call from inside a real click, tap or key press (it may be called again: a browser can put the sound back to sleep) */
 export function unlock() {
   try {
     sound = !!settings().sounds;                       // the Fun Friday engine's own on/off switch
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* older browser */ }   // iPad: play even when the device is set to silent
     const c = ac();
     if (c && c.state !== 'running' && c.resume) { const p = c.resume(); if (p && p.catch) p.catch(() => {}); }
-    if (!primed && window.speechSynthesis) { primed = true; const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }
+    prime();
   } catch (e) { /* no audio on this device */ }
   if (!unlocked) { unlocked = true; waiters.splice(0).forEach(f => f()); }
+}
+/* the page is in front again: ask the sound to go on, if the browser allows that with no tap. Nothing else: this is
+   not a tap, so the device voice is not woken here. */
+export function resumeAudio() {
+  try { if (unlocked && ctx && ctx.state !== 'running' && ctx.resume) { const p = ctx.resume(); if (p && p.catch) p.catch(() => {}); } } catch (e) { /* needs a tap */ }
 }
 /* is the sound really awake? (false before the first click, and after the device put the page to sleep) */
 export function awake() { try { return !!ctx && ctx.state === 'running'; } catch (e) { return false; } }

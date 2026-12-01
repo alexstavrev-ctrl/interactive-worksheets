@@ -1,0 +1,63 @@
+/* SHEET TYPE grid-fill: the part's sample grid (small) on top, the working grid under it, three number cards at
+   the bottom (js/types/grid-fill.js). Own classes start with gf-. The cards are the shared .choice.big answer cards.
+   The sizes are set once here as variables: the base fits a wide screen (16:9, a TV or laptop), the block at the
+   end makes everything bigger where the screen is taller (an iPad). */
+
+.t-grid-fill{gap:calc(var(--u)*3);
+  --gf-cw:calc(var(--u)*19);--gf-ch:calc(var(--u)*13);--gf-fs:calc(var(--u)*7.6);       /* a working cell and its number */
+  --gf-sw:calc(var(--u)*10.5);--gf-sh:calc(var(--u)*5.4);--gf-sfs:calc(var(--u)*3.5);   /* a sample cell and its number */
+  --gf-side:calc(var(--u)*13)}                                                           /* room for "Sample" and "Grid 1" */
+
+.gf-row{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*2);width:100%;transition:opacity .3s}
+.gf-row.gf-wait{opacity:.4}                                   /* the working grid while the sample is counted aloud */
+.gf-wait .gf-cell.gf-ask{animation:none}
+.gf-tag{flex:0 0 var(--gf-side);text-align:right;font:800 clamp(12px,calc(var(--u)*2.5),32px)/1.1 var(--body);color:#4A6A96}
+.gf-grid{display:grid;grid-template-columns:repeat(var(--cols,5),auto);justify-content:center}
+.gf-cell{position:relative;box-sizing:border-box;display:grid;place-items:center;background:#fff;color:var(--ink);
+  font-family:var(--display);font-weight:800;line-height:1;transition:background-color .15s,transform .15s}
+
+/* the sample: a quiet card, thin lines (it is the support, not the work) */
+.gf-small{gap:calc(var(--u)*.7);padding:calc(var(--u)*.9);background:rgba(255,255,255,.55);border-radius:calc(var(--u)*1.6)}
+.gf-small .gf-cell{width:var(--gf-sw);height:var(--gf-sh);font-size:var(--gf-sfs);border-radius:calc(var(--u)*.9);border:calc(var(--u)*.22) solid var(--soft)}
+
+/* the working grid: big cells, thick lines */
+.gf-work{gap:calc(var(--u)*1.5)}
+.gf-work .gf-cell{width:var(--gf-cw);height:var(--gf-ch);font-size:var(--gf-fs);border-radius:calc(var(--u)*2);
+  border:calc(var(--u)*.45) solid var(--ink);box-shadow:0 calc(var(--u)*.7) 0 rgba(18,48,92,.18)}
+/* a blank that is still to come */
+.gf-work .gf-cell.gf-blank{background:rgba(255,255,255,.5);border-style:dashed;border-color:var(--soft);box-shadow:none}
+/* the blank being asked: a thick blue edge, a gentle pulse and a "?" */
+.gf-work .gf-cell.gf-ask{background:#fff;border:calc(var(--u)*.9) solid var(--blue);box-shadow:0 0 0 calc(var(--u)*.7) rgba(31,111,214,.22);z-index:1;animation:gf-ask 1.5s ease-in-out infinite}
+.gf-work .gf-cell.gf-ask:not(.gf-ghost)::before{content:"?";color:var(--blue)}
+.gf-work .gf-cell.gf-ghost{color:#7C8CA3}                    /* the answer, shown after a second miss */
+.gf-work .gf-cell.gf-look{animation:gf-look .9s ease-in-out 1}  /* "what comes next?" */
+/* a number the student put in: green for the first try, blue when fixed or helped, gray when it was shown or skipped */
+.gf-work .gf-cell.gf-got{color:var(--blue);animation:gf-put .45s cubic-bezier(.3,1.6,.5,1)}
+.gf-work .gf-cell.gf-got[data-out="first"]{color:#127A42}
+.gf-work .gf-cell.gf-got[data-out="shown"],.gf-work .gf-cell.gf-got[data-out="skip"]{color:#5B6B82}
+/* counting aloud: the number being said, and the ones already said */
+.gf-cell.gf-said{background:#FFF1BD}
+.gf-cell.gf-lit{background:var(--sun);transform:scale(1.07);z-index:1}
+/* a finished grid ripples once */
+.gf-work .gf-cell.gf-wave{animation:gf-wave .55s ease-out}
+
+@keyframes gf-ask{50%{transform:scale(1.05)}}
+@keyframes gf-look{20%{transform:scale(1.17)}45%{transform:scale(.98)}70%{transform:scale(1.12)}}
+@keyframes gf-put{from{transform:scale(.4)}60%{transform:scale(1.14)}}
+@keyframes gf-wave{30%{transform:translateY(calc(var(--u)*-1.6)) scale(1.06);background:var(--sun)}}
+
+/* the three number cards: always in the same three places, close under the grid */
+.gf-cards{gap:calc(var(--u)*5);min-height:calc(var(--u)*18)}
+.choice.big.gf-card{min-width:calc(var(--u)*32);min-height:calc(var(--u)*18);font-size:clamp(30px,calc(var(--u)*11),150px)}
+
+/* a taller screen (an iPad): bigger cells, bigger cards. All of it is about 87u high; the stage of a 3:2 screen,
+   the shortest one this block is for, is about 94u high. */
+@media (max-aspect-ratio:3/2){
+  .t-grid-fill{gap:calc(var(--u)*3.6);
+    --gf-cw:calc(var(--u)*21);--gf-ch:calc(var(--u)*18);--gf-fs:calc(var(--u)*10);
+    --gf-sw:calc(var(--u)*12);--gf-sh:calc(var(--u)*7);--gf-sfs:calc(var(--u)*4.4)}
+  .gf-cards{gap:calc(var(--u)*6);min-height:calc(var(--u)*26)}
+  .choice.big.gf-card{min-width:calc(var(--u)*40);min-height:calc(var(--u)*26);font-size:clamp(34px,calc(var(--u)*14),200px)}
+}
+.t-grid-fill .gf-mark{display:none!important}                /* a mark for the test robot, never seen (grid-fill.js) */
+@media (prefers-reduced-motion:reduce){.gf-cell{animation:none!important;transition:none}}

@@ -2,7 +2,10 @@
    Everything stays in this browser on this device (localStorage). Nothing is sent anywhere.
    The Scores page reads from here; "Share scores" and the CSV file are the way out. */
 
+import { todayISO } from './util.js';
+
 const KEY = 'iw1.';
+const DETAIL = 40;        // the response-by-response list is kept for this many of the newest sessions; every summary is kept for good
 
 export const DEFAULTS = {
   hover: true,            // hold the pointer on an answer to pick it (no click)
@@ -27,70 +30,139 @@ function write(name, value) {
 }
 
 /* ---------- settings and profile ---------- */
-let settingsCache = null;
+let settingsCache = null, saved = null;
+const visit = {};         // settings from a test link (?hover=, ?dwell=): for this visit only, never written to the device
 export function settings() {
-  if (!settingsCache) settingsCache = Object.assign({}, DEFAULTS, read('settings', {}));
+  if (!settingsCache) {
+    saved = read('settings', {});
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) saved = {};
+    settingsCache = Object.assign({}, DEFAULTS, saved, visit);
+  }
   return settingsCache;
 }
 export function saveSettings(patch) {
-  Object.assign(settings(), patch);
-  write('settings', settingsCache);
+  settings();
+  for (const k of Object.keys(patch)) delete visit[k];      // what the aide picks in the Menu wins over a test switch, and is kept
+  Object.assign(saved, patch); Object.assign(settingsCache, patch);
+  write('settings', saved);
   return settingsCache;
 }
+/* a setting for this visit only (the test switches in the link). It is not written to the device. */
+export function visitSettings(patch) { Object.assign(visit, patch); return Object.assign(settings(), patch); }
 
 /* the student's name lives only on this device (and in the link the teacher opens); never in the public files */
+/* a first name as it is kept: one line, no control characters (a link could carry them), at most 24 letters */
+export const cleanName = v => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 24).trim();
 export function profile() { return Object.assign({ name: '', packet: '' }, read('profile', {})); }
-export function saveProfile(patch) { const p = Object.assign(profile(), patch); write('profile', p); return p; }
+export function saveProfile(patch) {
+  if (patch && patch.name != null) patch = Object.assign({}, patch, { name: cleanName(patch.name) });
+  const p = Object.assign(profile(), patch); write('profile', p); return p;
+}
 
 /* ---------- sessions ---------- */
-export function sessions() { return read('sessions', []); }
+let mem = null;           // the list, kept in memory while the device will not store it (storage full or blocked)
+let unsaved = false;
+/* true when the last write failed: the scores then live only in this page, until it is closed */
+export const scoresUnsaved = () => unsaved;
+export function sessions() { if (mem) return mem; const v = read('sessions', []); return Array.isArray(v) ? v : []; }
 
+/* Write the list (oldest first). An old session keeps its summary for good, but not its response-by-response list.
+   When the device will not take the list (it is full), more of those lists are dropped and it is tried again. If
+   that fails too, the list stays in memory, so Share scores and Save CSV still work in this page.
+   Returns true when the device has stored it. (now = the session being played: its list is never dropped.) */
+function store(all, now) {
+  for (const keep of [DETAIL, 5, 1]) {
+    for (let k = 0; k < all.length - keep; k++) { const s = all[k]; if (s && s !== now && s.asks && s.asks.length) s.asks = []; }
+    if (write('sessions', all)) { mem = null; unsaved = false; return true; }
+  }
+  mem = all; unsaved = true;
+  return false;
+}
+
+/* put a session in the list, or its newer state in place of the older one. Returns true when the device stored it. */
 export function addSession(s) {
   const all = sessions();
   const at = all.findIndex(x => x.id === s.id);
   if (at >= 0) all[at] = s; else all.push(s);
-  write('sessions', all);
-  return s;
+  return store(all, s);
+}
+
+/* A session that arrives in a link is somebody else's text: keep only what a score record can hold (numbers as
+   numbers, short plain strings, a real date), so nothing in a link can put code on the Scores page. */
+const NUMS = ['secs', 'dwellMs', 'goalPct', 'scored', 'answered', 'first', 'helped', 'fixed', 'shown', 'skipped', 'pct', 'fast', 'slowDowns', 'tts', 'clicks', 'holds', 'practiced'];
+const text = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, ' ').slice(0, max);
+export function cleanSession(s) {
+  if (!s || typeof s !== 'object') return null;
+  const o = { v: 1, id: text(s.id, 40), sheet: text(s.sheet, 40), title: text(s.title, 80), type: text(s.type, 40), packet: text(s.packet, 40), student: text(s.student, 24) };
+  if (!/^[\w.-]+$/.test(o.id) || !/^[\w.-]+$/.test(o.sheet)) return null;
+  const day = v => (typeof v === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/.test(v) && !isNaN(Date.parse(v))) ? v : null;
+  o.start = day(s.start); o.end = day(s.end);
+  if (!o.start) return null;
+  for (const k of NUMS) { const n = Math.round(+s[k]); o[k] = Number.isFinite(n) && n > 0 ? Math.min(n, 1e6) : 0; }
+  if (!o.scored || o.first > o.scored) return null;
+  o.pct = Math.round(o.first / o.scored * 100);
+  o.goalPct = Math.min(100, o.goalPct || 80);
+  o.done = !!s.done; o.mode = s.mode === 'hover' ? 'hover' : s.mode === 'both' ? 'both' : 'click';
+  o.supports = Array.isArray(s.supports) ? s.supports.slice(0, 8).map(x => text(x, 60)) : [];
+  o.missed = Array.isArray(s.missed) ? s.missed.slice(0, 60).map(x => text(x, 160)) : [];
+  o.asks = []; o.from = 'link';
+  return o;
 }
 
 /* sessions that came in through a "Share scores" link are merged by id */
 export function mergeSessions(list) {
   const all = sessions(); const have = new Set(all.map(x => x.id)); let added = 0;
-  for (const s of list) if (s && s.id && !have.has(s.id)) { all.push(s); have.add(s.id); added++; }
+  for (const raw of (Array.isArray(list) ? list : []).slice(0, 2000)) { const s = cleanSession(raw); if (s && !have.has(s.id)) { all.push(s); have.add(s.id); added++; } }
   all.sort((a, b) => (a.start || '').localeCompare(b.start || ''));
-  write('sessions', all);
+  store(all);
   return added;
 }
 
-export function clearSessions() { write('sessions', []); }
+export function clearSessions() { mem = null; unsaved = !write('sessions', []); }
 
 /* finished, scored sessions of one sheet, oldest first */
 export function history(sheetId) {
   return sessions().filter(s => s.sheet === sheetId && s.done && s.scored > 0);
 }
 
+/* the goal of a session, in first-try answers: its goal percent of what was scored, rounded up (80% of 5 is 4, of 7 is 6) */
+export const goalOf = s => Math.ceil(s.scored * (s.goalPct || 80) / 100 - 1e-9);
+/* did this session meet its goal? Every page asks here, so the home page, the end page and the Scores page agree. */
+export const metGoal = s => !!s && s.scored > 0 && s.first >= goalOf(s);
+
 /* the goal in a student's plan is usually "80% in three sessions in a row": how many in a row so far */
-export function streakAtGoal(sheetId) {
-  const h = history(sheetId); let n = 0;
-  for (let k = h.length - 1; k >= 0; k--) { if (h[k].pct >= (h[k].goalPct || 80)) n++; else break; }
+export function goalRun(list) {
+  let n = 0;
+  for (let k = list.length - 1; k >= 0; k--) { if (metGoal(list[k])) n++; else break; }
   return n;
 }
+export function streakAtGoal(sheetId) { return goalRun(history(sheetId)); }
+
+/* the day and the time of a session by this device's own clock (the record keeps the exact moment in "start") */
+export function localDay(s) { const d = new Date(s && s.start); return isNaN(d) ? '' : todayISO(d); }
+export function localTime(s) { const d = new Date(s && s.start); return isNaN(d) ? '' : String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
 
 /* ---------- the way out ---------- */
-function csvCell(v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function csvCell(v) {
+  v = v == null ? '' : String(v);
+  if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;                 // a spreadsheet must never read a cell as a formula
+  return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;   // a bare line break of either kind would start a new row
+}
 
 /* one line per session, in the same columns as the teacher's SCORES.csv */
 export function toCSV(list) {
   const rows = [['date_logged', 'date_given', 'student', 'sheet', 'part', 'score', 'prompts', 'note', 'source']];
   for (const s of list || sessions()) {
     if (!s.scored) continue;
-    const day = (s.start || '').slice(0, 10);
+    const day = localDay(s);
     const helps = [];
     helps.push(s.mode === 'hover' ? 'hover select ' + (s.dwellMs / 1000) + ' s' : s.mode === 'click' ? 'click select' : 'hover and click');
     if (s.supports && s.supports.length) helps.push(...s.supports);
     const note = [];
     if (!s.done) note.push('NOT FINISHED: ' + s.answered + ' of ' + s.scored + ' answered');
+    if (s.helped) note.push(s.helped + ' right with help');
     note.push(s.fixed + ' fixed on the second try', s.shown + ' answer' + (s.shown === 1 ? '' : 's') + ' shown');
+    if (s.skipped) note.push(s.skipped + ' skipped');
     if (s.fast) note.push(s.fast + ' fast guess' + (s.fast === 1 ? '' : 'es'));
     if (s.slowDowns) note.push(s.slowDowns + ' slow-down pause' + (s.slowDowns === 1 ? '' : 's'));
     if (s.tts) note.push('read aloud used ' + s.tts + ' time' + (s.tts === 1 ? '' : 's'));
@@ -98,21 +170,52 @@ export function toCSV(list) {
     if (s.missed && s.missed.length) note.push('missed: ' + s.missed.join('; '));
     rows.push([day, day, s.student || '', s.sheet.replace('-', ' '), s.title + ' (interactive)',
       s.first + '/' + s.scored + ' first try (' + s.pct + '%)', helps.join('; '), note.join('; '),
-      'Interactive worksheet, session ' + s.id + ' ' + (s.start || '').slice(11, 16)]);
+      'Interactive worksheet, session ' + s.id + ' ' + localTime(s)]);
   }
   return rows.map(r => r.map(csvCell).join(',')).join('\n') + '\n';
 }
 
-/* a link that carries the scores inside it (after the #), to open on the teacher's own device */
-export function shareLink(list) {
-  const data = JSON.stringify({ v: 1, sessions: list || sessions() });
-  const b64 = btoa(unescape(encodeURIComponent(data))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  return location.origin + location.pathname + '#scores=' + b64;
-}
-export function readShare(b64) {
+/* A link that carries scores inside it (after the #), to open on the teacher's own device.
+   A link must stay short enough to send, so it carries small records (no response-by-response detail), packed, and
+   as many of the newest sessions as fit. The CSV file always has everything. */
+const LINK_MAX = 7000;      // letters of score data in a link
+const b64 = bytes => { let t = ''; for (let k = 0; k < bytes.length; k += 0x8000) t += String.fromCharCode.apply(null, bytes.subarray(k, k + 0x8000)); return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64 = code => Uint8Array.from(atob(code.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+async function pack(str) {
+  const raw = new TextEncoder().encode(str);
   try {
-    const s = decodeURIComponent(escape(atob(b64.replace(/-/g, '+').replace(/_/g, '/'))));
-    const d = JSON.parse(s);
-    return Array.isArray(d.sessions) ? d.sessions : [];
-  } catch (e) { return []; }
+    if (typeof CompressionStream === 'function') {
+      const buf = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();
+      return 'z' + b64(new Uint8Array(buf));
+    }
+  } catch (e) { /* an older browser: send it unpacked */ }
+  return 'j' + b64(raw);
+}
+async function unpack(code) {
+  const kind = code[0], bytes = unb64(code.slice(1));
+  if (kind === 'j') return new TextDecoder().decode(bytes);
+  if (kind !== 'z') throw new Error('unknown link');
+  const buf = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
+  if (buf.byteLength > 4e6) throw new Error('too large');
+  return new TextDecoder().decode(buf);
+}
+const small = s => { const o = Object.assign({}, s); delete o.asks; delete o.seed; delete o.clicks; delete o.holds; delete o.end; delete o.type; delete o.packet; o.missed = (o.missed || []).slice(0, 12); return o; };
+
+/* resolves with {link, count, total}: the link, how many sessions it carries, how many there are */
+export async function shareLink(list) {
+  const all = (list || sessions()).filter(s => s.scored > 0);
+  let n = all.length, code = '';
+  for (;;) {
+    code = await pack(JSON.stringify({ v: 2, sessions: all.slice(all.length - n).map(small) }));
+    if (code.length <= LINK_MAX || n <= 1) break;
+    n = Math.max(1, Math.min(n - 1, Math.floor(n * LINK_MAX / code.length)));
+  }
+  return { link: location.origin + location.pathname + '#scores=' + code, count: n, total: all.length };
+}
+/* resolves with the sessions a link carries, or with null when the link cannot be read (cut short or damaged) */
+export async function readShare(code) {
+  try {
+    const d = JSON.parse(await unpack(String(code)));
+    return d && Array.isArray(d.sessions) ? d.sessions : null;
+  } catch (e) { return null; }
 }

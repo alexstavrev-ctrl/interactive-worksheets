@@ -5,7 +5,7 @@
  "type": "find-sentence",
  "title": "Where and When?",
  "strand": "Reading",
- "directions": "Read. Find the answer. Pick the sentence.",
+ "directions": "Read. Find the answer. Pick one sentence.",
  "printDirections": "Read. Find the answer. Type one sentence.",
  "goalLine": "Answer where and when questions by typing one sentence.",
  "goalPct": 80,

@@ -1,0 +1,30 @@
+/* SHEET TYPE time-add: a number sentence made of clocks (start + minutes = end), the timeline with its "Start"
+   flag, the question, four times to pick from. The clocks and the timeline are shared parts
+   (css/parts-time.css); this file sets the page of this type. --ta-ck is the digit height of the two big clocks. */
+.t-time-add{gap:calc(var(--u)*2);--ta-ck:calc(var(--u)*10)}
+
+/* start + minutes = end. The words and the "=" are as tall as a clock screen, so they sit level with the screens */
+.ta-sum{display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--u)*3.6);flex:0 0 auto;max-width:100%}
+.ta-sum .ck-clock{--ck:var(--ta-ck)}
+.ta-plus,.ta-equals{display:flex;align-items:center;height:calc(var(--ta-ck)*1.38);flex:0 0 auto}
+.ta-plus b{font:800 clamp(18px,calc(var(--u)*5.8),78px)/1 var(--display);background:var(--sun);color:var(--ink);padding:.36em .7em .22em;border-radius:99px;white-space:nowrap}
+.ta-equals{font:800 clamp(26px,calc(var(--u)*10.5),140px)/1 var(--display);color:var(--ink)}
+.ta-beat b{animation:ta-beat .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes ta-beat{40%{transform:scale(1.08)}}
+
+/* the timeline: more room over it for the hop that carries the words "+ 30 minutes" */
+.t-time-add .tl-timeline{--air:calc(var(--u)*8.6)}
+
+/* the four times */
+.ta-choices{gap:calc(var(--u)*3.6)}
+.ta-card{margin:0;padding:calc(var(--u)*1.5) calc(var(--u)*2.1);min-width:0}
+
+/* a tall screen (the iPad is 4:3): more room, so everything is a little bigger */
+@media (max-aspect-ratio:3/2){
+  .t-time-add{gap:calc(var(--u)*3.6);--ta-ck:calc(var(--u)*12.5)}
+  .t-time-add .tl-timeline{--air:calc(var(--u)*10.5)}
+  .ta-card .ck-clock.ck-mid{--ck:calc(var(--u)*10)}
+  .ta-card{padding-top:calc(var(--u)*2.8);padding-bottom:calc(var(--u)*2.8)}   /* taller cards: easier to stay on */
+}
+
+@media (prefers-reduced-motion:reduce){.ta-beat b{animation:none!important}}

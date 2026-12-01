@@ -36,10 +36,16 @@ export function initAccess() {
   addEventListener('pointerdown', onMove, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { px = py = -1; halo.hidden = true; reset(); });
   document.addEventListener('click', onClick, true);
-  addEventListener('blur', () => reset());
+  /* the page was left (another app, another tab, the screen slept) or has come back: a hold must not go on, and
+     must not start again by itself where the pointer was left. The pointer has to move first. */
+  const away = () => { reset(); gate = { x: px, y: py }; };
+  addEventListener('blur', away);
+  addEventListener('pageshow', away);
+  document.addEventListener('visibilitychange', away);
 }
 
-/* make an element pickable; returns a function that takes it back */
+/* make an element pickable; returns a function that takes it back.
+   dwellMs: this target's own hold time (a number, or a function that gives it, asked while the hold runs) */
 export function arm(el, onPick, o = {}) {
   armed.set(el, { onPick, dwellMs: o.dwellMs || 0, hover: o.hover !== false, tone: o.tone !== false, keep: !!o.keep });
   el.setAttribute('data-armed', '1');
@@ -52,9 +58,14 @@ export function disarm(el) {
   armed.delete(el); el.removeAttribute('data-armed');
   if (cur === el) reset();
 }
-/* take back every target (inside root, when given). Targets armed with keep:true (the Menu buttons) stay. */
+/* take back every target (inside root, when given). Targets armed with keep:true (the Menu buttons) stay.
+   So do the targets of a layer on top (the open Menu) when the page under it changes: only the layer itself,
+   named as root, takes its own targets back. */
 export function disarmAll(root) {
-  for (const [el, a] of [...armed]) if (!a.keep && (!root || root.contains(el))) disarm(el);
+  for (const [el, a] of [...armed]) {
+    if (a.keep || (root ? !root.contains(el) : scope && scope.contains(el))) continue;
+    disarm(el);
+  }
 }
 /* a layer on top (a menu) takes the pointer: only targets inside it are live until it gives the pointer back */
 export function setScope(el) { scope = el || null; reset(); gate = { x: px, y: py }; }
@@ -119,7 +130,7 @@ function frame(now) {
     }
   } else if (cur) offSince = 0;
   if (cur && !offSince) {
-    const a = armed.get(cur), need = a.dwellMs || st.dwellMs;
+    const a = armed.get(cur), need = (typeof a.dwellMs === 'function' ? a.dwellMs() : a.dwellMs) || st.dwellMs;
     acc += dt;
     if (!toned && a.tone && acc > TONE_AFTER) { toned = true; Snd.holdStart(need - acc); }
     const p = Math.min(1, acc / need);

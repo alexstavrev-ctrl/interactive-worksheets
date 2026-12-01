@@ -1,0 +1,38 @@
+/* SHEET TYPE schedule-next: the clock ("Now") and the question on top, four activity cards (picture, name, time)
+   in the middle, the timeline with its "Now" flag at the bottom. The clock and the timeline are shared parts
+   (css/parts-time.css); this file sets the page and the cards of this type. */
+.t-schedule-next{gap:calc(var(--u)*2)}
+.sn-head{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*7);flex:0 0 auto;max-width:100%}
+.sn-head .ck-clock{--ck:calc(var(--u)*10.4)}
+
+/* the four cards share the room that the clock and the timeline leave */
+.sn-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:calc(var(--u)*3.6);
+  width:min(100%,calc(var(--u)*164));flex:1 1 auto;min-height:calc(var(--u)*30);max-height:calc(var(--u)*46)}
+.sn-card{width:100%;height:100%;min-width:0;min-height:0;box-sizing:border-box;margin:0;
+  padding:calc(var(--u)*1.4) calc(var(--u)*1.6) calc(var(--u)*1.8);gap:calc(var(--u)*.9);justify-content:flex-end;
+  transition:transform .15s,opacity .5s,filter .5s}
+.sn-picbox{position:relative;display:block;flex:1 1 0;min-height:0;width:100%}
+img.pic.sn-pic{position:absolute;left:0;top:0;width:100%;height:100%}
+.sn-name{display:block;max-width:100%;font-size:clamp(16px,calc(var(--u)*4.8),64px);line-height:1;white-space:nowrap}
+.sn-name.sn-long{font-size:clamp(13px,calc(var(--u)*3.5),46px);white-space:normal;text-wrap:balance}
+
+/* the model: activities that are over go grey, the card with the next time gets a ring that beats.
+   (The ring is its own element: the card's ::before and ::after belong to the engine.) */
+.t-schedule-next .sn-card.sn-past{opacity:.22!important;filter:grayscale(1)}
+.t-schedule-next .sn-card.sn-up{opacity:1!important}
+.sn-ring{position:absolute;left:calc(var(--u)*-1.9);right:calc(var(--u)*-1.9);top:calc(var(--u)*-1.9);bottom:calc(var(--u)*-1.9);
+  border-radius:calc(var(--u)*4.3);border:calc(var(--u)*.9) solid var(--blue);opacity:0;pointer-events:none;transition:opacity .2s}
+.sn-up .sn-ring{opacity:1;animation:sn-ring .9s ease-in-out 3}
+@keyframes sn-ring{50%{transform:scale(1.035)}}
+
+/* a tall screen (the iPad is 4:3): more room, so everything is a little bigger */
+@media (max-aspect-ratio:3/2){
+  .t-schedule-next{gap:calc(var(--u)*3.4)}
+  .sn-head .ck-clock{--ck:calc(var(--u)*11.5)}
+  .sn-cards{max-height:calc(var(--u)*52)}
+  .sn-name{font-size:clamp(16px,calc(var(--u)*5.4),72px)}
+  .sn-name.sn-long{font-size:clamp(13px,calc(var(--u)*4),52px)}
+  .sn-card .ck-clock.ck-small{--ck:calc(var(--u)*6.4)}
+}
+
+@media (prefers-reduced-motion:reduce){.sn-ring{animation:none!important}.sn-card{transition:none}}

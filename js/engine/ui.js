@@ -87,6 +87,13 @@ export function streakSet(n) {
   else s.hidden = true;
 }
 
+/* a plain warning for the top of a page, for as long as the device will not store the scores (see store.js) */
+export function unsavedNote() {
+  const p = el('p', 'unsaved', 'Scores could not be saved on this iPad. Use Share scores now.');
+  p.setAttribute('role', 'alert');
+  return p;
+}
+
 export function confettiAt(node, n) {
   if (!node || !node.isConnected) return;
   const [x, y] = centre(node); burst(x, y, n || 24);

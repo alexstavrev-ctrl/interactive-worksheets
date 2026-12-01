@@ -1,0 +1,323 @@
+{
+ "schema": "classroom-assets/lock@1",
+ "game": "interactive-worksheets",
+ "library": {
+  "repo": "alexstavrev-ctrl/classroom-assets",
+  "commit": "2f8bc098ec2f1dd86cb1cb371011342a15e2a959"
+ },
+ "approved_baseline": {},
+ "note": "Every picture, sound and font in this game must be listed here and come from classroom-assets. Run assets.py check before every publish. The one exception is voice/clips/: the spoken lines are recorded by this game's own tool (tools/voice_build.py) from voice/lines.json, named by the hash of their words and checked by tools/voice_lines.mjs --check, so they are not library art.",
+ "ignore": [
+  "voice/clips/*"
+ ],
+ "files": {
+  "assets/fonts/baloo-2/Baloo2-latin-variable.woff2": {
+   "asset": "font.baloo-2",
+   "version": 1,
+   "lib": "fonts/baloo-2/Baloo2-latin-variable.woff2",
+   "sha256": "2e9420db49d01d76a7b8a38ef22ec9c45305d9f15fafa370389b7bf467658fc3",
+   "px": null,
+   "ref": "assets/fonts/baloo-2/Baloo2-latin-variable.woff2",
+   "screens": "all screens"
+  },
+  "assets/fonts/nunito/Nunito-latin-variable.woff2": {
+   "asset": "font.nunito",
+   "version": 1,
+   "lib": "fonts/nunito/Nunito-latin-variable.woff2",
+   "sha256": "20fc9b6fc618e7c3c68d3ac750a2a5dfbceb8521675458d2cea580b5693e4798",
+   "px": null,
+   "ref": "assets/fonts/nunito/Nunito-latin-variable.woff2",
+   "screens": "all screens"
+  },
+  "assets/pictures/basketball.png": {
+   "asset": "picture.basketball",
+   "version": 1,
+   "lib": "images/pictures/basketball.png",
+   "sha256": "a9bdef621ff4daf4ec234ae244982b5e629b8bc79f07110eb76572b4e1069491",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"basketball\"",
+   "screens": "M0133-D What's Next?"
+  },
+  "assets/pictures/beachball.png": {
+   "asset": "picture.beachball",
+   "version": 1,
+   "lib": "images/pictures/beachball.png",
+   "sha256": "1e7b2f817e9340fcbb84747036b2a68e860b3d0c360cbb3cf1559242ead64f8b",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"beachball\"",
+   "screens": "M0146-B Shopping Story Problems"
+  },
+  "assets/pictures/belt.png": {
+   "asset": "picture.belt",
+   "version": 1,
+   "lib": "images/pictures/belt.png",
+   "sha256": "1f7766c36d6bbe101f5f63412c88cde01d3ef912a35d04f4e07f2708e728a93f",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"belt\"",
+   "screens": "M0132-D Pay at Mata Mart"
+  },
+  "assets/pictures/boardgame.png": {
+   "asset": "picture.boardgame",
+   "version": 1,
+   "lib": "images/pictures/boardgame.png",
+   "sha256": "060b6e335e72259afe33f5cb5257c8752fabe5edb38ffdd0ba3e3d6b13dbce55",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"boardgame\"",
+   "screens": "M0132-D Pay at Mata Mart"
+  },
+  "assets/pictures/book.png": {
+   "asset": "picture.book",
+   "version": 1,
+   "lib": "images/pictures/book.png",
+   "sha256": "632fbcc82f13599f0ef8c8144bb8dfc3338326df36a611722c6ce7a445de0cdb",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"book\"",
+   "screens": "M0133-D What's Next?"
+  },
+  "assets/pictures/bus.png": {
+   "asset": "picture.bus",
+   "version": 1,
+   "lib": "images/pictures/bus.png",
+   "sha256": "35996af89b948f4cebc8cba4e09ef0ed71a07a5fd3210d74ffce18b000696e71",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "'bus'",
+   "screens": "M0133-D What's Next?"
+  },
+  "assets/pictures/calculator.png": {
+   "asset": "picture.calculator",
+   "version": 1,
+   "lib": "images/pictures/calculator.png",
+   "sha256": "923f5dcea9eb004f9364d6c871516b44b1e4d9ee654baf9b16be6fe72e7ba301",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"calculator\"",
+   "screens": "M0133-D What's Next?"
+  },
+  "assets/pictures/cart.png": {
+   "asset": "picture.cart",
+   "version": 1,
+   "lib": "images/pictures/cart.png",
+   "sha256": "613b3a29604e7e626693c6c4d447f5123ad9a4807160ca14d073915aad84c25b",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "'cart'",
+   "screens": "M0133-D What's Next?"
+  },
+  "assets/pictures/comb.png": {
+   "asset": "picture.comb",
+   "version": 1,
+   "lib": "images/pictures/comb.png",
+   "sha256": "2b8926d6793f4489b9ef02cf98ec732ce1338ea05ebecb42396d5fb2c22007ae",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"comb\"",
+   "screens": "M0146-B Shopping Story Problems"
+  },
+  "assets/pictures/crayons.png": {
+   "asset": "picture.crayons",
+   "version": 1,
+   "lib": "images/pictures/crayons.png",
+   "sha256": "d9601dd527c86175c9152df8d72309a32a046277af294be8b15ec5a04c2af3fd",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"crayons\"",
+   "screens": "M0133-D What's Next?"
+  },
+  "assets/pictures/cup.png": {
+   "asset": "picture.cup",
+   "version": 1,
+   "lib": "images/pictures/cup.png",
+   "sha256": "f1591f473d21d02c245ab27bcf199f93671333cf4a971ee221dc3075330daff6",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"cup\"",
+   "screens": "M0146-B Shopping Story Problems"
+  },
+  "assets/pictures/flashlight.png": {
+   "asset": "picture.flashlight",
+   "version": 1,
+   "lib": "images/pictures/flashlight.png",
+   "sha256": "c5fc5055a36c517dc0141da26116bcb72b25dce23e65ade27957ec4d94ffa114",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"flashlight\"",
+   "screens": "M0132-D Pay at Mata Mart"
+  },
+  "assets/pictures/hairbrush.png": {
+   "asset": "picture.hairbrush",
+   "version": 1,
+   "lib": "images/pictures/hairbrush.png",
+   "sha256": "124b022f6c0b5d78fef7cc6945d81ae9b9d0d783fed54420853577dea7e8e617",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"hairbrush\"",
+   "screens": "M0146-B Shopping Story Problems"
+  },
+  "assets/pictures/hamburger.png": {
+   "asset": "picture.hamburger",
+   "version": 1,
+   "lib": "images/pictures/hamburger.png",
+   "sha256": "1178fb6b3a61a01991785d07b74519cf20fe2b0c19dbd2bd60c545b913511a68",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"hamburger\"",
+   "screens": "M0146-B Shopping Story Problems"
+  },
+  "assets/pictures/headphones.png": {
+   "asset": "picture.headphones",
+   "version": 1,
+   "lib": "images/pictures/headphones.png",
+   "sha256": "809de613ea7929de33e2388461619c6e5653e43ea655411f0704288f67412877",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"headphones\"",
+   "screens": "M0133-D What's Next?"
+  },
+  "assets/pictures/juicebox.png": {
+   "asset": "picture.juicebox",
+   "version": 1,
+   "lib": "images/pictures/juicebox.png",
+   "sha256": "384646746cf7a2c93b1b55b3bbd95ab2ab9fe836c1a5418a300e2fe55d2d29f7",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"juicebox\"",
+   "screens": "M0133-D What's Next?"
+  },
+  "assets/pictures/kite.png": {
+   "asset": "picture.kite",
+   "version": 1,
+   "lib": "images/pictures/kite.png",
+   "sha256": "86dfdd163407dde2bc2220b0882d05b14889b64007a2118548b63d308e25b08e",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"kite\"",
+   "screens": "M0146-B Shopping Story Problems"
+  },
+  "assets/pictures/lamp.png": {
+   "asset": "picture.lamp",
+   "version": 1,
+   "lib": "images/pictures/lamp.png",
+   "sha256": "adc826881bcccbfcc5906b7f0e66ec6c5a8769dffe729ad3e1ec5787e267b275",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"lamp\"",
+   "screens": "M0146-B Shopping Story Problems"
+  },
+  "assets/pictures/sandwich.png": {
+   "asset": "picture.sandwich",
+   "version": 1,
+   "lib": "images/pictures/sandwich.png",
+   "sha256": "47e5fdfd0ff4585629471b44ac77deb5479ce5360784a4c41c9a5885cab27613",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"sandwich\"",
+   "screens": "M0133-D What's Next?"
+  },
+  "assets/pictures/soap.png": {
+   "asset": "picture.soap",
+   "version": 1,
+   "lib": "images/pictures/soap.png",
+   "sha256": "1edd3f01f72b45cc9db84a91b7b25dc8c389ff42cca03bd87f8488e27e4a431b",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"soap\"",
+   "screens": "M0132-D Pay at Mata Mart"
+  },
+  "assets/pictures/soda.png": {
+   "asset": "picture.soda",
+   "version": 1,
+   "lib": "images/pictures/soda.png",
+   "sha256": "6b128c3b7ec0e60c3a5d22c208e7175a4d40e26422bdb1e084fb0654d447746e",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "'soda'",
+   "screens": "M0146-B Shopping Story Problems"
+  },
+  "assets/pictures/towel.png": {
+   "asset": "picture.towel",
+   "version": 1,
+   "lib": "images/pictures/towel.png",
+   "sha256": "084df3baebbed7fb509b5e75b360e79b4bbb56c7e4b22eb9f1b90029ae9cae8a",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"towel\"",
+   "screens": "M0132-D Pay at Mata Mart"
+  },
+  "assets/pictures/waterbottle.png": {
+   "asset": "picture.waterbottle",
+   "version": 1,
+   "lib": "images/pictures/waterbottle.png",
+   "sha256": "56ef790644b9f251e82392b089050f75a7820b89572562086269f62b4d595d67",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"waterbottle\"",
+   "screens": "M0132-D Pay at Mata Mart"
+  },
+  "assets/star.png": {
+   "asset": "picture.star",
+   "version": 1,
+   "lib": "images/pictures/star.png",
+   "sha256": "5f57b401380827c7134438742b133500bfcd7bdb591d1ac1cabb0657a85d8aa4",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "assets/star.png",
+   "screens": "every sheet: the first-try star"
+  }
+ },
+ "inline": [],
+ "removed": []
+}

@@ -1,0 +1,110 @@
+# Adding a sheet, a packet or a student
+
+Worksheets are data. A new form of an existing kind of sheet needs no code: one file in `content/sheets/`, one line
+in a packet file, the voice recorded, the check run.
+
+## A student's link
+
+```
+https://alexstavrev-ctrl.github.io/interactive-worksheets/#p=2026-11-30-a&n=FirstName
+```
+
+- `p` is the packet (a file in `content/packets/`). `n` is the first name shown on the home page.
+- The name is saved on the device. What comes after `#` is never sent to the server, and the name is in no file
+  here. This repository is public: **never put a student's name, scores or
+  any student data in it.**
+- On an iPad: open the link in Safari, then Share > Add to Home Screen. The page then opens full screen, and the
+  icon keeps the packet and the name. Always open it from that icon: the icon and Safari keep separate scores.
+- Another student is another link, with that student's packet and name. Scores are kept per device.
+
+## A packet
+
+`content/packets/<id>.json`: the sheets a student sees on the home page, in order.
+
+```json
+{ "id": "2026-11-30-a", "title": "Packet of 11/30", "sheets": ["M0112-F", "M0121-G", "E0063-D"] }
+```
+
+Name a packet by its date and a letter (`2026-12-07-a`), never by a student.
+
+## A sheet
+
+`content/sheets/<CODE>-<FORM>.json` (the sheet's library code and form letter):
+
+```json
+{
+  "id": "M0121-G", "code": "M0121", "form": "G",
+  "type": "bills-total",
+  "title": "Total the Bills",
+  "strand": "Mata Mart Money",
+  "directions": "Count the bills. Pick the total.",
+  "goalPct": 80,
+  "items": [ ... ]
+}
+```
+
+- `directions` are read aloud once, at the first problem. Keep the printed sheet's words; change only the verb that
+  no longer fits a screen ("Circle" becomes "Pick").
+- `goalPct` is the plan goal (usually 80). The goal number on screen is that percent of the scored responses.
+- A problem with `"guided": true` is **Do it together**: the way is shown, it is never scored, and it must be the
+  first problem. Keep its frame from the printed sheet; it is not pre-solved.
+- `"fixedOrder": true` keeps the answer choices in the printed order (default: a new order every session).
+- `"label"` is the problem's name in the teacher's record (`"3"`, `"Grid 2"`).
+
+The interactive sheet must match the official printed sheet: the same problems, numbers, words and pictures.
+Only official sheets are turned into data.
+
+### The problem, by sheet type
+
+| Type | One problem |
+|---|---|
+| `bills-total` Count bills, pick the total | `{"bills":[5,5,5], "choices":[3,15,10], "answer":15}` |
+| `bills-pay` Pay a price with $5 bills | `{"thing":"Soap", "price":10, "picture":"soap", "bills":[5,5,5,5,5], "answer":2, "reminder":"Count by 5s. Stop at $10."}` (`answer` = the bill where the count reaches the price) |
+| `grid-fill` Fill in a skip-count grid | `{"step":5, "cols":5, "cells":[5,10,null,20,...], "answers":[15,...]}` (`null` = a blank; the sheet's `parts` hold the sample grids) |
+| `schedule-next` What comes next on a schedule | `{"now":"8:30", "choices":[{"name":"Bus","time":"8:00","picture":"bus"}, ...], "answer":"English", "timeline":["8:00","8:30",...]}` |
+| `time-add` Start time plus minutes | `{"start":"11:30", "add":30, "choices":["12:30","12:00","11:00","1:00"], "answer":"12:00", "timeline":[...]}` |
+| `calc-story` Story problem with a calculator | `{"story":"How much for a hamburger at $5 and a soda at $3?", "keys":["5","+","3","="], "things":[{"name":"hamburger","price":5,"picture":"hamburger"}, ...], "choices":[2,8,15], "answer":8}` |
+| `find-sentence` Find the sentence that answers | `{"who":"Owen", "sentences":[six sentences], "question":"Where does Owen work?", "wh":"where", "answer":3}` (`answer` = the number of the sentence). The student reads the story himself and can have any line read to him. For a listening goal add `"storyAloud": "first"` to the sheet: the story is then read aloud before every question. |
+
+Wrong choices are named mistakes taken from the printed sheet (the number of bills instead of the total, one bill
+too few). Do not invent easier or harder ones.
+
+`node tools/check_content.mjs` proves every answer from the problem itself (the bills add up to the total, the
+next activity really is next, the end time is the start plus the minutes) and fails on any slip.
+
+## Pictures
+
+A sheet names a picture (`"picture": "soap"`); the file is `assets/pictures/soap.png`, a copy from the shared art
+library. A new picture goes into the library first (drawn in the approved style, approved by the teacher), then:
+
+```
+cp ../classroom-assets/images/pictures/<name>.png assets/pictures/
+python3 ../classroom-assets/tools/assets.py lock --site . --game interactive-worksheets
+```
+
+A picture no sheet uses must be removed from `assets/pictures/` (the content check says which).
+
+## The voice
+
+Every line a sheet can say is recorded ahead of time, so the voice is the same on every device:
+
+```
+node tools/voice_lines.mjs
+python tools/voice_build.py --kokoro <model folder> --parakeet <recognizer folder> --prune
+```
+
+A line with no clip still works: the device's own voice reads it.
+
+## Then
+
+```
+tools/check.sh                                      # must end with ALL CHECKS PASSED
+git push origin main && git push origin main:gh-pages
+```
+
+Log the new sheet in the student's own records (Progress_Record.md, MATERIALS_LOG.md). Those are private and are
+not part of this repository.
+
+## A new kind of activity
+
+When a printed sheet asks for something no type does yet, add a sheet type: `docs/ENGINE.md`, "A sheet type".

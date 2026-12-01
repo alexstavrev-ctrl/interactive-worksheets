@@ -2,7 +2,7 @@
    Each tile shows the last score, so the student sees what is done and what the next goal is. */
 
 import { el, esc, todayISO } from '../util.js';
-import { history, profile, streakAtGoal } from '../store.js';
+import { history, profile, streakAtGoal, metGoal, localDay, scoresUnsaved } from '../store.js';
 import { arm, disarmAll } from '../access.js';
 import * as UI from '../ui.js';
 import { Snd } from '../audio.js';
@@ -21,12 +21,11 @@ export function showHome(app, startSheet) {
   app.order.forEach((id, k) => {
     const s = app.sheets[id], type = TYPES[s.type];
     const h = history(id), last = h[h.length - 1];
-    const isToday = last && last.start.slice(0, 10) === today;
+    const isToday = !!last && localDay(last) === today;           // the day by this device's own clock
     if (isToday) doneToday++;
     const t = el('button', 'choice tile' + (isToday ? ' today' : ''));
     t.style.setProperty('--i', k);
-    const goal = last ? Math.ceil(last.scored * (last.goalPct || 80) / 100 - 1e-9) : 0;
-    const met = last && last.first >= goal;
+    const met = metGoal(last);
     const run = streakAtGoal(id);
     t.innerHTML =
       '<span class="tnum">' + (k + 1) + '</span>' +
@@ -41,5 +40,6 @@ export function showHome(app, startSheet) {
     box.appendChild(t);
     arm(t, () => { Snd.whoosh(); startSheet(id); });
   });
+  if (scoresUnsaved()) box.prepend(UI.unsavedNote());
   $('homeline').textContent = doneToday ? doneToday + ' of ' + app.order.length + ' done today' : 'Pick a sheet';
 }

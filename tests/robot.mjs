@@ -13,6 +13,7 @@
    --size   1366x1024 (iPad Pro 12.9 landscape) by default
    --real   normal speed with the voice timing (slow); without it the page runs in test mode (?test=1)
    --shots  folder for pictures of every new problem and of the end page
+   --said   file to write every line the page said into (test mode), as a JSON list
 
    In test mode the page marks each target with data-t="ok" or "x" (runner.js), which is how the robot knows the
    answers. It prints the saved score record as JSON, and exits with code 1 on any page error. */
@@ -57,7 +58,17 @@ async function act(loc) {
     const h = await loc.elementHandle().catch(() => null);
     if (!h) return false;
     await page.waitForFunction(el => !el.isConnected || !el.hasAttribute('data-armed'), h, { timeout: 8000 }).catch(() => {});
-    await page.mouse.move(x + 30, y + 60, { steps: 2 });           // move off, like a real pointer does
+    /* move off to the nearest resting place that no pickable thing is near (the page may already have opened the
+       next answers: a pointer left within reach of one of them would pick it while the robot waits) */
+    const rest = await page.evaluate(([x, y]) => {
+      const boxes = [...document.querySelectorAll('[data-armed], .tgt, .touchme')].map(e => e.getBoundingClientRect()).filter(r => r.width && r.height);
+      const free = (px, py) => px > 6 && py > 6 && px < innerWidth - 6 && py < innerHeight - 6 &&
+        !boxes.some(r => px > r.left - 36 && px < r.right + 36 && py > r.top - 36 && py < r.bottom + 36);
+      for (let d = 50; d < innerWidth + innerHeight; d += 25)
+        for (let a = 0; a < 16; a++) { const px = x + d * Math.cos(a * Math.PI / 8), py = y + d * Math.sin(a * Math.PI / 8); if (free(px, py)) return [px, py]; }
+      return [8, innerHeight - 8];
+    }, [x, y]).catch(() => [x + 30, box.y + box.height + 40]);
+    await page.mouse.move(rest[0], rest[1], { steps: 2 });
   } else {
     try { await loc.click({ timeout: 1500, force: true }); } catch (e) { return false; }
   }
@@ -65,7 +76,13 @@ async function act(loc) {
 }
 
 await shot('open');
-await act(page.locator('#startbtn'));
+await page.waitForSelector('#startbtn[data-armed]', { timeout: 15000 }).catch(() => {});   // Start is armed once the packet has loaded
+for (let k = 0; k < 6; k++) {                                     // a hold can land before the button is ready: try again
+  await act(page.locator('#startbtn'));
+  await page.waitForTimeout(350);
+  if (await page.locator('#open').evaluate(n => n.hidden || n.classList.contains('leave')).catch(() => true)) break;
+  await page.mouse.move(5, 5);
+}
 const t0 = Date.now();
 let wrongDone = 0, helpedThis = false, lastKey = '', picks = 0, idle = 0;
 const mixN = /^mix(\d+)$/.test(plan) ? +plan.slice(3) : -1;
@@ -89,7 +106,7 @@ while (Date.now() - t0 < maxSecs * 1000) {
   let target = ok;
   if (plan === 'wrong1' || (mixN >= 0 && wrongDone < mixN)) { if (tried === 0 && nBad) { target = bad.first(); wrongDone++; } }
   else if (plan === 'wrong2') { if (nBad) target = bad.nth(0); }
-  else if (plan === 'help') { if (!helpedThis && await help.count()) { helpedThis = true; target = help; } }
+  else if (plan === 'help') { if (await help.count()) target = help; }           // Help shows once per response, so: whenever it is there
   else if (plan === 'mash') { const all = page.locator('#play [data-t][data-armed]'); const n = await all.count(); target = all.nth(Math.floor(Math.random() * n)); }
   if (!(await target.count())) { await page.waitForTimeout(20); continue; }
   await act(target); picks++;
@@ -102,6 +119,8 @@ if (finished) { await page.waitForTimeout(real ? 2500 : 700); await shot('result
 else await shot('stuck');
 const sessions = await page.evaluate(() => JSON.parse(localStorage.getItem('iw1.sessions') || '[]'));
 const s = sessions[sessions.length - 1] || {};
+const said = await page.evaluate(() => [...(window.__said || [])]).catch(() => []);
+if (arg('said', '')) fs.writeFileSync(arg('said', ''), JSON.stringify(said));
 const out = { sheet, how, plan, size: W + 'x' + H, finished, picks, ms: Date.now() - t0,
   score: s.first + '/' + s.scored, pct: s.pct, helped: s.helped, fixed: s.fixed, shown: s.shown, skipped: s.skipped, fast: s.fast, slowDowns: s.slowDowns,
   practiced: s.practiced || 0, done: s.done, clicks: s.clicks, holds: s.holds, errors };

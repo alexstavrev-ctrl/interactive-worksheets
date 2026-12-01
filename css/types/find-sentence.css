@@ -1,0 +1,79 @@
+/* SHEET TYPE find-sentence: the story as six rows, then the question card with the answer box under it, in the
+   order of the printed sheet. On an iPad (4:3) the card sits under the story. On a wide screen (a laptop, the
+   classroom TV) the page is short, so the card moves to the right of the story. Only the button at the left end of a row picks that row.
+   The engine puts its states (held, right, wrong, shown) on the button; js/types/find-sentence.js copies them to
+   the row as data-s, so the whole row shows what its button shows. */
+
+.fs-page{--fs-f:5.6;flex:1 1 auto;align-self:stretch;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2.6)}
+
+/* ---------- the question and the answer box ---------- */
+.fs-q{flex:0 0 auto;width:min(100%,calc(var(--u)*150));box-sizing:border-box;background:var(--card);border-radius:calc(var(--u)*3);
+  box-shadow:0 calc(var(--u)*.8) 0 rgba(18,48,92,.18);padding:calc(var(--u)*1.6) calc(var(--u)*3) calc(var(--u)*1.9);display:flex;flex-direction:column;gap:calc(var(--u)*1.3)}
+.fs-ask{font-size:clamp(20px,calc(var(--u)*6.2),88px);text-wrap:balance}
+.fs-ask b{color:var(--blue)}
+.fs-ans{min-height:calc(var(--u)*6.8);box-sizing:border-box;border:calc(var(--u)*.4) solid var(--soft);border-radius:calc(var(--u)*1.6);background:#F4F9FF;
+  display:flex;align-items:center;justify-content:center;padding:calc(var(--u)*.6) calc(var(--u)*2);font:800 calc(var(--u)*4.6)/1.14 var(--body);color:var(--ink);text-align:center;
+  transition:background-color .3s,border-color .3s}
+.fs-ans.fs-typing{border-color:var(--blue);background:#fff}
+.fs-ans.fs-typed{border-color:var(--go);background:#E6F8EE}
+.fs-caret{display:none;flex:0 0 auto;width:calc(var(--u)*.5);height:1.05em;margin-left:calc(var(--u)*.5);border-radius:99px;background:var(--blue)}
+.fs-ans.fs-typing .fs-caret{display:block;animation:fs-blink .5s steps(1) infinite}
+@keyframes fs-blink{50%{opacity:0}}
+
+/* ---------- the story ---------- */
+.fs-story{position:relative;flex:0 1 auto;min-height:0;width:min(100%,calc(var(--u)*150));display:flex;flex-direction:column;gap:calc(var(--u)*2.5)}
+.fs-row{position:relative;flex:1 1 calc(var(--u)*12);min-height:calc(var(--u)*9);max-height:calc(var(--u)*12.5);box-sizing:border-box;display:flex;align-items:center;gap:calc(var(--u)*2.4);
+  padding-right:calc(var(--u)*1.4);background:var(--card);border-radius:calc(var(--u)*2.4);box-shadow:0 calc(var(--u)*.6) 0 rgba(18,48,92,.14);transition:background-color .2s,box-shadow .2s}
+.fs-text{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;font:800 calc(var(--u)*var(--fs-f)*var(--fs-k,1))/1.2 var(--body);color:var(--ink);transition:opacity .3s}
+
+/* the button that picks a row: a light tab with a ring in it (light, so the blue band of a hold shows as it fills) */
+.fs-pickbtn{flex:0 0 calc(var(--u)*15);align-self:stretch;box-sizing:border-box;margin:0;padding:0;display:grid;place-items:center;background:#EEF5FF;
+  border:calc(var(--u)*.55) solid var(--blue);border-radius:calc(var(--u)*2.4);box-shadow:0 calc(var(--u)*.6) 0 rgba(18,48,92,.25)}
+.fs-ring{display:block;box-sizing:border-box;width:calc(var(--u)*4.8);height:calc(var(--u)*4.8);border-radius:50%;border:calc(var(--u)*.75) solid var(--blue);background:#fff;transition:background-color .2s,border-color .2s}
+
+/* "hear it again": a speaker at the end of the row. It is pale until its row can be picked. */
+.fs-hear{flex:0 0 calc(var(--u)*9);height:calc(var(--u)*9);box-sizing:border-box;margin:0;padding:calc(var(--u)*1.8);display:grid;place-items:center;border-radius:50%;
+  background:#fff;border:calc(var(--u)*.4) solid var(--soft);color:var(--blue);opacity:.35;transition:opacity .2s}
+.fs-hear svg{display:block;width:100%;height:100%;pointer-events:none}
+.fs-hear[data-armed]{opacity:1;box-shadow:0 calc(var(--u)*.5) 0 rgba(18,48,92,.22)}
+
+/* a line lights while it is read aloud (every line, in its turn, the same way) */
+.fs-row.fs-reading{background:#FFF1BF;box-shadow:0 calc(var(--u)*.6) 0 #E0B73A}
+
+/* the buttons wake where they are when they open (they do not fly in: a row is one thing) */
+.fs-row .fs-pickbtn.tgt.live:not(.yes):not(.no):not(.show){animation:none}
+.fs-row .fs-pickbtn.tgt.live:not(.locked):not(.yes):not(.no):not(.show){animation:fs-wake .4s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i,0)*50ms)}
+@keyframes fs-wake{from{transform:scale(.8)}}
+
+/* the row follows its button. The row carries the frame; the button keeps the hold band, the check and the X. */
+.fs-row .fs-pickbtn.dwelling,.fs-row .fs-pickbtn.tgt.yes,.fs-row .fs-pickbtn.tgt.no{outline:none}
+.fs-row .fs-pickbtn.tgt.no{animation:none;border-color:var(--stop);background:#FDEBEA}
+.fs-row .fs-pickbtn.tgt.no .fs-ring{border-color:var(--stop)}
+.fs-row .fs-pickbtn.tgt.yes{border-color:var(--go);background:#E6F8EE}
+.fs-row .fs-pickbtn.tgt.yes .fs-ring{border-color:var(--go);background:var(--go)}
+.fs-row[data-s~="dwelling"]{background:#E6F0FD;box-shadow:0 0 0 calc(var(--u)*.7) var(--ink);z-index:2}
+.fs-row[data-s~="no"]{background:#FDEBEA;box-shadow:0 0 0 calc(var(--u)*.7) var(--stop);animation:shake .45s;z-index:2}
+.fs-row[data-s~="soft"]{background:rgba(255,255,255,.5);box-shadow:none;animation:none}
+.fs-row[data-s~="soft"] .fs-text{opacity:.3}
+.fs-row[data-s~="show"]{background:#EAF3FF;box-shadow:0 0 0 calc(var(--u)*.6) var(--blue);z-index:2}
+.fs-row[data-s~="yes"]{background:#E6F8EE;box-shadow:0 0 0 calc(var(--u)*.7) var(--go);z-index:2}
+/* the answer is shown (after two misses), or it is picked: the other lines step back */
+.fs-shown .fs-row:not([data-s~="show"]):not([data-s~="soft"]) .fs-text{opacity:.5}
+.fs-over .fs-row:not([data-s~="yes"]){box-shadow:none}
+.fs-over .fs-row:not([data-s~="yes"]):not([data-s~="soft"]) .fs-text{opacity:.45}
+
+/* a hidden row that holds every line of the sheet: the letters are sized so its widest line fits */
+.fs-row.fs-probe{position:absolute;left:0;right:0;top:0;height:0;min-height:0;max-height:none;overflow:hidden;visibility:hidden;pointer-events:none;box-shadow:none;align-items:flex-start}
+.fs-probe .fs-pickbtn,.fs-probe .fs-hear{border:0;box-shadow:none;height:0;padding:0}
+
+/* ---------- a wide screen: the question beside the story ---------- */
+@media (min-aspect-ratio:31/20){
+  .fs-page{--fs-f:4.3;flex-direction:row;align-items:stretch;gap:calc(var(--u)*3)}
+  .fs-q{flex:0 0 calc(var(--u)*56);width:auto;align-self:center;padding:calc(var(--u)*2.6) calc(var(--u)*2.6) calc(var(--u)*2.8);gap:calc(var(--u)*2.2)}
+  .fs-ask{font-size:clamp(20px,calc(var(--u)*6),88px)}
+  .fs-ans{min-height:calc(var(--u)*17.5);font-size:calc(var(--u)*4.4)}
+  .fs-story{flex:0 1 calc(var(--u)*124);width:auto;justify-content:center}
+  .fs-pickbtn{flex-basis:calc(var(--u)*13)}
+}
+
+@media (prefers-reduced-motion:reduce){.fs-row,.fs-caret,.fs-ans,.fs-text,.fs-ring,.fs-hear,.fs-pickbtn{animation:none!important;transition:none!important}}
