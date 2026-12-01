@@ -158,3 +158,11 @@ of their recommendation still has to be read before this is quoted anywhere.
   numbers are GATE and UNDER in `js/engine/access.js`.
 - A click on the Menu button opens the Menu at once. A student who clicks at random can end a sheet or change a
   setting there (the score record stays right). The Menu button could be made to need a long press.
+- The scores live in the browser's own storage on the student's device. Safari may erase what a page saved after
+  seven days of Safari use without a visit to that page (WebKit, "Full Third-Party Cookie Blocking and More",
+  24 March 2020, verified 12/01; not tested on a real iPad). The same post says a page opened from its Home Screen
+  icon keeps its own count of days and is not expected to lose its data. So the teacher's guide has the student
+  open the icon, the app asks the browser to keep its storage at the first real tap
+  (`navigator.storage.persist()` in `main.js`), and the teacher is asked to use Share scores every week and before
+  school breaks. One link carries about the newest 90 sessions; Save CSV always has all of them. A private place
+  for the scores, chosen by the teacher, would end this risk.

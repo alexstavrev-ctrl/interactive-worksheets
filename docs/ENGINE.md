@@ -206,7 +206,9 @@ row (a plan goal is usually 80% in three sessions in a row) and a table. When th
 student's name, each student and sheet has its own chart, table and count. Two ways out: **Share scores** (a link that
 carries the scores after `#`, to open on the teacher's own device) and **Save CSV** (the columns of the teacher's
 `SCORES.csv`: date_logged, date_given, student, sheet, part, score, prompts, note, source). A share link that is
-opened says on the Scores page how many sessions were added, or that the link could not be read.
+opened says on the Scores page how many sessions were added, or that the link could not be read. A link carries the
+newest sessions that fit in 7,000 letters of packed data (`LINK_MAX` in `store.js`; about 90 sessions, measured
+12/01), and the page says so when older ones are left out. Save CSV always has all of them.
 
 ## Settings (the Menu)
 
