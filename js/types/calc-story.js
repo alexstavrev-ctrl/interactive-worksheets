@@ -132,7 +132,7 @@ export default {
 
     const answer = el('div', 'cs-answer cs-off');
     const row = el('div', 'cs-choices');
-    const cards = ctx.order(item.choices).map(c => {
+    const cards = ctx.order(item.choices, false, c => String(c) === String(total)).map(c => {
       const b = row.appendChild(el('button', 'choice cs-ans', '$' + esc(c)));
       return { el: b, correct: String(c) === String(total), label: '$' + c };
     });

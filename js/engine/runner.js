@@ -17,10 +17,13 @@
       after it. It is an action, not a timer.
    6. Problems missed on the first try come back once at the end as practice, with the model shown first. Practice
       is not scored. Guessing makes a sheet longer, careful work makes it shorter.
-   7. The celebration at the end is for the goal (80% right on the first try, the usual plan goal) or for a personal
-      best. Finishing alone gets a calm, honest ending.
+   7. The celebration at the end is for the goal alone (80% right on the first try, the usual plan goal). A personal
+      best under the goal is told plainly ("That is your best score.") with the calm ending: a score that only beat
+      a lower one can come from guessing. Finishing alone gets a calm, honest ending.
    8. Guessing fast and wrong three times in a row brings one calm "Slow down. Look first." pause. Fast guesses are
       counted for the teacher (speed is measured against the student's own careful answers on this sheet).
+   9. A problem has one score, also when it asks for several picks (the keys of a calculator, then the total): the
+      worst of its responses. A sheet type that wants every pick scored says how many in count(item) (a grid).
 
    THE AIDE
    "Skip this problem" works at once, wherever the problem is (a line being said, the look step, a model, the
@@ -110,7 +113,7 @@ export async function runSheet(sheet, o = {}) {
   const st = settings();
   const seed = o.seed != null ? o.seed : (Date.now() % 2147483647);
   const r = run = { alive: true, sig: signal(), skip: null, open: false, skipping: false, n: 0,
-    saidDirections: false, streak: 0, fastRun: 0, careful: [], responded: false, woke: false, counted: false };
+    saidDirections: false, streak: 0, hot: 0, place: { n: 0, at: -1, run: 0 }, fastRun: 0, careful: [], responded: false, woke: false, counted: false };
   const items = sheet.items.slice(o.from || 0);
   const scoredItems = items.filter(i => !i.guided);
   const counts = scoredItems.map(i => type.count ? type.count(i) : 1);
@@ -165,6 +168,7 @@ export async function runSheet(sheet, o = {}) {
     if (!st.voice || !st.sounds) session.supports.push('voice off');
     else if (!r.woke) session.supports.push('no sound');                // nobody ever tapped: the sheet was done with no sound at all
     else if (st.readAloud) session.supports.push('problems read aloud');
+    if (r.touched) session.supports.push('touch first');
     addSession(session);
   };
 
@@ -176,6 +180,9 @@ export async function runSheet(sheet, o = {}) {
     marks.push(out);
     UI.scoreSet(session.first, goal, total);
     if (out === 'first') UI.scoreBump();
+    /* "N in a row" counts scores, like the star counter beside it: a problem typed with five right keys is one */
+    if (out === 'first') r.streak++; else r.streak = 0;
+    UI.streakSet(r.streak);
   }
 
   /* A problem that counts once but asks several times (type the keys, then pick the total) gets its one score when
@@ -189,7 +196,7 @@ export async function runSheet(sheet, o = {}) {
     const item = scoredItems[k], picks = w.picks || [];
     outcomes[k].push(out);
     if (picks.length) r.responded = true;
-    if (out === 'first') UI.streakSet(r.streak); else { r.streak = 0; UI.streakSet(0); }
+    if (out !== 'first') r.hot = 0;
     /* "missed" lists the responses whose first pick was wrong, with what was picked */
     if (w.wrong) session.missed.push((item.label || item.id) + (w.what ? ' ' + w.what : '') + ': picked ' + picks.join(', then '));
     session.asks.push({ i: item.id, out, rt: w.rt || 0, how: w.how || '', picks: picks.slice() });
@@ -234,8 +241,25 @@ export async function runSheet(sheet, o = {}) {
     coach: UI.coach,
     confetti: UI.confettiAt,
     warm,
-    /* the printed order, or a new order for this session (so "the second box" is not something to remember) */
-    order(list, keep) { return keep || sheet.fixedOrder ? list.slice() : shuffle(list, ctx.rand); },
+    /* The printed order, or a new order for this session (so "the second box" is not something to remember).
+       right: the right one of the list, or a test for it. With it the right answer is never in the same place more
+       than twice in a row, so picking a place by habit cannot pay several times running (DESIGN.md, "Where the
+       right answer sits"). */
+    order(list, keep, right) {
+      if (keep || sheet.fixedOrder) return list.slice();
+      const out = shuffle(list, ctx.rand);
+      if (right === undefined || out.length < 2) return out;
+      let at = out.findIndex(typeof right === 'function' ? right : v => v === right);
+      if (at < 0) return out;
+      const p = r.place, same = p.n === out.length;
+      if (same && p.at === at && p.run >= 2) {                           // a third time in the same place: one of the other places, each as likely
+        const to = (at + 1 + Math.floor(ctx.rand() * (out.length - 1))) % out.length;
+        [out[at], out[to]] = [out[to], out[at]];
+        at = to;
+      }
+      r.place = { n: out.length, at, run: same && p.at === at ? p.run + 1 : 1 };
+      return out;
+    },
     note(key, by) { session[key] = (session[key] || 0) + (by || 1); },
 
     /* LOOK STEP: every one of these things must be touched once before the lesson goes on (hover: a short hold on
@@ -246,6 +270,7 @@ export async function runSheet(sheet, o = {}) {
       if (!st.hover || !st.touchFirst || ctx.item.guided || ctx.practice) return false;
       nodes = Array.from(nodes || []);
       if (!nodes.length || r.skipping) return false;                    // nothing to touch: nothing to wait for
+      r.touched = true;                                                 // a support: it is written in the record
       let n = 0;
       const offs = [];
       try {
@@ -287,7 +312,7 @@ export async function runSheet(sheet, o = {}) {
       const k = scoredItems.indexOf(item);
       const all = spec.targets || [];
       all.forEach(t => { t.el.classList.add('tgt', 'locked'); t.el.classList.remove('yes', 'no', 'soft', 'show', 'rest', 'live'); });
-      if (quick) all.forEach(t => { t.el.dataset.t = t.correct ? 'ok' : 'x'; });   // test mode only: lets a test robot find the right and wrong answers
+      if (quick || st.marks) all.forEach(t => { t.el.dataset.t = t.correct ? 'ok' : 'x'; });   // test mode (or ?marks=1, a robot at real speed) only: lets a test robot find the right and wrong answers
       const help = $('helpbtn');
       if (!r.skipping) {
         /* the sheet's directions once, then this problem's own line (not both in a row, unless the type asks for it).
@@ -338,13 +363,15 @@ export async function runSheet(sheet, o = {}) {
           t.el.classList.add('yes');
           live.forEach(x => { if (x !== t) x.el.classList.add('rest'); });
           if (out === 'first') {
-            r.streak++; r.careful.push(rt);
-            Snd.right(r.streak);
-            if (!spec.light) UI.confettiAt(t.el, 16 + Math.min(r.streak, 5) * 6);
+            r.hot++; r.careful.push(rt);                                 // the bells climb with every right first pick
+            Snd.right(r.hot);
+            if (!spec.light) UI.confettiAt(t.el, 16 + Math.min(r.hot, 5) * 6);
           } else if (out === 'guided') Snd.ding();
           else if (out === 'shown') Snd.shown();
           else Snd.fixed();
+          const row = r.streak;
           if (scored) record(k, out, { rt, how, picks, what: spec.what, more: spec.more, wrong: !firstPick.correct });
+          const rowUp = r.streak > row;                                  // this pick gave a star: the row of stars grew
           const fx = spec.onRight ? spec.onRight(t, out) : null;
           const words = out === 'first' ? (spec.praise || phrase('right'))
             : out === 'guided' ? (ctx.practice ? phrase('right') : (spec.praise || PHRASES.guidedDone))
@@ -352,7 +379,7 @@ export async function runSheet(sheet, o = {}) {
           const kind = out === 'first' || out === 'guided' ? 'good' : '';
           const star = scored && !spec.more ? finishProblem(k, t.el) : null;
           await Promise.all([ctx.say(words, { kind }), fx, star]);
-          if (out === 'first' && !spec.light && (r.streak === 3 || r.streak === 5 || r.streak === 8)) {
+          if (rowUp && !spec.light && (r.streak === 3 || r.streak === 5 || r.streak === 8)) {
             Snd.streak(r.streak); await ctx.say(PHRASES['streak' + r.streak], { kind: 'good' });
           }
           if (item.guided && !ctx.practice && !spec.more) await ctx.say(PHRASES.yourTurn);
@@ -361,7 +388,7 @@ export async function runSheet(sheet, o = {}) {
 
         /* wrong */
         t.el.classList.add('no'); Snd.wrong();
-        if (scored && tries === 1) { r.streak = 0; UI.streakSet(0); }
+        if (scored && tries === 1) { r.streak = 0; r.hot = 0; UI.streakSet(0); }
         const line = phrase('wrong');
         await Promise.all([ctx.say(line, { kind: 'bad' }), ctx.wait(700)]);
         t.el.classList.add('soft');
@@ -437,7 +464,10 @@ export async function runSheet(sheet, o = {}) {
   /* ---------- go ---------- */
   forget(); warm([sheet.directions, ...allPhrases()]);
   UI.show('play');
-  UI.setTop(sheet.title, sheet.strand || '');
+  /* the tiny line at the very bottom: "Created 2026-11-19 | M0121 G | Interactive 2026-12-01" */
+  const src = sheet.source || {};
+  UI.setTop(sheet.title, sheet.strand || '', [src.created ? 'Created ' + src.created : '', (sheet.code || sheet.id) + (sheet.form ? ' ' + sheet.form : ''),
+    src.interactive ? 'Interactive ' + src.interactive : ''].filter(Boolean).join(' | '));
   UI.stampsInit(scoredItems.length);
   UI.scoreSet(0, goal, total); UI.streakSet(0); UI.coach('');
   $('helpbtn').hidden = true;
@@ -477,9 +507,9 @@ export function celebrate(session, info, best) {
     }, 500);
     return 'goal';
   }
-  if (best) { Snd.win(); return 'best'; }
+  /* under the goal: the calm ending, also for a personal best (its line says so). The party is for the goal alone */
   Snd.done();
-  return 'calm';
+  return best ? 'best' : 'calm';
 }
 
 export { history };

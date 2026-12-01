@@ -9,6 +9,8 @@
      ?seed=7          the same order every time      ?test=1      no voice, tiny waits (for robots)
      ?hover=0|1       hover picking off or on        ?dwell=600   hold time in ms
                       (these two are for this visit only: they are never saved on the device)
+     ?marks=1         marks the right and wrong answers in the page for a test robot, at normal speed with the
+                      real voice (test mode marks them too). For this visit only. Nothing on the screen changes.
      ?screen=scores   straight to the Scores page                                                    */
 
 import { settings, visitSettings, profile, saveProfile, cleanName, readShare, mergeSessions } from './store.js';
@@ -79,6 +81,7 @@ async function boot() {
   if (q.get('test')) setQuick(true);
   if (q.get('hover') != null) visitSettings({ hover: q.get('hover') !== '0' });
   if (q.get('dwell')) visitSettings({ dwellMs: Math.max(200, +q.get('dwell') || 1500) });
+  if (q.get('marks')) visitSettings({ marks: true });
   /* The name in the link is taken when the link is new to this device. The same link opened again (the Home Screen
      icon, every morning) does not put its name back over a name typed in the Menu since. */
   const linkName = cleanName(h.n);

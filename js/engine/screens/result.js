@@ -1,6 +1,6 @@
 /* The end of a sheet: what was earned, said plainly.
-   The big number is "right on the first try", next to the goal. The show depends on that number (the goal, or a
-   personal best), never on having finished. The last scores of this sheet are drawn as bars with the goal line,
+   The big number is "right on the first try", next to the goal. The show depends on that number (the goal),
+   never on having finished. A personal best under the goal gets its own line and the calm ending. The last scores of this sheet are drawn as bars with the goal line,
    so the student sees his own progress. */
 
 /* global WINFX, calm */
@@ -46,7 +46,7 @@ export function showResult(app, sheet, session, info, nav) {
     '<div class="rstamps stamps">' + marks + '</div>' +
     '<p class="rbig"><b>' + session.first + '</b> of ' + info.total + '<span>right on the first try</span></p>' +
     '<p class="rgoal">' + (met ? '<b class="tick"></b> Goal met: ' + info.goal + ' of ' + info.total : 'Goal: ' + info.goal + ' of ' + info.total) +
-      (met && run >= 2 ? ' &middot; ' + Math.min(run, 3) + ' of 3 goal days in a row' : '') + '</p>' +
+      (met && run >= 2 ? ' &middot; ' + Math.min(run, 3) + ' of 3 goal sessions in a row' : '') + '</p>' +
     (lastFew.length > 1 ? '<div class="rbars" style="--goal:' + (session.goalPct || 80) + '"><span class="goalline"><i>Goal</i></span>' + bars + '</div>' : '') +
     '<p class="rline">' + esc(line) + '</p>';
   if (scoresUnsaved()) main.prepend(UI.unsavedNote());

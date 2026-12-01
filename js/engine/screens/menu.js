@@ -1,7 +1,9 @@
 /* The aide's menu (the student may use it too). Everything that changes how the sheets behave lives here, so the
    student's own path stays clear of settings. Every button works by a click, a tap, or by holding the pointer on it.
    The Menu button itself needs a longer hold, so it does not open by accident: twice the hold time that is set
-   right now for an answer, and never less than 2.6 s. */
+   right now for an answer, and never less than 2.6 s. The same long hold guards the buttons that a student could
+   not undo by himself or that change the score record: "Click only" (it turns hover off), "Skip this problem",
+   "End sheet" and, in a sheet, "Scores" (it ends the sheet). A click or a tap on them works at once. */
 
 import { el, esc } from '../util.js';
 import { settings, saveSettings, profile, saveProfile } from '../store.js';
@@ -12,11 +14,12 @@ import { running, skipNow, holdRun } from '../runner.js';
 
 const $ = id => document.getElementById(id);
 let app = null, nav = null, isOpen = false;
+const LONG = () => Math.max(2600, settings().dwellMs * 2);   // the long hold, by hover only
 
 export function initMenu(theApp, theNav) {
   app = theApp; nav = theNav;
   for (const id of ['menubtn', 'menubtn1']) {
-    arm($(id), () => open(), { dwellMs: () => Math.max(2600, settings().dwellMs * 2), gate: false, keep: true });
+    arm($(id), () => open(), { dwellMs: LONG, gate: false, keep: true });
   }
 }
 
@@ -39,10 +42,10 @@ export function close() {
 function draw() {
   const m = $('menu'), st = settings(), who = profile(), inSheet = running();
   disarmAll(m);
-  const chip = (label, on, fn, cls) => {
-    const b = el('button', 'tool chip' + (cls ? ' ' + cls : ''), label);
+  const chip = (label, on, fn, slow) => {
+    const b = el('button', 'tool chip', label);
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    arm(b, (node, how) => { fn(how); applySoundSetting(); draw(); }, { gate: false });
+    arm(b, (node, how) => { fn(how); applySoundSetting(); draw(); }, { gate: false, dwellMs: slow ? LONG : 0 });
     return b;
   };
   const row = (title, note, ...kids) => {
@@ -57,18 +60,18 @@ function draw() {
   const box = m.appendChild(el('div', 'mbox'));
   const head = box.appendChild(el('div', 'mhead'));
   head.appendChild(el('h2', '', 'Menu'));
-  const act = (label, cls, fn) => { const b = head.appendChild(el('button', 'nav ' + cls, label)); arm(b, fn, { gate: false }); return b; };
+  const act = (label, cls, fn, slow) => { const b = head.appendChild(el('button', 'nav ' + cls, label)); arm(b, fn, { gate: false, dwellMs: slow ? LONG : 0 }); return b; };
   if (inSheet) {
-    act('Skip this problem', '', () => { close(); skipNow(); });
-    act('End sheet', '', () => { close(); nav.goHome(); });
+    act('Skip this problem', '', () => { close(); skipNow(); }, true);
+    act('End sheet', '', () => { close(); nav.goHome(); }, true);
   }
-  act('Scores', '', () => { close(); nav.openScores(); });
+  act('Scores', '', () => { close(); nav.openScores(); }, inSheet);
   act(inSheet ? 'Back to the sheet' : 'Close', 'next', () => close());
 
   const body = box.appendChild(el('div', 'mbody'));
   body.appendChild(row('Picking an answer', 'Hover: hold the pointer still on an answer. A click or tap always works too.',
     chip('Hover and click', st.hover, set({ hover: true })),
-    chip('Click only', !st.hover, set({ hover: false }))));
+    chip('Click only', !st.hover, set({ hover: false }), true)));
   body.appendChild(row('Hold time', 'How long the pointer must stay on an answer.',
     ...[1000, 1500, 2000, 3000].map(ms => chip((ms / 1000) + ' s', st.dwellMs === ms, set({ dwellMs: ms })))));
   body.appendChild(row('Sound', '',

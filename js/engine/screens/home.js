@@ -34,7 +34,7 @@ export function showHome(app, startSheet) {
       '<span class="tsub">' + esc(s.strand || '') + '</span>' +
       (last
         ? '<span class="tlast' + (met ? ' met' : '') + '"><img class="ai" src="assets/star.png" alt=""><b>' + last.first + '</b> of ' + last.scored +
-          (isToday ? ' today' : '') + (run >= 2 ? ' <i>' + Math.min(run, 3) + ' of 3 goal days</i>' : '') + '</span>'
+          (isToday ? ' today' : '') + (run >= 2 ? ' <i>' + Math.min(run, 3) + ' of 3 goal sessions</i>' : '') + '</span>'
         : '<span class="tlast new">Not done yet</span>');
     t.setAttribute('aria-label', s.title + (last ? ', last score ' + last.first + ' of ' + last.scored : ', not done yet'));
     box.appendChild(t);

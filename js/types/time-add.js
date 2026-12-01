@@ -49,7 +49,7 @@ export default {
     lightTick(tl, item.start, true, 'tl-from');
 
     const box = el('div', 'choices ta-choices');
-    const targets = ctx.order(item.choices).map(t => {
+    const targets = ctx.order(item.choices, false, item.answer).map(t => {
       const b = box.appendChild(el('button', 'choice ta-card'));
       b.appendChild(clock(t, { cls: 'ck-mid' }));
       b.setAttribute('aria-label', t);

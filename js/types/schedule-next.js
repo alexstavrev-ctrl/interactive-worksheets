@@ -45,7 +45,7 @@ export default {
     head.append(now, el('h2', 'ask', ASK));
 
     const row = el('div', 'sn-cards');
-    const targets = ctx.order(item.choices).map(c => {
+    const targets = ctx.order(item.choices, false, c => c.name === item.answer).map(c => {
       const b = row.appendChild(el('button', 'choice sn-card'));
       b.appendChild(el('span', 'sn-picbox')).appendChild(picture(c.picture, 'sn-pic'));
       b.appendChild(el('span', 'sn-name' + (c.name.length > 11 ? ' sn-long' : ''), esc(c.name)));   // a long name is set smaller and may take two lines

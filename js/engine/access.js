@@ -12,6 +12,8 @@
      pauses the hold instead of restarting it (GRACE);
    - when new targets appear, the pointer must move a little before a hold can start, so nothing is picked just
      because the pointer happened to be resting there;
+   - a target that appeared right where the pointer was resting needs a longer hold (UNDER times the hold time)
+     until the pointer has left it once: a toe that only shifts where it rests does not pick the card under it;
    - right after any pick, clicks are ignored for a moment, so a system "dwell click" cannot pick twice. */
 
 import { settings } from './store.js';
@@ -20,6 +22,7 @@ import { Snd } from './audio.js';
 const SLOP = 14;        // px outside a target that still counts
 const GRACE = 220;      // ms the pointer may slip off before the hold restarts
 const GATE = 9;         // px the pointer must move after new targets appear
+const UNDER = 1.6;      // a target that appeared under the resting pointer needs this many times the hold, until the pointer has left it
 const TONE_AFTER = 160; // ms of holding before the tone starts (passing over a target stays quiet)
 const DEAF = 450;       // ms after a pick in which clicks are ignored
 
@@ -38,7 +41,7 @@ export function initAccess() {
   document.addEventListener('click', onClick, true);
   /* the page was left (another app, another tab, the screen slept) or has come back: a hold must not go on, and
      must not start again by itself where the pointer was left. The pointer has to move first. */
-  const away = () => { reset(); gate = { x: px, y: py }; };
+  const away = () => { reset(); regate(); };
   addEventListener('blur', away);
   addEventListener('pageshow', away);
   document.addEventListener('visibilitychange', away);
@@ -47,7 +50,10 @@ export function initAccess() {
 /* make an element pickable; returns a function that takes it back.
    dwellMs: this target's own hold time (a number, or a function that gives it, asked while the hold runs) */
 export function arm(el, onPick, o = {}) {
-  armed.set(el, { onPick, dwellMs: o.dwellMs || 0, hover: o.hover !== false, tone: o.tone !== false, keep: !!o.keep });
+  /* under: did this target appear where the pointer was resting? Not known yet (null) until the pointer moves.
+     A target armed with gate:false (a touch in a look step, a speaker button) never asks. */
+  armed.set(el, { onPick, dwellMs: o.dwellMs || 0, hover: o.hover !== false, tone: o.tone !== false, keep: !!o.keep,
+    plain: o.gate === false, under: o.gate === false ? false : null });
   el.setAttribute('data-armed', '1');
   if (o.gate !== false) gate = { x: px, y: py };
   kick();
@@ -68,16 +74,33 @@ export function disarmAll(root) {
   }
 }
 /* a layer on top (a menu) takes the pointer: only targets inside it are live until it gives the pointer back */
-export function setScope(el) { scope = el || null; reset(); gate = { x: px, y: py }; }
+export function setScope(el) { scope = el || null; reset(); regate(); }
 export const pointer = () => ({ x: px, y: py, mouse });
 
 function inScope(el) { return !scope || scope.contains(el); }
+
+/* The pointer has to move before anything can be picked (the page came back, a layer opened or closed): every
+   target is asked again whether it lies under the resting pointer. */
+function regate() {
+  gate = { x: px, y: py };
+  for (const a of armed.values()) if (!a.plain) a.under = null;
+}
+/* The pointer has moved far enough: holds can start. The targets that are new since it came to rest are marked
+   when they lie right where it was resting. They need the longer hold until the pointer has left them. */
+function ungate() {
+  const g = gate; gate = null;
+  for (const [el, a] of armed) {
+    if (a.under !== null) continue;
+    const r = g.x < 0 ? null : el.getBoundingClientRect();
+    a.under = !!r && r.width > 0 && r.height > 0 && g.x >= r.left && g.x <= r.right && g.y >= r.top && g.y <= r.bottom;
+  }
+}
 
 function onMove(e) {
   mouse = e.pointerType !== 'touch';
   if (!mouse) { halo.hidden = true; px = py = -1; reset(); return; }
   px = e.clientX; py = e.clientY;
-  if (gate && (gate.x < 0 || Math.hypot(px - gate.x, py - gate.y) >= GATE)) gate = null;
+  if (gate && (gate.x < 0 || Math.hypot(px - gate.x, py - gate.y) >= GATE)) ungate();
   if (settings().halo) { halo.hidden = false; halo.style.transform = 'translate(' + px + 'px,' + py + 'px)'; } else halo.hidden = true;
   kick();
 }
@@ -120,6 +143,7 @@ function frame(now) {
   if (!st.hover || !mouse || !armed.size) { reset(); return; }
   if (gate) { reset(); kick(); return; }
   const t = hit();
+  for (const [el, a] of armed) if (a.under && el !== t) a.under = false;      // the pointer has left it: the usual hold from now on
   if (t !== cur) {
     if (cur && !t) {                                       // slipped off: wait a moment before giving up
       if (!offSince) offSince = now;
@@ -130,7 +154,8 @@ function frame(now) {
     }
   } else if (cur) offSince = 0;
   if (cur && !offSince) {
-    const a = armed.get(cur), need = (typeof a.dwellMs === 'function' ? a.dwellMs() : a.dwellMs) || st.dwellMs;
+    const a = armed.get(cur), base = (typeof a.dwellMs === 'function' ? a.dwellMs() : a.dwellMs) || st.dwellMs;
+    const need = a.under ? base * UNDER : base;
     acc += dt;
     if (!toned && a.tone && acc > TONE_AFTER) { toned = true; Snd.holdStart(need - acc); }
     const p = Math.min(1, acc / need);

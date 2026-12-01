@@ -11,12 +11,13 @@
             mash     random picks as fast as the page allows (a student who is guessing)
             mixN     the first N scored responses wrong1, the rest right
    --size   1366x1024 (iPad Pro 12.9 landscape) by default
-   --real   normal speed with the voice timing (slow); without it the page runs in test mode (?test=1)
+   --real   normal speed with the real voice clips and every wait (slow: a sheet takes minutes); the page is opened
+            with ?marks=1 instead of ?test=1, so the robot can still tell the answers apart
    --shots  folder for pictures of every new problem and of the end page
    --said   file to write every line the page said into (test mode), as a JSON list
 
-   In test mode the page marks each target with data-t="ok" or "x" (runner.js), which is how the robot knows the
-   answers. It prints the saved score record as JSON, and exits with code 1 on any page error. */
+   In test mode (and with ?marks=1) the page marks each target with data-t="ok" or "x" (runner.js), which is how
+   the robot knows the answers. It prints the saved score record as JSON, and exits with code 1 on any page error. */
 
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
@@ -42,7 +43,7 @@ page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.
 page.on('requestfailed', r => { if (!/voice\/clips\.json|assets\/pictures\//.test(r.url())) errors.push('failed: ' + r.url()); });
 page.on('response', r => { if (r.status() >= 400 && !/voice\/clips\.json|assets\/pictures\//.test(r.url())) errors.push(r.status() + ': ' + r.url()); });
 
-const url = base + '/index.html?sheet=' + sheet + '&seed=' + seed + (real ? '' : '&test=1') + '&hover=' + (how === 'hover' ? 1 : 0) + '&dwell=' + dwell + (from ? '&item=' + from : '');
+const url = base + '/index.html?sheet=' + sheet + '&seed=' + seed + (real ? '&marks=1' : '&test=1') + '&hover=' + (how === 'hover' ? 1 : 0) + '&dwell=' + dwell + (from ? '&item=' + from : '');
 await page.goto(url);
 await page.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('iw1.sessions')) localStorage.removeItem(k); });
 if (shots) fs.mkdirSync(shots, { recursive: true });

@@ -57,8 +57,10 @@ docs/                   this file, CONTENT.md, DESIGN.md
 6. The Scores page (Menu > Scores) shows every session kept on the device.
 
 Test switches: `?sheet=M0121-G` straight into a sheet, `&item=3` start at a problem, `&seed=7` the same order every
-time, `&test=1` no voice and tiny waits (for the robot), `&hover=0|1`, `&dwell=600`, `&screen=scores`.
-`hover` and `dwell` hold for this visit only. They are never saved, so a test link cannot change a student's settings.
+time, `&test=1` no voice and tiny waits (for the robot), `&hover=0|1`, `&dwell=600`, `&screen=scores`,
+`&marks=1` the robot's answer marks at normal speed with the real voice (what `robot.mjs --real` uses).
+`hover`, `dwell` and `marks` hold for this visit only. They are never saved, so a test link cannot change a
+student's settings.
 
 ## Picking: `js/engine/access.js`
 
@@ -70,10 +72,16 @@ A sheet type never listens to the mouse. It gives its targets to the engine and 
 - A near miss still counts (14 px outside the edge). A short slip off the target pauses the hold (220 ms).
 - When new targets appear, the pointer must move 9 px before a hold can start, so nothing is picked just because the
   pointer was resting there.
+- A target that appeared right where the pointer was resting needs 1.6 times the hold (`UNDER`) until the pointer
+  has left it once. The next problem's cards often appear where the last pick was made: a toe that only shifts
+  where it rests should not pick the card under it.
 - After any pick, clicks are ignored for 450 ms (a system "dwell click" cannot pick twice).
 - When the page is left or comes back (another app, the screen slept), a hold stops, and the pointer must move again
   before a new one can start.
 - The Menu button needs a longer hold: twice the hold time that is set, and at least 2.6 s.
+- Inside the Menu the same long hold guards the buttons a student could not undo by himself or that change the
+  score record: "Click only" (it turns hover off), "Skip this problem", "End sheet" and, in a sheet, "Scores"
+  (it ends the sheet). A click or a tap on them works at once.
 
 `arm(el, onPick, {dwellMs, tone, gate, keep})` makes one element pickable and returns a function that takes it back
 (`dwellMs` is a number, or a function that gives it while the hold runs).
@@ -116,7 +124,7 @@ then fixed, then with help, then first try).
 | `what` | a few words for the record when a problem has several responses ("key 2") |
 
 `ctx` also gives: `stage` (the element to draw in), `item`, `sheet`, `settings`, `practice`, `hover`, `el(tag, cls, html)`,
-`order(list)` (a new order each session unless the sheet says `fixedOrder`), `say(text)`, `sayEach(words, fn, gap)`
+`order(list, keep, right)` (a new order each session unless the sheet says `fixedOrder`; name the right one, or a test for it, as `right` and it is never in the same place more than twice in a row), `say(text)`, `sayEach(words, fn, gap)`
 (counting aloud), `coach(text)` (the written line at the bottom), `snd` (the sounds), `wait(ms)`, `note(key)` (count
 something in the score record), `confetti(el)`, `reads` (true when the problems are read aloud right now: Read
 problems aloud, the voice and the sounds are all on).

@@ -109,7 +109,7 @@ export default {
     /* three new cards, always in the same three places */
     const deal = k => {
       tray.replaceChildren();
-      return ctx.order(numbersFor(full[k], k > 0 ? full[k - 1] : null, step)).map(n => {
+      return ctx.order(numbersFor(full[k], k > 0 ? full[k - 1] : null, step), false, full[k]).map(n => {
         const b = tray.appendChild(el('button', 'choice big gf-card', String(n)));
         return { el: b, correct: n === full[k], label: String(n) };
       });

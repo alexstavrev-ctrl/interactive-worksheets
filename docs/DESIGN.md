@@ -19,12 +19,14 @@ PubMed Central, ERIC, library or author page. Where the research is thin or is a
 | Help button, then right | The same model as above, before the pick. One plain bell, "You got it with help.", a check mark | **With help** |
 | Three fast wrong first picks in a row | One calm pause: "Slow down. Look first." | counted for the teacher |
 | Problems missed on the first try | Come back once at the end as practice (up to four), with the way shown first | never scored |
-| End of the sheet | The big show only for the goal (80% first try) or a personal best. Otherwise a calm, honest ending: "Keep practicing. You can try again." | |
+| End of the sheet | The big show only for the goal (80% first try). Otherwise a calm, honest ending: "Keep practicing. You can try again.", or "That is your best score." when it is one | |
 
 The score strip shows one stamp per problem, the first-try count next to the goal, and the streak. The end page
 shows the last sessions as bars with the goal line, so he sees his own progress.
 
-The streak counts first-try right answers in a row. Anything else (help, a miss, a skip) sets it back to 0.
+The streak ("3 in a row") counts stars in a row, the same things the star counter counts: problems, or blanks on
+the grid sheet. On the calculator sheet a problem typed with five right keys is one. Anything else (help, a miss,
+a skip) sets it back to 0.
 
 A problem with several responses and one score (type the keys, then pick the total) is scored once, by the worst
 thing that happened in it. One wrong key means the problem is not a first-try problem.
@@ -44,8 +46,10 @@ opening under it. That time is not counted as his.
   the right answer, done by him.
 - The celebration is tied to the first-try count. Finishing alone earns a calm ending.
 - With hover, a pick takes a deliberate hold. When new answers appear the pointer must move first, so resting the
-  pointer in one place picks nothing.
+  pointer in one place picks nothing. The card that appeared under the resting pointer needs a longer hold (1.6
+  times) until the pointer has left it once.
 - Fast wrong picks are counted and written in the score record, measured against his own careful answers.
+- A place cannot pay by habit. The right answer is never in the same place more than twice in a row (decision 11).
 
 ## Each decision and its support
 
@@ -96,7 +100,9 @@ kind. Behavior-specific praise is rated "potentially evidence-based" and its stu
 **7. A visible goal and his own progress.**
 Support: partial. Goals work better with feedback (Locke & Latham, 2002, *American Psychologist 57*, 705-717,
 verified); on new material a hard performance goal can hurt. Self-referenced feedback fits Shute's advice.
-*So:* the bars compare him only with himself, and a personal best is celebrated as well as the goal.
+*So:* the bars compare him only with himself, and a personal best under the goal is told to him plainly ("That
+is your best score.") with the calm ending. It gets no party: a score that only beat a lower one can come from
+guessing, and the party has to mean the goal.
 
 **8. The celebration is for the goal, not for finishing.**
 Support: partial. Contingent reward is well established (token economies: Soares et al., 2016, *School Psychology
@@ -111,6 +117,21 @@ starts at 1.5 s and the aide can change it.
 **10. A look for a high school student.**
 A long-standing professional standard, not a tested intervention (Brown et al., 1979, *Journal of Special
 Education 13*, 81-90, verified): no baby talk, no cartoon mascots, real money and real schedules.
+
+**11. Where the right answer sits.**
+The choice cards get a new order in every session, and the right answer is never in the same place more than
+twice in a row. (Sheets that keep the printed order, `fixedOrder`, and sheets where the place is the content, a
+line of a story or a bill in a row, are not reordered.) Measured here on 12/01: the shuffle is fair (the right
+card lands in each of three places 33.4, 33.3 and 33.3 percent of the time over 3,000 sessions), but a fair
+shuffle alone puts the right answer in the same place 5 or more times in a row in about 1 of 3 sessions of the
+56-blank grid sheet. A student who stays on one place would then earn several stars running for the place, not
+for the counting. With the rule, staying on the place that was just right pays less than chance (about 1 in 4
+with three cards), and no place-based habit pays more than about 3 in 8, far below the goal.
+Support: limiting how often the right choice stays in one position is standard practice in discrete-trial
+teaching, named for example in Green (2001, *Focus on Autism and Other Developmental Disabilities 16*(2)) and
+Grow and LeBlanc (2013, *Behavior Analysis in Practice 6*(1)). NOT verified: on 12/01 these two articles could
+not be opened from here (only their entries in another article's reference list were seen), so the exact wording
+of their recommendation still has to be read before this is quoted anywhere.
 
 ## Known risks to watch
 

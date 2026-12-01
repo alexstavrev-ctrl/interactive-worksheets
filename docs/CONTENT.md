@@ -39,6 +39,7 @@ Name a packet by its date and a letter (`2026-12-07-a`), never by a student.
   "strand": "Mata Mart Money",
   "directions": "Count the bills. Pick the total.",
   "goalPct": 80,
+  "source": { "packet": "2026-11-30", "status": "OFFICIAL", "created": "2026-11-19", "interactive": "2026-12-01" },
   "items": [ ... ]
 }
 ```
@@ -50,6 +51,9 @@ Name a packet by its date and a letter (`2026-12-07-a`), never by a student.
   first problem. Keep its frame from the printed sheet; it is not pre-solved.
 - `"fixedOrder": true` keeps the answer choices in the printed order (default: a new order every session).
 - `"label"` is the problem's name in the teacher's record (`"3"`, `"Grid 2"`).
+- `source.created` is the day the printed sheet was created, and `source.interactive` the day this data was made or
+  last changed. Both show in the tiny line at the very bottom of the sheet ("Created 2026-11-19 | M0121 G |
+  Interactive 2026-12-01"), the teacher's rule for every worksheet. Change `interactive` whenever the file changes.
 
 The interactive sheet must match the official printed sheet: the same problems, numbers, words and pictures.
 Only official sheets are turned into data.

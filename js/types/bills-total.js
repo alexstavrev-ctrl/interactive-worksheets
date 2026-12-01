@@ -29,7 +29,7 @@ export default {
     const bills = item.bills.map(b => row.appendChild(bill(b)));
     const ask = el('h2', 'ask', 'How much?');
     const box = el('div', 'choices');
-    const targets = ctx.order(item.choices).map(c => {
+    const targets = ctx.order(item.choices, false, total).map(c => {
       const b = box.appendChild(el('button', 'choice money', '$' + c));
       return { el: b, correct: c === total, label: '$' + c };
     });
@@ -46,6 +46,8 @@ export default {
       targets,
       say: 'How much?',
       look: async () => {
+        /* the look step is for hover with "Touch first" on (the engine skips it otherwise): no line about touching then */
+        if (!ctx.hover || !ctx.settings.touchFirst || item.guided || ctx.practice) return;
         ctx.coach('Touch each bill and count.');
         await ctx.touchAll(bills, {
           onTouch: (b, k, n) => {

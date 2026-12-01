@@ -23,10 +23,11 @@ export function coach(text, kind) {
 }
 
 /* ---------- top strip ---------- */
-export function setTop(title, sub) {
+export function setTop(title, sub, made) {
   $('sheetname').textContent = title || '';
   $('sheetsub').textContent = sub || '';
   $('sheetsub').hidden = !sub;
+  if ($('made')) $('made').textContent = made || '';
 }
 export function together(on, label) { const t = $('together'); t.hidden = !on; if (label) t.textContent = label; }
 

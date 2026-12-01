@@ -1,5 +1,5 @@
 /* The teacher's Scores page: every scored session of every sheet, kept on this device.
-   One card per sheet: a line of the first-try percent over time with the goal line, how many goal days in a row
+   One card per sheet: a line of the first-try percent over time with the goal line, how many goal sessions in a row
    (a plan goal is usually "80% in three sessions in a row"), and the sessions as a table.
    When scores of more than one student are on the device (they came in by link), every student has his own cards.
    "Share scores" makes a link that carries the scores inside it, to open on the teacher's own device.

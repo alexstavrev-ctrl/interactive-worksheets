@@ -31,7 +31,7 @@ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;-webkit-user-select
 .score{display:flex;align-items:center;gap:.35em;background:#fff;border-radius:99px;padding:.1em .9em .1em .45em;font-family:var(--display);font-weight:800;
   font-size:clamp(18px,calc(var(--u)*4.2),56px);line-height:1;box-shadow:0 calc(var(--u)*.6) 0 rgba(18,48,92,.18);white-space:nowrap}
 .score img.ai{width:1.2em;height:1.2em;vertical-align:0}
-.score small{font-family:var(--body);font-weight:800;font-size:.42em;line-height:1.15;color:var(--blue);display:flex;flex-direction:column}
+.score small{font-family:var(--body);font-weight:800;font-size:max(.5em,12px);line-height:1.15;color:var(--blue);display:flex;flex-direction:column}
 .score.met{background:#E6F8EE;outline:calc(var(--u)*.45) solid var(--go)}
 .score.bump,.streak.bump{animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
 .streak{font-family:var(--display);font-weight:800;color:#fff;background:var(--go);border-radius:99px;padding:.25em .8em;font-size:clamp(13px,calc(var(--u)*2.4),30px);white-space:nowrap}
@@ -206,3 +206,8 @@ body.nosound[data-screen]::after{content:"Tap or click once for sound";position:
   .mlabel{flex:none}
 }
 @media (prefers-reduced-motion:reduce){.tgt,.touchme,.coach,.score,.streak,.slowring,.stage.enter>*{animation:none!important}}
+
+/* the tiny line at the very bottom of a sheet: when the sheet was created and which form it is (the teacher's rule
+   for every worksheet). It is not a target and never in the way: clicks and holds pass through it. */
+.made{position:fixed;left:0;right:0;bottom:max(2px,env(safe-area-inset-bottom));text-align:center;font:600 9px/1 var(--body);
+  color:#4d6a8f;opacity:.75;letter-spacing:.02em;pointer-events:none;white-space:nowrap}
