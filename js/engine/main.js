@@ -5,7 +5,7 @@
                                        what comes after # is never sent to the web server)
      .../#scores=...                   a "Share scores" link: opens the Scores page with those scores
    FOR TESTING (after ?)
-     ?sheet=M0121-G   straight into one sheet        ?item=3      start at that problem (0 = first)
+     ?sheet=M0121-G   straight into one sheet        ?item=3      start at that problem (0 = first; with test=1 or marks=1 only)
      ?seed=7          the same order every time      ?test=1      no voice, tiny waits (for robots)
      ?hover=0|1       hover picking off or on        ?dwell=600   hold time in ms
                       (these two are for this visit only: they are never saved on the device)
@@ -111,7 +111,9 @@ async function boot() {
     $('open').classList.add('leave');
     setTimeout(() => { $('open').hidden = true; }, 240);
     if (linkNote || q.get('screen') === 'scores') return openScores();
-    if (q.get('sheet')) return startSheet(q.get('sheet'), { from: +q.get('item') || 0, seed: q.get('seed') != null ? +q.get('seed') : undefined });
+    /* ?item= starts in the middle of a sheet: a test switch, so only with ?test=1 or ?marks=1 (a part of a sheet is never a score) */
+    const from = q.get('test') || q.get('marks') ? +q.get('item') || 0 : 0;
+    if (q.get('sheet')) return startSheet(q.get('sheet'), { from, seed: q.get('seed') != null ? +q.get('seed') : undefined });
     goHome();
   };
   arm($('startbtn'), (el, how) => go(how), { dwellMs: Math.max(settings().dwellMs, 1500) });

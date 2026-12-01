@@ -60,7 +60,9 @@ Test switches: `?sheet=M0121-G` straight into a sheet, `&item=3` start at a prob
 time, `&test=1` no voice and tiny waits (for the robot), `&hover=0|1`, `&dwell=600`, `&screen=scores`,
 `&marks=1` the robot's answer marks at normal speed with the real voice (what `robot.mjs --real` uses).
 `hover`, `dwell` and `marks` hold for this visit only. They are never saved, so a test link cannot change a
-student's settings.
+student's settings. `item` works only together with `test=1` or `marks=1`: a sheet started in the middle is a
+part of a sheet, so it is never saved as finished, never meets a goal and never gets the party. Every record
+made with `test=1` or `marks=1` carries the support "test mode", so a test can never pass for a student's score.
 
 ## Picking: `js/engine/access.js`
 
@@ -186,6 +188,12 @@ guesses, slow-down pauses, the missed problems with what was picked, and every r
   `start` keeps the exact moment.
 - "Missed" lists every response whose first pick was wrong. A right answer after Help is not a miss.
 - A sheet that was opened and left with no answer picked leaves no record.
+- A sheet is finished the moment its last score is written, not after the praise for it. A page closed during
+  that praise leaves a finished record.
+- Something in the stored list that is not a score record is left out, and a list that cannot be read counts as
+  empty. The text as it was found is first set aside under `iw1.sessions.damaged`, so nothing is written over it.
+- A session that arrives in a Share-scores link is kept only when its numbers add up (every answer has one
+  outcome, no more answers than the sheet scores); the goal percent of such a session is held between 50 and 100.
 - Every session's summary is kept for good. The response-by-response list is kept for the newest 40 sessions.
 - If the device cannot store the scores (storage full or switched off), the oldest response lists are dropped first.
   If that is not enough, the scores stay in memory for this visit, Share scores and Save CSV still work, and the

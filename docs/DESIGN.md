@@ -19,7 +19,7 @@ PubMed Central, ERIC, library or author page. Where the research is thin or is a
 | Help button, then right | The same model as above, before the pick. One plain bell, "You got it with help.", a check mark | **With help** |
 | Three fast wrong first picks in a row | One calm pause: "Slow down. Look first." | counted for the teacher |
 | Problems missed on the first try | Come back once at the end as practice (up to four), with the way shown first | never scored |
-| End of the sheet | The big show only for the goal (80% first try). Otherwise a calm, honest ending: "Keep practicing. You can try again.", or "That is your best score." when it is one | |
+| End of the sheet | The big show only for the goal (80% first try). Otherwise a calm, honest ending: "Keep practicing. You can try again.", or "That is your best score." when it is one and at least half were right | |
 
 The score strip shows one stamp per problem, the first-try count next to the goal, and the streak. The end page
 shows the last sessions as bars with the goal line, so he sees his own progress.
@@ -101,8 +101,9 @@ kind. Behavior-specific praise is rated "potentially evidence-based" and its stu
 Support: partial. Goals work better with feedback (Locke & Latham, 2002, *American Psychologist 57*, 705-717,
 verified); on new material a hard performance goal can hurt. Self-referenced feedback fits Shute's advice.
 *So:* the bars compare him only with himself, and a personal best under the goal is told to him plainly ("That
-is your best score.") with the calm ending. It gets no party: a score that only beat a lower one can come from
-guessing, and the party has to mean the goal.
+is your best score.") with the calm ending, and only when at least half were right on the first try. It gets no
+party: a score that only beat a lower one can come from guessing (1 of 5 after 0 of 5), and the party has to
+mean the goal.
 
 **8. The celebration is for the goal, not for finishing.**
 Support: partial. Contingent reward is well established (token economies: Soares et al., 2016, *School Psychology
@@ -144,3 +145,16 @@ of their recommendation still has to be read before this is quoted anywhere.
 - The "Slow down" pause is the one place the app holds him back. Watch whether it helps or irritates.
 - Response time is a rough measure for a student whose movement varies. Fast-guess counts are a prompt for the
   teacher to look, not a verdict.
+- Pure guessing reaches the goal of a short sheet now and then: 4 of 5 with three choices in about 1 session of
+  22, 3 of 3 with four choices in about 1 of 64 (in the 12/01 mash tests: once in 33 sessions of Total the Bills).
+  The same holds on paper. The answer is the plan's own rule, three goal sessions in a row (about 1 in 10,000 by
+  guessing), which the home page and the Scores page count.
+- With hover the "Slow down" pause rarely fires on a short sheet: a hold takes the hold time, and "fast" is
+  measured against his own careful answers, which need three right first picks in the same sheet. In the 12/01
+  mash tests it fired in 10 of 20 click sessions and in 0 of 13 hover sessions. Tune it from his real response
+  times (every response keeps its time in the record, `asks`).
+- A card that appeared under a resting pointer is picked after 1.6 times the hold once the pointer has drifted
+  9 px or more. A toe with a wide tremor could pick it without meaning to. Watch the first sessions; the two
+  numbers are GATE and UNDER in `js/engine/access.js`.
+- A click on the Menu button opens the Menu at once. A student who clicks at random can end a sheet or change a
+  setting there (the score record stays right). The Menu button could be made to need a long press.

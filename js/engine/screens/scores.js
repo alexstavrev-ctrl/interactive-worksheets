@@ -61,7 +61,8 @@ export function showScores(app, goBack, note) {
       const rows = list.slice(-8).reverse().map(s =>
         '<tr class="' + (s.done ? '' : 'part') + '"><td>' + when(s.start) + '</td><td><b>' + s.first + '/' + s.scored + '</b></td><td>' + s.pct + '%</td><td>' +
         (s.helped || 0) + '</td><td>' + s.fixed + '</td><td>' + s.shown + '</td><td>' + (s.fast || 0) + '</td><td>' + Math.max(1, Math.round(s.secs / 60)) + '</td><td>' +
-        (s.mode === 'hover' ? 'hover ' + (s.dwellMs / 1000) + ' s' : s.mode === 'both' ? 'hover and click' : 'click') + (s.done ? '' : ', not finished') + '</td></tr>').join('');
+        (s.mode === 'hover' ? 'hover ' + (s.dwellMs / 1000) + ' s' : s.mode === 'both' ? 'hover and click' : 'click') + (s.done ? '' : ', not finished') +
+        ((s.supports || []).includes('test mode') ? ', test' : '') + '</td></tr>').join('');
       grid.appendChild(el('div', 'stable', '<table><thead><tr><th>When</th><th>First try</th><th>%</th><th>With help</th><th>Fixed</th><th>Shown</th><th>Fast guesses</th><th>Min</th><th>How</th></tr></thead><tbody>' + rows + '</tbody></table>' +
         (list.length > 8 ? '<p class="more">' + (list.length - 8) + ' older sessions are in the CSV file.</p>' : '')));
     }

@@ -64,7 +64,24 @@ let mem = null;           // the list, kept in memory while the device will not 
 let unsaved = false;
 /* true when the last write failed: the scores then live only in this page, until it is closed */
 export const scoresUnsaved = () => unsaved;
-export function sessions() { if (mem) return mem; const v = read('sessions', []); return Array.isArray(v) ? v : []; }
+/* The list as the device holds it. Something in it that is not a score record is left out, so one bad entry can
+   never stop the page. A list that cannot be read at all (cut short, or not a list) counts as empty. In both cases
+   the text as it was found is first set aside under "sessions.damaged", so the next save does not destroy it. */
+const isRecord = s => !!s && typeof s === 'object' && !Array.isArray(s) && typeof s.id === 'string' && typeof s.sheet === 'string' && Number.isFinite(s.scored);
+function setAside(raw) {
+  try { if (localStorage.getItem(KEY + 'sessions.damaged') == null) localStorage.setItem(KEY + 'sessions.damaged', raw); } catch (e) { /* the device stores nothing */ }
+}
+export function sessions() {
+  if (mem) return mem;
+  let raw = null, v;
+  try { raw = localStorage.getItem(KEY + 'sessions'); } catch (e) { return []; }
+  if (raw == null) return [];
+  try { v = JSON.parse(raw); } catch (e) { v = null; }
+  if (!Array.isArray(v)) { setAside(raw); return []; }
+  const good = v.filter(isRecord);
+  if (good.length !== v.length) setAside(raw);
+  return good;
+}
 
 /* Write the list (oldest first). An old session keeps its summary for good, but not its response-by-response list.
    When the device will not take the list (it is full), more of those lists are dropped and it is tried again. If
@@ -99,10 +116,11 @@ export function cleanSession(s) {
   o.start = day(s.start); o.end = day(s.end);
   if (!o.start) return null;
   for (const k of NUMS) { const n = Math.round(+s[k]); o[k] = Number.isFinite(n) && n > 0 ? Math.min(n, 1e6) : 0; }
-  if (!o.scored || o.first > o.scored) return null;
+  /* the numbers of a real record add up: every answer has one outcome, and no more answers than the sheet scores */
+  if (!o.scored || o.scored > 1000 || o.answered > o.scored || o.first + o.helped + o.fixed + o.shown + o.skipped !== o.answered) return null;
   o.pct = Math.round(o.first / o.scored * 100);
-  o.goalPct = Math.min(100, o.goalPct || 80);
-  o.done = !!s.done; o.mode = s.mode === 'hover' ? 'hover' : s.mode === 'both' ? 'both' : 'click';
+  o.goalPct = Math.min(100, Math.max(50, o.goalPct || 80));
+  o.done = !!s.done && o.answered === o.scored; o.mode = s.mode === 'hover' ? 'hover' : s.mode === 'both' ? 'both' : 'click';
   o.supports = Array.isArray(s.supports) ? s.supports.slice(0, 8).map(x => text(x, 60)) : [];
   o.missed = Array.isArray(s.missed) ? s.missed.slice(0, 60).map(x => text(x, 160)) : [];
   o.asks = []; o.from = 'link';

@@ -22,8 +22,9 @@ export function showResult(app, sheet, session, info, nav) {
   const before = history(sheet.id).filter(s => s.id !== session.id);
   const h = [...before, session];
   const bestBefore = before.reduce((m, s) => Math.max(m, s.pct), -1);
-  const isBest = before.length > 0 && session.pct > bestBefore;
-  const met = metGoal(session), all = session.first === info.total;
+  /* "best" is said only for a score of at least half: under that, a higher number is what guessing gives now and then */
+  const isBest = !info.part && before.length > 0 && session.pct > bestBefore && session.pct >= 50;
+  const met = !info.part && metGoal(session), all = session.first === info.total;
   const run = goalRun(h);
   $('rname').textContent = sheet.title;
 

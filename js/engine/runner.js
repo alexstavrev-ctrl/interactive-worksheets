@@ -114,6 +114,7 @@ export async function runSheet(sheet, o = {}) {
   const seed = o.seed != null ? o.seed : (Date.now() % 2147483647);
   const r = run = { alive: true, sig: signal(), skip: null, open: false, skipping: false, n: 0,
     saidDirections: false, streak: 0, hot: 0, place: { n: 0, at: -1, run: 0 }, fastRun: 0, careful: [], responded: false, woke: false, counted: false };
+  const part = (o.from || 0) > 0;                   // started in the middle (a test switch): never a finished sheet, never a goal
   const items = sheet.items.slice(o.from || 0);
   const scoredItems = items.filter(i => !i.guided);
   const counts = scoredItems.map(i => type.count ? type.count(i) : 1);
@@ -169,12 +170,17 @@ export async function runSheet(sheet, o = {}) {
     else if (!r.woke) session.supports.push('no sound');                // nobody ever tapped: the sheet was done with no sound at all
     else if (st.readAloud) session.supports.push('problems read aloud');
     if (r.touched) session.supports.push('touch first');
+    if (quick || st.marks) session.supports.push('test mode');           // a test link was used: the record says so
+    if (part) session.supports.push('part of the sheet only');
     addSession(session);
   };
 
   /* one score is written: the counters, the score strip and its bump */
   function tally(out) {
     session.answered++;
+    /* the sheet is finished the moment its last score is written (not after the praise for it): a page closed
+       during that praise must not leave a finished sheet marked "not finished" */
+    if (session.answered >= total && !part) session.done = true;
     if (out === 'first') session.first++; else if (out === 'help') session.helped++; else if (out === 'fixed') session.fixed++;
     else if (out === 'shown') session.shown++; else session.skipped++;
     marks.push(out);
@@ -474,7 +480,8 @@ export async function runSheet(sheet, o = {}) {
   try {
     for (let k = 0; k < items.length; k++) await oneProblem(items[k], k);
     /* every problem has been answered: the sheet is finished, whatever happens in the practice round */
-    session.done = true; save();
+    if (!part) session.done = true;
+    save();
 
     /* the ones missed on the first try come back once, with the way shown first */
     if (type.practice !== false && !o.noPractice) {
@@ -490,7 +497,7 @@ export async function runSheet(sheet, o = {}) {
     }
     const r0 = run; run = null; r0.alive = false;
     UI.together(false);
-    if (o.onDone) o.onDone(session, { goal, total, marks });
+    if (o.onDone) o.onDone(session, { goal, total, marks, part });
   } catch (e) {
     if (!(e instanceof Stopped)) { console.error(e); throw e; }
     save();
@@ -499,7 +506,7 @@ export async function runSheet(sheet, o = {}) {
 
 /* the end-of-sheet show, sized to what was earned (rule 7) */
 export function celebrate(session, info, best) {
-  if (metGoal(session)) {
+  if (metGoal(session) && !info.part) {
     Snd.goal();
     later(() => {
       Snd.party();
