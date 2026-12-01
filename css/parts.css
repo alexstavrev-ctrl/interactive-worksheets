@@ -1,0 +1,21 @@
+/* Drawn parts that more than one sheet type uses (js/parts/). A part used by one type only is styled in that
+   type's own file in css/types/. Sizes are in --u, like everything else. */
+
+/* ---------- play-money bills (js/parts/bill.js) ---------- */
+.bills{display:flex;justify-content:center;align-items:flex-end;gap:calc(var(--u)*2.6);padding-top:calc(var(--u)*7.5)}
+.bill{position:relative;display:block;flex:0 1 auto;width:calc(var(--u)*30);border-radius:calc(var(--u)*1.5);transition:transform .18s cubic-bezier(.3,1.5,.5,1)}
+.bill svg{display:block;width:100%;height:auto;filter:drop-shadow(0 calc(var(--u)*.6) 0 rgba(18,48,92,.2))}
+.bill .bv{font:800 46px var(--display);fill:#1E4D2B}
+.bill .bc{font:800 23px var(--display);fill:#1E4D2B}
+/* the running count over a bill ("5", "10", "15") */
+.bill .cnt{position:absolute;left:50%;bottom:calc(100% + var(--u)*1.2);min-width:1.7em;height:1.7em;padding:0 .3em;box-sizing:border-box;border-radius:99px;background:var(--blue);color:#fff;
+  display:grid;place-items:center;font:800 calc(var(--u)*4.2)/1 var(--display);font-style:normal;transform:translateX(-50%) scale(0);transition:transform .22s cubic-bezier(.3,1.7,.5,1)}
+.bill.counted .cnt{transform:translateX(-50%) scale(1)}
+.bill.lit{transform:translateY(calc(var(--u)*-1.2))}
+
+/* ---------- a picture from the shared art library (js/parts/picture.js) ---------- */
+/* the pictures are drawn on white paper; on a white card the paper blends in */
+img.pic{display:block;object-fit:contain;mix-blend-mode:multiply;-webkit-user-drag:none;pointer-events:none}
+img.pic.nopic{visibility:hidden}
+
+@media (prefers-reduced-motion:reduce){.bill,.bill .cnt{transition:none}}

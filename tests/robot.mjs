@@ -1,0 +1,111 @@
+/* A test robot that plays a sheet the way a student could, in a real browser (Playwright + Chromium).
+
+     node tests/robot.mjs --sheet M0121-G --how click --plan right
+     node tests/robot.mjs --sheet M0121-G --how hover --plan wrong1 --dwell 350 --shots out/
+
+   --how    click | hover          (hover: the pointer is moved onto a target and held there, no click)
+   --plan   right    every answer right on the first try
+            wrong1   every first pick wrong, then right
+            wrong2   wrong until the answer is shown, then the shown answer
+            help     the Help button first, then right
+            mash     random picks as fast as the page allows (a student who is guessing)
+            mixN     the first N scored responses wrong1, the rest right
+   --size   1366x1024 (iPad Pro 12.9 landscape) by default
+   --real   normal speed with the voice timing (slow); without it the page runs in test mode (?test=1)
+   --shots  folder for pictures of every new problem and of the end page
+
+   In test mode the page marks each target with data-t="ok" or "x" (runner.js), which is how the robot knows the
+   answers. It prints the saved score record as JSON, and exits with code 1 on any page error. */
+
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import path from 'node:path';
+const require = createRequire(import.meta.url);
+let chromium;
+try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/opt/node-tools/node_modules/playwright')); }
+
+const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i < 0 ? d : (process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : true); };
+const base = arg('base', 'http://127.0.0.1:8765');
+const sheet = arg('sheet', 'M0121-G'), how = arg('how', 'click'), plan = arg('plan', 'right');
+const [W, H] = String(arg('size', '1366x1024')).split('x').map(Number);
+const real = !!arg('real', false), dwell = +arg('dwell', 350), shots = arg('shots', ''), seed = arg('seed', '7');
+const maxSecs = +arg('max', real ? 900 : 240), from = arg('item', '');
+const quiet = !!arg('quiet', false);
+const shotAll = !!arg('shotall', false);
+
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
+const errors = [];
+page.on('pageerror', e => errors.push('pageerror: ' + e.message));
+page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+page.on('requestfailed', r => { if (!/voice\/clips\.json|assets\/pictures\//.test(r.url())) errors.push('failed: ' + r.url()); });
+page.on('response', r => { if (r.status() >= 400 && !/voice\/clips\.json|assets\/pictures\//.test(r.url())) errors.push(r.status() + ': ' + r.url()); });
+
+const url = base + '/index.html?sheet=' + sheet + '&seed=' + seed + (real ? '' : '&test=1') + '&hover=' + (how === 'hover' ? 1 : 0) + '&dwell=' + dwell + (from ? '&item=' + from : '');
+await page.goto(url);
+await page.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('iw1.sessions')) localStorage.removeItem(k); });
+if (shots) fs.mkdirSync(shots, { recursive: true });
+let shotN = 0;
+const shot = async name => { if (shots && shotN < 80) await page.screenshot({ path: path.join(shots, String(++shotN).padStart(2, '0') + '-' + name + '.png') }); };
+
+async function act(loc) {
+  const box = await loc.boundingBox().catch(() => null);
+  if (!box) return false;
+  const x = box.x + box.width / 2, y = box.y + box.height / 2;
+  if (how === 'hover') {
+    await page.mouse.move(x - 24, y - 10); await page.mouse.move(x - 8, y - 3, { steps: 3 }); await page.mouse.move(x, y, { steps: 3 });
+    const h = await loc.elementHandle().catch(() => null);
+    if (!h) return false;
+    await page.waitForFunction(el => !el.isConnected || !el.hasAttribute('data-armed'), h, { timeout: 8000 }).catch(() => {});
+    await page.mouse.move(x + 30, y + 60, { steps: 2 });           // move off, like a real pointer does
+  } else {
+    try { await loc.click({ timeout: 1500, force: true }); } catch (e) { return false; }
+  }
+  return true;
+}
+
+await shot('open');
+await act(page.locator('#startbtn'));
+const t0 = Date.now();
+let wrongDone = 0, helpedThis = false, lastKey = '', picks = 0, idle = 0;
+const mixN = /^mix(\d+)$/.test(plan) ? +plan.slice(3) : -1;
+
+while (Date.now() - t0 < maxSecs * 1000) {
+  if (await page.locator('#result:not([hidden])').count()) break;
+  const key = await page.evaluate(() => {
+    const s = document.getElementById('stage');
+    return (document.querySelector('.stamp.now') ? [...document.querySelectorAll('#stamps .stamp')].findIndex(x => x.classList.contains('now')) : 'p') + '|' + (s ? s.children.length : 0) + '|' + document.getElementById('together').hidden;
+  }).catch(() => '');
+  const touch = page.locator('#play .touchme[data-armed]').first();
+  const ok = page.locator('#play [data-t="ok"][data-armed]').first();
+  const bad = page.locator('#play [data-t="x"][data-armed]');
+  const help = page.locator('#helpbtn[data-armed]:not([hidden])');
+  const nTouch = await touch.count(), nOk = await ok.count(), nBad = await bad.count();
+  if (!nTouch && !nOk && !nBad) { idle++; await page.waitForTimeout(real ? 150 : 25); continue; }
+  idle = 0;
+  if (key !== lastKey) { lastKey = key; helpedThis = false; await shot('p' + key.split('|')[0]); }
+  if (nTouch) { await act(touch); await page.waitForTimeout(real ? 60 : 30); continue; }
+  const tried = await page.evaluate(() => document.querySelectorAll('#play [data-t].soft, #play [data-t].no').length);
+  let target = ok;
+  if (plan === 'wrong1' || (mixN >= 0 && wrongDone < mixN)) { if (tried === 0 && nBad) { target = bad.first(); wrongDone++; } }
+  else if (plan === 'wrong2') { if (nBad) target = bad.nth(0); }
+  else if (plan === 'help') { if (!helpedThis && await help.count()) { helpedThis = true; target = help; } }
+  else if (plan === 'mash') { const all = page.locator('#play [data-t][data-armed]'); const n = await all.count(); target = all.nth(Math.floor(Math.random() * n)); }
+  if (!(await target.count())) { await page.waitForTimeout(20); continue; }
+  await act(target); picks++;
+  if (shotAll) { await page.waitForTimeout(260); await shot('pick' + picks); }
+  await page.waitForTimeout(real ? 120 : 480);                    // the page ignores clicks for a moment after a pick
+}
+
+const finished = await page.locator('#result:not([hidden])').count() > 0;
+if (finished) { await page.waitForTimeout(real ? 2500 : 700); await shot('result'); }
+else await shot('stuck');
+const sessions = await page.evaluate(() => JSON.parse(localStorage.getItem('iw1.sessions') || '[]'));
+const s = sessions[sessions.length - 1] || {};
+const out = { sheet, how, plan, size: W + 'x' + H, finished, picks, ms: Date.now() - t0,
+  score: s.first + '/' + s.scored, pct: s.pct, helped: s.helped, fixed: s.fixed, shown: s.shown, skipped: s.skipped, fast: s.fast, slowDowns: s.slowDowns,
+  practiced: s.practiced || 0, done: s.done, clicks: s.clicks, holds: s.holds, errors };
+console.log(quiet ? JSON.stringify(out) : JSON.stringify(out, null, 1));
+if (arg('dump', false)) console.log(JSON.stringify(s, null, 1));
+await browser.close();
+process.exit(errors.length || !finished ? 1 : 0);

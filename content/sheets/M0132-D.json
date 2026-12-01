@@ -1,0 +1,130 @@
+{
+ "id": "M0132-D",
+ "code": "M0132",
+ "form": "D",
+ "type": "bills-pay",
+ "title": "Pay at Mata Mart",
+ "strand": "Mata Mart Money",
+ "directions": "Count each bill. Pick the bill where you reach the price.",
+ "printDirections": "Count each bill. Circle the bill where you reach the price.",
+ "goalLine": "Pay a price by counting $5 bills and stopping at the price.",
+ "goalPct": 80,
+ "source": {
+  "packet": "2026-11-30",
+  "status": "OFFICIAL",
+  "created": "2026-11-19",
+  "printTitle": "Pay at Mata Mart"
+ },
+ "parts": [
+  {
+   "label": "Part A",
+   "name": "$5 bills, stop at the price"
+  },
+  {
+   "label": "Part B",
+   "name": "$5 bills, up to $25"
+  }
+ ],
+ "items": [
+  {
+   "id": "t",
+   "label": "Do it together",
+   "part": 0,
+   "thing": "Soap",
+   "price": 10,
+   "picture": "soap",
+   "bills": [
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "answer": 2,
+   "reminder": "Count by 5s. Stop at $10.",
+   "guided": true
+  },
+  {
+   "id": "1",
+   "label": "1",
+   "part": 0,
+   "thing": "Flashlight",
+   "price": 15,
+   "picture": "flashlight",
+   "bills": [
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "answer": 3,
+   "reminder": "Count by 5s. Stop at $15."
+  },
+  {
+   "id": "2",
+   "label": "2",
+   "part": 0,
+   "thing": "Towel",
+   "price": 20,
+   "picture": "towel",
+   "bills": [
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "answer": 4,
+   "reminder": "Count by 5s. Stop at $20."
+  },
+  {
+   "id": "3",
+   "label": "3",
+   "part": 1,
+   "thing": "Board game",
+   "price": 25,
+   "picture": "boardgame",
+   "bills": [
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "answer": 5
+  },
+  {
+   "id": "4",
+   "label": "4",
+   "part": 1,
+   "thing": "Belt",
+   "price": 15,
+   "picture": "belt",
+   "bills": [
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "answer": 3
+  },
+  {
+   "id": "5",
+   "label": "5",
+   "part": 1,
+   "thing": "Water bottle",
+   "price": 20,
+   "picture": "waterbottle",
+   "bills": [
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "answer": 4
+  }
+ ]
+}

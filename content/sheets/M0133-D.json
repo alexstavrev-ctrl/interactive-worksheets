@@ -1,0 +1,179 @@
+{
+ "id": "M0133-D",
+ "code": "M0133",
+ "form": "D",
+ "type": "schedule-next",
+ "title": "What's Next?",
+ "strand": "My Schedule",
+ "directions": "Look at the time now. Pick the first activity that comes later.",
+ "printDirections": "Look at the time now. Pick the first activity that comes later.",
+ "goalLine": "Read the time now and find the next activity on a schedule.",
+ "goalPct": 80,
+ "source": {
+  "packet": "2026-11-30",
+  "status": "OFFICIAL",
+  "created": "2026-11-19",
+  "printTitle": "My Schedule: What's Next?"
+ },
+ "parts": [
+  {
+   "label": "Part A",
+   "name": "digital clock, half hours"
+  }
+ ],
+ "items": [
+  {
+   "id": "t",
+   "label": "Do it together",
+   "part": 0,
+   "now": "8:30",
+   "choices": [
+    {
+     "name": "Bus",
+     "time": "8:00",
+     "picture": "bus"
+    },
+    {
+     "name": "Math",
+     "time": "10:00",
+     "picture": "calculator"
+    },
+    {
+     "name": "English",
+     "time": "9:00",
+     "picture": "book"
+    },
+    {
+     "name": "PE",
+     "time": "10:30",
+     "picture": "basketball"
+    }
+   ],
+   "answer": "English",
+   "timeline": [
+    "8:00",
+    "8:30",
+    "9:00",
+    "9:30",
+    "10:00",
+    "10:30",
+    "11:00"
+   ],
+   "guided": true
+  },
+  {
+   "id": "1",
+   "label": "1",
+   "part": 0,
+   "now": "8:00",
+   "choices": [
+    {
+     "name": "Math",
+     "time": "8:30",
+     "picture": "calculator"
+    },
+    {
+     "name": "PE",
+     "time": "9:30",
+     "picture": "basketball"
+    },
+    {
+     "name": "Bus",
+     "time": "7:30",
+     "picture": "bus"
+    },
+    {
+     "name": "English",
+     "time": "9:00",
+     "picture": "book"
+    }
+   ],
+   "answer": "Math",
+   "timeline": [
+    "7:00",
+    "7:30",
+    "8:00",
+    "8:30",
+    "9:00",
+    "9:30",
+    "10:00"
+   ]
+  },
+  {
+   "id": "2",
+   "label": "2",
+   "part": 0,
+   "now": "11:30",
+   "choices": [
+    {
+     "name": "English",
+     "time": "11:00",
+     "picture": "book"
+    },
+    {
+     "name": "Lunch",
+     "time": "1:00",
+     "picture": "sandwich"
+    },
+    {
+     "name": "Art",
+     "time": "1:30",
+     "picture": "crayons"
+    },
+    {
+     "name": "Mata Mart",
+     "time": "12:00",
+     "picture": "cart"
+    }
+   ],
+   "answer": "Mata Mart",
+   "timeline": [
+    "11:00",
+    "11:30",
+    "12:00",
+    "12:30",
+    "1:00",
+    "1:30",
+    "2:00"
+   ]
+  },
+  {
+   "id": "3",
+   "label": "3",
+   "part": 0,
+   "now": "10:00",
+   "choices": [
+    {
+     "name": "Break",
+     "time": "9:30",
+     "picture": "juicebox"
+    },
+    {
+     "name": "PE",
+     "time": "10:30",
+     "picture": "basketball"
+    },
+    {
+     "name": "Lunch",
+     "time": "12:00",
+     "picture": "sandwich"
+    },
+    {
+     "name": "Music",
+     "time": "11:30",
+     "picture": "headphones"
+    }
+   ],
+   "answer": "PE",
+   "timeline": [
+    "9:00",
+    "9:30",
+    "10:00",
+    "10:30",
+    "11:00",
+    "11:30",
+    "12:00"
+   ]
+  }
+ ]
+}

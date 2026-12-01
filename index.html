@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Interactive Worksheets</title>
+<meta name="description" content="Interactive worksheets: pick answers by a click, a tap, or by holding the pointer still.">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Worksheets">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preload" href="assets/fonts/baloo-2/Baloo2-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/nunito/Nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/star.png">
+<link rel="apple-touch-icon" href="assets/star.png">
+<link rel="stylesheet" href="css/ff-engine.css">
+<link rel="stylesheet" href="css/winfx-astra.css">
+<link rel="stylesheet" href="css/engine.css">
+<link rel="stylesheet" href="css/parts.css">
+<link rel="stylesheet" href="css/parts-time.css">
+<link rel="stylesheet" href="css/types/grid-fill.css">
+<link rel="stylesheet" href="css/types/bills-total.css">
+<link rel="stylesheet" href="css/types/bills-pay.css">
+<link rel="stylesheet" href="css/types/schedule-next.css">
+<link rel="stylesheet" href="css/types/time-add.css">
+<link rel="stylesheet" href="css/types/calc-story.css">
+<link rel="stylesheet" href="css/types/find-sentence.css">
+</head>
+<body>
+
+<!-- home: the sheets of today's packet -->
+<section class="screen" id="home" hidden aria-label="Pick a sheet">
+  <div class="top">
+    <span class="name" id="who">My Worksheets</span>
+    <span class="sub" id="homesub"></span>
+    <span class="grow"></span>
+    <button class="tool" id="menubtn1">Menu</button>
+  </div>
+  <main id="tiles" class="tiles"></main>
+  <div class="bottom"><span class="coach" id="homeline"></span></div>
+</section>
+
+<!-- a sheet -->
+<section class="screen" id="play" hidden aria-label="Worksheet">
+  <div class="top">
+    <button class="tool" id="menubtn">Menu</button>
+    <span class="name" id="sheetname"></span>
+    <span class="sub" id="sheetsub" hidden></span>
+    <span class="together" id="together" hidden>Do it together</span>
+    <div class="stamps" id="stamps" aria-label="Problems"></div>
+    <span class="streak" id="streak" hidden></span>
+    <span class="score" id="score"><img class="ai" src="assets/star.png" alt=""><b id="scorenum">0</b><small><span>first try</span><span id="scoregoal"></span></small></span>
+  </div>
+  <main id="stage" class="stage"></main>
+  <div class="bottom">
+    <span class="coach" id="coach" aria-live="polite"></span>
+    <button class="nav help" id="helpbtn" hidden>Help</button>
+  </div>
+</section>
+
+<!-- the end of a sheet -->
+<section class="screen" id="result" hidden aria-label="Sheet finished">
+  <div class="top"><span class="name" id="rname"></span><span class="grow"></span></div>
+  <main class="result" id="resultmain"></main>
+  <div class="bottom rbtns" id="rbtns"></div>
+</section>
+
+<!-- the teacher's scores page -->
+<section class="screen" id="scores" hidden aria-label="Scores">
+  <div class="top"><span class="name">Scores</span><span class="sub" id="scoreswho"></span><span class="grow"></span>
+    <button class="tool" id="sc-share">Share scores</button><button class="tool" id="sc-csv">Save CSV</button><button class="tool" id="sc-back">Back</button></div>
+  <main class="scoresmain" id="scoresmain"></main>
+</section>
+
+<!-- the aide's menu -->
+<div class="menu" id="menu" hidden role="dialog" aria-label="Menu"></div>
+
+<!-- "Slow down. Look first." -->
+<div class="slow" id="slow" hidden aria-hidden="true"><div class="slowbox"><span class="slowring"></span><b>Slow down.</b><span>Look first.</span></div></div>
+
+<!-- opening page: one real tap or click wakes the sound (a browser stays silent until then) -->
+<section class="open" id="open" aria-label="Start">
+  <h2 class="iw-title" id="opentitle">My Worksheets</h2>
+  <p class="iw-open-sub" id="opensub"></p>
+  <button class="o-btn" id="startbtn">Start</button>
+</section>
+
+<!-- the Fun Friday engine's switches: the star picture, the picture folder; the engine's own narrator stays off (this app has its own voice) -->
+<script>window.WARMUP_HAVE=['star'];window.WARMUP_DIR='assets/';window.WARMUP_VOICE={ext:'.mp3',ids:[]};</script>
+<script src="js/ff-engine.js"></script>
+<script src="js/winfx-astra.js"></script>
+<script type="module" src="js/engine/main.js"></script>
+</body>
+</html>

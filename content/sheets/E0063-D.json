@@ -1,0 +1,205 @@
+{
+ "id": "E0063-D",
+ "code": "E0063",
+ "form": "D",
+ "type": "find-sentence",
+ "title": "Where and When?",
+ "strand": "Reading",
+ "directions": "Read. Find the answer. Pick the sentence.",
+ "printDirections": "Read. Find the answer. Type one sentence.",
+ "goalLine": "Answer where and when questions by typing one sentence.",
+ "goalPct": 80,
+ "source": {
+  "packet": "2026-11-30",
+  "status": "OFFICIAL",
+  "created": "2026-11-19",
+  "printTitle": "Where and When?"
+ },
+ "parts": [
+  {
+   "label": "Part A",
+   "name": "Where?"
+  },
+  {
+   "label": "Part B",
+   "name": "When?"
+  },
+  {
+   "label": "Part C",
+   "name": "Where or When?"
+  }
+ ],
+ "items": [
+  {
+   "id": "t",
+   "label": "Do it together",
+   "part": 0,
+   "who": "Owen",
+   "sentences": [
+    "Owen has a job after school.",
+    "His aunt drives him there at 3:00.",
+    "Owen works at the grocery store.",
+    "He puts cans on the shelf.",
+    "On his break he sits in the park.",
+    "He gets home at 6:00."
+   ],
+   "question": "Where does Owen work?",
+   "wh": "where",
+   "answer": 3,
+   "guided": true
+  },
+  {
+   "id": "1",
+   "label": "1",
+   "part": 0,
+   "who": "Lena",
+   "sentences": [
+    "Lena likes to run.",
+    "On Friday her dad drives her into town.",
+    "He stops at the gas station first.",
+    "Then Lena runs at the track.",
+    "Her cousin runs with her.",
+    "They eat nachos at 7:00."
+   ],
+   "question": "Where does Lena run?",
+   "wh": "where",
+   "answer": 4
+  },
+  {
+   "id": "2",
+   "label": "2",
+   "part": 0,
+   "who": "Troy",
+   "sentences": [
+    "Troy needs new glasses.",
+    "His grandpa drives him to the mall.",
+    "They park next to the movie theater.",
+    "Troy gets his eyes checked at the clinic.",
+    "It takes thirty minutes.",
+    "Troy picks black frames."
+   ],
+   "question": "Where does Troy get his eyes checked?",
+   "wh": "where",
+   "answer": 4
+  },
+  {
+   "id": "3",
+   "label": "3",
+   "part": 0,
+   "who": "Tess",
+   "sentences": [
+    "Tess works at a car wash.",
+    "She dries cars with towels.",
+    "She puts her lunch in the fridge.",
+    "She eats at a picnic table.",
+    "After work she gets tacos at the food truck.",
+    "She gets home at 6:30."
+   ],
+   "question": "Where does Tess put her lunch?",
+   "wh": "where",
+   "answer": 3
+  },
+  {
+   "id": "4",
+   "label": "4",
+   "part": 1,
+   "who": "Gus",
+   "sentences": [
+    "Gus likes to cook.",
+    "His grandma teaches him new recipes.",
+    "On Sunday they shop at the market.",
+    "Gus makes dinner every Wednesday night.",
+    "He makes rice and chicken.",
+    "His whole family eats it all."
+   ],
+   "question": "When does Gus make dinner?",
+   "wh": "when",
+   "answer": 4
+  },
+  {
+   "id": "5",
+   "label": "5",
+   "part": 1,
+   "who": "Rita",
+   "sentences": [
+    "Rita has a job at the zoo.",
+    "She sells tickets at the front gate.",
+    "Her shift starts at 9:00.",
+    "At 11:30 she feeds the goats.",
+    "She goes home at 3:00.",
+    "Rita likes the baby goats best."
+   ],
+   "question": "When does Rita feed the goats?",
+   "wh": "when",
+   "answer": 4
+  },
+  {
+   "id": "6",
+   "label": "6",
+   "part": 1,
+   "who": "Noah",
+   "sentences": [
+    "Noah has a dog named Bo.",
+    "Bo likes to run in the yard.",
+    "Every morning Noah takes him for a walk.",
+    "Noah gives Bo a bath on Tuesday.",
+    "Bo shakes water everywhere.",
+    "Then he sleeps by the door."
+   ],
+   "question": "When does Noah give Bo a bath?",
+   "wh": "when",
+   "answer": 4
+  },
+  {
+   "id": "7",
+   "label": "7",
+   "part": 1,
+   "who": "Cara",
+   "sentences": [
+    "Cara is on the soccer team.",
+    "The team practices on Monday after school.",
+    "They sell candy for a trip.",
+    "The big tournament is on Sunday afternoon.",
+    "Cara scores two goals.",
+    "Her dad takes her out for pizza."
+   ],
+   "question": "When is the big tournament?",
+   "wh": "when",
+   "answer": 4
+  },
+  {
+   "id": "8",
+   "label": "8",
+   "part": 2,
+   "who": "Jon",
+   "sentences": [
+    "Jon is in the chess club.",
+    "The club meets in the school library.",
+    "On Saturday they play at the town hall.",
+    "Jon wins two games.",
+    "His mom takes a picture.",
+    "Then they eat lunch at the diner."
+   ],
+   "question": "Where does the club meet?",
+   "wh": "where",
+   "answer": 2
+  },
+  {
+   "id": "9",
+   "label": "9",
+   "part": 2,
+   "who": "Lucy",
+   "sentences": [
+    "Lucy goes to a wedding on Saturday.",
+    "She needs a new dress.",
+    "Her mom drives her to the mall.",
+    "On Monday she buys a blue dress.",
+    "She wears it to the wedding.",
+    "She dances with her cousins."
+   ],
+   "question": "When does Lucy buy the dress?",
+   "wh": "when",
+   "answer": 4
+  }
+ ]
+}

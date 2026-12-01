@@ -1,0 +1,148 @@
+{
+ "id": "M0146-B",
+ "code": "M0146",
+ "form": "B",
+ "type": "calc-story",
+ "title": "Shopping Story Problems",
+ "strand": "Calculator",
+ "directions": "Type what the box shows. Press =. Pick how much.",
+ "printDirections": "Type what the box shows. Press =. Circle how much.",
+ "goalLine": "2.MD.C.8 money story problems - add two prices with the calculator",
+ "goalPct": 80,
+ "source": {
+  "packet": "2026-11-30",
+  "status": "OFFICIAL",
+  "created": "2026-11-19",
+  "printTitle": "Shopping Story Problems"
+ },
+ "parts": [
+  {
+   "label": "Part A",
+   "name": "Add two prices"
+  }
+ ],
+ "fixedOrder": true,
+ "items": [
+  {
+   "id": "t",
+   "label": "Do it together",
+   "part": 0,
+   "story": "How much for a hamburger at $5 and a soda at $3?",
+   "keys": [
+    "5",
+    "+",
+    "3",
+    "="
+   ],
+   "things": [
+    {
+     "name": "hamburger",
+     "price": 5,
+     "picture": "hamburger"
+    },
+    {
+     "name": "soda",
+     "price": 3,
+     "picture": "soda"
+    }
+   ],
+   "choices": [
+    2,
+    8,
+    15
+   ],
+   "answer": 8,
+   "guided": true
+  },
+  {
+   "id": "1",
+   "label": "1",
+   "part": 0,
+   "story": "How much for a hairbrush at $6 and a comb at $3?",
+   "keys": [
+    "6",
+    "+",
+    "3",
+    "="
+   ],
+   "things": [
+    {
+     "name": "hairbrush",
+     "price": 6,
+     "picture": "hairbrush"
+    },
+    {
+     "name": "comb",
+     "price": 3,
+     "picture": "comb"
+    }
+   ],
+   "choices": [
+    9,
+    18,
+    63
+   ],
+   "answer": 9
+  },
+  {
+   "id": "2",
+   "label": "2",
+   "part": 0,
+   "story": "How much for a kite at $7 and a beach ball at $4?",
+   "keys": [
+    "7",
+    "+",
+    "4",
+    "="
+   ],
+   "things": [
+    {
+     "name": "kite",
+     "price": 7,
+     "picture": "kite"
+    },
+    {
+     "name": "beach ball",
+     "price": 4,
+     "picture": "beachball"
+    }
+   ],
+   "choices": [
+    3,
+    11,
+    28
+   ],
+   "answer": 11
+  },
+  {
+   "id": "3",
+   "label": "3",
+   "part": 0,
+   "story": "How much for a lamp at $6 and a cup at $4?",
+   "keys": [
+    "6",
+    "+",
+    "4",
+    "="
+   ],
+   "things": [
+    {
+     "name": "lamp",
+     "price": 6,
+     "picture": "lamp"
+    },
+    {
+     "name": "cup",
+     "price": 4,
+     "picture": "cup"
+    }
+   ],
+   "choices": [
+    2,
+    6,
+    10
+   ],
+   "answer": 10
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+/* SHEET TYPE bills-total: a row of bills, "How much?", three totals. The bills and the answer cards are shared
+   parts (css/parts.css, css/engine.css); this file only sets the page for this type. */
+.t-bills-total{gap:calc(var(--u)*3.4)}
+.t-bills-total .ask{margin-top:calc(var(--u)*1)}
