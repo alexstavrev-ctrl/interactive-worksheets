@@ -11,11 +11,12 @@ export const DEFAULTS = {
   hover: true,            // hold the pointer on an answer to pick it (no click)
   dwellMs: 1500,          // how long to hold
   sounds: true,
-  voice: true,            // the voice reads directions and feedback
+  voice: true,            // the recorded voice (off: nothing is said and nothing can be picked to hear it)
   deviceVoice: true,      // a line with no recorded clip is read by the device's own voice
   hoverSound: true,       // soft rising tone while holding
   halo: true,             // big ring around the pointer
-  readAloud: true,        // math sheets: read each problem aloud
+  narration: 'count',     // what the voice says by itself: 'count' (the problem once, and the way after a miss),
+                          // 'problem' (the problem once, nothing else) or 'none'. The rest is written (engine/runner.js, THE VOICE).
   countAloud: false,      // say the running count as bills are touched (a support; it is written in the score record)
   touchFirst: true,       // hover only: touch every bill before the answers open
   look: 'normal',         // look-first time before answers open: short, normal, long
@@ -36,6 +37,8 @@ export function settings() {
   if (!settingsCache) {
     saved = read('settings', {});
     if (!saved || typeof saved !== 'object' || Array.isArray(saved)) saved = {};
+    /* the switch "Read problems aloud" (until 2026-12-02) is now "Voice by itself": a device that had it off keeps the voice quiet */
+    if ('readAloud' in saved) { if (saved.readAloud === false && saved.narration == null) saved.narration = 'none'; delete saved.readAloud; }
     settingsCache = Object.assign({}, DEFAULTS, saved, visit);
   }
   return settingsCache;
@@ -127,20 +130,36 @@ export function cleanSession(s) {
   return o;
 }
 
-/* sessions that came in through a "Share scores" link are merged by id */
+/* Sessions that came in through a "Share scores" link are merged by id. A session that is here already is
+   replaced only by a copy that has gone further (the link was made again after more was answered, or after the
+   sheet was finished). Returns {added, updated}. */
 export function mergeSessions(list) {
-  const all = sessions(); const have = new Set(all.map(x => x.id)); let added = 0;
-  for (const raw of (Array.isArray(list) ? list : []).slice(0, 2000)) { const s = cleanSession(raw); if (s && !have.has(s.id)) { all.push(s); have.add(s.id); added++; } }
+  const all = sessions(); let added = 0, updated = 0;
+  for (const raw of (Array.isArray(list) ? list : []).slice(0, 2000)) {
+    const s = cleanSession(raw); if (!s) continue;
+    const at = all.findIndex(x => x.id === s.id);
+    if (at < 0) { all.push(s); added++; }
+    else if (s.answered > all[at].answered || (s.done && !all[at].done)) { all[at] = s; updated++; }
+  }
   all.sort((a, b) => (a.start || '').localeCompare(b.start || ''));
   store(all);
-  return added;
+  return { added, updated };
 }
 
 export function clearSessions() { mem = null; unsaved = !write('sessions', []); }
 
-/* finished, scored sessions of one sheet, oldest first */
+/* a session that was made with a test link (the record says so): it is never a student's score */
+export const isTest = s => !!s && Array.isArray(s.supports) && s.supports.includes('test mode');
+/* a student's name as every page compares it: however it was typed ("Sam", "sam "), it is one student */
+export const nameKey = v => String(v || '').trim().toLowerCase();
+const sameName = (a, b) => nameKey(a) === nameKey(b);
+
+/* The finished, scored sessions of one sheet, oldest first, of the student who is working on this device now (the
+   name in the Menu): the home page, the end page and the goal count never show one student another student's
+   scores. Sessions made with a test link are left out. */
 export function history(sheetId) {
-  return sessions().filter(s => s.sheet === sheetId && s.done && s.scored > 0);
+  const who = profile().name;
+  return sessions().filter(s => s.sheet === sheetId && s.done && s.scored > 0 && sameName(s.student, who) && !isTest(s));
 }
 
 /* the goal of a session, in first-try answers: its goal percent of what was scored, rounded up (80% of 5 is 4, of 7 is 6) */
@@ -167,7 +186,9 @@ function csvCell(v) {
   return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;   // a bare line break of either kind would start a new row
 }
 
-/* one line per session, in the same columns as the teacher's SCORES.csv */
+/* one line per session, in the same columns as the teacher's SCORES.csv.
+   A session made with a test link is not a student's score: its score cell says so first, so the row can never be
+   read or added up as one. */
 export function toCSV(list) {
   const rows = [['date_logged', 'date_given', 'student', 'sheet', 'part', 'score', 'prompts', 'note', 'source']];
   for (const s of list || sessions()) {
@@ -187,7 +208,7 @@ export function toCSV(list) {
     note.push(Math.max(1, Math.round((s.secs || 0) / 60)) + ' min');
     if (s.missed && s.missed.length) note.push('missed: ' + s.missed.join('; '));
     rows.push([day, day, s.student || '', s.sheet.replace('-', ' '), s.title + ' (interactive)',
-      s.first + '/' + s.scored + ' first try (' + s.pct + '%)', helps.join('; '), note.join('; '),
+      (isTest(s) ? 'TEST LINK (not a score): ' : '') + s.first + '/' + s.scored + ' first try (' + s.pct + '%)', helps.join('; '), note.join('; '),
       'Interactive worksheet, session ' + s.id + ' ' + localTime(s)]);
   }
   return rows.map(r => r.map(csvCell).join(',')).join('\n') + '\n';

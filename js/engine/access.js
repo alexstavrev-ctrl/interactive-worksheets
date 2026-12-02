@@ -14,7 +14,11 @@
      because the pointer happened to be resting there;
    - a target that appeared right where the pointer was resting needs a longer hold (UNDER times the hold time)
      until the pointer has left it once: a toe that only shifts where it rests does not pick the card under it;
-   - right after any pick, clicks are ignored for a moment, so a system "dwell click" cannot pick twice. */
+   - right after any pick, clicks are ignored for a moment, so a system "dwell click" cannot pick twice;
+   - writing that is picked to hear it (engine/hear.js) is armed quiet and once: no tick, no tone and no press when
+     it is held, and after it was read the pointer has to leave it before a hold on it can start again, so a
+     pointer that rests on a line never has it read over and over. The same holds for a line that came up right
+     where the pointer was resting: it is not read until the pointer has left it and come back. */
 
 import { settings } from './store.js';
 import { Snd } from './audio.js';
@@ -25,11 +29,13 @@ const GATE = 9;         // px the pointer must move after new targets appear
 const UNDER = 1.6;      // a target that appeared under the resting pointer needs this many times the hold, until the pointer has left it
 const TONE_AFTER = 160; // ms of holding before the tone starts (passing over a target stays quiet)
 const DEAF = 450;       // ms after a pick in which clicks are ignored
+const STILL = 32;       // px a pointer may wander while it holds on writing to hear it (a pointer that follows the words is not holding)
 
-const armed = new Map();           // element -> {onPick, dwellMs, hover, tone}
+const armed = new Map();           // element -> {onPick, dwellMs, hover, tone, keep, plain, under, quiet, once, spent}
 let scope = null;                  // only targets inside this element are live (a menu on top takes over)
 let px = -1, py = -1, mouse = false;
 let cur = null, acc = 0, offSince = 0, toned = false, lastFrame = 0;
+let ax = 0, ay = 0;                // where the pointer was when the hold on cur began
 let gate = null, lastPick = -1e9, raf = 0, halo = null;
 
 export function initAccess() {
@@ -48,12 +54,23 @@ export function initAccess() {
 }
 
 /* make an element pickable; returns a function that takes it back.
-   dwellMs: this target's own hold time (a number, or a function that gives it, asked while the hold runs) */
+   dwellMs: this target's own hold time (a number, or a function that gives it, asked while the hold runs)
+   hover:   false for a target that only a click or a tap picks (holding the pointer on it does nothing)
+   quiet:   no tick when the pointer lands on it, no press and no lock-in sound when it is picked by a hold
+   once:    the pointer has to leave it before it can be held again, after a pick and also when it was armed
+            right under the resting pointer (a click still works)
+   still:   the hold counts only while the pointer stays in one place (STILL): a pointer that moves along a line
+            of writing, the way a reader follows the words, starts the hold over and never picks it */
 export function arm(el, onPick, o = {}) {
   /* under: did this target appear where the pointer was resting? Not known yet (null) until the pointer moves.
-     A target armed with gate:false (a touch in a look step, a speaker button) never asks. */
-  armed.set(el, { onPick, dwellMs: o.dwellMs || 0, hover: o.hover !== false, tone: o.tone !== false, keep: !!o.keep,
-    plain: o.gate === false, under: o.gate === false ? false : null });
+     A target armed with gate:false (a touch in a look step, a speaker button, writing to hear) never asks. */
+  const a = { onPick, dwellMs: o.dwellMs || 0, hover: o.hover !== false, tone: o.tone !== false, keep: !!o.keep,
+    plain: o.gate === false, under: o.gate === false ? false : null, quiet: !!o.quiet, once: !!o.once, spent: false, still: !!o.still };
+  if (a.once && px >= 0) {
+    const r = el.getBoundingClientRect();
+    a.spent = r.width > 0 && r.height > 0 && px >= r.left - SLOP && px <= r.right + SLOP && py >= r.top - SLOP && py <= r.bottom + SLOP;
+  }
+  armed.set(el, a);
   el.setAttribute('data-armed', '1');
   if (o.gate !== false) gate = { x: px, y: py };
   kick();
@@ -142,20 +159,26 @@ function frame(now) {
   const st = settings();
   if (!st.hover || !mouse || !armed.size) { reset(); return; }
   if (gate) { reset(); kick(); return; }
-  const t = hit();
-  for (const [el, a] of armed) if (a.under && el !== t) a.under = false;      // the pointer has left it: the usual hold from now on
+  let t = hit();
+  for (const [el, a] of armed) {
+    if (el === t) continue;
+    if (a.under) a.under = false;                          // the pointer has left it: the usual hold from now on
+    if (a.spent) a.spent = false;                          // the pointer has left a line that was read: it can be held again
+  }
+  if (t && armed.get(t).spent) t = null;                   // it was just read and the pointer is still on it: no new hold
   if (t !== cur) {
     if (cur && !t) {                                       // slipped off: wait a moment before giving up
       if (!offSince) offSince = now;
       if (now - offSince > GRACE) reset();
     } else {
       reset();
-      if (t) { cur = t; t.classList.add('dwelling'); Snd.hover(); }
+      if (t) { cur = t; ax = px; ay = py; t.classList.add('dwelling'); if (!armed.get(t).quiet) Snd.hover(); }
     }
   } else if (cur) offSince = 0;
   if (cur && !offSince) {
     const a = armed.get(cur), base = (typeof a.dwellMs === 'function' ? a.dwellMs() : a.dwellMs) || st.dwellMs;
     const need = a.under ? base * UNDER : base;
+    if (a.still && Math.hypot(px - ax, py - ay) > STILL) { acc = 0; ax = px; ay = py; }   // the pointer is moving along it: the hold starts over here
     acc += dt;
     if (!toned && a.tone && acc > TONE_AFTER) { toned = true; Snd.holdStart(need - acc); }
     const p = Math.min(1, acc / need);
@@ -172,7 +195,8 @@ function fire(el, how) {
   if (how !== 'hover' && now - lastPick < DEAF) return;
   lastPick = now;
   reset();
-  if (how === 'hover') {                                    // the same sink-and-spring a real press gets
+  if (a.once) a.spent = true;
+  if (how === 'hover' && !a.quiet) {                        // the same sink-and-spring a real press gets
     Snd.lockIn();
     el.classList.add('prs');
     setTimeout(() => { el.classList.remove('prs'); el.classList.add('sprg'); setTimeout(() => el.classList.remove('sprg'), 360); }, 110);

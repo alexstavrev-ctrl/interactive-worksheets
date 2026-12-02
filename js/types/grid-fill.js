@@ -6,17 +6,27 @@
    sheet:  parts[item.part] = { sample: [5, 10, ... 50], cols: 5, step: 5 }   the full count, shown small on top
 
    The wrong cards are named mistakes: one step too far (20 where 15 goes) and counting on by ones (11 after 10).
-   The sample grid is the support the printed sheet gives. The first time a part comes up, it is counted aloud once.
-   Model (after a miss, and for Help): the numbers that lead up to the blank are counted aloud, then the blank pulses.
-   A right pick is answered by the voice saying the number, so the count is heard again and again.
+   The sample grid is the support the printed sheet gives. The first time a part comes up, the sample is shown
+   number by number (a light and a rising tone on each), while the working grid waits.
+   Model (after a miss, and for Help): the numbers that lead up to the blank are counted, then the blank pulses.
+   After a second miss the count goes on to the answer.
    There is no practice round at the end: a missed blank is put right on the spot.
+
+   The voice (engine/runner.js, THE VOICE): "What number goes here?" is the problem, read once for each grid, and
+   written again at the bottom for every blank. The count of the model is said by the voice, and after a second
+   miss the voice says the answer as the next number of that count. The sample's first showing, "Count with me.",
+   "What comes next?", "It is 15." and the number after a right pick are written or shown only. The sample grid
+   can be picked to hear its whole count ("Count by 5s." and every number, each one lit as it is said), by a click
+   or a tap only, never from a resting pointer; picking it again stops it. A blank that is open when a number of
+   that count is said counts as "with help".
    The three cards are always in the same three places. After a right pick they rest for a moment (REST) before the
    next three are dealt, so a pointer that is still moving from that pick does not start a hold on a new card.
    "Skip this problem" in the aide's menu skips the rest of the grid; every skipped blank is written in the record. */
 
 import { el, sleep } from '../engine/util.js';
 
-const seenParts = new WeakMap();      // one entry per run of a sheet: the parts whose sample was already counted aloud
+const ASK = 'What number goes here?';
+const seenParts = new WeakMap();      // one entry per run of a sheet: the parts whose sample was already shown
 const REST = 300;                     // ms the cards rest after a right pick before the next three are dealt
 
 /* the finished grid: the given numbers with the answers put into the blanks, in reading order */
@@ -58,7 +68,7 @@ export default {
   lines(item, sheet) {
     const part = sheet && sheet.parts && sheet.parts[item.part];
     const numbers = [...new Set([...((part && part.sample) || []), ...complete(item)])];
-    return ['Count by ' + (item.step || (part && part.step) || 1) + 's.', 'What number goes here?', 'Count with me.', 'What comes next?',
+    return ['Count by ' + (item.step || (part && part.step) || 1) + 's.', ASK, 'Count with me.', 'What comes next?',
       ...numbers.map(String), ...item.answers.map(n => 'It is ' + n + '.')];
   },
 
@@ -115,15 +125,24 @@ export default {
       });
     };
 
-    /* the sample, counted aloud once per part. The working grid waits, dimmed, so the look is on the sample. */
-    const countSample = async () => {
+    /* the sample, shown number by number once per part. The working grid waits, dimmed, so the look is on the
+       sample. role 'text': lights and tones only (the first look at a part); 'count': the voice counts with it
+       ("Do it together"). */
+    const countSample = async role => {
       workRow.classList.add('gf-wait');
       try {
         await ctx.say('Count by ' + step + 's.');
-        await ctx.sayEach(sample.map(String), n => { light(sCells, n); ctx.snd.hop(sample[n], max); }, 140);
+        await ctx.sayEach(sample.map(String), n => { light(sCells, n); ctx.snd.hop(sample[n], max); }, 140, { role });
         await ctx.wait(350);
       } finally { unlight(sCells); workRow.classList.remove('gf-wait'); }
     };
+    /* the sample can be picked to hear its count: "Count by 5s.", then every number, lit as it is said. That count
+       has the missing number in it, so a blank that is open when a number of it is said counts as "with help" (the
+       same as the Help button, whose count leads to the blank), and the record says "sample count heard".
+       Only a click or a tap reads it (hover false): the directions tell him to look at the sample and say each
+       number, so his pointer rests on it, and a resting pointer must never have the app say the count unasked. */
+    ctx.hear(sGrid, ['Count by ' + step + 's.', ...sample.map(String)],
+      { each: n => { if (n > 0) light(sCells, n - 1); }, end: () => unlight(sCells), help: 'sample count heard', helpFrom: 1, hover: false });
     /* the working grid, counted aloud up to the cell before blank k (the last three numbers when the way is long) */
     const countTo = async k => {
       unlight(cells);
@@ -171,14 +190,20 @@ export default {
         targets, light: true, more: !last, what,
         praise: String(answer),
         model: async o => {
-          if (intro && o && o.guided) await countSample();  // "Do it together" has no look step: the sample is counted here
-          await ctx.say('Count with me.'); await countTo(k); await ctx.say('What comes next?');
+          if (intro && o && o.guided) await countSample('count');   // "Do it together" has no look step: the sample is counted here
+          await ctx.say('Count with me.', { stays: true }); await countTo(k); await ctx.say('What comes next?');   // "Count with me." stays up over the count
         },
-        reveal: async () => { await countTo(k); cell.textContent = answer; cell.classList.add('gf-ghost'); await ctx.say('It is ' + answer + '.'); },
+        /* the count goes on to the answer: the voice says it as the next number, the line "It is 15." is written */
+        reveal: async () => {
+          await countTo(k); cell.textContent = answer; cell.classList.add('gf-ghost');
+          ctx.coach('It is ' + answer + '.');
+          await Promise.all([ctx.say(String(answer), { role: 'count', caption: false }), ctx.wait(900)]);
+        },
         onRight: (t, out) => { picked = performance.now(); unlight(cells); put(cell, answer, out); ctx.snd.hop(answer, max); }
       };
-      if (intro) spec.look = async () => { await countSample(); await ctx.say('What number goes here?'); };
-      else if (b === 0) spec.say = 'What number goes here?';
+      if (intro) spec.look = async () => { await countSample('text'); await ctx.say(ASK, { role: 'problem' }); };
+      else if (b === 0) spec.say = ASK;
+      else ctx.coach(ASK, '', true);                       // the question is back at the bottom for every blank (written, with no bounce)
       const got = await ctx.ask(spec);
       if (got.out === 'skip') { unlight(cells); put(cell, answer, 'skip'); skipping = true; }
     }

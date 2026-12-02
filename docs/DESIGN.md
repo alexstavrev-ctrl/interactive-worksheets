@@ -5,18 +5,20 @@ plainly when an answer is wrong, so he is driven to answer correctly; and no way
 and still get a "congratulations".
 
 The rules are in one place (`js/engine/runner.js`) and are the same for every sheet type and every student.
-The sources below were checked by web search on 12/01/2026. "Verified" means the citation was seen on a publisher,
-PubMed Central, ERIC, library or author page. Where the research is thin or is about other learners, that is said.
+The sources below were checked by web search on 12/01/2026, and again on 12/02/2026 in the review of the app (the
+voice, hover speech, and every claim of this page that could be opened). "Verified" means the citation was seen on
+a publisher, PubMed Central, ERIC, library, standards or author page. Where the research is thin or is about other
+learners, that is said.
 
 ## What the student sees and hears
 
 | What he does | What happens | Counts as |
 |---|---|---|
-| Right on the first pick, no help | Gold star flies to the score strip, bells that climb with the streak, confetti, praise that names what he did ("$15. You counted by 5s.") | **First try** (the score) |
-| Wrong first pick | Soft low sound (no buzzer), an X, "Not that one. Look again." The wrong box fades. The way is shown once (the count, the hop on the timeline). He picks again. | not a star |
-| Right on the second pick | One plain bell, "You fixed it.", a check mark | **Fixed** |
-| Wrong again | The answer is shown and said. He must pick it to go on. A quiet "That's it." and a dot | **Shown** |
-| Help button, then right | The same model as above, before the pick. One plain bell, "You got it with help.", a check mark | **With help** |
+| Right on the first pick, no help | Gold star flies to the score strip, bells that climb with the streak, confetti, written praise that names what he did ("$15. You counted by 5s.") | **First try** (the score) |
+| Wrong first pick | Soft low sound (no buzzer), an X, "Not that one. Look again." (written). The wrong box fades. The way is shown once (the count, said by the voice; the hop on the timeline). He picks again. | not a star |
+| Right on the second pick | One plain bell, "You fixed it." (written), a check mark | **Fixed** |
+| Wrong again | The way to the answer is shown, and the answer is written. He must pick it to go on. A quiet "That's it." and a dot | **Shown** |
+| Help button, then right | The same model as above, before the pick. One plain bell, "You got it with help.", a check mark. A support that gives the answer before the pick counts the same way (the aide's "Count aloud" on Total the Bills; the sample grid's count on Fill In the Grid, when he clicks or taps it and a number of it is said while a blank is open) | **With help** |
 | Three fast wrong first picks in a row | One calm pause: "Slow down. Look first." | counted for the teacher |
 | Problems missed on the first try | Come back once at the end as practice (up to four), with the way shown first | never scored |
 | End of the sheet | The big show only for the goal (80% first try). Otherwise a calm, honest ending: "Keep practicing. You can try again.", or "That is your best score." when it is one and at least half were right | |
@@ -36,6 +38,148 @@ as **Skipped**, and its stamp is a dot, never a star.
 
 While the aide has the Menu open the sheet holds still, so he misses nothing: no line, no model step, no answers
 opening under it. That time is not counted as his.
+
+## The voice
+
+The teacher's rule for every interactive worksheet (12/02/2026): "the problem needs to be read only when clicked
+... Or maybe the problem would be read once, and then it could be read again, but only if you click it. Click on
+the writing ... whatever you want read", and "more minimal voice and narration". His choice of level the same day:
+**the problem is read once; after a miss the app says the count while it shows the way; everything else is only
+written, and he picks any writing to hear it.**
+
+Every line is written on the page, whatever the voice does. What the voice says by itself is set in the Menu
+("Voice by itself"):
+
+| Menu | The voice says by itself |
+|---|---|
+| Problem once, count after a miss (the default, the teacher's choice) | the sheet's directions once; each problem's own line once; the count wherever the way is shown with a count (after a miss, on Help, in "Do it together", in practice) |
+| Problem once, nothing else | the directions and each problem's line once |
+| Nothing by itself | nothing |
+
+Never said by itself, at any level: praise, "Not that one. Look again.", "Count with me.", the lines of a model
+that has no count ("The time now is 8:30.", "Press 5."), the answer after a second miss ("It is $30."), the line of
+the end page, and a problem that comes back in practice (it was read once). They are written at the bottom, with
+their sounds.
+
+**A written line waits for its reader.** A line that is not said stays up for 0.6 s and then 0.1 s for each
+letter, space and mark, which is about 100 words a minute, and never more than 8 s (`readTime` in
+`js/engine/speech.js`): "Yes." 1 s, "Not that one. Look again." 3.1 s. A spoken line took as long as it took to
+say; a written one takes longer, so a sheet with the quiet voice runs a little slower than a sheet that is read
+aloud. Support: partial. 100 words a minute is the middle of oral reading at the end of grade 2 (Hasbrouck &
+Tindal, 2017, *An update to compiled ORF norms*, Technical Report 1702, Behavioral Research and Teaching,
+University of Oregon, verified: 50th percentile 50 words correct a minute in fall of grade 2, 84 in winter, 100 in
+spring), and it lies between the two caption speeds, 90 and 120 words a minute, at which school students who are
+deaf understood more than at 180 ("Effect of caption rate on the comprehension of educational television
+programmes by deaf school students", *Deafness & Education International*, 2009, seen through the summary of the
+Described and Captioned Media Program). Neither is about a short line on a worksheet screen, so the pace is a
+careful default, not a finding. Change it in one place if a student needs longer.
+
+Two kinds of line wait only as long as saying them would take, because nobody has to read them in that time
+(`sayTime` in `js/engine/speech.js`: 0.5 s and 0.038 s for each letter, at most 3.2 s, the pace of the voice): a
+problem's own line whose words also stand on the page, whenever it is not said (in practice, at the level "Nothing
+by itself", with the voice off, "How much?" under the calculator), because he reads it, or picks it to hear it,
+while the answers are open; and "Count with me.", which stays up over the count that follows it. The last line of
+a model stays too, but it is the line that teaches and it is new to him at that moment, so the answers open only
+after a reader's time for it.
+
+**The line that teaches never passes.** A line that leaves by itself is a time limit (W3C, *Understanding WCAG
+2.2*, SC 2.2.1 Timing Adjustable, verified: it covers "content that is advancing or updating at a rate beyond the
+user's ability to read and/or understand it"), and a time limit is no way to teach. So:
+
+- A model ends on the line that teaches, and that line stays at the bottom while he picks: "Count with me." on
+  Total the Bills, "Stop at $10.", "9:00 comes next.", "Hop 30 minutes.", "What comes next?", "Press 5.", "Look at
+  the calculator.", "Where tells a place.".
+- After a second miss the line that tells the answer stays, with what to do now, until he picks: "It is $30. Pick
+  it to go on.", "Here is the answer. Pick it to go on.".
+- While such a line stays it can be picked to hear it (below).
+
+What passes by itself, at the reading pace, and cannot be picked:
+
+- the lines after an answer: the praise ("Yes.", "$30. You counted by 10s."), "Three in a row." (and five, and
+  eight), "You fixed it." or "Now you have it.", "You got it with help.", "That's it.", "Good. Now you try the next
+  ones.";
+- "Not that one. Look again." and "Not yet. Look again.";
+- the lines that lead from one part to the next: "Let's do this one together.", "Now you try.", "Let's look at
+  this one together." (on Help and in practice), "Let's practice the one you missed." (or "the ones you missed");
+- "Slow down. Look first." and "Take your time.";
+- the first line of a two-line model, which names what the page already shows: "Start at 11:30.", "The time now
+  is 8:30.", and "Count with me." where the count ends on another line ("Stop at $10.");
+- "Here is the answer." on the reading sheet for the moment before the answer's row lights (then it stays, with
+  "Pick it to go on.", and can be picked).
+
+One place where a line after an answer does not pass: the keys of the calculator sheet. The next key brings no
+line of its own, so the line after a key stays at the bottom while the next key is open, as it did before 12/02:
+the name of the key he pressed ("6", "plus"), or "You fixed it.", "That's it.", "You got it with help.". Like
+every line that stands at the bottom while he is asked, it can be picked to hear it. It names the key that is
+done, never the next one.
+
+The sheet's directions are read once, when the sheet opens, and are not on the page after that, so they cannot be
+heard a second time. The printed sheet keeps them at the top; a fixed place for them on the screen would change
+the approved look, so it is the teacher's to decide.
+
+| Sheet | Read once (the problem) | Said while the way is shown | Written only |
+|---|---|---|---|
+| Fill In the Grid | the directions; "What number goes here?" once for each grid | the count that leads to the blank ("5, 10"), and after a second miss the answer as its next number | the sample's first showing (lights and tones), "Count with me.", "What comes next?", "It is 15." |
+| Total the Bills | the directions; "How much?" | the count of the bills ("5, 10, 15") | "Touch each bill and count.", "Count with me.", "It is $15." |
+| Pay at Mata Mart | the directions; from the second problem on "Pick the bill where you reach $15." | the count up to the price | at the first problem its own line, "Pick the bill where you reach $10."; "Touch the price.", "Count with me.", "Stop at $10.", "It is this bill." |
+| What's Next? | the directions; "What comes next?" | nothing (the way is the hop on the timeline, with a tone) | "Touch the clock.", "The time now is 8:30.", "9:00 comes next." |
+| When Does It End? | the directions; "Add 30 minutes. Pick the end time." | nothing (the hop on the timeline) | "Touch the start time.", "Start at 11:30.", "Hop 30 minutes." |
+| Shopping Story Problems | the directions; the story problem | nothing (the key to press is shown) | "Press 5.", "Look at the calculator.", "How much?", "It is $9." |
+| Where and When? | the directions; the question | nothing | "Where tells a place.", "Here is the answer." The story is never read to him by itself: a reading goal has him read it, with the voice there when he asks |
+
+At the first problem of a sheet the directions are the problem, and that problem's own line is not read right
+after them: the two say the same ("Count the bills. Pick the total." and "How much?"; "Count each bill. Pick the
+bill where you reach the price." and "Pick the bill where you reach $10."). The line stands on the page and can be
+picked. On the Pay sheet that line names the price, which the directions do not, so there it is also written at
+the bottom after the directions, without the voice. A story problem and a reading question are not in the
+directions, so they are read after them.
+
+**Picking writing to hear it** (`js/engine/hear.js`). While he is asked to do something (a look step, the
+answers), the problem's own writing and the line at the bottom can be picked like an answer: a click, a tap, or
+holding the pointer still on the words for the hold time. That is the question on the page, the story problem, a
+price tag, a printed reminder, whatever line stands at the bottom, and the line of the end page; and the sample
+grid, by a click or a tap only (below).
+Picking reads it aloud and does nothing else: it is never an answer and never scored. Two lines that stand
+together at the bottom ("It is $30. Pick it to go on.") are read as the two recorded lines they are. On the
+reading sheet each line of the story has its speaker button, and a click on the words of a line reads it too; a
+speaker button reads its line once for one visit of the pointer, so a pointer that rests on it does not read the
+line over and over. Every use is counted in the score record ("read aloud used"), so the teacher sees how often
+he asked.
+
+**Writing that gives the way when it is read.** The sample grid of Fill In the Grid is the whole count, and the
+blank he is working on is one of its numbers. He may pick the sample to hear it, but the voice then says the skip
+count for him, the missing number in it. Two things follow.
+*Only a click or a tap reads it, never a resting pointer.* The directions tell him to look at the sample and say
+each number, so his pointer rests on it; a hold there must not have the app say the count unasked (the teacher's
+words: read again "only if you click it"). The sample is the one piece of writing a hold does not read.
+*A blank that is open when a number of the count is said counts as "with help"*, like an answer after the Help
+button or with "Count aloud": a plain bell and "You got it with help.", never a star, and the record names the
+support ("sample count heard"). A reading he stops during "Count by 5s.", before any number, has given nothing
+away: that blank is still his own first try (the use of the voice is counted like every other). It holds for that
+one blank; the next blank is his own again. After a wrong first pick the blank is "fixed" as always. In "Do it
+together" and in practice nothing is scored, so nothing is written. A sheet type marks such writing when it hands
+it over (`ctx.hear(node, lines, {help: 'sample count heard', helpFrom: 1, hover: false})`); the engine does the
+rest.
+
+What cannot be picked to hear it: an answer, a clock, a key and the calculator's "Type this" box; the top strip,
+Home and the Menu; a line that passes by itself; and the directions after their one reading (above).
+A pick on an answer or a key is his answer, so the same pick cannot also mean "read this to me". On the two time
+sheets and the calculator, reading the answer, the clock or the keys is also what the sheet scores. On the grid's
+number cards and the bills' totals it is not: there the count is scored, not reading the numeral. Whether those
+should be read to him in some other way is the teacher's decision and is still open.
+
+What keeps this safe for a pointer that is hard to steer:
+
+- It takes the full hold with the pointer in one place. Passing over a line reads nothing. A pointer that moves
+  along the words while he reads them himself reads nothing (it has to stay within 32 px, STILL in `access.js`).
+- Nothing sounds while the hold fills. A thin dashed frame shows the hold, thinner and lighter than an answer's
+  dark frame, and a solid thin frame stays for as long as the voice reads. At rest the writing looks as before.
+- One thing is read at a time. A new line, a picked answer or the Menu stops a reading at once, and picking the
+  writing again stops it too (a long count can be cut short).
+- A line that was read is not read again while the pointer rests on it, and a line that came up under the resting
+  pointer is not read: the pointer has to leave and come back.
+- Plain writing is as wide as its words, so the empty space beside a line reads nothing.
+- With the voice or the sounds off in the Menu nothing can be picked to hear: the writing is plain writing.
 
 ## Why button-mashing does not pay
 
@@ -68,8 +212,8 @@ One newer study found that modelling alone can work as well and that the best pr
 (McGhan & Lerman, 2013, *JABA 46*, 626-639).
 
 **3. Fast guessing is detected from response time, answered with one calm pause, and reported to the teacher.**
-Support: partial. Response-time effort measures and effort warnings come from testing research with older
-students (Wise & Kong, 2005, *Applied Measurement in Education 18*, 163-183; Wise, Bhola & Yang, 2006; Kong, Wise &
+Support: partial. Response-time effort measures and effort warnings come from testing research with university
+freshmen (Wise & Kong, 2005, *Applied Measurement in Education 18*, 163-183; Wise, Bhola & Yang, 2006; Kong, Wise &
 Bhola, 2007, all verified); warnings raised effort but not scores. Telling the adult is better supported than a
 pause (Wise, Kuhfeld & Soland, 2019, verified). In tutoring software, an agent that answered "gaming" with extra
 practice on the skipped material reduced gaming and improved learning (Baker et al., 2006, *ITS 2006*, 392-401,
@@ -80,8 +224,11 @@ practice.
 
 **4. Looking comes first, as an action.**
 Support: weak to partial for a waiting time; better for an observing action. A required observing response
-removed overselectivity in people with intellectual disability (Dube & McIlvane, 1999, *JABA 32*, 25-33, confirmed
-by DOI). Longer wait time gave small gains but also small increases in challenging behavior (Tincani & De Mers,
+reduced overselectivity in three adults with intellectual disability for as long as it was required; accuracy fell
+part of the way back when it was removed (Dube & McIlvane, 1999, *JABA 32*, 25-33, confirmed by DOI on 12/01; on
+12/02 seen only through a secondary summary). A review of prompt fading also names "using an observing response"
+(Cengher, Kim & Fienup, 2020, *Journal of Developmental and Physical Disabilities 32*(4), 553-574, abstract
+verified). The app keeps the observing action on every problem. Longer wait time gave small gains but also small increases in challenging behavior (Tincani & De Mers,
 2016, *Behavior Modification 40*(6), verified).
 *So:* the look step is something he does (touch each bill, touch the clock), with a sound for each touch. The
 wait before answers open is short, and click-only students are not asked for extra clicks.
@@ -110,10 +257,17 @@ Support: partial. Contingent reward is well established (token economies: Soares
 Review 45*, 379-399, verified; weaker for academic than for behavior goals). No study of an 80% gate was found.
 
 **9. Hover picking with an adjustable hold.**
-Support: strong for an adjustable dwell time with visible progress and a sound (Majaranta & Räihä, 2002, *ETRA
-2002*; Majaranta, Ahola & Špakov, 2009, *CHI 2009*, verified; the participants were adults without disabilities).
-Targets are far larger than the WCAG 2.2 minimum (24 px, SC 2.5.8) and enhanced size (44 px, SC 2.5.5). The hold
-starts at 1.5 s and the aide can change it.
+Support: partial. An adjustable dwell time with a visible sign of its progress comes from gaze typing with adults
+without disabilities (Majaranta & Räihä, 2002, *ETRA 2002*; Majaranta, Ahola & Špakov, 2009, *CHI 2009*, verified:
+the hold began at 1 s and practiced users went far shorter; "a long dwell time is good for preventing false
+selections"; the sound there was a click at the selection). Adults with athetoid cerebral palsy selected 96 px
+targets with a 2 s hold at 96 to 100 percent success (Ding et al., 2015, *Assistive Technology 27*(1), 52-58,
+verified). Pointing with a foot is slower and less exact than with a hand, and its authors ask for large targets
+with space between them (Velloso et al., 2015, *INTERACT 2015*; Minakata et al., 2019, *ETRA 2019*, both
+verified). No study of a toe on a trackpad, or of hold times for students with intellectual disability, was
+found: 1.5 s and the choices 1, 1.5, 2 and 3 s are a judgment, to be tuned from his sessions.
+Targets are far larger than the WCAG 2.2 minimum (24 px, SC 2.5.8) and enhanced size (44 px, SC 2.5.5; both as
+checked on 12/01). The hold starts at 1.5 s and the aide can change it.
 
 **10. A look for a high school student.**
 A long-standing professional standard, not a tested intervention (Brown et al., 1979, *Journal of Special
@@ -128,11 +282,57 @@ shuffle alone puts the right answer in the same place 5 or more times in a row i
 56-blank grid sheet. A student who stays on one place would then earn several stars running for the place, not
 for the counting. With the rule, staying on the place that was just right pays less than chance (about 1 in 4
 with three cards), and no place-based habit pays more than about 3 in 8, far below the goal.
-Support: limiting how often the right choice stays in one position is standard practice in discrete-trial
-teaching, named for example in Green (2001, *Focus on Autism and Other Developmental Disabilities 16*(2)) and
-Grow and LeBlanc (2013, *Behavior Analysis in Practice 6*(1)). NOT verified: on 12/01 these two articles could
-not be opened from here (only their entries in another article's reference list were seen), so the exact wording
-of their recommendation still has to be read before this is quoted anywhere.
+Support: partial for rotating the place of the right choice so that no place is favored. Verified on 12/02 on
+the authors' own slides: "Important to proportionally rotate ... the position of the correct item" and "placing
+the correct item in a particular position most often may result in a side bias" (Grow, about 2014, CIRCA
+presentation; LeBlanc, 2015, ABAI Autism Conference workshop, which cites Green, 2001, for "random variation in
+placement of comparison stimuli"). The limit "never more than twice in a row" is this app's own design choice: no
+source gives that number. Still NOT verified: the position recommendation in Grow and LeBlanc (2013, *Behavior
+Analysis in Practice 6*(1), 56-75; the citation itself was seen on the publisher's page) and Green (2001, *Focus on
+Autism and Other Developmental Disabilities 16*(2)); neither article could be opened, so neither is to be quoted.
+
+**12. The voice says little by itself: the problem once, and the count of the way.**
+Support: partial; no study with students with intellectual disability was found for any part of it.
+Reading a short problem aloud once with the same words on the screen: spoken plus written text beat spoken text
+alone, most for learners with little prior knowledge and for material with no pictures (Adesope & Nesbit, 2012,
+*Journal of Educational Psychology 104*(1), 250-263, abstract verified; 57 studies, mostly college students), and
+it helps "if the written information is short", with the learner in control of the pace (Trypke, Stebner & Wirth,
+2023, *Frontiers in Psychology 14*, 1148035, verified). The same review reports harm from narration with identical
+text at a pace the system sets, so a long passage (the story of the reading sheet) is not read out by itself and
+nothing is read twice.
+The spoken count while the way is shown after a miss: a model followed by the student's own response is the
+best-supported correction (Barbetta, Heron & Heward, 1993, decision 2: sight words, six students; in mathematics
+for students with moderate and severe disabilities, error correction and model-lead-test are common parts of
+effective instruction, Bowman et al., 2019, *Focus on Autism and Other Developmental Disabilities 34*(4), 195-204,
+verified). No study of a spoken count for money or skip counting was found.
+No spoken praise and no spoken prompts before he answers: an inference, not a tested result. Feedback about the
+task works and praise is its weakest kind (decision 6); for dwell selection the advised confirmation is a short
+sound that is not speech, with something to see (Majaranta et al., 2006, *Universal Access in the Information
+Society*, verified; adults without disabilities); a prompt that comes before every response can leave correct
+answers that are "only emitted when the controlling prompt is presented" (Cividini-Motta & Ahearn, 2013, as quoted
+in Gorgan, 2017, a master's thesis: secondary only); and sound "distracts some people" (W3C, Understanding SC
+1.4.2, verified).
+*So:* sounds and written words carry the feedback; the voice keeps the two jobs that teach (the problem, the
+count), and the aide can turn those down in the Menu.
+
+**13. The problem's writing and the line at the bottom can be picked to hear them.**
+Support: partial. Text-to-speech and read-aloud tools helped reading comprehension of students with reading
+disabilities by a small to moderate amount (Wood et al., 2018, *Journal of Learning Disabilities 51*(1), 73-84,
+verified: d = .35, .24 after correction for publication bias); the read-aloud accommodation helped students with
+disabilities more in reading (0.56 SD) than in mathematics (0.13 SD) (Buzick & Stone, 2014, *Educational
+Measurement: Issues and Practice 33*(3), 17-30, seen through the ASHA evidence map). Neither tested speech that
+the learner asks for against speech that plays by itself, and neither is about intellectual disability.
+For speech by resting a pointer no study was found; the safeguards follow guidance: content that appears on hover
+may be something "the user may not have intended to trigger", a concern named for users "with low pointer
+accuracy" (W3C, Understanding SC 1.4.13, by analogy: speech is not visible content); audio that plays for more
+than 3 seconds needs a way to stop it (SC 1.4.2); a pointer action needs a way to abort it (SC 2.5.2); Apple's own
+"Speak items under the pointer" on a Mac waits a set time before it speaks (Apple, Mac User Guide, verified);
+people with motor impairments "often pass over or slip out of their target" (Wobbrock & Gajos, 2008, *ACM
+Transactions on Accessible Computing 1*(1), verified), and a longer hold on unlikely targets prevents accidental
+picks (Mott et al., 2017, *CHI 2017*, verified).
+*So:* the full hold with a still pointer, a visible frame, one reading at a time, no repeat while the pointer
+rests, a second pick stops it, and every use is counted for the teacher. What cannot be picked is named plainly
+("The voice", above), and a line that cannot be picked either stays until he answers or waits at a reading pace.
 
 ## Known risks to watch
 
@@ -140,8 +340,29 @@ of their recommendation still has to be read before this is quoted anywhere.
   sheet, the sheet is too hard for independent practice: teach it with "Do it together" first, or use an easier
   form. The Scores page shows this as low first-try percent with many "shown".
 - Help arrives after an error or on request. Teaching new material with a prompt given at once and then faded
-  (time delay) has stronger support for these learners (Browder et al., 2009, *Exceptional Children 75*(3),
-  verified) and is not built yet.
+  (time delay) has stronger support for these learners and is not built yet. The review cited for it on 12/01
+  (Browder et al., 2009, *Exceptional Children 75*(3), 343-364) is about literacy (sight words); for mathematics
+  the project's source is Browder et al. (2008, *Exceptional Children 74*(4), 407-432: systematic instruction,
+  most studies on counting, calculation and money; on the project's source list, not opened again on 12/02).
+- "80 percent in three sessions in a row" is the mastery rule practitioners report most often, but higher
+  criteria (90, 100 percent) gave better maintenance, and 80 percent three times "may not be sufficient for
+  reliably producing maintained responding" (Richling, 2017, doctoral dissertation, verified; Fuller & Fienup,
+  2018, *Behavior Analysis in Practice 11*(1), 1-8; McDougale et al., 2020, *Behavior Analysis in Practice 13*,
+  402-410, abstracts verified). The goal is the plan's own; a check of the same sheet a week or two after the
+  goal was met would show whether the skill holds.
+- An iPad has its own hover picking: Settings > Accessibility > Touch > AssistiveTouch > Dwell Control ("iPad
+  performs a selected action when you hold the cursor still", Apple, iPad User Guide, verified 12/02), with Hot
+  Corners that act when the pointer rests in a corner of the screen. If Dwell Control is on, the iPad taps after
+  its own timer and the app holds with its timer too: whichever is shorter picks, and the app records a click.
+  Use one of the two, never both (the app's hover off in the Menu, or Dwell Control off), and keep Hot Corners
+  off. Not tested on his iPad yet.
+- Picking writing to hear it by a hold has no study behind it (decision 13). A toe that rests on a line for the
+  whole hold will hear it, also when he did not mean to. Hearing costs nothing in the score, and the score record
+  says how often it happened ("read aloud used 3 times" in the note of the CSV file); the hold for it is the same
+  as for an answer.
+- The app's own history (the last score on the home page, "your best score", goal sessions in a row) is kept by
+  the first name in the Menu. If the name is changed, sessions under the old name stay on the Scores page but no
+  longer count there.
 - The "Slow down" pause is the one place the app holds him back. Watch whether it helps or irritates.
 - Response time is a rough measure for a student whose movement varies. Fast-guess counts are a prompt for the
   teacher to look, not a verdict.

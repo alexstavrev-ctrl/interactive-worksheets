@@ -79,9 +79,14 @@ function draw() {
     chip('Voice', st.voice, set({ voice: !st.voice })),
     chip('Hold tone', st.hoverSound, set({ hoverSound: !st.hoverSound })),
     chip('Pointer ring', st.halo, set({ halo: !st.halo }))));
-  body.appendChild(row('Help that is written in the score record', '',
+  /* what the voice says by itself (the teacher's rule of 2026-12-02: little, and the rest only when it is picked) */
+  const says = st.narration === 'none' || st.narration === 'problem' ? st.narration : 'count';
+  body.appendChild(row('Voice by itself', 'The count is also said on Help, in "Do it together" and in practice. Pick the question or the line at the bottom to hear it.',
+    chip('Problem once, count after a miss', says === 'count', set({ narration: 'count' })),
+    chip('Problem once, nothing else', says === 'problem', set({ narration: 'problem' })),
+    chip('Nothing by itself', says === 'none', set({ narration: 'none' }))));
+  body.appendChild(row('Help that is written in the score record', 'Count aloud gives the total, so an answer then counts as "with help".',
     chip('Count aloud', st.countAloud, set({ countAloud: !st.countAloud })),
-    chip('Read problems aloud', st.readAloud, set({ readAloud: !st.readAloud })),
     chip('Touch first, then answer', st.touchFirst, set({ touchFirst: !st.touchFirst }))));
 
   const nameRow = el('div', 'mrow');

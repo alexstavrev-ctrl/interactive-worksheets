@@ -15,6 +15,9 @@
             with ?marks=1 instead of ?test=1, so the robot can still tell the answers apart
    --shots  folder for pictures of every new problem and of the end page
    --said   file to write every line the page said into (test mode), as a JSON list
+   --spoken file to write the lines the voice would have said ALOUD into (test mode), in order, each with its role
+            ("problem: How much?", "count: 5", "picked: How much?"), as a JSON list
+   --says   count | problem | none: what the voice says by itself (the Menu's "Voice by itself"), for this run
 
    In test mode (and with ?marks=1) the page marks each target with data-t="ok" or "x" (runner.js), which is how
    the robot knows the answers. It prints the saved score record as JSON, and exits with code 1 on any page error. */
@@ -43,7 +46,8 @@ page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.
 page.on('requestfailed', r => { if (!/voice\/clips\.json|assets\/pictures\//.test(r.url())) errors.push('failed: ' + r.url()); });
 page.on('response', r => { if (r.status() >= 400 && !/voice\/clips\.json|assets\/pictures\//.test(r.url())) errors.push(r.status() + ': ' + r.url()); });
 
-const url = base + '/index.html?sheet=' + sheet + '&seed=' + seed + (real ? '&marks=1' : '&test=1') + '&hover=' + (how === 'hover' ? 1 : 0) + '&dwell=' + dwell + (from ? '&item=' + from : '');
+const says = arg('says', '');
+const url = base + '/index.html?sheet=' + sheet + '&seed=' + seed + (real ? '&marks=1' : '&test=1') + '&hover=' + (how === 'hover' ? 1 : 0) + '&dwell=' + dwell + (from ? '&item=' + from : '') + (says ? '&says=' + says : '');
 await page.goto(url);
 await page.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('iw1.sessions')) localStorage.removeItem(k); });
 if (shots) fs.mkdirSync(shots, { recursive: true });
@@ -122,9 +126,19 @@ const sessions = await page.evaluate(() => JSON.parse(localStorage.getItem('iw1.
 const s = sessions[sessions.length - 1] || {};
 const said = await page.evaluate(() => [...(window.__said || [])]).catch(() => []);
 if (arg('said', '')) fs.writeFileSync(arg('said', ''), JSON.stringify(said));
+const spoken = await page.evaluate(() => (window.__spoken || []).slice()).catch(() => []);
+if (arg('spoken', '')) fs.writeFileSync(arg('spoken', ''), JSON.stringify(spoken));
+/* what the voice said by itself, by role. In a robot run nothing is picked to hear, so every line must be the
+   problem or a count: anything else ("stray") breaks the voice rule (runner.js, THE VOICE). */
+const roles = {}, stray = [];
+for (const line of spoken) {
+  const role = line.slice(0, Math.max(0, line.indexOf(': ')));
+  roles[role] = (roles[role] || 0) + 1;
+  if (role !== 'problem' && role !== 'count') stray.push(line);
+}
 const out = { sheet, how, plan, size: W + 'x' + H, finished, picks, ms: Date.now() - t0,
   score: s.first + '/' + s.scored, pct: s.pct, helped: s.helped, fixed: s.fixed, shown: s.shown, skipped: s.skipped, fast: s.fast, slowDowns: s.slowDowns,
-  practiced: s.practiced || 0, done: s.done, clicks: s.clicks, holds: s.holds, errors };
+  practiced: s.practiced || 0, done: s.done, clicks: s.clicks, holds: s.holds, tts: s.tts || 0, spoken: spoken.length, roles, stray: stray.slice(0, 5), errors };
 console.log(quiet ? JSON.stringify(out) : JSON.stringify(out, null, 1));
 if (arg('dump', false)) console.log(JSON.stringify(s, null, 1));
 await browser.close();

@@ -10,7 +10,8 @@
      wrong2   no stars; every answer had to be shown
      help     no stars; every response is "with help"
      mash     (random picks) the sheet still ends, with no page errors
-   and in every run: no page error, the sheet finishes, and every line the page said is in voice/lines.json.
+   and in every run: no page error, the sheet finishes, every line the page said is in voice/lines.json, and the
+   voice said nothing by itself but the problem and the counts (tests/voice.mjs checks the voice rule in full).
 
    It starts its own web server on a free port unless --base is given. */
 
@@ -18,8 +19,8 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import http from 'node:http';
 import { fileURLToPath } from 'node:url';
+import { serve } from './serve.mjs';
 import { speakable } from '../js/engine/words.js';
 import { hash, tidy } from '../js/engine/util.js';
 import { allPhrases } from '../js/engine/phrases.js';
@@ -34,26 +35,8 @@ const plans = String(arg('plans', 'right,wrong1,wrong2,help,mash')).split(',');
 const sizes = String(arg('sizes', '1366x1024')).split(',');
 const jobsMax = +arg('jobs', 4);
 
-/* a tiny static file server, so the test does not depend on anything else running */
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
-function serve() {
-  return new Promise(resolve => {
-    const srv = http.createServer((req, res) => {
-      let p = decodeURIComponent(req.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
-      const file = path.join(root, path.normalize(p));
-      if (!file.startsWith(root)) { res.writeHead(403); return res.end(); }
-      fs.readFile(file, (err, data) => {
-        if (err) { res.writeHead(404); return res.end('not found'); }
-        res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
-        res.end(data);
-      });
-    });
-    srv.listen(0, '127.0.0.1', () => resolve(srv));
-  });
-}
-
 let base = arg('base', ''), srv = null;
-if (!base) { srv = await serve(); base = 'http://127.0.0.1:' + srv.address().port; }
+if (!base) { srv = await serve(root); base = 'http://127.0.0.1:' + srv.address().port; }
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'iw-said-'));
 const jobs = [];
@@ -89,6 +72,8 @@ function judge(job, r) {
   if (job.plan === 'wrong1' && (first !== 0 || r.fixed !== scored)) bad.push('expected every response fixed, got first ' + first + ', fixed ' + r.fixed + ', shown ' + r.shown + ' of ' + scored);
   if (job.plan === 'wrong2' && (first !== 0 || r.shown !== scored)) bad.push('expected every answer shown, got first ' + first + ', fixed ' + r.fixed + ', shown ' + r.shown + ' of ' + scored);
   if (job.plan === 'help' && (first !== 0 || r.helped !== scored)) bad.push('expected every response with help, got first ' + first + ', helped ' + r.helped + ' of ' + scored);
+  /* the voice rule: by itself the voice says the problem (once) and a count that shows the way, nothing else */
+  if (r.stray && r.stray.length) bad.push('the voice said by itself what is not a problem or a count: ' + r.stray.join(' ; '));
   if (job.how === 'hover' && r.clicks) bad.push('hover run used ' + r.clicks + ' click(s)');
   if (job.how === 'click' && r.holds) bad.push('click run used ' + r.holds + ' hold(s)');
   return bad;

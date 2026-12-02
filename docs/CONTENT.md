@@ -44,8 +44,12 @@ Name a packet by its date and a letter (`2026-12-07-a`), never by a student.
 }
 ```
 
-- `directions` are read aloud once, at the first problem. Keep the printed sheet's words; change only the verb that
-  no longer fits a screen ("Circle" becomes "Pick").
+- `directions` are read aloud once, at the first problem (they and each problem's own line are "the problem": the
+  only words the voice reads by itself, see below). Keep the printed sheet's words; change only the verb that no
+  longer fits a screen ("Circle" becomes "Pick").
+- `printDirections` and `goalLine` keep the printed sheet's own words (its directions and its goal line) for the
+  record. The app never shows or reads them, so they may name what paper asked for ("Circle the total.", "by typing
+  one sentence") where the screen asks for a pick.
 - `goalPct` is the plan goal (usually 80). The goal number on screen is that percent of the scored responses.
 - A problem with `"guided": true` is **Do it together**: the way is shown, it is never scored, and it must be the
   first problem. Keep its frame from the printed sheet; it is not pre-solved.
@@ -68,7 +72,7 @@ Only official sheets are turned into data.
 | `schedule-next` What comes next on a schedule | `{"now":"8:30", "choices":[{"name":"Bus","time":"8:00","picture":"bus"}, ...], "answer":"English", "timeline":["8:00","8:30",...]}` |
 | `time-add` Start time plus minutes | `{"start":"11:30", "add":30, "choices":["12:30","12:00","11:00","1:00"], "answer":"12:00", "timeline":[...]}` |
 | `calc-story` Story problem with a calculator | `{"story":"How much for a hamburger at $5 and a soda at $3?", "keys":["5","+","3","="], "things":[{"name":"hamburger","price":5,"picture":"hamburger"}, ...], "choices":[2,8,15], "answer":8}` |
-| `find-sentence` Find the sentence that answers | `{"who":"Owen", "sentences":[six sentences], "question":"Where does Owen work?", "wh":"where", "answer":3}` (`answer` = the number of the sentence). The student reads the story himself and can have any line read to him. For a listening goal add `"storyAloud": "first"` to the sheet: the story is then read aloud before every question. |
+| `find-sentence` Find the sentence that answers | `{"who":"Owen", "sentences":[six sentences], "question":"Where does Owen work?", "wh":"where", "answer":3}` (`answer` = the number of the sentence). The story is never read to him by itself: he reads it, and can have any line read (its speaker button, or a click on its words). For a listening goal add `"storyAloud": "first"` to the sheet: the story is then part of the problem and is read aloud before every question. |
 
 Wrong choices are named mistakes taken from the printed sheet (the number of bills instead of the total, one bill
 too few). Do not invent easier or harder ones.
@@ -98,6 +102,12 @@ python tools/voice_build.py --kokoro <model folder> --parakeet <recognizer folde
 ```
 
 A line with no clip still works: the device's own voice reads it.
+
+What the voice says by itself is the teacher's rule for every interactive worksheet (12/02/2026) and does not
+depend on a sheet's data: the directions and each problem's own line once, and the count where the way is shown.
+Every other line is written only and stays up at a reading pace of about 100 words a minute; the problem's own
+writing and the line at the bottom can be picked to hear them (`docs/DESIGN.md`, "The voice"). So write every line
+short: the directions and problem lines are what is read to him, and the others are what he reads.
 
 ## Then
 

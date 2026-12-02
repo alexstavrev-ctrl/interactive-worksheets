@@ -12,7 +12,8 @@
    3. A second miss: the answer is shown, and the student picks it before going on (so the last thing done on every
       problem is the right answer, done by the student). A quiet "That's it."
    4. Help is always there: the Help button shows the same model before a pick. An answer after Help is marked
-      "with help" and is not a star: a plain bell and "You got it with help."
+      "with help" and is not a star: a plain bell and "You got it with help." A support that shows the answer
+      before the pick counts the same way (spec.helped: the aide's "Count aloud" puts the running count on the bills).
    5. Looking comes first: where the sheet type has a look step (touch each bill, touch the clock), the answers open
       after it. It is an action, not a timer.
    6. Problems missed on the first try come back once at the end as practice, with the model shown first. Practice
@@ -25,6 +26,36 @@
    9. A problem has one score, also when it asks for several picks (the keys of a calculator, then the total): the
       worst of its responses. A sheet type that wants every pick scored says how many in count(item) (a grid).
 
+   THE VOICE (the teacher's rule of 2026-12-02 for every interactive worksheet: "more minimal voice and narration")
+   Every line is written on the page. What the voice says BY ITSELF is set in the Menu ("Voice by itself"):
+     count    (the default, the teacher's choice) the problem is read once; where the way is shown with a count
+              (after a miss, on Help, in "Do it together", in practice) the voice says that count: "5, 10, 15"
+     problem  the problem is read once, nothing else
+     none     nothing by itself
+   A sheet type says what a line is with ctx.say(text, {role}):
+     'problem'  the directions and a problem's own line: read once (not again when the problem comes back in practice)
+     'count'    a number of a count that shows the way (every ctx.sayEach is one)
+     'asked'    the student or the aide asked for it (a speaker button, "Count aloud"): always said
+     no role    everything else (praise, "Not that one.", "Count with me.", "Press 5.", "It is $30."): written only
+   A line that is not said stays up long enough for a slow reader to read it (engine/speech.js, readTime: about
+   100 words a minute), with its sounds and pictures. Two kinds of line wait only as long as saying them would
+   take (sayTime), because nobody has to read them in that time: a problem's own line whose words stand on the
+   page, and "Count with me.", which stays up over its count.
+   WHAT CAN BE PICKED TO HEAR IT (engine/hear.js), while the student is asked to do something (a look step, the
+   answers): the line at the bottom, and the writing a sheet type hands over with ctx.hear(node, lines), which is
+   the problem's own writing. Every use is counted for the teacher ("read aloud used").
+   Writing whose reading gives him the way to the answer (the sample grid's whole count) is handed over with a
+   name for that support, ctx.hear(node, lines, {help: 'sample count heard', helpFrom: 1, hover: false}): he may
+   hear it, by a click or a tap only (a pointer that rests on it never starts the reading), and a response that
+   is open when a number of the count is said then counts as "with help", like the Help button, and the record
+   names the support. A reading that is stopped before its first number is no help.
+   WHAT CANNOT: a line that passes by itself (the praise, "Not that one. Look again.", "Let's do this one
+   together.", the first line of a model), the directions after their one reading, and whatever is an answer or a
+   button. So the line that teaches is never one that passes. A model ends on it and it stays while he picks
+   ("Stop at $10.", "9:00 comes next.", "Where tells a place."), and after a second miss the line that tells the
+   answer stays with what to do now ("It is $30. Pick it to go on."), until he picks. Two lines that stand
+   together at the bottom are read as the two recorded lines they are.
+
    THE AIDE
    "Skip this problem" works at once, wherever the problem is (a line being said, the look step, a model, the
    answers), and covers every response the problem still has: each one is written in the record as skipped.
@@ -34,11 +65,12 @@
    and nothing can be picked, until the Menu closes. The time under the Menu is not the student's time.  */
 
 /* global calm, burst, WINFX */
-import { sleep, el, rng, shuffle, Stopped } from './util.js';
+import { sleep, el, rng, shuffle, Stopped, tidy, sentences } from './util.js';
 import { settings, addSession, profile, history, goalOf, metGoal } from './store.js';
 import { Snd, awake } from './audio.js';
-import { say as speak, sayEach as speakEach, hush, warm, forget, quick } from './speech.js';
+import { say as speak, sayEach as speakEach, hush, warm, forget, quick, hasClip, sayTime } from './speech.js';
 import { arm, disarmAll, pickOne } from './access.js';
+import { hearable, canHear } from './hear.js';
 import * as UI from './ui.js';
 import { PHRASES, next as phrase, allPhrases } from './phrases.js';
 import { TYPES } from '../types/index.js';
@@ -81,6 +113,7 @@ export function later(fn, ms) {
 function endShow() {
   for (const t of shows) clearTimeout(t);
   shows.clear();
+  hush();                    // a line of the end page that he picked to hear stops with the page
   try { const w = $('winstage'); if (w) WINFX.stop(w); } catch (e) { /* the win layer is a bonus */ }
 }
 
@@ -113,7 +146,8 @@ export async function runSheet(sheet, o = {}) {
   const st = settings();
   const seed = o.seed != null ? o.seed : (Date.now() % 2147483647);
   const r = run = { alive: true, sig: signal(), skip: null, open: false, skipping: false, n: 0,
-    saidDirections: false, streak: 0, hot: 0, place: { n: 0, at: -1, run: 0 }, fastRun: 0, careful: [], responded: false, woke: false, counted: false };
+    saidDirections: false, streak: 0, hot: 0, place: { n: 0, at: -1, run: 0 }, fastRun: 0, careful: [], responded: false, woke: false, counted: false,
+    readAloud: false, hears: [], helpHeard: null, helps: [] };
   const part = (o.from || 0) > 0;                   // started in the middle (a test switch): never a finished sheet, never a goal
   const items = sheet.items.slice(o.from || 0);
   const scoredItems = items.filter(i => !i.guided);
@@ -153,6 +187,42 @@ export async function runSheet(sheet, o = {}) {
     if (over) return q;
   };
 
+  /* WHAT THE VOICE SAYS BY ITSELF (see THE VOICE at the top). Asked every time, so a change in the Menu in the
+     middle of a sheet works from the next line on. */
+  const level = () => st.narration === 'none' || st.narration === 'problem' ? st.narration : 'count';
+  const aloud = role => role === 'asked' || (role === 'problem' && level() !== 'none' && !ctx.practice) || (role === 'count' && level() === 'count');
+  const voiced = opt => aloud(opt && opt.role) ? opt : Object.assign({}, opt, { mute: true });
+
+  /* WRITING HE CAN PICK TO HEAR, while he is asked to do something (a look step, the answers): the coach line
+     (whatever it shows) and the writing the sheet type handed over for this problem. Something that is a target
+     of its own right now (a price tag that is to be touched) is left alone. Returns the function that takes it back. */
+  const heard = () => { session.tts++; save(); };
+  /* the line at the bottom as the voice has it recorded: the whole line, or, where two lines stand together
+     ("It is $30. Pick it to go on."), one sentence after the other */
+  const recorded = text => { const parts = sentences(text); return hasClip(text) || parts.length < 2 || !parts.every(hasClip) ? [text] : parts; };
+  function hearOn() {
+    if (!canHear()) return () => {};
+    const offs = [];
+    const line = $('coachtext');
+    if (line) offs.push(hearable(line, () => recorded(line.textContent), { onHeard: heard }));
+    for (const h of r.hears) {
+      if (!h.node.isConnected || h.node.hasAttribute('data-armed')) continue;
+      /* writing that gives the way to the answer when it is read (h.help names that support): the response that
+         is open now will count as "with help", from the moment the reading reaches the line that gives the way
+         (h.helpFrom: the first number of a count, not the words before it). A reading that is cut off before
+         that line has given nothing away, and is only counted as a use of the voice. */
+      const each = h.help ? k => { if (k >= (h.helpFrom || 0)) r.helpHeard = h.help; if (h.each) h.each(k); } : h.each;
+      offs.push(hearable(h.node, h.lines, { onHeard: heard, each, end: h.end, hover: h.hover }));
+    }
+    return () => offs.forEach(f => f());
+  }
+  /* do these words stand on this problem's page? (the sheet type handed that writing over with ctx.hear, so he can
+     pick it to hear it while the voice is on) */
+  const onPage = text => {
+    const t = tidy(text);
+    return r.hears.some(h => h.node.isConnected && Array.isArray(h.lines) && tidy(h.lines.join(' ')) === t);
+  };
+
   /* The record is written after every response. A sheet that was opened and left with no answer picked leaves no
      record: that is not a session. How the answers were picked and which supports were on are worked out here,
      so a change made in the Menu in the middle of a sheet is in the record. */
@@ -163,12 +233,12 @@ export async function runSheet(sheet, o = {}) {
     if (session.done) session.end = new Date().toISOString();
     session.mode = session.holds && session.clicks ? 'both' : session.holds ? 'hover' : session.clicks ? 'click' : st.hover ? 'hover' : 'click';
     session.dwellMs = st.dwellMs;
-    if (st.countAloud) r.counted = true;
     if (awake()) r.woke = true;
-    session.supports = r.counted ? ['count aloud on'] : [];
-    if (!st.voice || !st.sounds) session.supports.push('voice off');
+    session.supports = r.counted ? ['count aloud on'] : [];              // what happened, not what the switch says now: "Count aloud" gave him a count
+    session.supports.push(...r.helps);                                   // writing he picked to hear that gave him the way ("sample count heard")
+    if (r.readAloud) session.supports.push('problems read aloud');       // what happened, not what the switch says now: a problem was read to him
+    else if (!st.voice || !st.sounds) session.supports.push('voice off');
     else if (!r.woke) session.supports.push('no sound');                // nobody ever tapped: the sheet was done with no sound at all
-    else if (st.readAloud) session.supports.push('problems read aloud');
     if (r.touched) session.supports.push('touch first');
     if (quick || st.marks) session.supports.push('test mode');           // a test link was used: the record says so
     if (part) session.supports.push('part of the sheet only');
@@ -184,10 +254,11 @@ export async function runSheet(sheet, o = {}) {
     if (out === 'first') session.first++; else if (out === 'help') session.helped++; else if (out === 'fixed') session.fixed++;
     else if (out === 'shown') session.shown++; else session.skipped++;
     marks.push(out);
-    UI.scoreSet(session.first, goal, total);
-    if (out === 'first') UI.scoreBump();
     /* "N in a row" counts scores, like the star counter beside it: a problem typed with five right keys is one */
     if (out === 'first') r.streak++; else r.streak = 0;
+    if (run !== r) return;                           // the sheet was left ("End sheet" wrote a last score): the strip belongs to the next one
+    UI.scoreSet(session.first, goal, total);
+    if (out === 'first') UI.scoreBump();
     UI.streakSet(r.streak);
   }
 
@@ -233,17 +304,43 @@ export async function runSheet(sheet, o = {}) {
   }
 
   const ctx = {
-    sheet, settings: st, stage, rand: rng(seed), hover: !!st.hover, practice: false, item: null, el, snd: Snd,
+    sheet, settings: st, stage, rand: rng(seed), practice: false, item: null, el, snd: Snd,
     phrases: PHRASES,
-    /* are the problems read aloud right now? ("Read problems aloud" is on, and so are the voice and the sounds) */
-    get reads() { return !!(st.readAloud && st.voice && st.sounds); },
+    /* is hover picking on right now? (asked every time: the aide may change it in the Menu in the middle of a sheet) */
+    get hover() { return !!st.hover; },
+    /* can the voice read anything right now? (the voice and the sounds are on in the Menu) */
+    get reads() { return canHear(); },
     async wait(ms) { alive(); if (r.skipping) return; await until(sleep(quick ? Math.min(ms, 20) : ms)); },
-    async say(text, opt) { alive(); if (!text) return; await hold(); if (r.skipping) return; await until(speak(text, opt)); },
-    async sayEach(words, fn, gap) {
+    /* one line: always written (the coach line); said aloud only when its role is one the voice says by itself.
+       A line that is not said waits a reader's time, because it passes. Two kinds of line do not have to be read
+       in the time they take, and wait only as long as saying them would take: a problem's own line whose words
+       stand on the page (the sheet type handed that writing over with ctx.hear: he reads it, or picks it to hear
+       it, while the answers are open), and a line that stays up over what follows it (opt.stays: "Count with
+       me." over its count). */
+    async say(text, opt) {
+      alive(); if (!text) return; await hold(); if (r.skipping) return;
+      const o = Object.assign({}, voiced(opt));
+      if (!o.mute && o.role === 'problem' && canHear() && awake()) r.readAloud = true;
+      if (o.silentMs == null && (o.stays || onPage(text))) o.silentMs = sayTime(text);
+      await until(speak(text, o));
+    },
+    /* a count ("5, 10, 15") that shows the way, number by number. opt.role 'count' (the default) or 'text' (only shown) */
+    async sayEach(words, fn, gap, opt) {
       alive(); await hold(); if (r.skipping) return;
       const n = r.n;                                 // a count that is cut off must never go on in the next problem
-      await until(speakEach(words, fn, gap, async () => { await hold().catch(() => {}); return r.alive && r.n === n && !r.skipping; }));
+      const role = (opt && opt.role) || 'count', o = aloud(role) ? { role } : { mute: true };
+      await until(speakEach(words, fn, gap, async () => { await hold().catch(() => {}); return r.alive && r.n === n && !r.skipping; }, o));
     },
+    /* writing of this problem's page that he can pick to hear (see engine/hear.js). lines: the recorded lines to
+       read (a list, or a function). opt.each(k) runs as line k starts, opt.end() when the reading is over.
+       opt.hover false: only a click or a tap reads it. Never hand over something that is an answer.
+       opt.help: a short name for the teacher's record, for writing whose reading gives him the way to the answer
+       (a whole count that has the missing number in it). He may still hear it; a scored response that is open
+       when he does then counts as "with help", never as a star, and the record carries the name.
+       opt.helpFrom: the first line of the reading that gives the way (default 0, the whole reading): a reading
+       that is cut off before it is no help. Hand such writing over with hover false, so that a pointer that
+       only rests on it never starts the reading by itself: he asks for it with a click or a tap. */
+    hear(node, lines, opt = {}) { if (node) r.hears.push({ node, lines, each: opt.each, end: opt.end, hover: opt.hover, help: opt.help, helpFrom: opt.helpFrom }); },
     coach: UI.coach,
     confetti: UI.confettiAt,
     warm,
@@ -280,7 +377,7 @@ export async function runSheet(sheet, o = {}) {
       let n = 0;
       const offs = [];
       try {
-        await until(new Promise(resolve => {
+        const all = new Promise(resolve => {
           nodes.forEach((node, k) => {
             node.classList.add('touchme');
             const off = arm(node, () => {
@@ -290,7 +387,11 @@ export async function runSheet(sheet, o = {}) {
             }, { dwellMs: TOUCH_MS, tone: false, gate: false });
             offs.push(off);
           });
-        }));
+          offs.push(hearOn());                                          // the line that says what to touch can be picked to hear it
+        });
+        /* The aide may switch the look step off in the Menu while it waits ("Touch first" off, "Click only"):
+           then it is over at once (the Menu closing rings the gate, and the switches are asked again). */
+        while (n < nodes.length && !r.skipping && st.hover && st.touchFirst) await until(Promise.race([all, gate.p]));
       } finally {
         offs.forEach(f => f());
         nodes.forEach(node => node.classList.remove('touchme'));
@@ -300,11 +401,16 @@ export async function runSheet(sheet, o = {}) {
 
     /* ONE RESPONSE. spec:
          targets   [{el, correct, label}]  the things that can be picked (label is for the teacher's record)
-         say       this problem's own line, said before the answers open
+         say       this problem's own line, read before the answers open (sayRole: 'text' = only written).
+                   Right after the directions it is left out, unless sayAlways (said there too) or writeAlways
+                   (written there, not said)
          look      async fn: the look step (usually ctx.touchAll)
-         model     async fn({guided, wrong}): show the way (said and shown). Used for "Do it together", after a first
-                   miss, in practice, and by the Help button
-         reveal    async fn(): after a second miss, show and say the answer
+         model     async fn({guided, wrong}): show the way (a count in it is said while it is shown). Used for
+                   "Do it together", after a first miss, in practice, and by the Help button
+         helped    fn(): true when the look step has shown him the answer (a support): the response then counts
+                   as "with help", never as a star. The same holds when he picks writing to hear that was
+                   handed over with ctx.hear(..., {help}) while this response is open
+         reveal    async fn(): after a second miss, show the way to the answer
          praise    words for a first-try right answer (name what was done right)
          onRight   async fn(target, outcome): the sheet type's own effect when the right answer is picked
          light     true for many small responses in a row (a grid): quick feedback, no confetti, no long praise
@@ -320,26 +426,38 @@ export async function runSheet(sheet, o = {}) {
       all.forEach(t => { t.el.classList.add('tgt', 'locked'); t.el.classList.remove('yes', 'no', 'soft', 'show', 'rest', 'live'); });
       if (quick || st.marks) all.forEach(t => { t.el.dataset.t = t.correct ? 'ok' : 'x'; });   // test mode (or ?marks=1, a robot at real speed) only: lets a test robot find the right and wrong answers
       const help = $('helpbtn');
+      r.helpHeard = null;                                                      // what he hears from here on belongs to this response
       if (!r.skipping) {
-        /* the sheet's directions once, then this problem's own line (not both in a row, unless the type asks for it).
-           With "Read problems aloud" off these two are only shown, for him to read. All the rest is still spoken. */
-        const read = st.readAloud === false ? { mute: true } : undefined;
+        /* the sheet's directions once, then this problem's own line (not both in a row: at the first problem the
+           directions say what its own line says. A type whose line is not in the directions, a story problem or a
+           question, asks for both with sayAlways. A type whose line names something the directions do not, a
+           price, has it written there without the voice: writeAlways).
+           These two are "the problem": the voice reads them once. Every other line here is only written. */
+        const own = { role: spec.sayRole || 'problem' };
         let said = false;
-        if (!r.saidDirections) { said = true; await ctx.say(sheet.directions, read); r.saidDirections = !r.skipping; }
+        if (!r.saidDirections) { said = true; await ctx.say(sheet.directions, { role: 'problem' }); r.saidDirections = !r.skipping; }
+        const ownLine = async () => {
+          if (!spec.say) return;
+          if (!said || spec.sayAlways) await ctx.say(spec.say, own);
+          else if (spec.writeAlways) await ctx.say(spec.say, Object.assign({}, own, { mute: true }));
+        };
         if (guided) {
           if (!spec.again) await ctx.say(item.guided && !ctx.practice ? PHRASES.together : PHRASES.help);
-          if (spec.say && (!said || spec.sayAlways)) await ctx.say(spec.say, read);
+          await ownLine();
           if (spec.model && !r.skipping) await spec.model({ guided: true });
         } else {
-          if (spec.say && (!said || spec.sayAlways)) await ctx.say(spec.say, read);
+          await ownLine();
           if (spec.look && !r.skipping) await spec.look();
         }
         await ctx.wait(spec.light ? 120 : LOOK[st.look] || LOOK.normal);
       }
 
-      let tries = 0, helped = false, shown = false, rt = 0, how = '', firstPick = null, out = '';
+      let tries = 0, helped = !!(!guided && spec.helped && spec.helped()), shown = false, rt = 0, how = '', firstPick = null, out = '';
+      if (helped) r.counted = true;                                            // "Count aloud" gave him the count: a support that was really used, so it is in the record
+      let written = false;                                                     // this response is in the record
       const picks = [];
       let live = all.slice();
+      try {
       while (true) {
         if (r.skipping || !live.length) { out = 'skip'; break; }                // the aide skipped the problem (or there is nothing that could be picked: never wait for that)
         live.forEach((t, i) => { t.el.classList.remove('locked'); t.el.classList.add('live'); t.el.style.setProperty('--i', i); });
@@ -349,11 +467,18 @@ export async function runSheet(sheet, o = {}) {
         const set = live.map(t => ({ el: t.el, t }));
         if (canHelp) set.push({ el: help, t: 'help' });
         const tOpen = performance.now(), hOpen = heldMs();
-        const got = await pickOne(set, { onCancel: f => { r.skip = f; } });
+        const picking = pickOne(set, { onCancel: f => { r.skip = f; } });
+        const offHear = hearOn();                                               // the writing can be picked to hear it, for as long as the answers are open
+        let got;
+        try { got = await picking; } finally { offHear(); }
         r.skip = null; help.hidden = true;
         alive();
         all.forEach(t => t.el.classList.add('locked'));
         if (!got) { out = 'skip'; break; }                                     // the aide skipped it
+        if (r.helpHeard) {                                                      // he picked writing to hear that gave him the way (the sample's count): "with help", and the record says which support
+          if (!guided) { helped = true; if (!r.helps.includes(r.helpHeard)) r.helps.push(r.helpHeard); }
+          r.helpHeard = null;
+        }
         if (got.target.t === 'help') {                                          // asked for help: show the way, then go on waiting
           helped = true; UI.coach(PHRASES.help); Snd.chime();
           await spec.model({ guided: false, help: true });
@@ -376,7 +501,7 @@ export async function runSheet(sheet, o = {}) {
           else if (out === 'shown') Snd.shown();
           else Snd.fixed();
           const row = r.streak;
-          if (scored) record(k, out, { rt, how, picks, what: spec.what, more: spec.more, wrong: !firstPick.correct });
+          if (scored) { written = true; record(k, out, { rt, how, picks, what: spec.what, more: spec.more, wrong: !firstPick.correct }); }
           const rowUp = r.streak > row;                                  // this pick gave a star: the row of stars grew
           const fx = spec.onRight ? spec.onRight(t, out) : null;
           const words = out === 'first' ? (spec.praise || phrase('right'))
@@ -408,12 +533,25 @@ export async function runSheet(sheet, o = {}) {
           live = all.filter(x => x.correct);
           if (r.skipping) continue;
           live.forEach(x => { x.el.classList.remove('soft', 'no'); x.el.classList.add('show'); });
-          UI.coach(PHRASES.pickIt);
+          /* the line that tells the answer stays, with what to do now, until he picks: he reads it in his own
+             time, and can pick it to hear it ("It is $30. Pick it to go on.") */
+          const told = tidy(($('coachtext') || {}).textContent || '');
+          UI.coach(told && told !== PHRASES.pickIt ? told + ' ' + PHRASES.pickIt : PHRASES.pickIt);
         }
+      }
+      } catch (e) {
+        /* "End sheet" in the middle of a response whose first pick was wrong: that pick must not be lost. It goes
+           into the record with what was picked, as a response that was not finished (skipped). */
+        if (e instanceof Stopped && scored && firstPick && !firstPick.correct && !written) {
+          written = true;
+          record(k, 'skip', { rt, how, picks, what: spec.what, more: spec.more, wrong: true });
+        }
+        throw e;
       }
       all.forEach(t => t.el.classList.add('locked'));
 
       if (out === 'skip' && scored) {
+        written = true;
         record(k, 'skip', { rt, how, picks, what: spec.what, more: spec.more, wrong: !!firstPick });
         if (!spec.more) await finishProblem(k, null);
       }
@@ -457,6 +595,7 @@ export async function runSheet(sheet, o = {}) {
     const sk = scoredItems.indexOf(item);
     if (!ctx.practice) UI.stampNow(sk);
     stage.replaceChildren(); stage.className = 'stage t-' + sheet.type;
+    r.hears = [];                                     // the writing of the last problem's page is gone
     void stage.offsetWidth; stage.classList.add('enter');
     UI.coach('');
     if (k > 0 || ctx.practice) Snd.next();
@@ -490,9 +629,7 @@ export async function runSheet(sheet, o = {}) {
         ctx.practice = true;
         stage.replaceChildren(); UI.together(true, 'Practice');
         await ctx.say(again.length === 1 ? PHRASES.practice1 : PHRASES.practice);
-        for (let k = 0; k < again.length; k++) await oneProblem(again[k], k);
-        session.practiced = again.length;
-        save();
+        for (let k = 0; k < again.length; k++) { await oneProblem(again[k], k); session.practiced = k + 1; save(); }
       }
     }
     const r0 = run; run = null; r0.alive = false;

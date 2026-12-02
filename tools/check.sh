@@ -59,6 +59,9 @@ else
 fi
 if git ls-files | grep -i -E '(scores|sessions|progress).*\.(csv|json|md)$' | grep -v '^js/' ; then echo "FAIL: a score or progress file is in the repository"; exit 1; fi
 
+step "The voice rule: what is said by itself, picking writing to hear it, the score record"
+node tests/voice.mjs
+
 step "The robot plays every sheet"
 if [ "${FULL:-}" = 1 ]; then node tests/all.mjs; else node tests/all.mjs --quick; fi
 

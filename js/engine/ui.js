@@ -15,11 +15,13 @@ export function show(id) {
 }
 
 /* ---------- coach line ---------- */
-export function coach(text, kind) {
+/* The words sit in their own box inside the line (#coachtext), as wide as the words and no wider: that box is what
+   is picked to hear the line (engine/hear.js), so the empty rest of the bottom strip never reads anything. */
+export function coach(text, kind, still) {
   const c = $('coach'); if (!c) return;
-  c.textContent = text || '';
+  ($('coachtext') || c).textContent = text || '';
   c.className = 'coach' + (kind ? ' ' + kind : '');
-  if (text) { void c.offsetWidth; c.classList.add('in'); }
+  if (text && !still) { void c.offsetWidth; c.classList.add('in'); }      // still: the words change with no bounce
 }
 
 /* ---------- top strip ---------- */

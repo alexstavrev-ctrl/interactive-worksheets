@@ -7,17 +7,23 @@
          answer = which bill (1 = the first) is the one where the count reaches the price.
          reminder = a printed support line; items without one keep its empty space, so the bills never move.
 
-   Look step (hover): touch the price tag; the voice reads the price. Then the bills open.
-   Model (Do it together, after a miss, Help, practice): the bills are counted aloud one by one up to the price, with
-   the running count over each bill; the count that matches the price turns green and the price tag pops.
+   Look step (hover): touch the price tag (a soft bell answers). Then the bills open.
+   Model (Do it together, after a miss, Help, practice): the bills are counted one by one up to the price, with the
+   running count over each bill; the count that matches the price turns green and the price tag pops. The count is
+   the way: the voice says it (ctx.sayEach).
    Right answer: the bills up to the picked one are "paid" (running counts, one green bar under them) and the till
-   rings. An answer that had to be shown is paid quietly. */
+   rings. An answer that had to be shown is paid quietly.
 
-import { el, esc } from '../engine/util.js';
+   The voice (engine/runner.js, THE VOICE): "Pick the bill where you reach $10." is the problem, read once (the
+   first problem of a sheet has the directions read instead: they say the same. Its own line is written there,
+   not said, because it names the price). "Touch the price.", "Count with me.", "Stop at $10.", "It is this
+   bill." and the praise are written only.
+   Picked to hear: the problem's line, the price tag ("$10") and the reminder ("Count by 5s." "Stop at $10."). */
+
+import { el, esc, sentences } from '../engine/util.js';
 import { bill, showCount } from '../parts/bill.js';
 import { picture } from '../parts/picture.js';
 
-const told = new WeakSet();   // the sheet runs in which "Touch the price." was already said aloud (after that it is only shown)
 const ahead = new Map();      // pictures fetched ahead of their problem (kept, so the browser keeps them ready)
 
 /* the running count at each bill: [5,5,5] -> [5,10,15] */
@@ -32,7 +38,7 @@ export default {
     const p = '$' + item.price;
     return ['Pick the bill where you reach ' + p + '.', 'Touch the price.', p, 'Count with me.',
       ...running(item.bills).slice(0, item.answer).map(String),
-      'Stop at ' + p + '.', 'It is this bill.', p + '. You stopped at the price.'];
+      'Stop at ' + p + '.', 'It is this bill.', p + '. You stopped at the price.', ...sentences(item.reminder)];
   },
 
   async run(ctx, item) {
@@ -64,6 +70,9 @@ export default {
       return { el: b, correct: k === stopAt, label: 'bill ' + (k + 1) + ' ($' + sums[k] + ')' };
     });
     ctx.stage.append(card, ask, remind, row);
+    ctx.hear(ask, ['Pick the bill where you reach ' + price + '.']);
+    ctx.hear(tag, [price]);
+    if (item.reminder) ctx.hear(remind, sentences(item.reminder));
 
     const pop = () => { tag.classList.remove('bp-match'); void tag.offsetWidth; tag.classList.add('bp-match'); };
 
@@ -80,22 +89,19 @@ export default {
 
     await ctx.ask({
       targets,
+      /* (not read right after the directions: "Count each bill. Pick the bill where you reach the price." has just
+         said the same. It is written there, because it names the price; the line also stands on the page, and
+         can be picked to hear it.) */
       say: 'Pick the bill where you reach ' + price + '.',
-      sayAlways: true,                                   // this line names the price, the directions do not
+      writeAlways: true,
       look: async () => {
         if (!ctx.hover || !ctx.settings.touchFirst) return;
-        const line = 'Touch the price.';
-        if (told.has(ctx)) ctx.coach(line); else { told.add(ctx); ctx.say(line).catch(() => {}); }
-        await ctx.touchAll([tag], {
-          onTouch: () => {
-            ctx.snd.found(1);
-            if (ctx.settings.readAloud !== false) ctx.say(price, { caption: false }).catch(() => {});
-          }
-        });
+        ctx.coach('Touch the price.');
+        await ctx.touchAll([tag], { onTouch: () => ctx.snd.found(1) });
         ctx.coach('');
       },
       model: async () => {
-        await ctx.say('Count with me.');
+        await ctx.say('Count with me.', { stays: true });   // it stays up over the count: the count starts after a breath, not after a reader's time
         await countToPrice();
         await ctx.say('Stop at ' + price + '.');
         settle();

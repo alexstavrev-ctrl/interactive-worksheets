@@ -28,6 +28,7 @@ js/engine/main.js       start-up: reads the link, loads the packet, opens the ho
 js/engine/runner.js     runs one sheet; THE RESPONSE AND REWARD RULES live here
 js/engine/access.js     hover and click picking
 js/engine/audio.js      sounds          js/engine/speech.js   the voice
+js/engine/hear.js       writing that is picked to hear it
 js/engine/store.js      settings, the student's name, the scores (on the device), CSV and share link
 js/engine/ui.js         score strip, stamps, coach line
 js/engine/phrases.js    every line the engine itself says
@@ -39,7 +40,8 @@ content/                sheets and packets
 voice/lines.json        every line the app can say        voice/clips.json + voice/clips/   the recorded voice
 assets/                 fonts, star, pictures: copies from the shared art library (assets.lock.json)
 tools/                  check.sh (run before every publish), voice_lines.mjs, voice_build.py, ff_engine.py
-tests/                  robot.mjs (plays one sheet), all.mjs (every sheet, every way), screens.mjs
+tests/                  robot.mjs (plays one sheet), all.mjs (every sheet, every way), voice.mjs (the voice rule),
+                        screens.mjs (pictures of the pages), serve.mjs (the tests' own web server)
 docs/                   this file, CONTENT.md, DESIGN.md
 ```
 
@@ -58,8 +60,9 @@ docs/                   this file, CONTENT.md, DESIGN.md
 
 Test switches: `?sheet=M0121-G` straight into a sheet, `&item=3` start at a problem, `&seed=7` the same order every
 time, `&test=1` no voice and tiny waits (for the robot), `&hover=0|1`, `&dwell=600`, `&screen=scores`,
-`&marks=1` the robot's answer marks at normal speed with the real voice (what `robot.mjs --real` uses).
-`hover`, `dwell` and `marks` hold for this visit only. They are never saved, so a test link cannot change a
+`&marks=1` the robot's answer marks at normal speed with the real voice (what `robot.mjs --real` uses),
+`&says=count|problem|none` what the voice says by itself (the Menu's "Voice by itself").
+`hover`, `dwell`, `marks` and `says` hold for this visit only. They are never saved, so a test link cannot change a
 student's settings. `item` works only together with `test=1` or `marks=1`: a sheet started in the middle is a
 part of a sheet, so it is never saved as finished, never meets a goal and never gets the party. Every record
 made with `test=1` or `marks=1` carries the support "test mode", so a test can never pass for a student's score.
@@ -85,9 +88,20 @@ A sheet type never listens to the mouse. It gives its targets to the engine and 
   score record: "Click only" (it turns hover off), "Skip this problem", "End sheet" and, in a sheet, "Scores"
   (it ends the sheet). A click or a tap on them works at once.
 
-`arm(el, onPick, {dwellMs, tone, gate, keep})` makes one element pickable and returns a function that takes it back
-(`dwellMs` is a number, or a function that gives it while the hold runs).
+`arm(el, onPick, {dwellMs, tone, gate, keep, hover, quiet, once, still})` makes one element pickable and returns a
+function that takes it back (`dwellMs` is a number, or a function that gives it while the hold runs).
+`hover: false` is a target that only a click or a tap picks. The last three are for writing that is picked to
+hear it: `quiet` (no tick, no press and no lock-in sound), `once` (after a pick, and when it was armed right under
+the resting pointer, the pointer has to leave before a hold on it can start) and `still` (the hold counts only
+while the pointer stays within 32 px, `STILL`: a pointer that moves along the words starts the hold over).
 `pickOne(targets)` waits for one pick among several. `setScope(el)` lets a layer on top (the menu) take the pointer.
+
+Writing that can be picked to hear it is armed by `js/engine/hear.js`: `hearable(node, lines, {onHeard, each, end,
+hover})`. A sheet type does not call it; it hands its writing to the runner with `ctx.hear` (below), and the runner
+makes it hearable while the student is asked to do something (a look step, the open answers), together with the
+line at the bottom. A pick reads the lines aloud and does nothing else. One thing is read at a time; a new line, a
+picked answer or the Menu stops it, and so does picking the writing again. Nothing is hearable while the voice or
+the sounds are off.
 
 ## A sheet type
 
@@ -114,10 +128,11 @@ then fixed, then with help, then first try).
 | `spec` field | Meaning |
 |---|---|
 | `targets` | `[{el, correct, label}]` the things that can be picked. `label` is written in the teacher's record. |
-| `say` | this problem's own line, said before the answers open (`sayAlways: true` to say it even right after the directions) |
-| `look` | async function: the look step, usually `ctx.touchAll(nodes, {onTouch})` (hover only; skipped for click) |
-| `model` | async function: show the way, said and shown. Used for "Do it together", after a first miss, in practice and by Help |
-| `reveal` | async function: after a second miss, show and say the answer |
+| `say` | this problem's own line, read once before the answers open. At the first problem of a sheet the directions are read instead, because the two usually say the same (`sayAlways: true` reads the line after the directions too, for a line that is not in them: a story problem, a question; `writeAlways: true` writes it there without the voice, for a line that names something the directions do not: a price; `sayRole: 'text'` when it is only to be written) |
+| `look` | async function: the look step, usually `ctx.touchAll(nodes, {onTouch})` (hover only; skipped for click; it ends when the aide switches it off in the Menu) |
+| `model` | async function: show the way. A count in it is said (`ctx.sayEach`), its other lines are written. End it on the line that teaches: the last line stays at the bottom while he picks, and can be picked to hear it. Used for "Do it together", after a first miss, in practice and by Help |
+| `helped` | function: `true` when the look step has given him the answer (a support, like "Count aloud"). The response then counts as "with help", never as a star. The same holds, with nothing to write here, when he picks writing to hear that the type handed over with `ctx.hear(node, lines, {help: 'name'})` while the response is open |
+| `reveal` | async function: after a second miss, show the way to the answer and write it in one short line ("It is $30."). The engine keeps that line and adds "Pick it to go on.", until he picks |
 | `praise` | words for a first-try right answer. Name what was done right ("$15. You counted by 5s.") |
 | `onRight` | async function `(target, outcome)`: the type's own effect when the right answer is picked |
 | `light` | `true` for many small responses in a row (a grid, calculator keys): quick feedback, no confetti |
@@ -126,10 +141,39 @@ then fixed, then with help, then first try).
 | `what` | a few words for the record when a problem has several responses ("key 2") |
 
 `ctx` also gives: `stage` (the element to draw in), `item`, `sheet`, `settings`, `practice`, `hover`, `el(tag, cls, html)`,
-`order(list, keep, right)` (a new order each session unless the sheet says `fixedOrder`; name the right one, or a test for it, as `right` and it is never in the same place more than twice in a row), `say(text)`, `sayEach(words, fn, gap)`
-(counting aloud), `coach(text)` (the written line at the bottom), `snd` (the sounds), `wait(ms)`, `note(key)` (count
-something in the score record), `confetti(el)`, `reads` (true when the problems are read aloud right now: Read
-problems aloud, the voice and the sounds are all on).
+`order(list, keep, right)` (a new order each session unless the sheet says `fixedOrder`; name the right one, or a test for it, as `right` and it is never in the same place more than twice in a row), `say(text, {role})`, `sayEach(words, fn, gap, {role})`
+(a count), `hear(node, lines, {each, end, hover, help, helpFrom})` (writing he can pick to hear; `help: 'sample count heard'`
+marks writing whose reading gives him the way to the answer, a whole count with the missing number in it: he may
+hear it, a scored response that is open when the reading reaches line `helpFrom` (the first number) counts as "with
+help" on a first pick, such writing is handed over with `hover: false` so that only a click or a tap reads it, and
+the record's supports carry that
+name), `coach(text, kind, still)` (the
+written line at the bottom; `still` puts new words there with no bounce), `snd` (the sounds), `wait(ms)`,
+`note(key)` (count something in the score record), `confetti(el)`, `reads` (true when the voice can read anything
+right now: the voice and the sounds are on in the Menu). `hover` and `reads` are asked each time they are used, so
+a change in the Menu in the middle of a sheet holds from then on.
+
+**What a line is** (THE VOICE at the top of `runner.js`). Every line a type says with `ctx.say` is written at the
+bottom. Whether the voice also says it by itself depends on its role and on the Menu's "Voice by itself":
+
+| role | What it is | Said by itself |
+|---|---|---|
+| `'problem'` | the directions, a problem's own line (`spec.say` has this role) | once; not at the level "Nothing by itself", and not when the problem comes back in practice |
+| `'count'` | a number of a count that shows the way (every `ctx.sayEach`, unless it is given `{role: 'text'}`) | at the default level only |
+| `'asked'` | he or the aide asked for it (a speaker button, "Count aloud") | always |
+| none | everything else: praise, "Count with me.", "Press 5.", "It is $30." | never: written only |
+
+A line that is not said stays up long enough for a slow reader to read it, with its sounds (`readTime` in
+`speech.js`: 0.6 s and 0.1 s for each letter, about 100 words a minute; `docs/DESIGN.md`, "The voice", has the
+sources). Two kinds of line wait only as long as saying them would take (`sayTime`), because nobody has to read
+them in that time: a line whose words were handed over with `ctx.hear` (a problem's own line that stands on the
+page; the engine sees that by itself), and a line said with `ctx.say(text, {stays: true})` because it stays up
+over what follows it ("Count with me." over its count).
+Lines that pass cannot be picked to hear them, so the line that teaches must be one that stays: the last
+line of a model, the line of a reveal. `ctx.hear(node, lines)` hands over a piece of the page's writing with the recorded lines
+that read it (`each(k)` runs as line k starts, `end()` when the reading is over; `hover: false` for writing the
+pointer follows while he reads, which then takes a click). Hand over the question, a story problem, a printed
+reminder, a label. Never hand over an answer, or anything whose reading is what the sheet scores (a clock).
 
 `ctx.ask` resolves with `{out, tries, rt}`; `out` is `first`, `help`, `fixed`, `shown`, `skip` or `guided`.
 
@@ -145,7 +189,10 @@ Rules for a type:
 
 - Do not score, reward or say "right" or "wrong". Hand the engine the targets and it does the rest, so every sheet
   behaves the same way.
-- Everything said must be in `lines(item)`. `node tests/all.mjs` fails when the page says a line that is not listed.
+- Everything said must be in `lines(item)`, and so must every line handed to `ctx.hear`. `node tests/all.mjs` fails
+  when the page says a line that is not listed, and when the voice says by itself what is not a problem or a count.
+- Give a line a role only when it is the problem or a count. A new kind of spoken line is a change of the voice
+  rule: it is the teacher's to decide.
 - Sizes in `u` (1u = 1/100 of the stage height on an iPad): `calc(var(--u) * 6)`. Targets at least 9u high.
 - Give every class a prefix of its own (`bt-`, `gf-`). These names belong to the engine or to the Fun Friday copy and
   must not be used: `open pick yes no soft rest show live locked tgt fill hop house spot again till paid hint cheer
@@ -160,13 +207,18 @@ To add a type: write the module and its CSS file, add its name to `NAMES` in `js
 `audio.js` wraps the approved Fun Friday sounds (`SFX`) and adds new ones built from the same tone makers, so all
 sounds are one family. Right answers climb in pitch with the streak; a wrong answer is soft and low, never a buzzer.
 
+The voice rule (the teacher's, 12/02/2026; `docs/DESIGN.md`, "The voice"): by itself the voice reads the problem
+once and says the count where the way is shown. Everything else is written only; the problem's own writing and
+the line at the bottom can be picked to hear them. The runner decides which lines are said (the roles, above);
+`speech.js` only plays them.
+
 Every said line is also written on the coach line. `speech.js` plays a recorded clip when `voice/clips.json` lists
 the line (a clip's name is the hash of the spoken words), otherwise the device's own voice reads it, otherwise the
 line is only shown and the lesson waits a moment. A clip that is not loaded within 1.5 s is not waited for: the
 device's voice reads that line. On an iPad the sounds and the device's voice wake only on a real tap, click or key
 press; a hold of the pointer is not one, so the opening page asks for one tap.
 
-Recording the voice (Kokoro, voice `af_heart`, speed 0.9, on the computer that runs the tool, nothing is sent out):
+Recording the voice (Kokoro, voice `af_bella`, speed 0.9, on the computer that runs the tool, nothing is sent out):
 
 ```
 node tools/voice_lines.mjs                 # lists every line into voice/lines.json
@@ -182,7 +234,19 @@ says what happened to every line. Only lines with no clip are recorded, so a sma
 `store.js` keeps one record per session in the browser's storage on the device (`iw1.sessions`). Nothing is sent
 anywhere. A record holds: sheet, date and time, seconds, finished or not, hover or click and the hold time, supports
 that were on, the goal, scored responses, first-try right, with help, fixed on the second try, shown, skipped, fast
-guesses, slow-down pauses, the missed problems with what was picked, and every response with its time.
+guesses, slow-down pauses, how often he picked writing to hear it (`tts`, "read aloud used" in the CSV), the missed
+problems with what was picked, and every response with its time.
+
+- The supports say what happened, not what a switch says at the end: "problems read aloud" when the voice really
+  read a problem to him, "count aloud on" when "Count aloud" really gave him a running count (also when the switch
+  was turned off afterwards, and not when it was on but nothing was counted), "sample count heard" when he clicked or
+  tapped the grid's sample and a number of its count was said while a scored blank was open (that blank is then
+  "with help" when his first pick is right, and "fixed" as always after a wrong first pick; the support is written
+  once for the session, not for each blank), "touch first", "voice off", "no sound".
+- A wrong first pick is never lost. When "End sheet" comes in the middle of its correction, the response is
+  written with what was picked, as not finished (skipped).
+- The home page, the end page and the count of goal sessions use the finished sessions of the student whose name
+  is in the Menu (`history` in `store.js`), and never a session made with a test link.
 
 - The day and the time of a session are the device's own (local) day and time, on every page and in the CSV.
   `start` keeps the exact moment.
@@ -203,25 +267,35 @@ guesses, slow-down pauses, the missed problems with what was picked, and every r
 
 The Scores page draws, per sheet, the first-try percent over time with the goal line, the count of goal sessions in a
 row (a plan goal is usually 80% in three sessions in a row) and a table. When the scores hold more than one
-student's name, each student and sheet has its own chart, table and count. Two ways out: **Share scores** (a link that
+student's name, or a name and sessions with no name, each one has its own chart, table and count. A name is one
+student however it was typed ("Sam", "sam "): the Scores page and `history` compare names the same way (`nameKey`
+in `store.js`), so the goal count is the same on every page. A session made with a test link is shown as "test"
+in the table, is no point of the chart and never counts as a goal session; in the CSV its score cell begins
+"TEST LINK (not a score):". Two ways out: **Share scores** (a link that
 carries the scores after `#`, to open on the teacher's own device) and **Save CSV** (the columns of the teacher's
 `SCORES.csv`: date_logged, date_given, student, sheet, part, score, prompts, note, source). A share link that is
-opened says on the Scores page how many sessions were added, or that the link could not be read. A link carries the
+opened says on the Scores page how many sessions were added and how many were brought up to date (a session that
+is on the device already is replaced only by a copy that has gone further), or that the link could not be read. A link carries the
 newest sessions that fit in 7,000 letters of packed data (`LINK_MAX` in `store.js`; about 90 sessions, measured
 12/01), and the page says so when older ones are left out. Save CSV always has all of them.
 
 ## Settings (the Menu)
 
-Hover and click or click only; hold time; sounds; voice; hold tone; pointer ring; count aloud; read problems aloud;
-touch first, then answer; the student's first name. Settings stay on the device (`iw1.settings`). The name is saved
+Hover and click or click only; hold time; sounds; voice; hold tone; pointer ring; voice by itself (three levels);
+count aloud; touch first, then answer; the student's first name. Settings stay on the device (`iw1.settings`). The name is saved
 as it is typed.
 
 While the Menu is open the sheet under it holds still (`holdRun` in `runner.js`): no new line is said, no wait ends,
 no model step goes on and nothing can be picked, until the Menu closes. A line that the Menu cut off is not said
 again. The time under the Menu is left out of the response time and of the session's seconds.
 
-**Read problems aloud** off: the sheet's directions and each problem's own line are only shown, for the student to
-read himself. Praise, corrections, the model and the count are still spoken.
+**Voice by itself** (`narration` in the settings): "Problem once, count after a miss" (the default, the teacher's
+choice of 12/02), "Problem once, nothing else", "Nothing by itself". At every level each line is written and can
+be picked to hear it. (The switch "Read problems aloud" of 12/01 is gone; a device that had it off starts at
+"Nothing by itself".)
+
+**Count aloud** says the running count as each bill is touched and shows it on the bill. The last count is the
+total, so an answer after it is written as "with help" and earns no star.
 
 ## The Fun Friday copy
 
@@ -245,7 +319,7 @@ A picture that is missing hides itself and the page still works.
 ## Before every publish
 
 ```
-tools/check.sh          # engine copy, art, content, voice list, no student names, and the robot on every sheet
+tools/check.sh          # engine copy, art, content, voice list, no student names, the voice rule, and the robot on every sheet
 git push origin main && git push origin main:gh-pages      # GitHub Pages serves the gh-pages branch
 ```
 
@@ -255,6 +329,7 @@ git push origin main && git push origin main:gh-pages      # GitHub Pages serves
 node tests/robot.mjs --sheet M0121-G --how hover --plan wrong1 --shots out/    # one sheet, with pictures
 node tests/all.mjs                    # every sheet, click and hover, plans right / wrong1 / wrong2 / help / mash
 node tests/all.mjs --quick            # the short version check.sh runs
+node tests/voice.mjs                  # the voice rule: what is said at each level, picking writing to hear it, the record
 node tests/screens.mjs --out out/     # pictures of the home, menu, Scores and end pages
 ```
 

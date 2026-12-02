@@ -15,20 +15,26 @@
    The right line is never marked or hinted at before an answer. While the story is read aloud every line lights
    in its turn, all six the same way, and nothing more.
 
-   Read aloud ("Read problems aloud" in the Menu, with the voice on). A reading goal has the student read the story
-   himself, with text-to-speech there when he wants it. So in a scored problem the question is said and the story
-   is NOT read to him: each row has a speaker button at its right end that reads that one line. It works while its
-   row can be picked, with a shorter hold than an answer, and every use is counted for the teacher ("read aloud
-   used"). The whole story is read aloud, line by line, only where the way is shown: in "Do it together" and in
-   practice.
-   A sheet for a listening goal says "storyAloud": "first" in its data. Then every problem reads the question, the
-   six lines and the question again before the buttons open.
-   With read aloud off there are no speaker buttons and nothing is read: he reads by himself.
+   The voice (engine/runner.js, THE VOICE; the voice and the sounds on in the Menu). A reading goal has the student
+   read the story himself, with text-to-speech there when he wants it. So the question is the problem, read once,
+   and the story is never read to him by itself. He hears a line when he asks for it: each row has a speaker
+   button at its right end that reads that one line (a hold, shorter than the hold on an answer, or a click), and
+   a click or a tap on the words of a line reads it too. The words are not a hold target: the pointer may follow a
+   line while he reads it, and nothing is read by that. The question can be picked to hear it again. Every use is
+   counted for the teacher ("read aloud used").
+   A sheet for a listening goal says "storyAloud": "first" in its data. Then the story is part of the problem:
+   every problem reads the question, the six lines and the question again before the buttons open.
+   With the voice off there are no speaker buttons and nothing is read: he reads by himself.
 
    Model (Do it together, after a first miss, Help, practice): what the question word asks for ("Where tells a
-   place." / "When tells a time."), then the question again. It never points at a line. In "Do it together" and
-   in practice the story is read first.
-   After a second miss the answer line is read out, and the engine shows its row for him to pick. */
+   place." / "When tells a time."), written only. It is the line that teaches, so it stays at the bottom while he
+   picks: he reads it in his own time, and can pick it to hear it. The question stands in its card all the time.
+   The model never points at a line.
+   After a second miss the bottom line says "Here is the answer." and the answer's row lights for as long as it
+   takes to read it; then the engine shows the row for him to pick ("Here is the answer. Pick it to go on."). The
+   answer is not read out by itself: its speaker button reads it when he asks.
+   A speaker button reads its line once for one visit of the pointer: the pointer has to leave the button before
+   it reads again, so a pointer that rests on it does not read the line over and over. */
 
 import { el, esc } from '../engine/util.js';
 import { arm } from '../engine/access.js';
@@ -57,8 +63,8 @@ export default {
 
   async run(ctx, item) {
     const st = ctx.settings;
-    const reads = !!(st.readAloud && st.voice && st.sounds);        // the voice may read to him: speaker buttons, and the story where the way is shown
-    const first = reads && ctx.sheet.storyAloud === 'first';        // a listening sheet: the story is read before every question
+    const reads = ctx.reads;                                        // the voice can read to him when he asks: the speaker buttons, the words of a line
+    const first = reads && ctx.sheet.storyAloud === 'first';        // a listening sheet: the story is part of the problem, read before every question
     const right = item.answer - 1, answer = item.sentences[right];
     const cue = CUE[item.wh] || CUE.other, praise = PRAISE[item.wh] || PRAISE.other;
 
@@ -67,15 +73,16 @@ export default {
     const story = page.appendChild(el('div', 'fs-story'));          // the story first, then the question, as printed
     const card = page.appendChild(el('div', 'fs-q'));
     const m = /^(\S+)(.*)$/.exec(item.question) || [0, '', item.question];
-    card.appendChild(el('h2', 'ask fs-ask', '<b>' + esc(m[1]) + '</b>' + esc(m[2])));
+    const ask = card.appendChild(el('h2', 'ask fs-ask', '<b>' + esc(m[1]) + '</b>' + esc(m[2])));
+    ctx.hear(ask, [item.question]);
     const box = card.appendChild(el('div', 'fs-ans', '<span class="fs-ans-text"></span><i class="fs-caret"></i>'));
     box.setAttribute('role', 'img'); box.setAttribute('aria-label', 'Answer box, empty');
-    const rows = [], picks = [], hears = [];
+    const rows = [], picks = [], hears = [], texts = [];
     item.sentences.forEach((s, k) => {
       const row = story.appendChild(el('div', 'fs-row'));
       const b = row.appendChild(el('button', 'fs-pickbtn', '<i class="fs-ring"></i>'));
       b.setAttribute('aria-label', 'Pick line ' + (k + 1) + ': ' + s);
-      row.appendChild(el('span', 'fs-text', esc(s)));
+      texts.push(row.appendChild(el('span', 'fs-text', esc(s))));
       if (reads) {
         const h = row.appendChild(el('button', 'fs-hear', SPEAKER));
         h.setAttribute('aria-label', 'Hear line ' + (k + 1) + ' again');
@@ -120,21 +127,25 @@ export default {
       }
     };
     const readStory = async () => {
-      for (let k = 0; k < rows.length; k++) { await readLine(k, { caption: false }); await ctx.wait(140); }
+      for (let k = 0; k < rows.length; k++) { await readLine(k, { caption: false, role: 'problem' }); await ctx.wait(140); }
     };
 
-    /* a row's speaker button works while that row can be picked (while the engine waits for a pick on it).
-       The hold on a speaker is shorter than the hold on an answer: it only reads a line again. */
+    /* A line is read when he asks for it, while its row can be picked (while the engine waits for a pick on it):
+       by the row's speaker button (a hold, shorter than the hold on an answer: it only reads a line again), or by
+       a click or a tap on the words of the line (never by holding the pointer on the words). */
     const hearMs = Math.max(HEAR_MIN, Math.round((st.dwellMs || 1500) * HEAR_PART));
     const offs = hears.map(() => null);
     const hearOn = (k, on) => {
       if (!hears[k] || on === !!offs[k]) return;
       if (on) {
-        offs[k] = arm(hears[k], () => {
+        const asked = () => {
           ctx.note('tts');
           heard = reading + 1;
-          readLine(k, { caption: false }).catch(() => { /* the sheet was left */ });
-        }, { dwellMs: hearMs, tone: false, gate: false });
+          readLine(k, { caption: false, role: 'asked' }).catch(() => { /* the sheet was left */ });
+        };
+        const offA = arm(hears[k], asked, { dwellMs: hearMs, tone: false, gate: false, once: true });
+        const offB = arm(texts[k], asked, { hover: false, tone: false, gate: false });
+        offs[k] = () => { offA(); offB(); };
       } else { offs[k](); offs[k] = null; }
     };
     /* each row copies its button's state; the page knows when the answer is shown and when it is picked */
@@ -176,13 +187,9 @@ export default {
         targets: picks.map((b, k) => ({ el: b, correct: k === right, label: 'line ' + (k + 1) })),
         say: item.question,
         sayAlways: true,
-        look: async () => { if (first) { await readStory(); await ctx.say(item.question); } },
-        model: async o => {
-          if (o && o.guided && reads) await readStory();
-          await ctx.say(cue);
-          await ctx.say(item.question);
-        },
-        reveal: async () => { await ctx.say(ctx.phrases.reveal); await readLine(right); },
+        look: async () => { if (first) { await readStory(); await ctx.say(item.question, { role: 'problem' }); } },
+        model: async () => { await ctx.say(cue); },                   // the cue stays at the bottom while he picks (the question is in its card)
+        reveal: async () => { await ctx.say(ctx.phrases.reveal); await readLine(right, { caption: false }); },   // the row lights; the bottom line keeps "Here is the answer."
         praise,
         onRight: () => typeAnswer()
       });

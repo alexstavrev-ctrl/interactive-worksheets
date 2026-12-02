@@ -45,6 +45,9 @@ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;-webkit-user-select
 .coach.good{color:#127A42}
 .coach.bad{color:#A62A22}
 .coach.in{animation:cheer .4s cubic-bezier(.3,1.7,.5,1)}
+/* the words of the coach line in their own box, as wide as the words: the box that is picked to hear the line */
+.coachtext{display:inline-block;padding:.12em .45em}
+.coachtext:empty{display:none}
 .nav.help{background:var(--sun);color:var(--ink);box-shadow:0 calc(var(--u)*1) 0 #C7960F;position:relative}
 .nav.help::before{content:"?";display:inline-grid;place-items:center;width:1.25em;height:1.25em;margin-right:.35em;border-radius:50%;background:var(--ink);color:#fff;font-size:.8em}
 
@@ -74,6 +77,15 @@ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;-webkit-user-select
 /* a look step: things to touch pulse a little; touched ones get a small tick */
 .touchme{animation:nudge 1.6s ease-in-out infinite}
 .touched::after{content:"\2713";position:absolute;right:calc(var(--u)*-1);top:calc(var(--u)*-1.6);width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 calc(var(--u)*3)/1 var(--display);border:calc(var(--u)*.4) solid #fff;box-sizing:border-box;animation:stampin .3s cubic-bezier(.3,1.7,.5,1) backwards}
+
+/* ---------- writing that can be picked to hear it (engine/hear.js) ---------- */
+/* At rest it is plain writing: nothing is added to the page. While the pointer is held on it a thin dashed frame
+   and a light band show the hold (thinner and lighter than an answer's dark frame, so it never looks like an answer
+   being picked). A solid thin frame stays for as long as the voice reads it. Shape, not color alone. */
+.hear{border-radius:calc(var(--u)*1.2)}
+[data-armed].hear.dwelling{outline:calc(var(--u)*.35) dashed var(--blue);outline-offset:calc(var(--u)*.7);z-index:1}
+[data-armed].hear.dwelling::after{background:linear-gradient(to top,rgba(31,111,214,.13) calc(var(--dw,0)*100%),rgba(31,111,214,0) calc(var(--dw,0)*100%));box-shadow:none}
+.hear.saying{outline:calc(var(--u)*.35) solid var(--blue);outline-offset:calc(var(--u)*.7)}
 
 /* answer cards in a row */
 .choices{display:flex;justify-content:center;gap:calc(var(--u)*5);flex-wrap:nowrap}

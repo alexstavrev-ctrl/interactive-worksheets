@@ -12,7 +12,13 @@
    drawn on the timeline from "Start" (the hop carries the words "+ 30 minutes", like the number sentence). The
    time where it lands is marked with an "End" flag; the "Start" flag never moves. The model does not say the end
    time: he still finds the card with that time himself.
-   When the right time is picked it lands in the empty end clock. */
+   When the right time is picked it lands in the empty end clock.
+
+   The voice (engine/runner.js, THE VOICE): "Add 30 minutes. Pick the end time." is the problem, read once.
+   Everything else is written only: "Touch the start time.", the model's two lines ("Start at 11:30." "Hop 30
+   minutes."), the answer after a second miss and the praise. This sheet has no count for the voice to say; the
+   way is shown as one hop on the timeline, with a soft tone. The problem's line on the page and the line at the
+   bottom can be picked to hear them. The clocks cannot: reading the times is what this sheet scores. */
 
 import { el, esc } from '../engine/util.js';
 import { clock, setClock, clockFace, pulseClock } from '../parts/clock.js';
@@ -21,7 +27,6 @@ import { timeline, flag, arc, lightTick, clearMarks, pulse } from '../parts/time
 const TOUCH = 'Touch the start time.';
 const mins = n => n + (+n === 1 ? ' minute' : ' minutes');
 const ask = item => 'Add ' + mins(item.add) + '. Pick the end time.';      // the printed sheet's own line for each problem
-const told = new WeakSet();   // the sheet runs in which "Touch the start time." was said already (after that it is only shown)
 
 export default {
   id: 'time-add',
@@ -55,7 +60,9 @@ export default {
       b.setAttribute('aria-label', t);
       return { el: b, correct: t === item.answer, label: t };
     });
-    ctx.stage.append(sum, tl, el('h2', 'ask', esc(ask(item))), box);
+    const line = el('h2', 'ask', esc(ask(item)));
+    ctx.stage.append(sum, tl, line, box);
+    ctx.hear(line, [ask(item)]);
 
     /* one hop of item.add minutes from the start time; an "End" flag where it lands */
     const hop = async slow => {
@@ -72,7 +79,7 @@ export default {
       say: ask(item),
       look: async () => {
         if (!ctx.hover || !ctx.settings.touchFirst || item.guided || ctx.practice) return;
-        if (told.has(ctx)) ctx.coach(TOUCH); else { told.add(ctx); await ctx.say(TOUCH); }
+        ctx.coach(TOUCH);
         await ctx.touchAll([clockFace(start)], { onTouch: () => { ctx.snd.tick(); pulseClock(start, 'ck-tick'); pulse(startFlag); } });
         ctx.coach('');
       },

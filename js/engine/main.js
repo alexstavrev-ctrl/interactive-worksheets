@@ -11,6 +11,7 @@
                       (these two are for this visit only: they are never saved on the device)
      ?marks=1         marks the right and wrong answers in the page for a test robot, at normal speed with the
                       real voice (test mode marks them too). For this visit only. Nothing on the screen changes.
+     ?says=count|problem|none   what the voice says by itself (the Menu's "Voice by itself"), for this visit only
      ?screen=scores   straight to the Scores page                                                    */
 
 import { settings, visitSettings, profile, saveProfile, cleanName, readShare, mergeSessions } from './store.js';
@@ -70,8 +71,11 @@ let linkNote = '';
 async function takeScores(code) {
   const list = await readShare(code);
   if (!list) return 'This scores link could not be read.';
-  const n = mergeSessions(list);
-  return n ? n + ' session' + (n === 1 ? '' : 's') + ' added from the link.' : 'This link has no new sessions.';
+  const { added, updated } = mergeSessions(list);
+  const said = [];
+  if (added) said.push(added + ' session' + (added === 1 ? '' : 's') + ' added');
+  if (updated) said.push(updated + ' session' + (updated === 1 ? '' : 's') + ' brought up to date');
+  return said.length ? said.join(', ') + ' from the link.' : 'This link has no new sessions.';
 }
 
 export function openScores() { const note = linkNote; linkNote = ''; stopRun(); disarmAll(); showScores(app, goHome, note); }
@@ -82,6 +86,7 @@ async function boot() {
   if (q.get('hover') != null) visitSettings({ hover: q.get('hover') !== '0' });
   if (q.get('dwell')) visitSettings({ dwellMs: Math.max(200, +q.get('dwell') || 1500) });
   if (q.get('marks')) visitSettings({ marks: true });
+  if (['count', 'problem', 'none'].includes(q.get('says'))) visitSettings({ narration: q.get('says') });
   /* The name in the link is taken when the link is new to this device. The same link opened again (the Home Screen
      icon, every morning) does not put its name back over a name typed in the Menu since. */
   const linkName = cleanName(h.n);

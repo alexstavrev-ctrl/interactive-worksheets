@@ -17,6 +17,13 @@
    Model (Do it together, after a wrong key, Help, practice): the key to press pulses in the box and on the
    calculator, with "Press 5." For the last pick the display pulses, with "Look at the calculator."
 
+   The voice (engine/runner.js, THE VOICE): the story is the problem, read once. Everything else is written only:
+   "Press 5.", the name of a key that was pressed, "How much?" over the three answers (the story has asked it
+   already), "Look at the calculator.", the answer after a second miss and the praise. This sheet has no count for
+   the voice to say; the way is shown by the key that pulses in the box and on the calculator.
+   Picked to hear: the story, "How much?" and the line at the bottom. The "Type this" box cannot be picked to hear
+   it: reading its keys is what this sheet scores, and Help shows the next key (the answer then counts as helped).
+
    The calculator only takes the key that is asked for; the other keys (C too) are wrong keys at that moment.
    One key is left out each time: the key that was just pressed rests for one press (it is a little dim and cannot
    be picked), unless it is also the next key. With hover the pointer is still on that key when the next press
@@ -136,7 +143,8 @@ export default {
       const b = row.appendChild(el('button', 'choice cs-ans', '$' + esc(c)));
       return { el: b, correct: String(c) === String(total), label: '$' + c };
     });
-    answer.append(el('h2', 'ask cs-q', 'How much?'), row);
+    const howMuch = el('h2', 'ask cs-q', 'How much?');
+    answer.append(howMuch, row);
     left.append(story, things, box, answer);
 
     const display = el('div', 'cs-display');
@@ -154,6 +162,7 @@ export default {
     right.append(calc);
     page.append(left, right);
     ctx.stage.append(page);
+    ctx.hear(story, [item.story]);
 
     const wake = () => pad.classList.remove('cs-wait');
     const uncue = () => { for (const n of page.querySelectorAll('.cs-cue')) n.classList.remove('cs-cue'); };
@@ -211,9 +220,11 @@ export default {
     for (const p of pads) p.el.classList.remove('yes', 'no', 'soft', 'show', 'rest', 'live', 'cs-rest');
     answer.classList.remove('cs-off'); answer.classList.add('cs-on');
     mark();
+    ctx.hear(howMuch, ['How much?']);                      // (only now: until "=" the three answers and their heading are not on show)
     await ctx.ask({
       targets: cards,
       say: 'How much?',
+      sayRole: 'text',                                     // the story has asked it already: written here, not said again
       model: async () => { pulse(); await ctx.say('Look at the calculator.'); },
       reveal: async () => { pulse(); await ctx.say('It is $' + total + '.'); },
       praise: totalLine(keys, total),

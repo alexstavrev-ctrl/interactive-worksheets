@@ -33,7 +33,7 @@ function fake() {
   const list = [];
   [[10, 2], [12, 3], [16, 3], [18, 4], [20, 4], [24, 5]].forEach(([d, f]) => list.push(mk('M0121-G', 'Total the Bills', 'bills-total', d, f, 5)));
   [[12, 3], [18, 4], [24, 4]].forEach(([d, f]) => list.push(mk('M0132-D', 'Pay at Mata Mart', 'bills-pay', d, f, 5)));
-  [[18, 30], [24, 41]].forEach(([d, f]) => list.push(mk('M0112-F', 'Fill In the Grid', 'grid-fill', d, f, 49)));
+  [[18, 30], [24, 41]].forEach(([d, f]) => list.push(mk('M0112-F', 'Fill In the Grid', 'grid-fill', d, f, 56)));
   list.push(mk('E0063-D', 'Where and When?', 'find-sentence', 24, 5, 9, { done: false, answered: 6, mode: 'click' }));
   return list;
 }

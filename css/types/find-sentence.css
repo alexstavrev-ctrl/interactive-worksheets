@@ -9,7 +9,8 @@
 /* ---------- the question and the answer box ---------- */
 .fs-q{flex:0 0 auto;width:min(100%,calc(var(--u)*150));box-sizing:border-box;background:var(--card);border-radius:calc(var(--u)*3);
   box-shadow:0 calc(var(--u)*.8) 0 rgba(18,48,92,.18);padding:calc(var(--u)*1.6) calc(var(--u)*3) calc(var(--u)*1.9);display:flex;flex-direction:column;gap:calc(var(--u)*1.3)}
-.fs-ask{font-size:clamp(20px,calc(var(--u)*6.2),88px);text-wrap:balance}
+/* (align-self: the heading is as wide as its words and no wider, so only the words are picked to hear the question) */
+.fs-ask{font-size:clamp(20px,calc(var(--u)*6.2),88px);text-wrap:balance;align-self:center}
 .fs-ask b{color:var(--blue)}
 .fs-ans{min-height:calc(var(--u)*6.8);box-sizing:border-box;border:calc(var(--u)*.4) solid var(--soft);border-radius:calc(var(--u)*1.6);background:#F4F9FF;
   display:flex;align-items:center;justify-content:center;padding:calc(var(--u)*.6) calc(var(--u)*2);font:800 calc(var(--u)*4.6)/1.14 var(--body);color:var(--ink);text-align:center;

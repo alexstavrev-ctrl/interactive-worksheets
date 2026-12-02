@@ -12,7 +12,13 @@
    from "Now" to the next time that has an activity, one hop for each time on the line. Activities that are over
    go grey while it hops, and a ring beats around the card of the landing time. The model says the time that comes
    next, not the activity: he still reads that time on the card himself. The "Now" flag never moves (it always
-   shows the real time now); a "Next" flag lands where the hops end and stays on the timeline. */
+   shows the real time now); a "Next" flag lands where the hops end and stays on the timeline.
+
+   The voice (engine/runner.js, THE VOICE): "What comes next?" is the problem, read once. Everything else is
+   written only: "Touch the clock.", the model's two lines ("The time now is 8:30." "9:00 comes next."), the
+   answer after a second miss and the praise. This sheet has no count for the voice to say; the way is shown on
+   the timeline, with a soft tone for each hop. "What comes next?" on the page and the line at the bottom can be
+   picked to hear them. The clocks cannot: reading the times is what this sheet scores. */
 
 import { el, esc } from '../engine/util.js';
 import { minutes } from '../engine/words.js';
@@ -23,7 +29,6 @@ import { timeline, flag, arc, lightTick, clearMarks, stepsBetween, pulse } from 
 const ASK = 'What comes next?';
 const TOUCH = 'Touch the clock.';
 const answerOf = item => item.choices.find(c => c.name === item.answer) || item.choices[0];
-const told = new WeakSet();   // the sheet runs in which "Touch the clock." was said already (after that it is only shown)
 
 export default {
   id: 'schedule-next',
@@ -42,7 +47,9 @@ export default {
     /* the page: the clock and the question, the four cards, the timeline */
     const head = el('div', 'sn-head');
     const now = clock(item.now, { label: 'Time now', cls: 'ck-side' });
-    head.append(now, el('h2', 'ask', ASK));
+    const ask = el('h2', 'ask', ASK);
+    head.append(now, ask);
+    ctx.hear(ask, [ASK]);
 
     const row = el('div', 'sn-cards');
     const targets = ctx.order(item.choices, false, c => c.name === item.answer).map(c => {
@@ -85,7 +92,7 @@ export default {
       say: ASK,
       look: async () => {
         if (!ctx.hover || !ctx.settings.touchFirst || item.guided || ctx.practice) return;
-        if (told.has(ctx)) ctx.coach(TOUCH); else { told.add(ctx); await ctx.say(TOUCH); }
+        ctx.coach(TOUCH);
         await ctx.touchAll([clockFace(now)], { onTouch: () => { ctx.snd.tick(); pulseClock(now, 'ck-tick'); pulse(nowFlag); } });
         ctx.coach('');
       },

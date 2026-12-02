@@ -5,9 +5,13 @@
    item: { bills: [5,5,5], choices: [3,15,10], answer: 15 }
 
    Look step (hover): touch each bill, the way the student touches and counts real bills. A bill rings a little
-   higher each time, and with "Count aloud" on the voice says the running count.
-   Model (Do it together, after a miss, Help, practice): the bills are counted aloud one by one, with the running
-   count shown over each bill. */
+   higher each time. With "Count aloud" on (the aide's switch) the running count is shown on each bill and said as
+   it is touched: the last count is the total, so an answer after it counts as "with help", never as a star.
+   Model (Do it together, after a miss, Help, practice): the bills are counted one by one, with the running count
+   shown over each bill. The count is the way: the voice says it (ctx.sayEach).
+
+   The voice (engine/runner.js, THE VOICE): "How much?" is the problem, read once. "Count with me.", "It is $15."
+   and the praise are written only. "How much?" on the page can be picked to hear it. */
 
 import { el } from '../engine/util.js';
 import { bill, showCount } from '../parts/bill.js';
@@ -34,7 +38,9 @@ export default {
       return { el: b, correct: c === total, label: '$' + c };
     });
     ctx.stage.append(row, ask, box);
+    ctx.hear(ask, ['How much?']);
 
+    let counted = false;        // "Count aloud" has shown him the running count (the total) before his pick
     const countAloud = async () => {
       bills.forEach(b => { showCount(b, null); b.classList.remove('touched', 'lit'); });
       await ctx.sayEach(bills.map((b, k) => String(v * (k + 1))), k => {
@@ -52,12 +58,13 @@ export default {
         await ctx.touchAll(bills, {
           onTouch: (b, k, n) => {
             ctx.snd.found(n);
-            if (ctx.settings.countAloud) { showCount(b, v * n); ctx.say(String(v * n), { caption: false }); }
+            if (ctx.settings.countAloud) { counted = true; showCount(b, v * n); ctx.say(String(v * n), { caption: false, role: 'asked' }).catch(() => {}); }
           }
         });
         ctx.coach('');
       },
-      model: async () => { await ctx.say('Count with me.'); await countAloud(); },
+      helped: () => counted,
+      model: async () => { await ctx.say('Count with me.', { stays: true }); await countAloud(); },   // the line stays up over the count
       reveal: async () => { await countAloud(); await ctx.say('It is $' + total + '.'); },
       praise: '$' + total + '. You counted by ' + v + 's.'
     });

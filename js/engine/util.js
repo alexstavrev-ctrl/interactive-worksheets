@@ -43,6 +43,9 @@ export function hash(text) {
 
 export const tidy = text => String(text).replace(/\s+/g, ' ').trim();
 
+/* a line as its sentences, the way the voice has them recorded: "Count by 5s. Stop at $10." -> ["Count by 5s.", "Stop at $10."] */
+export const sentences = text => String(text || '').replace(/([.!?])\s+/g, '$1\n').split('\n').map(s => s.trim()).filter(Boolean);
+
 export const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 export function todayISO(d) {

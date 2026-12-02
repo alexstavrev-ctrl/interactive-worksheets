@@ -9,6 +9,8 @@ Live: https://alexstavrev-ctrl.github.io/interactive-worksheets/
 - A student's link names the packet and the first name after `#`: `.../#p=2026-11-30-a&n=FirstName`
 - Scores are kept on the device. The Scores page (Menu > Scores) charts them, shares them as a link, or saves a CSV.
 - The aide's Menu sets hover or click, the hold time, sounds, the voice and the supports.
+- The voice reads each problem once and says the count where the way is shown. Everything else is written and
+  stays long enough to read; the question and the line at the bottom can be picked to hear them.
 
 **This is a public page: no student names or student data anywhere in it.** A student's first name is kept only on
 the device and travels only in the part of the link after `#`.

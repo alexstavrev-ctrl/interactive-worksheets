@@ -1,16 +1,16 @@
-/* The end of a sheet: what was earned, said plainly.
+/* The end of a sheet: what was earned, told plainly.
    The big number is "right on the first try", next to the goal. The show depends on that number (the goal),
    never on having finished. A personal best under the goal gets its own line and the calm ending. The last scores of this sheet are drawn as bars with the goal line,
-   so the student sees his own progress. */
+   so the student sees his own progress.
+   The closing line is written, not said by itself (the voice rule of 2026-12-02): he can pick it to hear it. */
 
 /* global WINFX, calm */
 import { el, esc } from '../util.js';
 import { history, goalRun, metGoal, localDay, scoresUnsaved } from '../store.js';
 import { arm, disarmAll } from '../access.js';
 import * as UI from '../ui.js';
-import { celebrate, later } from '../runner.js';
-import { say } from '../speech.js';
-import { live } from '../audio.js';
+import { celebrate } from '../runner.js';
+import { hearable } from '../hear.js';
 import { PHRASES } from '../phrases.js';
 
 const $ = id => document.getElementById(id);
@@ -59,7 +59,6 @@ export function showResult(app, sheet, session, info, nav) {
       WINFX.play({ stage: w, spot: [.5, .42], text: [.5, .4], bills: [], calm, mute: true });
     } catch (e) { /* the win layer is a bonus */ }
   }
-  later(() => say(line, { caption: false }), kind === 'goal' ? 1500 : 500);      // not said if the page is left before
 
   const btns = $('rbtns'); btns.innerHTML = '';
   const at = app.order.indexOf(sheet.id), nextId = app.order[at + 1];
@@ -67,4 +66,5 @@ export function showResult(app, sheet, session, info, nav) {
   add('Home', '', () => nav.goHome());
   add('Do it again', '', () => nav.startSheet(sheet.id));
   if (nextId) add('Next: ' + esc(app.sheets[nextId].title), 'next', () => nav.startSheet(nextId));
+  hearable(main.querySelector('.rline'), [line]);      // (every button of this page takes all its targets back when it is picked)
 }

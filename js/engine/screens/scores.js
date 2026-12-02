@@ -6,7 +6,7 @@
    "Save CSV" saves a file in the same columns as the teacher's score list. */
 
 import { el, esc, todayISO } from '../util.js';
-import { sessions, profile, toCSV, shareLink, goalRun, metGoal, localDay, scoresUnsaved } from '../store.js';
+import { sessions, profile, toCSV, shareLink, goalRun, metGoal, localDay, scoresUnsaved, isTest, nameKey } from '../store.js';
 import { arm, disarmAll } from '../access.js';
 import * as UI from '../ui.js';
 
@@ -36,28 +36,34 @@ export function showScores(app, goBack, note) {
   disarmAll();
   UI.show('scores');
   const all = sessions().filter(s => s.scored > 0), who = profile();
-  const named = [...new Set(all.map(s => s.student).filter(Boolean))];
-  const names = who.name ? [who.name] : named.slice(0, 3);   // on the teacher's device the name comes with the scores
+  /* One student is one name, however it was typed ("Sam", "sam "): the same rule as the history on the home and
+     the end page (store.js, nameKey), so the goal count here and there is the same. The newest spelling is shown. */
+  const shownAs = new Map();
+  for (const s of all) if (nameKey(s.student)) shownAs.set(nameKey(s.student), String(s.student).trim());
+  const named = [...shownAs.keys()];
+  const names = who.name ? [who.name] : [...shownAs.values()].slice(0, 3);   // on the teacher's device the name comes with the scores
   $('scoreswho').textContent = (names.length ? names.join(', ') + ' · ' : '') + all.length + ' session' + (all.length === 1 ? '' : 's') + ' on this device';
   const main = $('scoresmain'); main.innerHTML = '';
   /* One student (the student's own device): one card per sheet, with everything on the device in it.
-     More than one name: each student's sessions are kept apart, so no chart, table or goal count mixes two students. */
-  const groups = named.length > 1 ? [...named, ...(all.some(s => !s.student) ? [''] : [])] : [null];
+     More than one name, or a name and sessions with no name: each one's sessions are kept apart, so no chart,
+     table or goal count mixes two students. */
+  const noName = all.some(s => !nameKey(s.student));
+  const groups = named.length > 1 || (named.length === 1 && noName) ? [...named, ...(noName ? [''] : [])] : [null];
   let any = false;
   for (const student of groups) {
-    const mine = student == null ? all : all.filter(s => (s.student || '') === student);
+    const mine = student == null ? all : all.filter(s => nameKey(s.student) === student);
     for (const id of [...new Set([...app.order, ...mine.map(s => s.sheet)])]) {
       const list = mine.filter(s => s.sheet === id);
       if (!list.length) continue;
       any = true;
-      const sheet = app.sheets[id], goalPct = list[list.length - 1].goalPct || 80, run = goalRun(list.filter(s => s.done));
+      const sheet = app.sheets[id], goalPct = list[list.length - 1].goalPct || 80, run = goalRun(list.filter(s => s.done && !isTest(s)));   // a test link's session is never a goal session
       const card = main.appendChild(el('section', 'scard'));
-      card.appendChild(el('h3', '', (student == null ? '' : '<span class="swho">' + esc(student || 'No name') + '</span>') +
+      card.appendChild(el('h3', '', (student == null ? '' : '<span class="swho">' + esc(shownAs.get(student) || 'No name') + '</span>') +
         esc(sheet ? sheet.title : list[0].title) + ' <small>' + esc(id.replace('-', ' ')) + '</small>' +
         '<span class="dots" aria-label="' + Math.min(run, 3) + ' of 3 goal sessions in a row">' + [0, 1, 2].map(k => '<i class="' + (k < run ? 'on' : '') + '"></i>').join('') +
         '<em>' + (run >= 3 ? 'Goal met 3 sessions in a row' : run + ' of 3 goal sessions in a row') + '</em></span>'));
       const grid = card.appendChild(el('div', 'sgrid'));
-      grid.appendChild(el('div', 'schart', chart(list, goalPct)));
+      grid.appendChild(el('div', 'schart', chart(list.filter(s => !isTest(s)), goalPct)));   // a test link's session is no point of his line (it stays in the table, marked "test")
       const rows = list.slice(-8).reverse().map(s =>
         '<tr class="' + (s.done ? '' : 'part') + '"><td>' + when(s.start) + '</td><td><b>' + s.first + '/' + s.scored + '</b></td><td>' + s.pct + '%</td><td>' +
         (s.helped || 0) + '</td><td>' + s.fixed + '</td><td>' + s.shown + '</td><td>' + (s.fast || 0) + '</td><td>' + Math.max(1, Math.round(s.secs / 60)) + '</td><td>' +
@@ -68,8 +74,8 @@ export function showScores(app, goBack, note) {
     }
   }
   if (!any) main.appendChild(el('p', 'sempty', 'No scores yet. They appear here after the first sheet.'));
-  main.appendChild(el('p', 'snote', 'First try = right on the first pick with no help. With help = right after the Help button. Fixed = right on the second pick. Shown = the answer had to be shown. ' +
-    'Fast guesses = wrong picks made much faster than this student’s careful answers. Scores stay on this device until you share or save them.'));
+  main.appendChild(el('p', 'snote', 'First try = right on the first pick with no help. With help = right on the first pick after the Help button, with "Count aloud" on, or after the sample’s count was read aloud. Fixed = right on the second pick. Shown = the answer had to be shown. ' +
+    'Fast guesses = wrong picks made much faster than this student’s careful answers. A row marked "test" was made with a test link: it is no score and no point on the chart. Scores stay on this device until you share or save them.'));
 
   const share = $('sc-share'), csv = $('sc-csv'), back = $('sc-back');
   const tell = msg => { let n = main.querySelector('.stell'); if (!n) { n = el('p', 'stell'); main.prepend(n); } n.textContent = msg; };
