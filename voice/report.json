@@ -94,6 +94,14 @@
    "checked": true,
    "result": "ok"
   },
+  "0d370a66": {
+   "say": "Touch each bill until you reach the price. Then pick Pay.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "1144750e": {
    "say": "Math at eight thirty. That comes next.",
    "voice": "af_bella",
@@ -246,6 +254,14 @@
    "checked": true,
    "result": "ok"
   },
+  "25c3a4fa": {
+   "say": "Touch each bill until you reach twenty dollars.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "271174ef": {
    "say": "Five in a row.",
    "voice": "af_bella",
@@ -310,16 +326,16 @@
    "checked": true,
    "result": "ok"
   },
-  "2b6267cd": {
-   "say": "Pick the bill where you reach fifteen dollars.",
+  "2ba4b5cb": {
+   "say": "one hundred",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
    "checked": true,
    "result": "ok"
   },
-  "2ba4b5cb": {
-   "say": "one hundred",
+  "2d2e75e6": {
+   "say": "Touch each bill until you reach fifteen dollars.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -552,14 +568,6 @@
   },
   "4648dec1": {
    "say": "P E at ten thirty. That comes next.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "49300a17": {
-   "say": "Pick the bill where you reach twenty dollars.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -814,14 +822,6 @@
    "checked": true,
    "result": "ok"
   },
-  "61013bcb": {
-   "say": "Pick the bill where you reach ten dollars.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
   "6232229c": {
    "say": "sixty",
    "voice": "af_bella",
@@ -990,8 +990,24 @@
    "checked": true,
    "result": "ok"
   },
+  "7d3c6f48": {
+   "say": "Touch each bill until you reach ten dollars.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "7eea0e1f": {
    "say": "On Monday she buys a blue dress.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "7efff966": {
+   "say": "Pick Pay to go on.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1110,14 +1126,6 @@
    "checked": true,
    "result": "ok"
   },
-  "9084e34c": {
-   "say": "Count each bill. Pick the bill where you reach the price.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
   "90a2ebaf": {
    "say": "You got it.",
    "voice": "af_bella",
@@ -1160,6 +1168,14 @@
   },
   "994c6ddb": {
    "say": "You fixed it.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "9bbc9841": {
+   "say": "Touch each bill until you reach twenty-five dollars.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1606,14 +1622,6 @@
    "checked": true,
    "result": "ok"
   },
-  "d0a17f82": {
-   "say": "Pick the bill where you reach twenty-five dollars.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
   "d2065225": {
    "say": "Not yet. Look again.",
    "voice": "af_bella",
@@ -1816,14 +1824,6 @@
   },
   "f0f03739": {
    "say": "What number goes here?",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "f1d956ed": {
-   "say": "It is this bill.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,

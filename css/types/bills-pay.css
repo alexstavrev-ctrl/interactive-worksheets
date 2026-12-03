@@ -1,13 +1,17 @@
-/* SHEET TYPE bills-pay: the thing with its price tag, the question, the reminder line, and a row of bills to pick from.
-   The bills are the shared part (css/parts.css); here they are also the answers, so this file adds how a counted,
-   a matching and a paid bill look. */
+/* SHEET TYPE bills-pay: the thing with its price tag, the question, the reminder line, a row of bills to touch one
+   by one, and the Pay card under them. The bills are the shared part (css/parts.css); this file adds how a
+   counted, a matching and a paid bill look. A touched bill is lifted (.lit) and has the tick of a look step
+   (.touched, css/engine.css). */
 
-.t-bills-pay{gap:calc(var(--u)*2.6)}
+/* On a wide screen (a TV, 16:9) the page is the lowest it gets, in units of its own size: the card, the question,
+   the reminder, the bills with room for their counts, and Pay have to share it. So the parts stand closer there
+   and the picture and Pay are a little smaller than on an iPad (see the iPad block at the end). */
+.t-bills-pay{gap:calc(var(--u)*1.8)}
 
 /* ---------- the thing to buy: picture, name and price tag on one white card ---------- */
 .bp-card{display:flex;align-items:center;gap:calc(var(--u)*4);background:var(--card);border-radius:calc(var(--u)*3);
   padding:calc(var(--u)*1.2) calc(var(--u)*4.5) calc(var(--u)*1.2) calc(var(--u)*3);box-shadow:0 calc(var(--u)*.8) 0 rgba(18,48,92,.18)}
-.bp-pic{display:block;flex:0 0 auto;width:calc(var(--u)*20);height:calc(var(--u)*20)}
+.bp-pic{display:block;flex:0 0 auto;width:calc(var(--u)*15);height:calc(var(--u)*15)}
 .bp-pic img.pic{width:100%;height:100%}
 .bp-thing{font-family:var(--display);font-weight:800;line-height:1;color:var(--ink);font-size:clamp(22px,calc(var(--u)*7),96px);white-space:nowrap}
 /* the price tag (the look step: he touches it and hears the price) */
@@ -45,13 +49,20 @@
 .bp-bills.bp-on::after{opacity:1;width:calc((100% + var(--u)*2.6)*var(--bp-k,0)/var(--bp-n,1) - var(--u)*2.6)}
 @keyframes bp-pay{from{transform:translateY(0) scale(.94)}}
 
+/* ---------- Pay: the one answer, a wide card under the bills ---------- */
+.bp-payrow{display:flex;justify-content:center}
+.choice.bp-pay{min-width:calc(var(--u)*90);min-height:calc(var(--u)*11);font-size:clamp(24px,calc(var(--u)*7),100px);line-height:1;justify-content:center}
+/* Pay keeps its place after a wrong pick: when its mark goes, the card does not deal in a second time */
+.choice.bp-pay.bp-still:not(.yes):not(.no):not(.soft):not(.show){animation:none}
+
 /* ---------- an iPad (4:3) has more height than a TV (16:9): the card grows and the page breathes ---------- */
 @media (max-aspect-ratio:3/2){
-  .t-bills-pay{gap:calc(var(--u)*4.2)}
+  .t-bills-pay{gap:calc(var(--u)*3.4)}
   .bp-card{gap:calc(var(--u)*5);padding:calc(var(--u)*1.6) calc(var(--u)*5.5) calc(var(--u)*1.6) calc(var(--u)*3.5)}
   .bp-pic{width:calc(var(--u)*29);height:calc(var(--u)*29)}
   .bp-thing{font-size:clamp(24px,calc(var(--u)*8.5),110px)}
   .bp-tag{min-width:calc(var(--u)*36);height:calc(var(--u)*18);font-size:clamp(34px,calc(var(--u)*13),170px)}
+  .choice.bp-pay{min-height:calc(var(--u)*13);font-size:clamp(26px,calc(var(--u)*8),110px)}
 }
 @media (max-aspect-ratio:1/1){
   .t-bills-pay{gap:calc(var(--u)*8)}

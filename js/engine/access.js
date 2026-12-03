@@ -18,7 +18,9 @@
    - writing that is picked to hear it (engine/hear.js) is armed quiet and once: no tick, no tone and no press when
      it is held, and after it was read the pointer has to leave it before a hold on it can start again, so a
      pointer that rests on a line never has it read over and over. The same holds for a line that came up right
-     where the pointer was resting: it is not read until the pointer has left it and come back. */
+     where the pointer was resting: it is not read until the pointer has left it and come back. To leave it is to
+     be farther from it than a near miss for longer than a slip: a resting pointer that drifts or jerks off the
+     edge for a moment has not left. */
 
 import { settings } from './store.js';
 import { Snd } from './audio.js';
@@ -31,7 +33,7 @@ const TONE_AFTER = 160; // ms of holding before the tone starts (passing over a 
 const DEAF = 450;       // ms after a pick in which clicks are ignored
 const STILL = 32;       // px a pointer may wander while it holds on writing to hear it (a pointer that follows the words is not holding)
 
-const armed = new Map();           // element -> {onPick, dwellMs, hover, tone, keep, plain, under, quiet, once, spent}
+const armed = new Map();           // element -> {onPick, dwellMs, hover, tone, keep, plain, under, quiet, once, spent, away}
 let scope = null;                  // only targets inside this element are live (a menu on top takes over)
 let px = -1, py = -1, mouse = false;
 let cur = null, acc = 0, offSince = 0, toned = false, lastFrame = 0;
@@ -58,14 +60,16 @@ export function initAccess() {
    hover:   false for a target that only a click or a tap picks (holding the pointer on it does nothing)
    quiet:   no tick when the pointer lands on it, no press and no lock-in sound when it is picked by a hold
    once:    the pointer has to leave it before it can be held again, after a pick and also when it was armed
-            right under the resting pointer (a click still works)
+            right under the resting pointer (a click still works). To leave it is to be farther from it than a near
+            miss (SLOP) for longer than a slip (GRACE): being nearer to another target, in a narrow gap between the
+            two, is not enough, and neither is a jerk off it and straight back
    still:   the hold counts only while the pointer stays in one place (STILL): a pointer that moves along a line
             of writing, the way a reader follows the words, starts the hold over and never picks it */
 export function arm(el, onPick, o = {}) {
   /* under: did this target appear where the pointer was resting? Not known yet (null) until the pointer moves.
      A target armed with gate:false (a touch in a look step, a speaker button, writing to hear) never asks. */
   const a = { onPick, dwellMs: o.dwellMs || 0, hover: o.hover !== false, tone: o.tone !== false, keep: !!o.keep,
-    plain: o.gate === false, under: o.gate === false ? false : null, quiet: !!o.quiet, once: !!o.once, spent: false, still: !!o.still };
+    plain: o.gate === false, under: o.gate === false ? false : null, quiet: !!o.quiet, once: !!o.once, spent: false, away: 0, still: !!o.still };
   if (a.once && px >= 0) {
     const r = el.getBoundingClientRect();
     a.spent = r.width > 0 && r.height > 0 && px >= r.left - SLOP && px <= r.right + SLOP && py >= r.top - SLOP && py <= r.bottom + SLOP;
@@ -144,6 +148,15 @@ function hit() {
   return best;
 }
 
+/* Is the pointer on this target, or within a near miss of it? A "once" target that was picked is left only when the
+   pointer has been farther away than that for longer than a slip (frame()). In a narrow gap between two targets the
+   other one is the nearer, and hit() gives it the pointer: that alone is no leaving, and neither is a jerk across
+   the gap and straight back, or a pointer resting at the edge of a bill would put the bill back. */
+function near(el) {
+  const r = el.getBoundingClientRect();
+  return r.width > 0 && r.height > 0 && px >= r.left - SLOP && px <= r.right + SLOP && py >= r.top - SLOP && py <= r.bottom + SLOP;
+}
+
 function reset() {
   if (cur) { cur.classList.remove('dwelling'); cur.style.removeProperty('--dw'); }
   if (halo) halo.style.removeProperty('--dw');
@@ -161,9 +174,12 @@ function frame(now) {
   if (gate) { reset(); kick(); return; }
   let t = hit();
   for (const [el, a] of armed) {
-    if (el === t) continue;
-    if (a.under) a.under = false;                          // the pointer has left it: the usual hold from now on
-    if (a.spent) a.spent = false;                          // the pointer has left a line that was read: it can be held again
+    if (el !== t && a.under) a.under = false;              // the pointer has left it: the usual hold from now on
+    if (a.spent) {                                         // a target that was read or picked can be held again when the pointer has left it:
+      if (el === t || near(el)) a.away = 0;                //   farther from it than a near miss,
+      else if (!a.away) a.away = now;                      //   and for longer than a slip
+      else if (now - a.away > GRACE) a.spent = false;
+    }
   }
   if (t && armed.get(t).spent) t = null;                   // it was just read and the pointer is still on it: no new hold
   if (t !== cur) {
@@ -205,12 +221,14 @@ function fire(el, how) {
   a.onPick(el, how);
 }
 
-/* wait for one pick among these targets: resolves with {target, how}. The targets are disarmed again afterwards. */
+/* wait for one pick among these targets: resolves with {target, how}. The targets are disarmed again afterwards.
+   A target may ask for "once" itself (t.once): a pointer that is resting on it when it is armed cannot pick it by a
+   hold until it has left it (a bill that was just touched, or just put back: see types/bills-pay.js). */
 export function pickOne(targets, o = {}) {
   return new Promise(resolve => {
     const offs = [];
     const done = (t, how) => { offs.forEach(f => f()); resolve({ target: t, how }); };
-    for (const t of targets) offs.push(arm(t.el, (el, how) => done(t, how), { dwellMs: t.dwellMs || o.dwellMs, tone: o.tone }));
+    for (const t of targets) offs.push(arm(t.el, (el, how) => done(t, how), { dwellMs: t.dwellMs || o.dwellMs, tone: o.tone, once: t.once }));
     if (o.onCancel) o.onCancel(() => { offs.forEach(f => f()); resolve(null); });
   });
 }

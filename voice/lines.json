@@ -798,14 +798,14 @@
    "say": "It is fifty dollars."
   },
   {
-   "id": "9084e34c",
-   "text": "Count each bill. Pick the bill where you reach the price.",
-   "say": "Count each bill. Pick the bill where you reach the price."
+   "id": "0d370a66",
+   "text": "Touch each bill until you reach the price. Then pick Pay.",
+   "say": "Touch each bill until you reach the price. Then pick Pay."
   },
   {
-   "id": "61013bcb",
-   "text": "Pick the bill where you reach $10.",
-   "say": "Pick the bill where you reach ten dollars."
+   "id": "7d3c6f48",
+   "text": "Touch each bill until you reach $10.",
+   "say": "Touch each bill until you reach ten dollars."
   },
   {
    "id": "432a1ef0",
@@ -823,9 +823,9 @@
    "say": "Stop at ten dollars."
   },
   {
-   "id": "f1d956ed",
-   "text": "It is this bill.",
-   "say": "It is this bill."
+   "id": "7efff966",
+   "text": "Pick Pay to go on.",
+   "say": "Pick Pay to go on."
   },
   {
    "id": "3ba9072a",
@@ -833,9 +833,9 @@
    "say": "ten dollars. You stopped at the price."
   },
   {
-   "id": "2b6267cd",
-   "text": "Pick the bill where you reach $15.",
-   "say": "Pick the bill where you reach fifteen dollars."
+   "id": "2d2e75e6",
+   "text": "Touch each bill until you reach $15.",
+   "say": "Touch each bill until you reach fifteen dollars."
   },
   {
    "id": "5395716d",
@@ -853,9 +853,9 @@
    "say": "fifteen dollars. You stopped at the price."
   },
   {
-   "id": "49300a17",
-   "text": "Pick the bill where you reach $20.",
-   "say": "Pick the bill where you reach twenty dollars."
+   "id": "25c3a4fa",
+   "text": "Touch each bill until you reach $20.",
+   "say": "Touch each bill until you reach twenty dollars."
   },
   {
    "id": "8717afdf",
@@ -873,9 +873,9 @@
    "say": "twenty dollars. You stopped at the price."
   },
   {
-   "id": "d0a17f82",
-   "text": "Pick the bill where you reach $25.",
-   "say": "Pick the bill where you reach twenty-five dollars."
+   "id": "9bbc9841",
+   "text": "Touch each bill until you reach $25.",
+   "say": "Touch each bill until you reach twenty-five dollars."
   },
   {
    "id": "f2fbf1ac",

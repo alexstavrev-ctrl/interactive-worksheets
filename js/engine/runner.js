@@ -416,6 +416,24 @@ export async function runSheet(sheet, o = {}) {
          light     true for many small responses in a row (a grid): quick feedback, no confetti, no long praise
          more      true when the same problem has another scored response after this one
          scored    false for a response that never counts
+         pickIt    this sheet type's own words for "Pick it to go on." after a second miss, where "it" would
+                   name nothing on the page ("Pick Pay to go on.")
+       A RESPONSE IN STEPS (a payment: he touches each bill, then picks Pay). A target may carry:
+         step      fn(how): picking this target is a STEP, not an answer: no try, no score, nothing is said. The
+                   sheet type marks what was touched, at once (the engine does not wait for it), and the same
+                   answers stay open: they do not fade, the sound of the answers opening is not played again,
+                   and the response time keeps running. A step is counted with the picks (holds, clicks)
+         state     fn(): asked every time the answers open and after every step: 'open' (it can be picked),
+                   'wait' (it looks like the others but cannot be picked now) or 'locked' (faded: Pay, while no
+                   bill is touched). A target without it is open
+         again     true for an answer that stays after a wrong pick (there is one Pay card: it has to be picked
+                   again). Its wrong mark goes when the answers open again. A wrong answer without it leaves
+         once      true while a pointer that is resting on the target must not pick it by a hold (it has to
+                   leave the target first): the bill that was just touched, the bill that was just put back
+         mark      fn(): test links only: 'ok', 'x' or '' for the robot, asked like state
+         correct, label   may change with the steps (getters): both are read once, at the moment of the pick.
+                   What the FIRST pick was (right or wrong) is kept from that moment; the record, "End sheet"
+                   and the fast-guess check use what was kept, never the target's "correct" of a later moment
        Resolves with {out: 'first'|'help'|'fixed'|'shown'|'skip'|'guided', tries, rt}.
        While the aide's skip is on, it resolves with {out: 'skip'} at once. */
     async ask(spec) {
@@ -424,7 +442,10 @@ export async function runSheet(sheet, o = {}) {
       const k = scoredItems.indexOf(item);
       const all = spec.targets || [];
       all.forEach(t => { t.el.classList.add('tgt', 'locked'); t.el.classList.remove('yes', 'no', 'soft', 'show', 'rest', 'live'); });
-      if (quick || st.marks) all.forEach(t => { t.el.dataset.t = t.correct ? 'ok' : 'x'; });   // test mode (or ?marks=1, a robot at real speed) only: lets a test robot find the right and wrong answers
+      /* test mode (or ?marks=1, a robot at real speed) only: lets a test robot find the right and wrong answers */
+      const marked = quick || st.marks;
+      const setMark = t => { const m = t.mark ? t.mark() : (t.correct ? 'ok' : 'x'); if (m) t.el.dataset.t = m; else delete t.el.dataset.t; };
+      if (marked) { all.forEach(setMark); delete stage.dataset.tries; delete stage.dataset.steps; }
       const help = $('helpbtn');
       r.helpHeard = null;                                                      // what he hears from here on belongs to this response
       if (!r.skipping) {
@@ -457,22 +478,47 @@ export async function runSheet(sheet, o = {}) {
       let written = false;                                                     // this response is in the record
       const picks = [];
       let live = all.slice();
+      /* a response in steps: was the last pick a step; the steps since the answers opened, by hold and by click;
+         all steps (for a test robot); when the answers opened and how long the Menu had been open by then; what
+         the first pick was at its own moment (right or wrong), and how many holds and clicks it took in all */
+      let stepped = false, sinceH = 0, sinceC = 0, steps = 0, tOpen = 0, hOpen = 0, firstRight = false, firstH = 0, firstC = 0;
       try {
       while (true) {
         if (r.skipping || !live.length) { out = 'skip'; break; }                // the aide skipped the problem (or there is nothing that could be picked: never wait for that)
-        live.forEach((t, i) => { t.el.classList.remove('locked'); t.el.classList.add('live'); t.el.style.setProperty('--i', i); });
-        if (tries === 0 && !spec.light) Snd.open();
+        const open = [];
+        live.forEach((t, i) => {
+          const s = t.state ? t.state() : 'open';
+          if (t.again) t.el.classList.remove('no', 'soft');                     // an answer that stays after a wrong pick: its mark goes as the answers open again
+          t.el.classList.toggle('locked', s === 'locked');
+          if (s !== 'locked') t.el.classList.add('live');
+          t.el.style.setProperty('--i', i);
+          if (s === 'open') open.push(t);
+          if (marked && t.mark) setMark(t);
+        });
+        if (tries === 0 && !spec.light && !stepped) Snd.open();
         const canHelp = !!spec.model && !shown && !guided && !helped;
         help.hidden = !canHelp;
-        const set = live.map(t => ({ el: t.el, t }));
+        if (!open.length && !canHelp) { out = 'skip'; break; }                  // nothing can be picked and nothing can open it: never wait for that
+        const set = open.map(t => ({ el: t.el, t, once: !!t.once }));
         if (canHelp) set.push({ el: help, t: 'help' });
-        const tOpen = performance.now(), hOpen = heldMs();
+        /* after a step the response time keeps running: the clock and the Menu's time are both kept from the
+           moment the answers opened, so the time under the Menu is taken off whichever touch it fell in */
+        if (!stepped) { tOpen = performance.now(); hOpen = heldMs(); sinceH = 0; sinceC = 0; }
+        stepped = false;
         const picking = pickOne(set, { onCancel: f => { r.skip = f; } });
         const offHear = hearOn();                                               // the writing can be picked to hear it, for as long as the answers are open
         let got;
         try { got = await picking; } finally { offHear(); }
         r.skip = null; help.hidden = true;
         alive();
+        if (got && got.target.t !== 'help' && got.target.t.step) {              // a step (a bill is touched): no answer, no try. The same answers stay open
+          session[got.how === 'hover' ? 'holds' : 'clicks']++;
+          got.target.t.step(got.how);
+          stepped = true; steps++;
+          if (got.how === 'hover') sinceH++; else sinceC++;
+          if (marked) stage.dataset.steps = String(steps);
+          continue;
+        }
         all.forEach(t => t.el.classList.add('locked'));
         if (!got) { out = 'skip'; break; }                                     // the aide skipped it
         if (r.helpHeard) {                                                      // he picked writing to hear that gave him the way (the sample's count): "with help", and the record says which support
@@ -485,11 +531,16 @@ export async function runSheet(sheet, o = {}) {
           continue;
         }
         const t = got.target.t;
+        const right = !!t.correct;                                              // read once, now: where touches decide what is right, it is not the same a moment later
         tries++; picks.push(t.label != null ? t.label : '?');
-        if (tries === 1) { rt = Math.round(performance.now() - tOpen - (heldMs() - hOpen)); how = got.how; firstPick = t; }
+        if (tries === 1) {
+          rt = Math.round(performance.now() - tOpen - (heldMs() - hOpen)); how = got.how; firstPick = t; firstRight = right;
+          firstH = sinceH + (how === 'hover' ? 1 : 0); firstC = sinceC + (how === 'hover' ? 0 : 1);
+        }
         session[got.how === 'hover' ? 'holds' : 'clicks']++;
+        if (marked) stage.dataset.tries = String(tries);
 
-        if (t.correct) {
+        if (right) {
           out = guided ? 'guided' : shown ? 'shown' : tries > 1 ? 'fixed' : helped ? 'help' : 'first';
           t.el.classList.add('yes');
           live.forEach(x => { if (x !== t) x.el.classList.add('rest'); });
@@ -501,7 +552,7 @@ export async function runSheet(sheet, o = {}) {
           else if (out === 'shown') Snd.shown();
           else Snd.fixed();
           const row = r.streak;
-          if (scored) { written = true; record(k, out, { rt, how, picks, what: spec.what, more: spec.more, wrong: !firstPick.correct }); }
+          if (scored) { written = true; record(k, out, { rt, how, picks, what: spec.what, more: spec.more, wrong: !firstRight }); }
           const rowUp = r.streak > row;                                  // this pick gave a star: the row of stars grew
           const fx = spec.onRight ? spec.onRight(t, out) : null;
           const words = out === 'first' ? (spec.praise || phrase('right'))
@@ -523,7 +574,7 @@ export async function runSheet(sheet, o = {}) {
         const line = phrase('wrong');
         await Promise.all([ctx.say(line, { kind: 'bad' }), ctx.wait(700)]);
         t.el.classList.add('soft');
-        live = live.filter(x => x !== t);
+        if (!t.again) live = live.filter(x => x !== t);                         // a wrong answer leaves, unless it is the one card that has to be picked again (Pay)
         if (r.skipping) continue;
         if (tries === 1 && live.length > 1) {
           if (spec.model) await spec.model({ guided: false, wrong: t });
@@ -535,14 +586,14 @@ export async function runSheet(sheet, o = {}) {
           live.forEach(x => { x.el.classList.remove('soft', 'no'); x.el.classList.add('show'); });
           /* the line that tells the answer stays, with what to do now, until he picks: he reads it in his own
              time, and can pick it to hear it ("It is $30. Pick it to go on.") */
-          const told = tidy(($('coachtext') || {}).textContent || '');
-          UI.coach(told && told !== PHRASES.pickIt ? told + ' ' + PHRASES.pickIt : PHRASES.pickIt);
+          const told = tidy(($('coachtext') || {}).textContent || ''), pickIt = spec.pickIt || PHRASES.pickIt;
+          UI.coach(told && told !== pickIt ? told + ' ' + pickIt : pickIt);
         }
       }
       } catch (e) {
         /* "End sheet" in the middle of a response whose first pick was wrong: that pick must not be lost. It goes
            into the record with what was picked, as a response that was not finished (skipped). */
-        if (e instanceof Stopped && scored && firstPick && !firstPick.correct && !written) {
+        if (e instanceof Stopped && scored && firstPick && !firstRight && !written) {
           written = true;
           record(k, 'skip', { rt, how, picks, what: spec.what, more: spec.more, wrong: true });
         }
@@ -558,7 +609,7 @@ export async function runSheet(sheet, o = {}) {
 
       /* guessing fast and wrong, several times in a row: one calm pause */
       if (scored && firstPick) {
-        const fast = !firstPick.correct && isFast(rt, how);
+        const fast = !firstRight && isFast(rt, firstH, firstC);
         if (fast) { session.fast++; r.fastRun++; } else r.fastRun = 0;
         if (r.fastRun >= 3) { r.fastRun = 0; if (!r.skipping) await slowDown(); }
       }
@@ -566,9 +617,12 @@ export async function runSheet(sheet, o = {}) {
     }
   };
 
-  function isFast(rt, how) {
+  /* holds, clicks: how the response was made. One pick on every sheet but a response in steps, where every touch
+     and the answer count: a response of several picks cannot be faster than one pick, so its floor is the sum of
+     every pick's own floor (a hold: the hold time and 300 ms; a click or a tap: 650 ms). */
+  function isFast(rt, holds, clicks) {
     const base = r.careful.length >= 3 ? r.careful.slice().sort((a, b) => a - b)[Math.floor(r.careful.length / 2)] : 0;
-    const floor = how === 'hover' ? st.dwellMs + 300 : 650;
+    const floor = holds * (st.dwellMs + 300) + clicks * 650;
     return base ? rt < Math.max(floor, base * .4) : rt < floor;
   }
 

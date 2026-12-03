@@ -5,7 +5,7 @@
  "type": "bills-pay",
  "title": "Pay at Mata Mart",
  "strand": "Mata Mart Money",
- "directions": "Count each bill. Pick the bill where you reach the price.",
+ "directions": "Touch each bill until you reach the price. Then pick Pay.",
  "printDirections": "Count each bill. Circle the bill where you reach the price.",
  "goalLine": "Pay a price by counting $5 bills and stopping at the price.",
  "goalPct": 80,
@@ -14,7 +14,7 @@
   "status": "OFFICIAL",
   "created": "2026-11-19",
   "printTitle": "Pay at Mata Mart",
-  "interactive": "2026-12-01"
+  "interactive": "2026-12-02"
  },
  "parts": [
   {

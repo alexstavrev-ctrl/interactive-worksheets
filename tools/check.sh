@@ -58,9 +58,18 @@ else
   echo "FAIL: the private name list is not at $NAMES_FILE (one name per line; it must never be in this repository)"; exit 1
 fi
 if git ls-files | grep -i -E '(scores|sessions|progress).*\.(csv|json|md)$' | grep -v '^js/' ; then echo "FAIL: a score or progress file is in the repository"; exit 1; fi
+# Words that point at one student's education plan do not belong in a public file either. (The letters in square
+# brackets keep this line from finding itself.)
+if git ls-files -z --cached --others --exclude-standard | xargs -0 grep -I -i -n -w -E -- 'I[E]P|his pla[n]|objectiv[e]' 2>/dev/null | grep -v '^voice/clips/' ; then
+  echo "FAIL: the line(s) above name a student's plan or quote it. A public file says what a sheet practises, never whose plan asks for it."; exit 1
+fi
+echo "ok: no file names a student's plan"
 
 step "The voice rule: what is said by itself, picking writing to hear it, the score record"
 node tests/voice.mjs
+
+step "Pay at Mata Mart: he touches each bill, then picks Pay"
+node tests/pay.mjs
 
 step "The robot plays every sheet"
 if [ "${FULL:-}" = 1 ]; then node tests/all.mjs; else node tests/all.mjs --quick; fi

@@ -41,7 +41,8 @@ voice/lines.json        every line the app can say        voice/clips.json + voi
 assets/                 fonts, star, pictures: copies from the shared art library (assets.lock.json)
 tools/                  check.sh (run before every publish), voice_lines.mjs, voice_build.py, ff_engine.py
 tests/                  robot.mjs (plays one sheet), all.mjs (every sheet, every way), voice.mjs (the voice rule),
-                        screens.mjs (pictures of the pages), serve.mjs (the tests' own web server)
+                        pay.mjs (Pay at Mata Mart: a response in steps), screens.mjs (pictures of the pages),
+                        serve.mjs (the tests' own web server)
 docs/                   this file, CONTENT.md, DESIGN.md
 ```
 
@@ -94,7 +95,13 @@ function that takes it back (`dwellMs` is a number, or a function that gives it 
 hear it: `quiet` (no tick, no press and no lock-in sound), `once` (after a pick, and when it was armed right under
 the resting pointer, the pointer has to leave before a hold on it can start) and `still` (the hold counts only
 while the pointer stays within 32 px, `STILL`: a pointer that moves along the words starts the hold over).
-`pickOne(targets)` waits for one pick among several. `setScope(el)` lets a layer on top (the menu) take the pointer.
+To leave a `once` target is to be farther from it than a near miss (14 px) for longer than a slip (220 ms). Being
+nearer to another target is not enough: where two targets lie closer together than two near misses, every point
+of the gap is near both, and a resting pointer that drifts into it, or jerks across it and straight back, has
+not left the one it rests on.
+`pickOne(targets)` waits for one pick among several; a target that carries `once: true` is armed with it (a step
+that a resting pointer must not pick twice: "A response in steps", below). `setScope(el)` lets a layer on top (the
+menu) take the pointer.
 
 Writing that can be picked to hear it is armed by `js/engine/hear.js`: `hearable(node, lines, {onHeard, each, end,
 hover})`. A sheet type does not call it; it hands its writing to the runner with `ctx.hear` (below), and the runner
@@ -139,6 +146,23 @@ then fixed, then with help, then first try).
 | `more` | `true` when the same problem has another scored response after this one |
 | `scored` | `false` for a response that never counts |
 | `what` | a few words for the record when a problem has several responses ("key 2") |
+| `pickIt` | this type's own words for "Pick it to go on." after a second miss, where "it" would name nothing on the page ("Pick Pay to go on.") |
+
+**A response in steps** (Pay at Mata Mart: he touches each bill, then picks Pay). The response is still one
+`ctx.ask` with one score; some of its targets are steps, and one is the answer. A target may carry:
+
+| Target field | Meaning |
+|---|---|
+| `step` | function `(how)`: picking this target is a step, not an answer. No try, no score, nothing is said. The type marks what was touched at once, and the same answers stay open: they do not fade, the sound of the answers opening is not played again, Help does not blink, and the response time keeps running |
+| `state` | function, asked every time the answers open and after every step: `'open'` (it can be picked), `'wait'` (it looks like the others but cannot be picked now: a bill that is not the next one) or `'locked'` (faded: Pay, while no bill is touched). A target without it is open |
+| `again` | `true` for an answer that stays after a wrong pick (there is one Pay card: it has to be picked again). Its wrong mark goes when the answers open again. A wrong answer without it leaves, as on every other sheet |
+| `once` | `true` (a getter) while a pointer that is resting on the target must not pick it by a hold: it has to leave the target first. The bill that was just touched, and the bill that was just put back. A click or a tap still picks it |
+| `mark` | function, test links only: `'ok'`, `'x'` or `''` for the test robot, asked like `state` (what is right changes with every touch) |
+| `correct`, `label` | may change with the steps (getters). Both are read once, at the moment of the pick. What the first pick was, right or wrong, is kept from that moment: the record's list of missed problems, a record written by "End sheet" in the middle of a correction, and the fast-guess check all use what was kept, never the target's `correct` of a later moment |
+
+After a second miss only the right answer stays open, so a type's `reveal` has to leave its steps in the state
+that makes its answer right (the bills up to the price touched, then Pay). A step is counted in the session's
+`holds` or `clicks`; the response's own `picks` list names only its answers ("Pay with 2 bills ($10)").
 
 `ctx` also gives: `stage` (the element to draw in), `item`, `sheet`, `settings`, `practice`, `hover`, `el(tag, cls, html)`,
 `order(list, keep, right)` (a new order each session unless the sheet says `fixedOrder`; name the right one, or a test for it, as `right` and it is never in the same place more than twice in a row), `say(text, {role})`, `sayEach(words, fn, gap, {role})`
@@ -245,6 +269,16 @@ problems with what was picked, and every response with its time.
   once for the session, not for each blank), "touch first", "voice off", "no sound".
 - A wrong first pick is never lost. When "End sheet" comes in the middle of its correction, the response is
   written with what was picked, as not finished (skipped).
+- `holds` and `clicks` count every pick he made, the steps of a response in steps too. No page and no export
+  shows the two numbers; they decide whether the record says hover, click or both.
+- A fast guess is a wrong first pick that came sooner than a careful answer could: sooner than 40 percent of the
+  middle time of his right first picks on this sheet (once there are three), and never judged by less than the
+  floor. The floor adds up every pick of the response, each by the way it was made: the hold time and 300 ms for a
+  hold, 650 ms for a click or a tap. On a sheet where a response is one pick that is the floor of one pick, as
+  before 12/02; on Pay at Mata Mart it counts the bills too, so a wrong payment is "fast" only when its picks came
+  one right after the other (a payment with a pause to count at each bill is over the floor; a short one counted
+  very quickly can come under it). The response time runs from the opening of the answers to his first answer (the
+  first Pay), across the steps, without the time the Menu was open.
 - The home page, the end page and the count of goal sessions use the finished sessions of the student whose name
   is in the Menu (`history` in `store.js`), and never a session made with a test link.
 
@@ -319,7 +353,7 @@ A picture that is missing hides itself and the page still works.
 ## Before every publish
 
 ```
-tools/check.sh          # engine copy, art, content, voice list, no student names, the voice rule, and the robot on every sheet
+tools/check.sh          # engine copy, art, content, voice list, no student names, the voice rule, Pay at Mata Mart, and the robot on every sheet
 git push origin main && git push origin main:gh-pages      # GitHub Pages serves the gh-pages branch
 ```
 
@@ -330,6 +364,8 @@ node tests/robot.mjs --sheet M0121-G --how hover --plan wrong1 --shots out/    #
 node tests/all.mjs                    # every sheet, click and hover, plans right / wrong1 / wrong2 / help / mash
 node tests/all.mjs --quick            # the short version check.sh runs
 node tests/voice.mjs                  # the voice rule: what is said at each level, picking writing to hear it, the record
+node tests/pay.mjs                    # Pay at Mata Mart: the bills as steps, Pay as the answer, the record, the fit on seven screens
+node tests/pay.mjs --only resting     # only the checks whose name has "resting" in it
 node tests/screens.mjs --out out/     # pictures of the home, menu, Scores and end pages
 ```
 

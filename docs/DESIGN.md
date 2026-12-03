@@ -33,6 +33,12 @@ a skip) sets it back to 0.
 A problem with several responses and one score (type the keys, then pick the total) is scored once, by the worst
 thing that happened in it. One wrong key means the problem is not a first-try problem.
 
+A response in steps is one response with one score (Pay at Mata Mart, decision 14). He touches the bills one by
+one from the left. A touch is a step, not an answer: it is never right or wrong, nothing is said, and it uses no
+try. Pay is the answer, and it is judged by the bills that are touched at the moment he picks it, so a bill he
+touched and put back before Pay costs him nothing. After a wrong Pay the card stays (there is only one), every
+bill goes back, the count is shown and said, and he touches the bills and picks Pay again.
+
 The aide can skip a problem from the Menu. It ends at once, wherever it is; every response it still had is written
 as **Skipped**, and its stamp is a dot, never a star.
 
@@ -90,7 +96,9 @@ user's ability to read and/or understand it"), and a time limit is no way to tea
   Total the Bills, "Stop at $10.", "9:00 comes next.", "Hop 30 minutes.", "What comes next?", "Press 5.", "Look at
   the calculator.", "Where tells a place.".
 - After a second miss the line that tells the answer stays, with what to do now, until he picks: "It is $30. Pick
-  it to go on.", "Here is the answer. Pick it to go on.".
+  it to go on.", "Here is the answer. Pick it to go on.", and on Pay at Mata Mart "Stop at $15. Pick Pay to go
+  on." (there the app has touched the bills up to the price itself and Pay is the one card left, so "it" would
+  name nothing).
 - While such a line stays it can be picked to hear it (below).
 
 What passes by itself, at the reading pace, and cannot be picked:
@@ -121,15 +129,15 @@ the approved look, so it is the teacher's to decide.
 |---|---|---|---|
 | Fill In the Grid | the directions; "What number goes here?" once for each grid | the count that leads to the blank ("5, 10"), and after a second miss the answer as its next number | the sample's first showing (lights and tones), "Count with me.", "What comes next?", "It is 15." |
 | Total the Bills | the directions; "How much?" | the count of the bills ("5, 10, 15") | "Touch each bill and count.", "Count with me.", "It is $15." |
-| Pay at Mata Mart | the directions; from the second problem on "Pick the bill where you reach $15." | the count up to the price | at the first problem its own line, "Pick the bill where you reach $10."; "Touch the price.", "Count with me.", "Stop at $10.", "It is this bill." |
+| Pay at Mata Mart | the directions; from the second problem on "Touch each bill until you reach $15." | the count up to the price, only where the way is shown: never while he touches the bills himself | at the first problem its own line, "Touch each bill until you reach $10."; "Touch the price.", "Count with me.", "Stop at $10.", "Pick Pay to go on." |
 | What's Next? | the directions; "What comes next?" | nothing (the way is the hop on the timeline, with a tone) | "Touch the clock.", "The time now is 8:30.", "9:00 comes next." |
 | When Does It End? | the directions; "Add 30 minutes. Pick the end time." | nothing (the hop on the timeline) | "Touch the start time.", "Start at 11:30.", "Hop 30 minutes." |
 | Shopping Story Problems | the directions; the story problem | nothing (the key to press is shown) | "Press 5.", "Look at the calculator.", "How much?", "It is $9." |
 | Where and When? | the directions; the question | nothing | "Where tells a place.", "Here is the answer." The story is never read to him by itself: a reading goal has him read it, with the voice there when he asks |
 
 At the first problem of a sheet the directions are the problem, and that problem's own line is not read right
-after them: the two say the same ("Count the bills. Pick the total." and "How much?"; "Count each bill. Pick the
-bill where you reach the price." and "Pick the bill where you reach $10."). The line stands on the page and can be
+after them: the two say the same ("Count the bills. Pick the total." and "How much?"; "Touch each bill until you
+reach the price. Then pick Pay." and "Touch each bill until you reach $10."). The line stands on the page and can be
 picked. On the Pay sheet that line names the price, which the directions do not, so there it is also written at
 the bottom after the directions, without the voice. A story problem and a reading question are not in the
 directions, so they are read after them.
@@ -151,7 +159,9 @@ blank he is working on is one of its numbers. He may pick the sample to hear it,
 count for him, the missing number in it. Two things follow.
 *Only a click or a tap reads it, never a resting pointer.* The directions tell him to look at the sample and say
 each number, so his pointer rests on it; a hold there must not have the app say the count unasked (the teacher's
-words: read again "only if you click it"). The sample is the one piece of writing a hold does not read.
+words: read again "only if you click it"). The sample is the one piece of writing with no way to hear it by a
+hold. (The words of a line of the reading sheet's story are not read by a hold either, because there a hold picks
+the line as his answer; a hold on that line's speaker button reads it.)
 *A blank that is open when a number of the count is said counts as "with help"*, like an answer after the Help
 button or with "Count aloud": a plain bell and "You got it with help.", never a star, and the record names the
 support ("sample count heard"). A reading he stops during "Count by 5s.", before any number, has given nothing
@@ -194,6 +204,9 @@ What keeps this safe for a pointer that is hard to steer:
   times) until the pointer has left it once.
 - Fast wrong picks are counted and written in the score record, measured against his own careful answers.
 - A place cannot pay by habit. The right answer is never in the same place more than twice in a row (decision 11).
+- On Pay at Mata Mart, Pay cannot be picked before a bill is touched and looks the same at every number of
+  bills, so picking Pay over and over shows nothing about where to stop. One bill and Pay as fast as the page
+  allows is counted as a fast guess: there the floor adds up every pick of the response (decision 14).
 
 ## Each decision and its support
 
@@ -334,6 +347,54 @@ picks (Mott et al., 2017, *CHI 2017*, verified).
 rests, a second pick stops it, and every use is counted for the teacher. What cannot be picked is named plainly
 ("The voice", above), and a line that cannot be picked either stays until he answers or waits at a reading pace.
 
+**14. Pay at Mata Mart: he touches each bill in turn and counts by himself; nothing counts for him before his
+answer.**
+The form of the answer is not from research. It is what the sheet is to practise (touching each bill in turn
+while skip counting) and the teacher's decisions of 12/02/2026: he touches each bill from the left, then
+picks Pay; no total is typed on this sheet, where the price is the total he counts up to (totals stay on Total
+the Bills); the directions are the shortest of three wordings, "Touch each bill until you reach the price. Then
+pick Pay." Before 12/02 he picked one bill, the bill where the count reaches the price, as the printed sheet has
+him circle it; that asked for one pick and never for a touch on each bill.
+Support: indirect. No study of this interaction was found (read on 12/02, abstracts unless said). Touching or
+pointing at each object while counting goes with accurate counting in young children (one-to-one correspondence
+of gesture and count word; the abstract of a study of 85 children aged 2 to 4, PubMed 10552922). Students with
+moderate intellectual disability used one-to-one correspondence and the stable order of the count words when
+they counted (Bashash, Outhred & Bochner, 2003, *International Journal of Disability, Development and Education
+50*(3), 325-345). Counting on and "one more than" were taught for purchases to students with moderate
+intellectual disability and carried over to the community (Test et al., 1993, *Education and Training in Mental
+Retardation 28*(3), 232-241; Cihak & Grim, 2008, as listed in Bowman et al., 2019, decision 12: not opened). None
+of them used a row of bills on a screen, a pointer, or a learner with his access. Plausible, not proven for him.
+*So:*
+- No count is shown or said while he touches, no bill asks to be touched next, and Pay looks the same at every
+  number of bills. A count at each touch would do the skip counting for him, a cue on the next
+  bill would lead him past the price, and a Pay that changed at the right count would give the answer away (a
+  prompt that comes before every response: decision 12). For the same reason the aide's "Count aloud" does
+  nothing on this sheet. The count comes where the way is shown: in "Do it together", after a wrong Pay, on
+  Help, in practice.
+- Only the next bill from the left can be touched. The count runs along the row, and the touched bills are
+  always the first ones, so what he paid with is one number the record can name ("Pay with 2 bills ($10)").
+- A touch takes the full hold, like an answer, because it changes his answer (a long hold prevents picks that
+  were not meant: decision 9). A slip can be undone: the bill he touched last goes back with a second hold, and
+  a click puts it back at once. That a slip must be undoable is taken by analogy from the rule that a pointer
+  action needs a way to abort it (W3C, SC 2.5.2; that rule is about a press, not about a hold).
+- A pointer that only rests on a bill never changes it twice: the bill that was just touched, and the bill
+  that was just put back, answer a hold again only after the pointer has left them. Without it a toe that stays
+  where it is would put the bill back, or touch it again behind his back, and the next Pay would be wrong.
+  To have left a bill is to have been farther from it than a near miss (14 px) for longer than a slip (0.22 s).
+  The gap between two bills is narrower than two near misses, so a pointer that rests at a bill's edge and
+  drifts into the gap, or jerks across it and straight back, is nearer to the next bill for a moment and has
+  still not left its own.
+- After a second miss the app counts again and touches the bills up to the price itself; Pay is then the one
+  thing left to pick, under the same rule as every card that comes up under a resting pointer (nothing before a
+  move of 9 px, then 1.6 times the hold).
+- The fast-guess floor adds up every pick of the response: the hold time and 0.3 s for each hold, 0.65 s for
+  each click or tap. A wrong payment is "fast" only when its picks came one right after the other, with less
+  than that for each: one bill and Pay at once, or bills run through without a stop. A payment with a pause to
+  count at each bill takes longer; a short one counted very quickly can still come under the floor. On every
+  other sheet a response is one pick, and the floor is what it was.
+What it costs him: 24 full holds on a first-try sheet where there were 5 (19 bills and 5 times Pay), 3 in "Do it
+together" where there was 1; a missed problem costs about twice its holds, and a bill put back costs two.
+
 ## Known risks to watch
 
 - A run of problems with no star (new, hard material) is where refusal starts. If he misses most first picks on a
@@ -360,6 +421,13 @@ rests, a second pick stops it, and every use is counted for the teacher. What ca
   whole hold will hear it, also when he did not mean to. Hearing costs nothing in the score, and the score record
   says how often it happened ("read aloud used 3 times" in the note of the CSV file); the hold for it is the same
   as for an answer.
+- Pay at Mata Mart asks for many more holds than any other sheet (decision 14), and many holds in a row are tiring
+  work. Watch for tiring; "End sheet" in the aide's Menu keeps the problems he has done. Also to watch there:
+  whether he finds the way to put a bill back; whether he holds a bill out of turn after a miss, when the first
+  bills stand lifted with their counts and only the next bill from the left answers; that a bill there needs the
+  full hold, not the short touch of Total the Bills, although the tick looks the same; and whether he still counts
+  on the problems with no printed reminder, where no writing says "count" before his answer (the directions he
+  hears are the shortest ones). None of it was tried on a real iPad with a trackpad before it was published.
 - The app's own history (the last score on the home page, "your best score", goal sessions in a row) is kept by
   the first name in the Menu. If the name is changed, sessions under the old name stay on the Scores page but no
   longer count there.

@@ -46,7 +46,9 @@ Name a packet by its date and a letter (`2026-12-07-a`), never by a student.
 
 - `directions` are read aloud once, at the first problem (they and each problem's own line are "the problem": the
   only words the voice reads by itself, see below). Keep the printed sheet's words; change only the verb that no
-  longer fits a screen ("Circle" becomes "Pick").
+  longer fits a screen ("Circle" becomes "Pick"). One sheet differs by the teacher's own decision (Pay at Mata
+  Mart, 12/02/2026): on the screen he touches each bill and then picks Pay, and the teacher chose the words:
+  "Touch each bill until you reach the price. Then pick Pay."
 - `printDirections` and `goalLine` keep the printed sheet's own words (its directions and its goal line) for the
   record. The app never shows or reads them, so they may name what paper asked for ("Circle the total.", "by typing
   one sentence") where the screen asks for a pick.
@@ -60,14 +62,16 @@ Name a packet by its date and a letter (`2026-12-07-a`), never by a student.
   Interactive 2026-12-01"), the teacher's rule for every worksheet. Change `interactive` whenever the file changes.
 
 The interactive sheet must match the official printed sheet: the same problems, numbers, words and pictures.
-Only official sheets are turned into data.
+Only official sheets are turned into data. A different way of answering on the screen is the teacher's decision,
+shown to him as a drawing first (Pay at Mata Mart: `DESIGN.md`, decision 14); the problems, numbers, pictures and
+printed reminders stay the printed sheet's.
 
 ### The problem, by sheet type
 
 | Type | One problem |
 |---|---|
 | `bills-total` Count bills, pick the total | `{"bills":[5,5,5], "choices":[3,15,10], "answer":15}` |
-| `bills-pay` Pay a price with $5 bills | `{"thing":"Soap", "price":10, "picture":"soap", "bills":[5,5,5,5,5], "answer":2, "reminder":"Count by 5s. Stop at $10."}` (`answer` = the bill where the count reaches the price) |
+| `bills-pay` Pay a price with $5 bills | `{"thing":"Soap", "price":10, "picture":"soap", "bills":[5,5,5,5,5], "answer":2, "reminder":"Count by 5s. Stop at $10."}` (`answer` = how many bills, from the left, count exactly to the price; the check fails a sheet where they do not) |
 | `grid-fill` Fill in a skip-count grid | `{"step":5, "cols":5, "cells":[5,10,null,20,...], "answers":[15,...]}` (`null` = a blank; the sheet's `parts` hold the sample grids) |
 | `schedule-next` What comes next on a schedule | `{"now":"8:30", "choices":[{"name":"Bus","time":"8:00","picture":"bus"}, ...], "answer":"English", "timeline":["8:00","8:30",...]}` |
 | `time-add` Start time plus minutes | `{"start":"11:30", "add":30, "choices":["12:30","12:00","11:00","1:00"], "answer":"12:00", "timeline":[...]}` |

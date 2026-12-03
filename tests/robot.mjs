@@ -20,7 +20,10 @@
    --says   count | problem | none: what the voice says by itself (the Menu's "Voice by itself"), for this run
 
    In test mode (and with ?marks=1) the page marks each target with data-t="ok" or "x" (runner.js), which is how
-   the robot knows the answers. It prints the saved score record as JSON, and exits with code 1 on any page error. */
+   the robot knows the answers. On a response in steps (Pay at Mata Mart: touch each bill, then pick Pay) the marks
+   change with every touch: "ok" is the right next move. The page also counts the steps and the tries of the
+   open response on #stage (data-steps, data-tries). It prints the saved score record as JSON, and exits with
+   code 1 on any page error. */
 
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
@@ -62,7 +65,10 @@ async function act(loc) {
     await page.mouse.move(x - 24, y - 10); await page.mouse.move(x - 8, y - 3, { steps: 3 }); await page.mouse.move(x, y, { steps: 3 });
     const h = await loc.elementHandle().catch(() => null);
     if (!h) return false;
-    await page.waitForFunction(el => !el.isConnected || !el.hasAttribute('data-armed'), h, { timeout: 8000 }).catch(() => {});
+    /* the hold has picked it when it is no longer armed, or, for a step of a response in steps (a bill that is
+       touched stays armed, so that it can be put back), when the page has counted one more step */
+    const s0 = await page.evaluate(() => document.getElementById('stage').dataset.steps || '').catch(() => '');
+    await page.waitForFunction(([el, s0]) => !el.isConnected || !el.hasAttribute('data-armed') || (document.getElementById('stage').dataset.steps || '') !== s0, [h, s0], { timeout: 8000 }).catch(() => {});
     /* move off to the nearest resting place that no pickable thing is near (the page may already have opened the
        next answers: a pointer left within reach of one of them would pick it while the robot waits) */
     const rest = await page.evaluate(([x, y]) => {
@@ -107,7 +113,9 @@ while (Date.now() - t0 < maxSecs * 1000) {
   idle = 0;
   if (key !== lastKey) { lastKey = key; helpedThis = false; await shot('p' + key.split('|')[0]); }
   if (nTouch) { await act(touch); await page.waitForTimeout(real ? 60 : 30); continue; }
-  const tried = await page.evaluate(() => document.querySelectorAll('#play [data-t].soft, #play [data-t].no').length);
+  /* how many wrong answers this response has had: the marks on the wrong answers, or the page's own count (an
+     answer that stays after a wrong pick, like Pay, loses its mark when the answers open again) */
+  const tried = await page.evaluate(() => Math.max(document.querySelectorAll('#play [data-t].soft, #play [data-t].no').length, +(document.getElementById('stage').dataset.tries || 0)));
   let target = ok;
   if (plan === 'wrong1' || (mixN >= 0 && wrongDone < mixN)) { if (tried === 0 && nBad) { target = bad.first(); wrongDone++; } }
   else if (plan === 'wrong2') { if (nBad) target = bad.nth(0); }

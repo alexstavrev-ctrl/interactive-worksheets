@@ -18,8 +18,10 @@
       rests there; not when the pointer only passes over it or moves along it; not when the writing came up under
       the resting pointer. A click reads it at once. Hearing never scores, never picks an answer, and every use is
       counted in the record ("read aloud used"). With the voice off nothing can be picked to hear.
-      One piece of writing is read by a click or a tap ONLY, never from a resting pointer: the grid's sample,
-      because its count holds the answer (see 5).
+      The grid's sample is read by a click or a tap ONLY, never from a resting pointer, because its count holds
+      the answer (see 5); it is the one piece of writing with no way to hear it by a hold. (The story lines of
+      the reading sheet are not read by a hold on their words either, because there a hold picks the line as
+      his answer; a hold on a line's speaker button reads it: see 8.)
    4. A reading stops when the writing is picked again, and when an answer is picked (at real speed).
    5. THE RECORD. A wrong first pick is in the record also when "End sheet" comes in the middle of its
       correction. "Count aloud" makes an answer "with help", and the record says "count aloud on" when a count
@@ -336,15 +338,38 @@ check('hear: at real speed, a reading shows its frame, and stops when picked aga
   } finally { await t.close(); }
 });
 
-/* the grid's sample holds the answer in its count, so it is the one piece of writing a resting pointer never
-   reads: with a pointer that is hard to steer, a rest on it would have the app say the count unasked, and that
-   blank would lose its star for something he did not ask for. Only a click or a tap reads it. */
+/* the same at real speed for a HOLD (the check above reads the sample by a click, the only way the sample is read):
+   plain writing, the question of Total the Bills */
+check('hear: at real speed, a still hold on the question reads it once, with its frame, and not again while the pointer rests', async () => {
+  const t = await open('sheet=M0121-G&seed=7&marks=1&hover=1&dwell=' + DWELL + '&item=1');
+  const { page } = t, head = '#stage h2.ask';
+  try {
+    await page.waitForSelector('#play .touchme[data-armed]', { timeout: 60000 });      // the directions have been read: the look step
+    await page.waitForSelector(head + '.hear');
+    const c = await centre(page, head);
+    await page.mouse.move(c.x - 30, c.y - 12); await page.mouse.move(c.x - 7, c.y - 3, { steps: 3 }); await page.mouse.move(c.x, c.y, { steps: 2 });
+    await page.waitForSelector(head + '.saying', { timeout: 3000 });                   // the hold was long enough: the reading has its frame
+    eq(await heard(page), ['How much?'], 'a still hold on the question');
+    /* (what the voice says for it is listed in test mode only: the check before the last one) */
+    await page.waitForFunction(sel => !document.querySelector(sel), head + '.saying', { timeout: 8000 });   // the reading is over
+    await page.waitForTimeout(HOLD * 2);
+    eq((await heard(page)).length, 1, 'read again while the pointer rested on it');
+    ok(await page.locator('#play .touchme[data-armed]').count() > 0, 'hearing the question ended the look step');
+    eq(await lastSession(page), null, 'hearing the question wrote a score');
+    eq(t.errors, [], 'page errors');
+  } finally { await t.close(); }
+});
+
+/* the grid's sample holds the answer in its count, so a resting pointer never reads it (it is the one piece of
+   writing with no way to hear it by a hold): with a pointer that is hard to steer, a rest on it would have the
+   app say the count unasked, and that blank would lose its star for something he did not ask for. Only a click
+   or a tap reads it. */
 check('hear: a pointer resting on the grid\'s sample reads nothing, and that blank stays a first try (only a click or a tap reads the sample)', async () => {
   const t = await open('sheet=M0112-F&seed=3&test=1&hover=1&dwell=' + DWELL + '&item=1');
   const { page } = t, sample = '#stage .gf-small';
   try {
     await page.waitForSelector('#play .gf-card[data-t="ok"][data-armed]', { timeout: 20000 });
-    ok(await page.locator(sample + '.hear').count(), 'the sample cannot be picked to hear it at all');
+    ok(await page.locator(sample + '.hear').count(), 'the sample is not marked as writing he can pick to hear (a click or a tap must still read it)');
     await holdOn(page, sample);                                                       // a rest well past the hold time
     const c = await centre(page, sample);
     await page.mouse.move(c.x + 40, c.y + 6, { steps: 4 }); await page.waitForTimeout(HOLD);   // a small shift, as a resting foot makes, and a rest again
@@ -712,7 +737,7 @@ check('written: the reading sheet keeps what the question word asks for after a 
 {
   const s = sheetData('M0132-D');
   const counts = it => it.bills.slice(0, it.answer).map((b, k) => 'count: ' + it.bills.slice(0, k + 1).reduce((a, x) => a + x, 0));
-  const own = it => 'problem: Pick the bill where you reach $' + it.price + '.';
+  const own = it => 'problem: Touch each bill until you reach $' + it.price + '.';
   /* the first problem has the directions read (they say what its own line says); every later problem its own line */
   const right = ['problem: ' + s.directions, ...s.items.flatMap((it, k) => [...(k ? [own(it)] : []), ...(it.guided ? counts(it) : [])])];
   check('no count, nothing said twice: Pay at Mata Mart reads the directions at the first problem, and each later problem\'s line once', async () => {
@@ -722,7 +747,7 @@ check('written: the reading sheet keeps what the question word asks for after a 
 }
 
 check('written: Pay at Mata Mart writes its first problem\'s own line at the bottom after the directions, and does not say it', async () => {
-  const s = sheetData('M0132-D'), it = s.items[0], line = 'Pick the bill where you reach $' + it.price + '.';
+  const s = sheetData('M0132-D'), it = s.items[0], line = 'Touch each bill until you reach $' + it.price + '.';
   ok(it.guided, 'the first problem of the sheet is not "Do it together" any more: this check needs it');
   const t = await open('sheet=M0132-D&seed=7&test=1&hover=0', null, WATCH);
   const { page } = t;
