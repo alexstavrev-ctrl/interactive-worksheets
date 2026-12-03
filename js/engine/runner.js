@@ -18,7 +18,7 @@
       after it. It is an action, not a timer.
    6. Problems missed on the first try come back once at the end as practice, with the model shown first. Practice
       is not scored. Guessing makes a sheet longer, careful work makes it shorter.
-   7. The celebration at the end is for the goal alone (80% right on the first try, the usual plan goal). A personal
+   7. The celebration at the end is for the goal alone (80% right on the first try, the usual goal). A personal
       best under the goal is told plainly ("That is your best score.") with the calm ending: a score that only beat
       a lower one can come from guessing. Finishing alone gets a calm, honest ending.
    8. Guessing fast and wrong three times in a row brings one calm "Slow down. Look first." pause. Fast guesses are

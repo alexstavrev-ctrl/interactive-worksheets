@@ -52,7 +52,8 @@ Name a packet by its date and a letter (`2026-12-07-a`), never by a student.
 - `printDirections` and `goalLine` keep the printed sheet's own words (its directions and its goal line) for the
   record. The app never shows or reads them, so they may name what paper asked for ("Circle the total.", "by typing
   one sentence") where the screen asks for a pick.
-- `goalPct` is the plan goal (usually 80). The goal number on screen is that percent of the scored responses.
+- `goalPct` is the sheet's goal in percent (usually 80; the teacher sets it). The goal number on screen is that
+  percent of the scored responses.
 - A problem with `"guided": true` is **Do it together**: the way is shown, it is never scored, and it must be the
   first problem. Keep its frame from the printed sheet; it is not pre-solved.
 - `"fixedOrder": true` keeps the answer choices in the printed order (default: a new order every session).
@@ -62,9 +63,12 @@ Name a packet by its date and a letter (`2026-12-07-a`), never by a student.
   Interactive 2026-12-01"), the teacher's rule for every worksheet. Change `interactive` whenever the file changes.
 
 The interactive sheet must match the official printed sheet: the same problems, numbers, words and pictures.
-Only official sheets are turned into data. A different way of answering on the screen is the teacher's decision,
-shown to him as a drawing first (Pay at Mata Mart: `DESIGN.md`, decision 14); the problems, numbers, pictures and
-printed reminders stay the printed sheet's.
+Only official sheets are turned into data. One sheet was made for the screen and has no printed sheet: What's Going
+On Now? (M0147 A, `DESIGN.md`, decision 15), on the teacher's cards of 12/03/2026 ("Mock-up: a "what's on now"
+sheet", then "Build it as drawn"). Its problems are its own and follow the rules of its row in the table below; its
+`source.created` is the day its data was made, and it has no `source.interactive`. A different way of answering on
+the screen is the teacher's decision, made on a drawing first (Pay at Mata Mart: `DESIGN.md`, decision 14);
+the problems, numbers, pictures and printed reminders stay the printed sheet's.
 
 ### The problem, by sheet type
 
@@ -74,6 +78,7 @@ printed reminders stay the printed sheet's.
 | `bills-pay` Pay a price with $5 bills | `{"thing":"Soap", "price":10, "picture":"soap", "bills":[5,5,5,5,5], "answer":2, "reminder":"Count by 5s. Stop at $10."}` (`answer` = how many bills, from the left, count exactly to the price; the check fails a sheet where they do not) |
 | `grid-fill` Fill in a skip-count grid | `{"step":5, "cols":5, "cells":[5,10,null,20,...], "answers":[15,...]}` (`null` = a blank; the sheet's `parts` hold the sample grids) |
 | `schedule-next` What comes next on a schedule | `{"now":"8:30", "choices":[{"name":"Bus","time":"8:00","picture":"bus"}, ...], "answer":"English", "timeline":["8:00","8:30",...]}` |
+| `schedule-now` What is going on now on a schedule | `{"now":"9:00", "choices":[{"name":"English","time":"8:00","picture":"book"}, ...], "answer":"English", "timeline":["7:30","8:00",...]}` (`answer` = the activity that started last before the time now; the time now is never a card's time and falls between two start times, so something starts after it. Four cards, every time on the half hour, and a `timeline` of seven half hours in order that holds the time now and every card's time. The check fails a sheet where any of it is not so) |
 | `time-add` Start time plus minutes | `{"start":"11:30", "add":30, "choices":["12:30","12:00","11:00","1:00"], "answer":"12:00", "timeline":[...]}` |
 | `calc-story` Story problem with a calculator | `{"story":"How much for a hamburger at $5 and a soda at $3?", "keys":["5","+","3","="], "things":[{"name":"hamburger","price":5,"picture":"hamburger"}, ...], "choices":[2,8,15], "answer":8}` |
 | `find-sentence` Find the sentence that answers | `{"who":"Owen", "sentences":[six sentences], "question":"Where does Owen work?", "wh":"where", "answer":3}` (`answer` = the number of the sentence). The story is never read to him by itself: he reads it, and can have any line read (its speaker button, or a click on its words). Every line of the story is an answer, and an answer is never read aloud by itself (the teacher's rule of 2026-12-02 for every game and worksheet), so there is no setting that reads the story to him. |
@@ -82,7 +87,11 @@ Wrong choices are named mistakes taken from the printed sheet (the number of bil
 too few). Do not invent easier or harder ones.
 
 `node tools/check_content.mjs` proves every answer from the problem itself (the bills add up to the total, the
-next activity really is next, the end time is the start plus the minutes) and fails on any slip.
+next activity really is next, the activity going on really started last before the time now, the end time is the
+start plus the minutes) and fails on any slip. On What's Going On Now? it also counts the simple wrong rules over the
+scored problems (what comes next, the time closest to now, the earliest, the latest, the same hour as now, the 2nd or
+the 3rd in time order) and fails a sheet where one of them gets more than half of them right, so a form of it needs
+at least two scored problems (with one, a place in time order always gets it right).
 
 ## Pictures
 
@@ -109,9 +118,10 @@ A line with no clip still works: the device's own voice reads it.
 
 What the voice says by itself is the teacher's rule for every interactive worksheet (12/02/2026) and does not
 depend on a sheet's data: the directions and each problem's own line once, and the count where the way is shown.
-Every other line is written only and stays up at a reading pace of about 100 words a minute; the problem's own
-writing and the line at the bottom can be picked to hear them (`docs/DESIGN.md`, "The voice"). So write every line
-short: the directions and problem lines are what is read to him, and the others are what he reads.
+Every other line is written only and stays up at a reading pace of about 100 words a minute; while a look step or
+an answer waits, the problem's own writing and the line at the bottom can be picked to hear them (`docs/DESIGN.md`,
+"The voice"); a line that passes while the way is shown goes by. So write every line short: the directions and
+problem lines are what is read to him, and the others are what he reads.
 
 ## Then
 

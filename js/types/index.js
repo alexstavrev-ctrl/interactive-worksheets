@@ -4,7 +4,7 @@
    css/types/<name>.css and link that file in index.html.
    Each type is loaded on its own, so one broken type cannot stop the others. */
 
-export const NAMES = ['grid-fill', 'bills-total', 'bills-pay', 'schedule-next', 'time-add', 'calc-story', 'find-sentence'];
+export const NAMES = ['grid-fill', 'bills-total', 'bills-pay', 'schedule-next', 'schedule-now', 'time-add', 'calc-story', 'find-sentence'];
 
 export const TYPES = {};
 

@@ -1,8 +1,8 @@
 {
  "voice": "af_bella",
  "speed": 0.9,
- "lines": 238,
- "with_clip": 238,
+ "lines": 255,
+ "with_clip": 255,
  "no_clip": [],
  "listen_to_these": [],
  "clips": {
@@ -326,6 +326,14 @@
    "checked": true,
    "result": "ok"
   },
+  "2b38fba1": {
+   "say": "The time now is nine o'clock.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "2ba4b5cb": {
    "say": "one hundred",
    "voice": "af_bella",
@@ -416,6 +424,14 @@
   },
   "30a68746": {
    "say": "Stop at fifteen dollars.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "313f5a52": {
+   "say": "The time now is eleven o'clock.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -614,6 +630,14 @@
    "checked": true,
    "result": "ok"
   },
+  "4cb7dfd2": {
+   "say": "English is going on now.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "4d67ddce": {
    "say": "Then they eat lunch at the diner.",
    "voice": "af_bella",
@@ -664,6 +688,14 @@
   },
   "513c8d94": {
    "say": "equals",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "52280ad1": {
+   "say": "What is going on now?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -902,6 +934,14 @@
    "checked": true,
    "result": "ok"
   },
+  "6b64f5ce": {
+   "say": "Art started at one thirty. It is going on now.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "6caec2db": {
    "say": "It is ten.",
    "voice": "af_bella",
@@ -1126,6 +1166,14 @@
    "checked": true,
    "result": "ok"
   },
+  "8c3db803": {
+   "say": "Mata Mart is going on now.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "90a2ebaf": {
    "say": "You got it.",
    "voice": "af_bella",
@@ -1270,8 +1318,24 @@
    "checked": true,
    "result": "ok"
   },
+  "a3b57686": {
+   "say": "English started at eight o'clock. It is going on now.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "a3b87d81": {
    "say": "Three in a row.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "a4346689": {
+   "say": "It started at ten o'clock.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1382,6 +1446,14 @@
    "checked": true,
    "result": "ok"
   },
+  "b1d71d45": {
+   "say": "The time now is two o'clock.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "b2f8e3df": {
    "say": "She dries cars with towels.",
    "voice": "af_bella",
@@ -1440,6 +1512,14 @@
   },
   "b8b86766": {
    "say": "Press six.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "b9667a92": {
+   "say": "Look at the time now. Pick the activity that is going on now.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1534,6 +1614,14 @@
    "checked": true,
    "result": "ok"
   },
+  "c28e2a41": {
+   "say": "P E started at ten o'clock. It is going on now.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "c45146cb": {
    "say": "It is one hundred ten.",
    "voice": "af_bella",
@@ -1622,8 +1710,24 @@
    "checked": true,
    "result": "ok"
   },
+  "d1b24691": {
+   "say": "Mata Mart started at ten o'clock. It is going on now.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "d2065225": {
    "say": "Not yet. Look again.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "d3f23048": {
+   "say": "It started at one thirty.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1648,6 +1752,14 @@
   },
   "d5101145": {
    "say": "It ends at one thirty.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "d520fcad": {
+   "say": "It started at eight o'clock.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1886,6 +1998,14 @@
    "checked": true,
    "result": "ok"
   },
+  "fa053005": {
+   "say": "Art is going on now.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "fc0532bd": {
    "say": "Lena likes to run.",
    "voice": "af_bella",
@@ -1896,6 +2016,22 @@
   },
   "fe31d510": {
    "say": "ten thirty comes next.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "fe351b3e": {
+   "say": "The time now is ten thirty.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "fefc03f3": {
+   "say": "P E is going on now.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,

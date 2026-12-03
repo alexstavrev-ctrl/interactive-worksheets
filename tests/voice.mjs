@@ -6,7 +6,8 @@
 
    The rule (the teacher's, 2026-12-02, for every interactive worksheet; engine/runner.js, THE VOICE):
    by itself the voice reads the problem once, and says a count where the way is shown. Everything else is only
-   written, and whatever is written can be picked to hear it (engine/hear.js).
+   written; while a look step or an answer waits, the writing a sheet hands over (its question, a story, a printed
+   reminder) and the line at the bottom can be picked to hear them (engine/hear.js). Lines that pass go by.
 
    What must be true:
    1. LEVELS. With the Menu's "Voice by itself" on its default the voice says exactly: the directions, each
@@ -210,7 +211,7 @@ const check = (name, fn) => { if (!only || name.includes(only)) checks.push({ na
 }
 
 /* 2. the sheets whose way has no count */
-for (const id of ['M0133-D', 'M0134-D', 'M0146-B', 'E0063-D']) {
+for (const id of ['M0147-A', 'M0133-D', 'M0134-D', 'M0146-B', 'E0063-D']) {
   check('no count, nothing said: ' + id + ', every answer had to be shown', async () => {
     const run = await robot(id, 'click', 'wrong2'); sound(run);
     const s = sheetData(id), other = run.spoken.filter(l => !l.startsWith('problem: '));
@@ -219,6 +220,15 @@ for (const id of ['M0133-D', 'M0134-D', 'M0146-B', 'E0063-D']) {
     ok(run.spoken.length <= 1 + s.items.length, 'the voice read ' + run.spoken.length + ' lines for ' + s.items.length + ' problems');
     if (s.type === 'find-sentence') eq(run.spoken.length, new Set(run.spoken).size, 'a question was read twice');
   });
+}
+
+/* What's Going On Now?, exactly: the directions at the first problem (they ask what its question asks), then "What
+   is going on now?" once for each scored problem. Nothing else, also when every first pick is wrong (the way is
+   written only) and in practice (a problem is not read again there) */
+{
+  const s = sheetData('M0147-A'), want = ['problem: ' + s.directions, ...s.items.filter(i => !i.guided).map(() => 'problem: What is going on now?')];
+  check('exactly what is said: What\'s Going On Now?, every answer right: the directions, then "What is going on now?" once for each scored problem', async () => { const run = await robot('M0147-A', 'click', 'right'); sound(run); eq(run.spoken, want, 'what the voice said'); });
+  check('exactly what is said: What\'s Going On Now?, every first pick wrong: the same, nothing for the way and nothing in practice', async () => { const run = await robot('M0147-A', 'click', 'wrong1'); sound(run); eq(run.spoken, want, 'what the voice said'); });
 }
 
 /* the reading sheet: every line of the story is an answer, and an answer is never read by itself (the teacher's
@@ -243,6 +253,51 @@ check('no answer read by itself: the reading sheet does not read a line of its s
     eq(errors, [], 'page errors');
   } finally { await context.close(); }
 });
+
+/* the two schedule sheets: every card is an answer, and reading the clocks is what they score, so no card, no name
+   on a card and no clock can be picked to hear it. By click: the pointer rests on the clock of the time now and on
+   every card's clock, and nothing is said; then a click on the right card is his answer. By hover: the look step
+   (a hold on the clock of the time now) says nothing, a hold on that clock again afterwards says nothing and picks
+   nothing, and a hold on the right card is his answer. Either way the voice says nothing by itself while he looks
+   and picks, and the record has his answer: right on the first try, by click or by hover, and the card he picked */
+for (const how of ['click', 'hover']) {
+  check('no answer read by itself: the schedule sheets\' cards and clocks cannot be picked to hear them; ' + how + ': nothing is said while he looks and picks, and his pick is his answer in the record', async () => {
+    for (const id of ['M0147-A', 'M0133-D']) {
+      const s = sheetData(id), k = s.items.length - 1, it = s.items[k], ans = it.choices.find(c => c.name === it.answer);   // the last problem: after his pick the sheet ends
+      const t = await open('sheet=' + id + '&seed=7&test=1&item=' + k + '&' + (how === 'click' ? 'hover=0' : 'hover=1&dwell=' + DWELL));
+      const { page } = t;
+      try {
+        let before = 0;
+        if (how === 'hover') {
+          await page.waitForSelector('#play .touchme[data-armed]', { timeout: 15000 });
+          eq(await page.locator('#stage .sn-head .touchme').count(), 1, id + ': the look step is the clock of the time now');
+          before = (await spoken(page)).length;
+          await touchAll(page);
+          eq((await spoken(page)).slice(before), [], id + ': what the voice said for the look step');
+        }
+        await answersOpen(page);
+        eq(await page.locator('#stage .choice.hear, #stage .choice .hear, #stage .ck-clock.hear, #stage .ck-clock .hear').count(), 0, id + ': a card or a clock that can be picked to hear it');
+        eq(await page.locator('#stage .choice').count(), 4, id + ': cards');
+        before = (await spoken(page)).length;
+        if (how === 'click') {
+          for (let n = 0; n <= 4; n++) { const sel = n ? '#stage .choice:nth-child(' + n + ') .ck-clock' : '#stage .sn-head .ck-clock'; const c = await centre(page, sel); await page.mouse.move(c.x, c.y, { steps: 2 }); await page.waitForTimeout(HOLD); }
+          await page.waitForTimeout(PAUSE);
+          await page.locator('#play .choice[data-t="ok"][data-armed]').first().click({ force: true });
+        } else {
+          await holdOn(page, '#stage .sn-head .ck-clock');
+          const s0 = await lastSession(page);
+          eq(s0 ? (s0.asks || []).length : 0, 0, id + ': answers in the record after a hold on the clock of the time now');
+          await holdOn(page, '#play .choice[data-t="ok"][data-armed]');
+        }
+        await page.waitForFunction(() => { const all = JSON.parse(localStorage.getItem('iw1.sessions') || '[]'), s = all[all.length - 1]; return !!s && (s.asks || []).length > 0; }, null, { timeout: 15000 });
+        const a = (await lastSession(page)).asks[0];
+        eq([a.out, a.how, a.picks], ['first', how, [ans.name + ' ' + ans.time]], id + ': the record of his answer (how it came out, how he picked, the card he picked)');
+        eq((await spoken(page)).slice(before), [], id + ': what the voice said while he looked at the clocks and the cards and picked one');
+        eq(t.errors, [], id + ': page errors');
+      } finally { await t.close(); }
+    }
+  });
+}
 
 /* 3. PICK TO HEAR (hover, Total the Bills from its first scored problem) */
 check('hear: a still hold reads once; resting, passing and following the words read nothing; a click reads; never scored', async () => {
@@ -303,7 +358,7 @@ check('hear: a still hold reads once; resting, passing and following the words r
 });
 
 check('hear: plain writing is no wider than its words (the empty space beside a line reads nothing)', async () => {
-  for (const [id, item] of [['M0121-G', 1], ['M0132-D', 1], ['M0133-D', 1], ['M0134-D', 1], ['M0146-B', 1], ['E0063-D', 1]]) {
+  for (const [id, item] of [['M0121-G', 1], ['M0132-D', 1], ['M0147-A', 1], ['M0133-D', 1], ['M0134-D', 1], ['M0146-B', 1], ['E0063-D', 1]]) {
     const t = await open('sheet=' + id + '&seed=7&test=1&hover=0&item=' + item);
     try {
       await answersOpen(t.page);

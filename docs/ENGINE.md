@@ -41,7 +41,8 @@ voice/lines.json        every line the app can say        voice/clips.json + voi
 assets/                 fonts, star, pictures: copies from the shared art library (assets.lock.json)
 tools/                  check.sh (run before every publish), voice_lines.mjs, voice_build.py, ff_engine.py
 tests/                  robot.mjs (plays one sheet), all.mjs (every sheet, every way), voice.mjs (the voice rule),
-                        pay.mjs (Pay at Mata Mart: a response in steps), screens.mjs (pictures of the pages),
+                        pay.mjs (Pay at Mata Mart: a response in steps), schedule.mjs (What's Going On Now?: no
+                        cue before the first pick, the way, the fit), screens.mjs (pictures of the pages),
                         serve.mjs (the tests' own web server)
 docs/                   this file, CONTENT.md, DESIGN.md
 ```
@@ -225,6 +226,9 @@ Rules for a type:
 
 To add a type: write the module and its CSS file, add its name to `NAMES` in `js/types/index.js`, link the CSS in
 `index.html`, add a sheet that uses it, run `node tools/voice_lines.mjs` and `tools/check.sh`.
+A type that is another type's screen with another question may use that type's classes and have no CSS file of its
+own: `schedule-now` (What's Going On Now?) draws What's Next?'s screen with the classes of `schedule-next.css`. Its
+content rules go into `tools/check_content.mjs` all the same.
 
 ## Sounds and the voice
 
@@ -302,7 +306,7 @@ problems with what was picked, and every response with its time.
   (`metGoal` in `store.js`; every page uses it).
 
 The Scores page draws, per sheet, the first-try percent over time with the goal line, the count of goal sessions in a
-row (a plan goal is usually 80% in three sessions in a row) and a table. When the scores hold more than one
+row (a common mastery goal is 80% in three sessions in a row) and a table. When the scores hold more than one
 student's name, or a name and sessions with no name, each one has its own chart, table and count. A name is one
 student however it was typed ("Sam", "sam "): the Scores page and `history` compare names the same way (`nameKey`
 in `store.js`), so the goal count is the same on every page. A session made with a test link is shown as "test"
@@ -326,9 +330,10 @@ no model step goes on and nothing can be picked, until the Menu closes. A line t
 again. The time under the Menu is left out of the response time and of the session's seconds.
 
 **Voice by itself** (`narration` in the settings): "Problem once, count after a miss" (the default, the teacher's
-choice of 12/02), "Problem once, nothing else", "Nothing by itself". At every level each line is written and can
-be picked to hear it. (The switch "Read problems aloud" of 12/01 is gone; a device that had it off starts at
-"Nothing by itself".)
+choice of 12/02), "Problem once, nothing else", "Nothing by itself". At every level each line is written; while a
+look step or an answer waits, the writing handed over with `ctx.hear` and the line at the bottom can be picked to
+hear them, and lines that pass go by. (The switch "Read problems aloud" of 12/01 is gone; a device that had it off
+starts at "Nothing by itself".)
 
 **Count aloud** says the running count as each bill is touched and shows it on the bill. The last count is the
 total, so an answer after it is written as "with help" and earns no star.
@@ -355,7 +360,7 @@ A picture that is missing hides itself and the page still works.
 ## Before every publish
 
 ```
-tools/check.sh          # engine copy, art, content, voice list, no student names, the voice rule, Pay at Mata Mart, and the robot on every sheet
+tools/check.sh          # engine copy, art, content, voice list, no student names, the voice rule, Pay at Mata Mart, What's Going On Now?, and the robot on every sheet
 git push origin main && git push origin main:gh-pages      # GitHub Pages serves the gh-pages branch
 ```
 
@@ -368,6 +373,7 @@ node tests/all.mjs --quick            # the short version check.sh runs
 node tests/voice.mjs                  # the voice rule: what is said at each level, picking writing to hear it, the record
 node tests/pay.mjs                    # Pay at Mata Mart: the bills as steps, Pay as the answer, the record, the fit on seven screens
 node tests/pay.mjs --only resting     # only the checks whose name has "resting" in it
+node tests/schedule.mjs               # What's Going On Now?: no cue before the first pick, the way (the flag, then the hops), the fit on seven screens
 node tests/screens.mjs --out out/     # pictures of the home, menu, Scores and end pages
 ```
 

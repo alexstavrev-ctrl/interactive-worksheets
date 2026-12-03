@@ -49,9 +49,11 @@ opening under it. That time is not counted as his.
 
 The teacher's rule for every interactive worksheet (12/02/2026): "the problem needs to be read only when clicked
 ... Or maybe the problem would be read once, and then it could be read again, but only if you click it. Click on
-the writing ... whatever you want read", and "more minimal voice and narration". His choice of level the same day:
-**the problem is read once; after a miss the app says the count while it shows the way; everything else is only
-written, and he picks any writing to hear it.**
+the writing ... whatever you want read", and "more minimal voice and narration". The teacher's choice of level the
+same day: **the problem is read once; after a miss the app says the count while it shows the way; everything else
+is only written, and he picks any writing to hear it.** As built, he can pick the writing that stays while a look
+step or an answer waits: what the sheet hands over (its question, a story, a printed reminder) and the line at the
+bottom. A line that passes while the way is shown, and the praise, go by (`docs/ENGINE.md`, "A sheet type").
 
 Every line is written on the page, whatever the voice does. What the voice says by itself is set in the Menu
 ("Voice by itself"):
@@ -130,6 +132,7 @@ the approved look, so it is the teacher's to decide.
 | Fill In the Grid | the directions; "What number goes here?" once for each grid | the count that leads to the blank ("5, 10"), and after a second miss the answer as its next number | the sample's first showing (lights and tones), "Count with me.", "What comes next?", "It is 15." |
 | Total the Bills | the directions; "How much?" | the count of the bills ("5, 10, 15") | "Touch each bill and count.", "Count with me.", "It is $15." |
 | Pay at Mata Mart | the directions; from the second problem on "Touch each bill until you reach $15." | the count up to the price, only where the way is shown: never while he touches the bills himself | at the first problem its own line, "Touch each bill until you reach $10."; "Touch the price.", "Count with me.", "Stop at $10.", "Pick Pay to go on." |
+| What's Going On Now? | the directions; "What is going on now?" | nothing (the way is the hop on the timeline from the start to "Now", with a tone) | "Touch the clock.", "The time now is 9:00.", "It started at 8:00." |
 | What's Next? | the directions; "What comes next?" | nothing (the way is the hop on the timeline, with a tone) | "Touch the clock.", "The time now is 8:30.", "9:00 comes next." |
 | When Does It End? | the directions; "Add 30 minutes. Pick the end time." | nothing (the hop on the timeline) | "Touch the start time.", "Start at 11:30.", "Hop 30 minutes." |
 | Shopping Story Problems | the directions; the story problem | nothing (the key to press is shown) | "Press 5.", "Look at the calculator.", "How much?", "It is $9." |
@@ -363,7 +366,8 @@ they counted (Bashash, Outhred & Bochner, 2003, *International Journal of Disabi
 50*(3), 325-345). Counting on and "one more than" were taught for purchases to students with moderate
 intellectual disability and carried over to the community (Test et al., 1993, *Education and Training in Mental
 Retardation 28*(3), 232-241; Cihak & Grim, 2008, as listed in Bowman et al., 2019, decision 12: not opened). None
-of them used a row of bills on a screen, a pointer, or a learner with his access. Plausible, not proven for him.
+of them used a row of bills on a screen, a pointer, or learners who use a pointer with difficulty. Plausible, not
+proven for this sheet.
 *So:*
 - No count is shown or said while he touches, no bill asks to be touched next, and Pay looks the same at every
   number of bills. A count at each touch would do the skip counting for him, a cue on the next
@@ -395,11 +399,55 @@ of them used a row of bills on a screen, a pointer, or a learner with his access
 What it costs him: 24 full holds on a first-try sheet where there were 5 (19 bills and 5 times Pay), 3 in "Do it
 together" where there was 1; a missed problem costs about twice its holds, and a bill put back costs two.
 
+**15. What's Going On Now?: he reads the time now and picks the activity that is going on, on the What's Next?
+screen.**
+The sheet is the teacher's decision of 12/03/2026. Asked how the packet should practise picking the activity that
+happens at a given time (no sheet did: What's Next? asks for the one that comes next), the teacher chose a drawing of
+a "what's on now" sheet ("the clock shows a time between two start times and he picks the activity going on then"),
+then "Build it as drawn": its own problems, right before What's Next?, which stays as it is. Why between: a clock
+that shows a card's own time asks only to match two times, not to read the schedule; the teacher chose the harder
+form.
+Support: indirect. Visual activity schedules are an evidence-based practice for adolescents and adults with
+intellectual disability (a review of 14 studies since 2005, for daily living, navigation, vocational, recreation and
+academic skills, with more independence and more time on task: Spriggs, Mims, van Dijk & Knight, 2016, *The Journal
+of Special Education 51*(1), 14-26; abstract read 12/03/2026). A handheld schedule that prompted each task in time
+made 12 people with intellectual disability more independent at work and daily living tasks than a written schedule
+(Davies, Stock & Wehmeyer, 2002, *Mental Retardation 40*(5), 358-365; abstract read 12/03/2026). Neither taught
+reading a clock against a schedule to find the activity in progress, and no study of that task was found. Plausible,
+not proven for this sheet.
+*So:*
+- The screen is What's Next?'s: the "Time now" clock, four cards with a picture, a name and a start time, the
+  timeline with "Now". Only the question changes, so there is nothing new to find on the page.
+- The time now is never a card's time and always falls between two start times, so he finds the activity that
+  started last before now; a clock that matched a card would ask only for a match.
+- Every problem has the activity that comes next among its cards (the habit of What's Next?, which comes right
+  after this sheet), and over the three scored problems the answer is the first, the second and the third card in
+  time order once each. No simple wrong rule (what comes next, the earliest, the latest, the time closest to now, the
+  same hour as now, one place in time order) gets more than one of the three right, and `tools/check_content.mjs`
+  counts them for every form of the sheet. (The design check of 12/03 found "the closest time, the earlier of two as
+  close" got two right; the lunch of problem 3 moved from 12:00 to 11:30, and now no rule gets more than one.)
+- The way that is shown (in "Do it together", after a miss, on Help, in practice): the time now is written ("The
+  time now is 9:00."), the "Started" flag goes up at the start time, the hops run from it to "Now" (as on What's
+  Next?, they leave from a time that has its flag), and the start time stays written ("It started at 8:00."), never
+  the name: he still finds the card himself. The way does not single out the right card (the approved drawing
+  shows the flag and the hops only): while it is shown the cards wait, dimmed and not pickable, and a card
+  already missed keeps its X.
+- The voice reads the directions and "What is going on now?" only; every other line is written (decision 12, and
+  the teacher's rule that an answer is never read aloud by itself). No card and no clock can be picked to hear it.
+  As on every sheet, a line that stays at the bottom while he picks ("It started at 8:00.", the answer after a
+  second miss) can be picked to hear it; "The time now is 9:00." passes while the way is shown, and the time stays
+  on the clock.
+- Not built (the teacher's to decide, on a drawing first): the other cards fading while the way is shown, and a
+  line such as "The next activity has not started." in the way. The approved drawing has neither.
+What it costs him: one pick for each of 4 problems on a first-try sheet ("Do it together" and 3 scored), and, by
+hover with "Touch first, then answer" on (the default), a touch of the clock before each of the 3 scored problems,
+as on What's Next?. The packet `2026-11-30-a` has eight sheets instead of seven.
+
 ## Known risks to watch
 
-- A run of problems with no star (new, hard material) is where refusal starts. If he misses most first picks on a
-  sheet, the sheet is too hard for independent practice: teach it with "Do it together" first, or use an easier
-  form. The Scores page shows this as low first-try percent with many "shown".
+- A run of problems with no star (new, hard material) is where a student may start to refuse. If he misses most
+  first picks on a sheet, the sheet is too hard for independent practice: teach it with "Do it together" first, or
+  use an easier form. The Scores page shows this as low first-try percent with many "shown".
 - Help arrives after an error or on request. Teaching new material with a prompt given at once and then faded
   (time delay) has stronger support for these learners and is not built yet. The review cited for it on 12/01
   (Browder et al., 2009, *Exceptional Children 75*(3), 343-364) is about literacy (sight words); for mathematics
@@ -409,18 +457,21 @@ together" where there was 1; a missed problem costs about twice its holds, and a
   criteria (90, 100 percent) gave better maintenance, and 80 percent three times "may not be sufficient for
   reliably producing maintained responding" (Richling, 2017, doctoral dissertation, verified; Fuller & Fienup,
   2018, *Behavior Analysis in Practice 11*(1), 1-8; McDougale et al., 2020, *Behavior Analysis in Practice 13*,
-  402-410, abstracts verified). The goal is the plan's own; a check of the same sheet a week or two after the
-  goal was met would show whether the skill holds.
+  402-410, abstracts verified). The goal is the teacher's to set; a check of the same sheet a week or two after
+  the goal was met would show whether the skill holds.
 - An iPad has its own hover picking: Settings > Accessibility > Touch > AssistiveTouch > Dwell Control ("iPad
   performs a selected action when you hold the cursor still", Apple, iPad User Guide, verified 12/02), with Hot
   Corners that act when the pointer rests in a corner of the screen. If Dwell Control is on, the iPad taps after
   its own timer and the app holds with its timer too: whichever is shorter picks, and the app records a click.
   Use one of the two, never both (the app's hover off in the Menu, or Dwell Control off), and keep Hot Corners
-  off. Not tested on his iPad yet.
+  off. Not tested on an iPad yet.
 - Picking writing to hear it by a hold has no study behind it (decision 13). A toe that rests on a line for the
   whole hold will hear it, also when he did not mean to. Hearing costs nothing in the score, and the score record
   says how often it happened ("read aloud used 3 times" in the note of the CSV file); the hold for it is the same
   as for an answer.
+- What's Going On Now? comes right before What's Next?, which asks the other question on the same screen (decision
+  15). Picking what comes next on the first sheet, or what is going on on the second, is the mix-up to watch for: the
+  record names the card he picked.
 - Pay at Mata Mart asks for many more holds than any other sheet (decision 14), and many holds in a row are tiring
   work. Watch for tiring; "End sheet" in the aide's Menu keeps the problems he has done. Also to watch there:
   whether he finds the way to put a bill back; whether he holds a bill out of turn after a miss, when the first
@@ -436,7 +487,7 @@ together" where there was 1; a missed problem costs about twice its holds, and a
   teacher to look, not a verdict.
 - Pure guessing reaches the goal of a short sheet now and then: 4 of 5 with three choices in about 1 session of
   22, 3 of 3 with four choices in about 1 of 64 (in the 12/01 mash tests: once in 33 sessions of Total the Bills).
-  The same holds on paper. The answer is the plan's own rule, three goal sessions in a row (about 1 in 10,000 by
+  The same holds on paper. The answer is the mastery rule, three goal sessions in a row (about 1 in 10,000 by
   guessing), which the home page and the Scores page count.
 - With hover the "Slow down" pause rarely fires on a short sheet: a hold takes the hold time, and "fast" is
   measured against his own careful answers, which need three right first picks in the same sheet. In the 12/01

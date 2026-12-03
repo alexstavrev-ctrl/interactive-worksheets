@@ -1191,6 +1191,91 @@
    "id": "401603c0",
    "text": "$10. 6 plus 4 is 10.",
    "say": "ten dollars. six plus four is ten."
+  },
+  {
+   "id": "b9667a92",
+   "text": "Look at the time now. Pick the activity that is going on now.",
+   "say": "Look at the time now. Pick the activity that is going on now."
+  },
+  {
+   "id": "52280ad1",
+   "text": "What is going on now?",
+   "say": "What is going on now?"
+  },
+  {
+   "id": "fe351b3e",
+   "text": "The time now is 10:30.",
+   "say": "The time now is ten thirty."
+  },
+  {
+   "id": "a4346689",
+   "text": "It started at 10:00.",
+   "say": "It started at ten o'clock."
+  },
+  {
+   "id": "fefc03f3",
+   "text": "PE is going on now.",
+   "say": "P E is going on now."
+  },
+  {
+   "id": "c28e2a41",
+   "text": "PE started at 10:00. It is going on now.",
+   "say": "P E started at ten o'clock. It is going on now."
+  },
+  {
+   "id": "2b38fba1",
+   "text": "The time now is 9:00.",
+   "say": "The time now is nine o'clock."
+  },
+  {
+   "id": "d520fcad",
+   "text": "It started at 8:00.",
+   "say": "It started at eight o'clock."
+  },
+  {
+   "id": "4cb7dfd2",
+   "text": "English is going on now.",
+   "say": "English is going on now."
+  },
+  {
+   "id": "a3b57686",
+   "text": "English started at 8:00. It is going on now.",
+   "say": "English started at eight o'clock. It is going on now."
+  },
+  {
+   "id": "b1d71d45",
+   "text": "The time now is 2:00.",
+   "say": "The time now is two o'clock."
+  },
+  {
+   "id": "d3f23048",
+   "text": "It started at 1:30.",
+   "say": "It started at one thirty."
+  },
+  {
+   "id": "fa053005",
+   "text": "Art is going on now.",
+   "say": "Art is going on now."
+  },
+  {
+   "id": "6b64f5ce",
+   "text": "Art started at 1:30. It is going on now.",
+   "say": "Art started at one thirty. It is going on now."
+  },
+  {
+   "id": "313f5a52",
+   "text": "The time now is 11:00.",
+   "say": "The time now is eleven o'clock."
+  },
+  {
+   "id": "8c3db803",
+   "text": "Mata Mart is going on now.",
+   "say": "Mata Mart is going on now."
+  },
+  {
+   "id": "d1b24691",
+   "text": "Mata Mart started at 10:00. It is going on now.",
+   "say": "Mata Mart started at ten o'clock. It is going on now."
   }
  ]
 }

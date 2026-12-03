@@ -167,7 +167,7 @@ export const goalOf = s => Math.ceil(s.scored * (s.goalPct || 80) / 100 - 1e-9);
 /* did this session meet its goal? Every page asks here, so the home page, the end page and the Scores page agree. */
 export const metGoal = s => !!s && s.scored > 0 && s.first >= goalOf(s);
 
-/* the goal in a student's plan is usually "80% in three sessions in a row": how many in a row so far */
+/* a common mastery goal is "80% in three sessions in a row": how many goal sessions in a row so far */
 export function goalRun(list) {
   let n = 0;
   for (let k = list.length - 1; k >= 0; k--) { if (metGoal(list[k])) n++; else break; }

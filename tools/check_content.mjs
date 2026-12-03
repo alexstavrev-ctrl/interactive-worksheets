@@ -61,6 +61,35 @@ const RULES = {
     if (i.timeline) for (const c of i.choices) if (!i.timeline.includes(c.time)) say(c.name + ' (' + c.time + ') is not on the timeline');
     i.choices.forEach(c => picture(c.picture, where));
   },
+  /* the activity going on: the last one that started before the time now. The time now always falls between two
+     start times (an activity started before it and the next one after it): a clock that shows a card's own time
+     would be a match, not a schedule read. The screen is What's Next?'s: four cards, every time on the half hour,
+     and a timeline of seven half hours in order that holds the time now and every card's time (the hops of the way
+     run along it, one for each half hour) */
+  'schedule-now'(i, say, where) {
+    const half = t => /^(1[0-2]|[1-9]):(00|30)$/.test(String(t));      // "9:00", "12:30": as the clocks show it
+    if (!Array.isArray(i.choices)) return say('no cards');
+    if (i.choices.length !== 4) say('needs exactly four cards (the screen of What\'s Next?), not ' + i.choices.length);
+    if (!half(i.now)) say('the time now "' + i.now + '" is not a time on the half hour');
+    for (const c of i.choices) if (!half(c.time)) say(c.name + ' starts at "' + c.time + '", not a time on the half hour');
+    const tl = i.timeline;
+    if (!Array.isArray(tl) || tl.length !== 7) say('needs a timeline of seven half hours');
+    else {
+      if (!tl.every(half)) say('every time on the timeline must be on the half hour');
+      else if (tl.some((t, k) => k && minutes(t) - minutes(tl[k - 1]) !== 30)) say('the timeline must go up by half an hour from each time to the next');
+      if (!tl.includes(i.now)) say('the time now is not on the timeline');
+      for (const c of i.choices) if (!tl.includes(c.time)) say(c.name + ' (' + c.time + ') is not on the timeline');
+    }
+    const now = minutes(i.now), by = (a, b) => minutes(a.time) - minutes(b.time);
+    const before = i.choices.filter(c => minutes(c.time) < now).sort(by), after = i.choices.filter(c => minutes(c.time) > now).sort(by);
+    if (!before.length) return say('nothing has started at the time now');
+    if (before[before.length - 1].name !== i.answer) say('the activity going on is ' + before[before.length - 1].name + ', not ' + i.answer);
+    if (!after.length) say('nothing starts after the time now: it must fall between two start times');
+    if (new Set(i.choices.map(c => minutes(c.time))).size !== i.choices.length) say('two activities start at the same time');
+    if (!uniq(i.choices.map(c => c.name))) say('needs different activities');
+    if (i.choices.some(c => minutes(c.time) === now)) say('an activity is at the time now');
+    i.choices.forEach(c => picture(c.picture, where));
+  },
   'time-add'(i, say) {
     const end = minutes(i.start) + i.add;
     if (minutes(i.answer) !== end && minutes(i.answer) % 720 !== end % 720) say('the answer is not the start time plus ' + i.add + ' minutes');
@@ -84,6 +113,32 @@ const RULES = {
     if (!['where', 'when'].includes(i.wh)) say('"wh" must be where or when');
     else if (!new RegExp('^' + i.wh + '\\b', 'i').test(i.question)) say('the question does not start with ' + i.wh);
     if (!uniq(i.sentences)) say('the same sentence twice');
+  }
+};
+
+/* what must be true of a sheet's scored problems together, by sheet type */
+const SET_RULES = {
+  /* no simple wrong rule gets more than half of the scored problems right: a student who uses one instead of reading
+     the schedule must not reach the goal on it (the named mistakes of docs/DESIGN.md, decision 15) */
+  'schedule-now'(items, say) {
+    const t = c => minutes(c.time), hour = x => Math.floor(x / 60);
+    const inOrder = i => i.choices.slice().sort((a, b) => t(a) - t(b));
+    const near = (i, later) => i.choices.slice().sort((a, b) =>
+      Math.abs(t(a) - minutes(i.now)) - Math.abs(t(b) - minutes(i.now)) || (later ? t(b) - t(a) : t(a) - t(b)))[0];
+    const wrong = {
+      'what comes next': i => inOrder(i).find(c => t(c) > minutes(i.now)),
+      'the time closest to now (the earlier of two as close)': i => near(i, false),
+      'the time closest to now (the later of two as close)': i => near(i, true),
+      'the earliest': i => inOrder(i)[0],
+      'the latest': i => inOrder(i).pop(),
+      'the same hour as now': i => i.choices.find(c => hour(t(c)) === hour(minutes(i.now))),
+      'the 2nd in time order': i => inOrder(i)[1],
+      'the 3rd in time order': i => inOrder(i)[2]
+    };
+    for (const [rule, pick] of Object.entries(wrong)) {
+      const right = items.filter(i => (pick(i) || {}).name === i.answer).map(i => i.id);
+      if (right.length * 2 > items.length) say('the wrong rule "' + rule + '" gets ' + right.length + ' of the ' + items.length + ' scored problems right (' + right.join(', ') + ')');
+    }
   }
 };
 
@@ -111,6 +166,8 @@ for (const f of fs.readdirSync(path.join(root, 'content', 'sheets')).filter(f =>
       if (!(n >= 1)) say('count(item) must be at least 1');
     } catch (e) { say('could not be checked: ' + e.message); }
   }
+  try { if (SET_RULES[s.type]) SET_RULES[s.type](s.items.filter(i => !i.guided), here); }
+  catch (e) { here('the scored problems could not be checked together: ' + e.message); }
 }
 
 for (const f of fs.readdirSync(path.join(root, 'content', 'packets')).filter(f => f.endsWith('.json')).sort()) {
