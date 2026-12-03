@@ -22,8 +22,7 @@
    a click or a tap on the words of a line reads it too. The words are not a hold target: the pointer may follow a
    line while he reads it, and nothing is read by that. The question can be picked to hear it again. Every use is
    counted for the teacher ("read aloud used").
-   A sheet for a listening goal says "storyAloud": "first" in its data. Then the story is part of the problem:
-   every problem reads the question, the six lines and the question again before the buttons open.
+   Every story line is an answer choice, so the story is never read by itself, even with storyAloud set.
    With the voice off there are no speaker buttons and nothing is read: he reads by himself.
 
    Model (Do it together, after a first miss, Help, practice): what the question word asks for ("Where tells a
@@ -64,7 +63,6 @@ export default {
   async run(ctx, item) {
     const st = ctx.settings;
     const reads = ctx.reads;                                        // the voice can read to him when he asks: the speaker buttons, the words of a line
-    const first = reads && ctx.sheet.storyAloud === 'first';        // a listening sheet: the story is part of the problem, read before every question
     const right = item.answer - 1, answer = item.sentences[right];
     const cue = CUE[item.wh] || CUE.other, praise = PRAISE[item.wh] || PRAISE.other;
 
@@ -126,9 +124,6 @@ export default {
         if (heard === my) heard = 0;
       }
     };
-    const readStory = async () => {
-      for (let k = 0; k < rows.length; k++) { await readLine(k, { caption: false, role: 'problem' }); await ctx.wait(140); }
-    };
 
     /* A line is read when he asks for it, while its row can be picked (while the engine waits for a pick on it):
        by the row's speaker button (a hold, shorter than the hold on an answer: it only reads a line again), or by
@@ -187,7 +182,6 @@ export default {
         targets: picks.map((b, k) => ({ el: b, correct: k === right, label: 'line ' + (k + 1) })),
         say: item.question,
         sayAlways: true,
-        look: async () => { if (first) { await readStory(); await ctx.say(item.question, { role: 'problem' }); } },
         model: async () => { await ctx.say(cue); },                   // the cue stays at the bottom while he picks (the question is in its card)
         reveal: async () => { await ctx.say(ctx.phrases.reveal); await readLine(right, { caption: false }); },   // the row lights; the bottom line keeps "Here is the answer."
         praise,

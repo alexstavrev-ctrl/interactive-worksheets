@@ -62,12 +62,12 @@ async function act(loc) {
   if (!box) return false;
   const x = box.x + box.width / 2, y = box.y + box.height / 2;
   if (how === 'hover') {
-    await page.mouse.move(x - 24, y - 10); await page.mouse.move(x - 8, y - 3, { steps: 3 }); await page.mouse.move(x, y, { steps: 3 });
-    const h = await loc.elementHandle().catch(() => null);
+    const h = await loc.elementHandle({ timeout: 1500 }).catch(() => null);
     if (!h) return false;
     /* the hold has picked it when it is no longer armed, or, for a step of a response in steps (a bill that is
        touched stays armed, so that it can be put back), when the page has counted one more step */
     const s0 = await page.evaluate(() => document.getElementById('stage').dataset.steps || '').catch(() => '');
+    await page.mouse.move(x - 24, y - 10); await page.mouse.move(x - 8, y - 3, { steps: 3 }); await page.mouse.move(x, y, { steps: 3 });
     await page.waitForFunction(([el, s0]) => !el.isConnected || !el.hasAttribute('data-armed') || (document.getElementById('stage').dataset.steps || '') !== s0, [h, s0], { timeout: 8000 }).catch(() => {});
     /* move off to the nearest resting place that no pickable thing is near (the page may already have opened the
        next answers: a pointer left within reach of one of them would pick it while the robot waits) */

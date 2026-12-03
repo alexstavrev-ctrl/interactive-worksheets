@@ -33,7 +33,9 @@
    9. THE RECORD. The response time runs from the answers opening to Pay, across the touches, without the time
       the Menu was open. A fast guess (one bill and Pay at once) is counted, a counted wrong payment is not, by
       holds, by clicks and by both in one payment (the floor adds up each pick's own kind, and the session is
-      then written as "both"). The record's two counters count every pick, the touches too.
+      then written as "both"). A touch keeps the floor of the hold time it was made with, when the aide changes
+      the hold time in the middle of a payment. A fast guess stays in the record when "End sheet" comes in the
+      middle of its correction. The record's two counters count every pick, the touches too.
    10. NOTHING FLICKERS BETWEEN TWO TOUCHES. The sound of the answers opening comes once, the bills do not fade,
       the Help button does not blink, no entrance is played again.
    11. THE GUESSING ROBOT ("mash") ends the sheet.
@@ -719,7 +721,7 @@ check('record: the response time runs from the answers opening to Pay, across th
 });
 
 /* a fast guess is a wrong first Pay that came faster than the floor of its picks (every hold: the hold time and
-   300 ms; every click or tap: 650 ms). It is written at the end of the response; "End sheet" saves the record. */
+   300 ms; every click or tap: 650 ms). It is counted when the first Pay is made; "End sheet" saves the record. */
 async function fastOf(page) { await endSheet(page); const s = await lastSession(page); ok(s, 'the session left no record'); return [s.fast, s.asks[0].out, s.asks[0].rt]; }
 /* a payment played "at once" has to come in under the floor of its picks. On a busy machine the play can come out
    slower: then it was no fast guess, the page must not have counted one, and the check is played again. */
@@ -846,6 +848,55 @@ check('record: a counted wrong payment of two bills by clicks and Pay by a hold 
     if (rt <= 3200) throw new Error('this check needs a response time over the floor of two clicks and one hold of 1.5 s (3100 ms); it was ' + rt);
     if (rt >= 5300) throw new Busy('the machine was busy: the payment took ' + rt + ' ms, as long as the floor of three holds (5400 ms). Run this check again.');
     eq([fast, out], [0, 'fixed'], 'fast guesses, outcome (the response time was ' + rt + ' ms, the floor of two clicks and one hold of 1.5 s is 3100)');
+    eq(t.errors, [], 'page errors');
+  } finally { await t.close(); }
+});
+
+/* the floor of a touch is the hold time it was made with: the aide may change the hold time in the Menu in the
+   middle of a payment, and the touches made before keep their own */
+check('record: a hold time changed in the Menu in the middle of a payment does not change the floor of the touches made before it', async () => {
+  const t = await open('hover=1&dwell=1000&item=1');
+  const { page } = t;
+  try {
+    await page.waitForSelector('#play .touchme[data-armed]', { timeout: 15000 });
+    await moveOn(page, '#play .touchme[data-armed]');                              // the look step: the price
+    const t0 = await (await page.waitForFunction(() => !!document.querySelector('#stage .bp-bills .bill[data-armed]'), null, { timeout: 15000 })).evaluate(() => performance.now());
+    await holdBill(page, 0); await holdBill(page, 1);                              // two holds of 1 s
+    await rest(page); await page.waitForTimeout(PAUSE);
+    await page.click('#menubtn'); const m0 = await now(page);
+    await page.waitForSelector('#menu:not([hidden])'); await page.waitForTimeout(PAUSE);
+    await page.locator('#menu button', { hasText: '3 s' }).click(); await page.waitForTimeout(PAUSE);   // the aide sets 3 s
+    await page.locator('#menu button', { hasText: 'Back to the sheet' }).click();
+    await page.waitForTimeout(Math.max(PAUSE, 4300 - (m0 - t0)));                // Pay at about 4.3 s of the payment's own time
+    await page.locator(PAY).click({ force: true }); await triesAbove(page, 0);     // two bills for $15: a wrong payment
+    await openAgain(page, 1);
+    for (let k = 0; k < 3; k++) await clickBill(page, k);
+    await clickPay(page); await nextProblem(page, scoredItems[1].thing);
+    const [fast, out, rt] = await fastOf(page);
+    /* two holds of 1 s and a click: 2 x 1300 + 650 = 3250 ms. Two holds of 3 s and a click would be 7250 ms. */
+    if (rt <= 3300) throw new Error('this check needs a response time over the floor of two holds of 1 s and a click (3250 ms); it was ' + rt);
+    if (rt >= 7200) throw new Busy('the machine was busy: the payment took ' + rt + ' ms, as long as the floor of two holds of 3 s and a click (7250 ms). Run this check again.');
+    eq([fast, out], [0, 'fixed'], 'fast guesses, outcome (the response time was ' + rt + ' ms; the two touches were held 1 s each, a floor of 3250 ms with the click)');
+    eq(t.errors, [], 'page errors');
+  } finally { await t.close(); }
+});
+/* a fast guess is counted when the first Pay is made, so it stays in the record when "End sheet" comes in the
+   middle of its correction */
+check('record: "End sheet" in the middle of the correction of a fast guess keeps the fast guess', async () => {
+  const t = await open('hover=0&dwell=1500&item=1');
+  const { page } = t;
+  try {
+    await answers(page, false);
+    const b0 = await centre(page, BILL(0)), p = await centre(page, PAY);
+    await page.waitForTimeout(Math.max(0, 470 - (Date.now() - t.started)));         // as soon as the page takes a click again after Start
+    await page.mouse.click(b0.x, b0.y); await stepsAbove(page, 0);
+    await page.waitForTimeout(470);                                                // and as soon as it takes the next one
+    await page.mouse.click(p.x, p.y); await triesAbove(page, 0);
+    await openAgain(page, 1);                                                      // the way was shown: he is to pay again
+    await endSheet(page);
+    const s = await lastSession(page); ok(s, 'the session left no record');
+    eq([s.done, s.asks.length, s.asks[0].out, s.asks[0].picks], [false, 1, 'skip', [payWith(one, 1)]], 'the record: finished, responses, outcome, picks');
+    atOnce(s.fast, s.asks[0].rt, 1300, 'two clicks');
     eq(t.errors, [], 'page errors');
   } finally { await t.close(); }
 });

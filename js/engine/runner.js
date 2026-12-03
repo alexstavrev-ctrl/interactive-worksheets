@@ -37,6 +37,10 @@
      'count'    a number of a count that shows the way (every ctx.sayEach is one)
      'asked'    the student or the aide asked for it (a speaker button, "Count aloud"): always said
      no role    everything else (praise, "Not that one.", "Count with me.", "Press 5.", "It is $30."): written only
+   An answer is never read aloud by itself before a scored pick (the teacher's rule of 2026-12-02 for every game
+   and worksheet: a student who acts fast picks the first answer he hears). The question may be. A count that
+   shows the way may end on the answer: it comes only after a miss, on Help, in "Do it together" and in practice
+   (the teacher's answer of 2026-12-03).
    A line that is not said stays up long enough for a slow reader to read it (engine/speech.js, readTime: about
    100 words a minute), with its sounds and pictures. Two kinds of line wait only as long as saying them would
    take (sayTime), because nobody has to read them in that time: a problem's own line whose words stand on the
@@ -482,6 +486,7 @@ export async function runSheet(sheet, o = {}) {
          all steps (for a test robot); when the answers opened and how long the Menu had been open by then; what
          the first pick was at its own moment (right or wrong), and how many holds and clicks it took in all */
       let stepped = false, sinceH = 0, sinceC = 0, steps = 0, tOpen = 0, hOpen = 0, firstRight = false, firstH = 0, firstC = 0;
+      let sinceDwell = 0;                                                     // the hold time used for each step, before a Menu change can replace it
       try {
       while (true) {
         if (r.skipping || !live.length) { out = 'skip'; break; }                // the aide skipped the problem (or there is nothing that could be picked: never wait for that)
@@ -503,7 +508,7 @@ export async function runSheet(sheet, o = {}) {
         if (canHelp) set.push({ el: help, t: 'help' });
         /* after a step the response time keeps running: the clock and the Menu's time are both kept from the
            moment the answers opened, so the time under the Menu is taken off whichever touch it fell in */
-        if (!stepped) { tOpen = performance.now(); hOpen = heldMs(); sinceH = 0; sinceC = 0; }
+        if (!stepped) { tOpen = performance.now(); hOpen = heldMs(); sinceH = 0; sinceC = 0; sinceDwell = 0; }
         stepped = false;
         const picking = pickOne(set, { onCancel: f => { r.skip = f; } });
         const offHear = hearOn();                                               // the writing can be picked to hear it, for as long as the answers are open
@@ -515,7 +520,7 @@ export async function runSheet(sheet, o = {}) {
           session[got.how === 'hover' ? 'holds' : 'clicks']++;
           got.target.t.step(got.how);
           stepped = true; steps++;
-          if (got.how === 'hover') sinceH++; else sinceC++;
+          if (got.how === 'hover') { sinceH++; sinceDwell += st.dwellMs; } else sinceC++;
           if (marked) stage.dataset.steps = String(steps);
           continue;
         }
@@ -536,6 +541,11 @@ export async function runSheet(sheet, o = {}) {
         if (tries === 1) {
           rt = Math.round(performance.now() - tOpen - (heldMs() - hOpen)); how = got.how; firstPick = t; firstRight = right;
           firstH = sinceH + (how === 'hover' ? 1 : 0); firstC = sinceC + (how === 'hover' ? 0 : 1);
+          /* Keep the speed of this answer too, even if End sheet comes during its correction. */
+          if (scored) {
+            const fast = !firstRight && isFast(rt, firstH, firstC, sinceDwell + (how === 'hover' ? st.dwellMs : 0));
+            if (fast) { session.fast++; r.fastRun++; } else r.fastRun = 0;
+          }
         }
         session[got.how === 'hover' ? 'holds' : 'clicks']++;
         if (marked) stage.dataset.tries = String(tries);
@@ -608,21 +618,19 @@ export async function runSheet(sheet, o = {}) {
       }
 
       /* guessing fast and wrong, several times in a row: one calm pause */
-      if (scored && firstPick) {
-        const fast = !firstRight && isFast(rt, firstH, firstC);
-        if (fast) { session.fast++; r.fastRun++; } else r.fastRun = 0;
-        if (r.fastRun >= 3) { r.fastRun = 0; if (!r.skipping) await slowDown(); }
-      }
+      if (scored && firstPick && r.fastRun >= 3) { r.fastRun = 0; if (!r.skipping) await slowDown(); }
       return { out, tries, rt };
     }
   };
 
   /* holds, clicks: how the response was made. One pick on every sheet but a response in steps, where every touch
      and the answer count: a response of several picks cannot be faster than one pick, so its floor is the sum of
-     every pick's own floor (a hold: the hold time and 300 ms; a click or a tap: 650 ms). */
-  function isFast(rt, holds, clicks) {
+     every pick's own floor (a hold: the hold time and 300 ms; a click or a tap: 650 ms). dwell: the hold times of
+     its holds added up, each as it was set when that hold was made (the aide may change it in the Menu in the
+     middle of a response). */
+  function isFast(rt, holds, clicks, dwell) {
     const base = r.careful.length >= 3 ? r.careful.slice().sort((a, b) => a - b)[Math.floor(r.careful.length / 2)] : 0;
-    const floor = holds * (st.dwellMs + 300) + clicks * 650;
+    const floor = dwell + holds * 300 + clicks * 650;
     return base ? rt < Math.max(floor, base * .4) : rt < floor;
   }
 

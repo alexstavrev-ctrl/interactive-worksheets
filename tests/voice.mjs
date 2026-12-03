@@ -13,7 +13,9 @@
       problem's line once, and the counts of the way (after a miss, on Help, in "Do it together", in practice).
       On "Problem once, nothing else": no count. On "Nothing by itself": nothing at all.
    2. NO COUNT, NOTHING SAID. On the sheets whose way has no count (the two time sheets, the calculator, the
-      reading sheet) nothing is said after a miss, and no problem is read a second time.
+      reading sheet) nothing is said after a miss, and no problem is read a second time. The reading sheet never
+      reads a line of its story by itself, because every line is an answer (the teacher's rule of 2026-12-02: an
+      answer is never read aloud by itself), also when its data asks for it.
    3. PICK TO HEAR. Holding the pointer still on a piece of writing reads it once; not again while the pointer
       rests there; not when the pointer only passes over it or moves along it; not when the writing came up under
       the resting pointer. A click reads it at once. Hearing never scores, never picks an answer, and every use is
@@ -218,6 +220,29 @@ for (const id of ['M0133-D', 'M0134-D', 'M0146-B', 'E0063-D']) {
     if (s.type === 'find-sentence') eq(run.spoken.length, new Set(run.spoken).size, 'a question was read twice');
   });
 }
+
+/* the reading sheet: every line of the story is an answer, and an answer is never read by itself (the teacher's
+   rule of 2026-12-02 for every game and worksheet). So the story is not read by itself, also not on a sheet whose
+   data asks for it with "storyAloud": "first" (an option of the first build): the data is changed on its way here */
+check('no answer read by itself: the reading sheet does not read a line of its story by itself, also when its data says "storyAloud": "first"', async () => {
+  const s = sheetData('E0063-D'), it = s.items[1];
+  const context = await browser.newContext({ viewport: { width: 1366, height: 1024 }, deviceScaleFactor: 1 });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push('pageerror: ' + e.message));
+  page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+  await page.route('**/content/sheets/E0063-D.json*', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify(Object.assign({}, s, { storyAloud: 'first' })) }));
+  try {
+    await page.goto(base + '/index.html?sheet=E0063-D&seed=7&test=1&hover=0&item=1');
+    await page.waitForSelector('#startbtn[data-armed]', { timeout: 15000 });
+    await page.click('#startbtn'); await rest(page);
+    await answersOpen(page);
+    const said = await spoken(page);
+    ok(said.includes('problem: ' + it.question), 'the question was not read: ' + JSON.stringify(said));
+    eq(said.filter(l => it.sentences.some(x => l.endsWith(': ' + x))), [], 'lines of the story the voice said by itself');
+    eq(errors, [], 'page errors');
+  } finally { await context.close(); }
+});
 
 /* 3. PICK TO HEAR (hover, Total the Bills from its first scored problem) */
 check('hear: a still hold reads once; resting, passing and following the words read nothing; a click reads; never scored', async () => {

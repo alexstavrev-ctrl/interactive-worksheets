@@ -268,13 +268,15 @@ problems with what was picked, and every response with its time.
   "with help" when his first pick is right, and "fixed" as always after a wrong first pick; the support is written
   once for the session, not for each blank), "touch first", "voice off", "no sound".
 - A wrong first pick is never lost. When "End sheet" comes in the middle of its correction, the response is
-  written with what was picked, as not finished (skipped).
+  written with what was picked, as not finished (skipped). Whether it was a fast guess is decided when it is made,
+  so a fast guess stays in the record too.
 - `holds` and `clicks` count every pick he made, the steps of a response in steps too. No page and no export
   shows the two numbers; they decide whether the record says hover, click or both.
 - A fast guess is a wrong first pick that came sooner than a careful answer could: sooner than 40 percent of the
   middle time of his right first picks on this sheet (once there are three), and never judged by less than the
   floor. The floor adds up every pick of the response, each by the way it was made: the hold time and 300 ms for a
-  hold, 650 ms for a click or a tap. On a sheet where a response is one pick that is the floor of one pick, as
+  hold (the hold time that hold was made with, when the aide changes it in the Menu in the middle of a response),
+  650 ms for a click or a tap. On a sheet where a response is one pick that is the floor of one pick, as
   before 12/02; on Pay at Mata Mart it counts the bills too, so a wrong payment is "fast" only when its picks came
   one right after the other (a payment with a pause to count at each bill is over the floor; a short one counted
   very quickly can come under it). The response time runs from the opening of the answers to his first answer (the

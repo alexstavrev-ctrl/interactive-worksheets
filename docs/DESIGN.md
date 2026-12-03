@@ -387,8 +387,8 @@ of them used a row of bills on a screen, a pointer, or a learner with his access
 - After a second miss the app counts again and touches the bills up to the price itself; Pay is then the one
   thing left to pick, under the same rule as every card that comes up under a resting pointer (nothing before a
   move of 9 px, then 1.6 times the hold).
-- The fast-guess floor adds up every pick of the response: the hold time and 0.3 s for each hold, 0.65 s for
-  each click or tap. A wrong payment is "fast" only when its picks came one right after the other, with less
+- The fast-guess floor adds up every pick of the response: the hold time and 0.3 s for each hold (the hold time
+  that hold was made with), 0.65 s for each click or tap. A wrong payment is "fast" only when its picks came one right after the other, with less
   than that for each: one bill and Pay at once, or bills run through without a stop. A payment with a pause to
   count at each bill takes longer; a short one counted very quickly can still come under the floor. On every
   other sheet a response is one pick, and the floor is what it was.
