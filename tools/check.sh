@@ -41,29 +41,11 @@ node tools/check_content.mjs
 step "The voice list is current"
 node tools/voice_lines.mjs --check
 
+step "The privacy scan catches a name or a plan word in any file and stops on an error"
+bash tests/privacy_scan.test.sh
+
 step "No student names or student data in the public files"
-NAMES_FILE="${IW_NAMES_FILE:-/mnt/project-files/interactive-worksheets/private/student-names.txt}"
-if [ -f "$NAMES_FILE" ]; then
-  found=0
-  while IFS= read -r name || [ -n "$name" ]; do
-    name="$(printf '%s' "$name" | tr -d '\r' | sed 's/^ *//; s/ *$//')"
-    [ -z "$name" ] && continue
-    if git ls-files -z --cached --others --exclude-standard | xargs -0 grep -I -i -l -w -F -- "$name" 2>/dev/null | grep -v '^voice/clips/' ; then
-      echo "FAIL: a name from the private list is in the file(s) above"; found=1
-    fi
-  done < "$NAMES_FILE"
-  [ "$found" = 0 ] || exit 1
-  echo "ok: none of the $(grep -c . "$NAMES_FILE") names on the private list is in any file"
-else
-  echo "FAIL: the private name list is not at $NAMES_FILE (one name per line; it must never be in this repository)"; exit 1
-fi
-if git ls-files | grep -i -E '(scores|sessions|progress).*\.(csv|json|md)$' | grep -v '^js/' ; then echo "FAIL: a score or progress file is in the repository"; exit 1; fi
-# Words that point at one student's education plan do not belong in a public file either. (The letters in square
-# brackets keep this line from finding itself.)
-if git ls-files -z --cached --others --exclude-standard | xargs -0 grep -I -i -n -w -E -- 'I[E]P|his pla[n]|pla[n] goal|pla[n].{1,3}s own|student.{1,3}s pla[n]|objectiv[e]' 2>/dev/null | grep -v '^voice/clips/' ; then
-  echo "FAIL: the line(s) above point at a student's education plan or quote it. A public file says what a sheet practises, never whose plan asks for it."; exit 1
-fi
-echo "ok: no file points at a student's education plan"
+bash tools/privacy_scan.sh
 
 step "The voice rule: what is said by itself, picking writing to hear it, the score record"
 node tests/voice.mjs

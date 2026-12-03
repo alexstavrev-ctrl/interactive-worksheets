@@ -39,11 +39,13 @@ js/parts/               bill.js, picture.js, clock.js, timeline.js
 content/                sheets and packets
 voice/lines.json        every line the app can say        voice/clips.json + voice/clips/   the recorded voice
 assets/                 fonts, star, pictures: copies from the shared art library (assets.lock.json)
-tools/                  check.sh (run before every publish), voice_lines.mjs, voice_build.py, ff_engine.py
+tools/                  check.sh (run before every publish), privacy_scan.sh (its privacy step), voice_lines.mjs,
+                        voice_build.py, ff_engine.py
 tests/                  robot.mjs (plays one sheet), all.mjs (every sheet, every way), voice.mjs (the voice rule),
                         pay.mjs (Pay at Mata Mart: a response in steps), schedule.mjs (What's Going On Now?: no
                         cue before the first pick, the way, the fit), screens.mjs (pictures of the pages),
-                        serve.mjs (the tests' own web server)
+                        serve.mjs (the tests' own web server), privacy_scan.test.sh (the privacy step on made-up
+                        names and words)
 docs/                   this file, CONTENT.md, DESIGN.md
 ```
 
@@ -374,6 +376,7 @@ node tests/voice.mjs                  # the voice rule: what is said at each lev
 node tests/pay.mjs                    # Pay at Mata Mart: the bills as steps, Pay as the answer, the record, the fit on seven screens
 node tests/pay.mjs --only resting     # only the checks whose name has "resting" in it
 node tests/schedule.mjs               # What's Going On Now?: no cue before the first pick, the way (the flag, then the hops), the fit on seven screens
+bash tests/privacy_scan.test.sh       # the privacy step finds a made-up name or word among thousands of files, in a file's path too, and stops on any file it cannot read
 node tests/screens.mjs --out out/     # pictures of the home, menu, Scores and end pages
 ```
 
@@ -385,5 +388,6 @@ Not testable from a desk: hover and sound on a real iPad with a trackpad. A clic
 ## Privacy
 
 This repository is public. It holds no student names and no student data, and must never hold any: the check greps
-for them. A student's first name lives on the device and in the part of the link after `#`, which a browser does
-not send to the server. Scores stay on the device until the teacher shares or saves them.
+for them (tools/privacy_scan.sh: in every file and every file's path; a file it cannot read stops the check). A
+student's first name lives on the device and in the part of the link after `#`, which a browser does not send to the
+server. Scores stay on the device until the teacher shares or saves them.
