@@ -4,6 +4,7 @@
  "form": "A",
  "type": "schedule-now",
  "title": "What's Going On Now?",
+ "icon": "home/clockface",
  "strand": "My Schedule",
  "directions": "Look at the time now. Pick the activity that is going on now.",
  "printDirections": "Look at the time now. Pick the activity that is going on now.",

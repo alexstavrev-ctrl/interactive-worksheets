@@ -3,7 +3,7 @@
  "game": "interactive-worksheets",
  "library": {
   "repo": "alexstavrev-ctrl/classroom-assets",
-  "commit": "2f8bc098ec2f1dd86cb1cb371011342a15e2a959"
+  "commit": "24b42fdab5533860025f75f49c1d37d80a57b346"
  },
  "approved_baseline": {},
  "note": "Every picture, sound and font in this game must be listed here and come from classroom-assets. Run assets.py check before every publish. The one exception is voice/clips/: the spoken lines are recorded by this game's own tool (tools/voice_build.py) from voice/lines.json, named by the hash of their words and checked by tools/voice_lines.mjs --check, so they are not library art.",
@@ -28,6 +28,54 @@
    "px": null,
    "ref": "assets/fonts/nunito/Nunito-latin-variable.woff2",
    "screens": "all screens"
+  },
+  "assets/home/bill5.png": {
+   "asset": "money.bill5",
+   "version": 1,
+   "lib": "images/money/bill5.png",
+   "sha256": "943128ec41d473354d2a7a75d2ed9e79436b983feb3a529442b9f0fe61ae521d",
+   "px": [
+    469,
+    203
+   ],
+   "ref": "'bill5'",
+   "screens": ""
+  },
+  "assets/home/clockface.png": {
+   "asset": "picture.clockface",
+   "version": 1,
+   "lib": "images/pictures/clockface.png",
+   "sha256": "ae12ffa5cdd0c40b4fc7ea6ac09b7952f2b53683d55230f4bd896ba6d0734dd5",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "'clockface'",
+   "screens": ""
+  },
+  "assets/home/stop.png": {
+   "asset": "stop.stop-front",
+   "version": 1,
+   "lib": "images/stop-page/pic-stop-front.png",
+   "sha256": "43bf8fbe1ab42061ef2fa141a1baee212bc838e25ad4d0336fca4f4f11837fc8",
+   "px": [
+    1254,
+    1254
+   ],
+   "ref": "\"stop\"",
+   "screens": ""
+  },
+  "assets/home/walk.png": {
+   "asset": "picture.walk",
+   "version": 1,
+   "lib": "images/pictures/walk.png",
+   "sha256": "2c9405bbda791c1162675ae3a0f0412019b21a9c7e319ff8b6547f0bcf00b5d7",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "'walk'",
+   "screens": ""
   },
   "assets/pictures/basketball.png": {
    "asset": "picture.basketball",

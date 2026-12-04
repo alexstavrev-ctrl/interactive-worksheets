@@ -4,6 +4,7 @@
  "form": "G",
  "type": "bills-total",
  "title": "Total the Bills",
+ "icon": "home/bill5",
  "strand": "Mata Mart Money",
  "directions": "Count the bills. Find the total.",
  "printDirections": "Count the bills. Circle the total.",

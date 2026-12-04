@@ -63,7 +63,7 @@ export function startSheet(id, o = {}) {
   disarmAll();
   runSheet(sheet, Object.assign({
     onDone: (session, info) => showResult(app, sheet, session, info, { startSheet, goHome })
-  }, o)).catch(e => { console.error(e); UI.coach('Something went wrong. Open the menu and go Home.'); });
+  }, o)).catch(e => { console.error(e); UI.coach('Something went wrong. Press Home.'); });
 }
 
 /* a "Share scores" link was opened: its scores are taken in. Resolves with one line for the Scores page. */

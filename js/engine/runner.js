@@ -75,6 +75,7 @@ import { Snd, awake } from './audio.js';
 import { say as speak, sayEach as speakEach, hush, warm, forget, quick, hasClip, sayTime } from './speech.js';
 import { arm, disarmAll, pickOne } from './access.js';
 import { hearable, canHear } from './hear.js';
+import { pointAt, ghostOff } from './ghost.js';
 import * as UI from './ui.js';
 import { PHRASES, next as phrase, allPhrases } from './phrases.js';
 import { TYPES } from '../types/index.js';
@@ -129,7 +130,7 @@ export function stopRun() {
   const r = run; run = null; r.alive = false;
   if (r.skip) r.skip();
   r.sig.fire();
-  hush(); disarmAll($('play')); Snd.holdStop();
+  hush(); disarmAll($('play')); Snd.holdStop(); ghostOff();
   $('slow').hidden = true;
 }
 
@@ -334,6 +335,9 @@ export async function runSheet(sheet, o = {}) {
     get hover() { return !!st.hover; },
     /* can the voice read anything right now? (the voice and the sounds are on in the Menu) */
     get reads() { return canHear(); },
+    /* the pointer that shows the way glides to this element and taps it: in "Do it together" and in practice only
+       (engine/ghost.js). A sheet type calls it for each thing its count names, as it is counted. */
+    point(node) { if (ctx.item && (ctx.item.guided || ctx.practice)) pointAt(node); },
     async wait(ms) { alive(); if (r.skipping) return; await until(sleep(quick ? Math.min(ms, 20) : ms)); },
     /* one line: always written (the coach line); said aloud only when its role is one the voice says by itself.
        A line that is not said waits a reader's time, because it passes. Two kinds of line do not have to be read
@@ -526,6 +530,16 @@ export async function runSheet(sheet, o = {}) {
           if (s === 'open') open.push(t);
           if (marked && t.mark) setMark(t);
         });
+        /* "Do it together" and practice: the right next pick blinks, the pointer rests on it, the other targets
+           that are open go pale, until he picks it (Alex's card of 12/04/2026). The right next pick is what a
+           test robot is told is right (t.mark), or else the right answer. Its t.hint, if any, is written at the
+           bottom ("Press 1."). */
+        if (guided) {
+          const isNext = t => (t.mark ? t.mark() === 'ok' : !!t.correct);
+          const next = open.find(isNext);
+          live.forEach(t => { t.el.classList.toggle('guide', t === next); t.el.classList.toggle('pale', !!next && t !== next && !t.el.classList.contains('locked')); });
+          if (next) { pointAt(next.el); if (next.hint) UI.coach(next.hint); } else ghostOff();
+        }
         if (tries === 0 && !spec.light && !stepped) Snd.open();
         const canHelp = !!spec.model && !shown && !guided && !helped;
         help.hidden = !canHelp;
@@ -539,7 +553,7 @@ export async function runSheet(sheet, o = {}) {
         const picking = pickOne(set, { onCancel: f => { r.skip = f; } });
         const offHear = hearOn();                                               // the writing can be picked to hear it, for as long as the answers are open
         let got;
-        try { got = await picking; } finally { offHear(); }
+        try { got = await picking; } finally { offHear(); all.forEach(t => t.el.classList.remove('guide', 'pale')); }
         r.skip = null; help.hidden = true;
         alive();
         if (got && got.target.t !== 'help' && got.target.t.step) {              // a step (a bill is touched): no answer, no try. The same answers stay open
@@ -688,6 +702,7 @@ export async function runSheet(sheet, o = {}) {
     UI.coach('');
     if (k > 0 || ctx.practice) Snd.next();
     await type.run(ctx, item);
+    ghostOff();
     alive();
     if (sk >= 0 && !ctx.practice) settle(sk);
     r.open = false; r.skipping = false;

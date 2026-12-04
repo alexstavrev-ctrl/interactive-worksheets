@@ -1,8 +1,8 @@
 {
  "voice": "af_bella",
  "speed": 0.9,
- "lines": 256,
- "with_clip": 256,
+ "lines": 260,
+ "with_clip": 260,
  "no_clip": [],
  "listen_to_these": [],
  "clips": {
@@ -558,6 +558,14 @@
    "checked": true,
    "result": "ok"
   },
+  "4104c2a8": {
+   "say": "Press two.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "4272a436": {
    "say": "You met your goal. Great work.",
    "voice": "af_bella",
@@ -696,6 +704,14 @@
   },
   "52280ad1": {
    "say": "What is going on now?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "53090598": {
+   "say": "Press OK.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -960,6 +976,14 @@
   },
   "6ead1c7a": {
    "say": "That's right.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "6ee10e0a": {
+   "say": "Press one.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2016,6 +2040,14 @@
   },
   "fc0532bd": {
    "say": "Lena likes to run.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "fd20dc90": {
+   "say": "Press zero.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,

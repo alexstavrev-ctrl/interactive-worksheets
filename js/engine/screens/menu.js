@@ -21,6 +21,9 @@ export function initMenu(theApp, theNav) {
   for (const id of ['menubtn', 'menubtn1']) {
     arm($(id), () => open(), { dwellMs: LONG, gate: false, keep: true });
   }
+  /* Home: straight back to the page of sheets. What he answered so far stays in the record (not finished). By hover
+     it needs the same long hold as the Teacher button, so a resting pointer does not leave the sheet by accident. */
+  arm($('homebtn'), () => { if (!isOpen) nav.goHome(); }, { dwellMs: LONG, gate: false, keep: true });
 }
 
 export function open() {
@@ -59,7 +62,7 @@ function draw() {
   m.innerHTML = '';
   const box = m.appendChild(el('div', 'mbox'));
   const head = box.appendChild(el('div', 'mhead'));
-  head.appendChild(el('h2', '', 'Menu'));
+  head.appendChild(el('h2', '', 'Teacher'));
   const act = (label, cls, fn, slow) => { const b = head.appendChild(el('button', 'nav ' + cls, label)); arm(b, fn, { gate: false, dwellMs: slow ? LONG : 0 }); return b; };
   if (inSheet) {
     act('Skip this problem', '', () => { close(); skipNow(); }, true);

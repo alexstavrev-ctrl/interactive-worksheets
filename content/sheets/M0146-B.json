@@ -4,6 +4,7 @@
  "form": "B",
  "type": "calc-story",
  "title": "Shopping Story Problems",
+ "icon": "pictures/calculator",
  "strand": "Calculator",
  "directions": "Type what the box shows. Press =. Pick how much.",
  "printDirections": "Type what the box shows. Press =. Circle how much.",

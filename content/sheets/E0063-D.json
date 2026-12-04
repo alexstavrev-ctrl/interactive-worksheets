@@ -4,6 +4,7 @@
  "form": "D",
  "type": "find-sentence",
  "title": "Where and When?",
+ "icon": "pictures/book",
  "strand": "Reading",
  "directions": "Read. Find the answer. Pick one sentence.",
  "printDirections": "Read. Find the answer. Type one sentence.",

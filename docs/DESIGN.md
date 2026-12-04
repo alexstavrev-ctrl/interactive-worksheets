@@ -111,6 +111,11 @@ What passes by itself, at the reading pace, and cannot be picked:
 - "Not that one. Look again." and "Not yet. Look again.";
 - the lines that lead from one part to the next: "Let's do it together first." (said once, right after the directions, as part of the problem; Alex 12/04/2026), "Now you try.", "Let's look at
   this one together." (on Help and in practice), "Let's practice the one you missed." (or "the ones you missed");
+- wherever the way is shown ("Do it together", Help, practice) a pointer drawn on the page (js/engine/ghost.js) moves
+  to what is counted and rests on the right pick, which blinks while the other picks turn pale; the line at the
+  bottom says what to press ("Press 1."). Never on a scored problem (Alex 12/04/2026, after game tutorials);
+- the top bar of a sheet has Home (straight back to the page of sheets; the answers so far stay in the record, not
+  finished) and Teacher (the old Menu, smaller, with a gear). By hover both need the long hold (Alex 12/04/2026);
 - "Slow down. Look first." and "Take your time.";
 - the first line of a two-line model, which names what the page already shows: "Start at 11:30.", "The time now
   is 8:30.", and "Count with me." where the count ends on another line ("Stop at $10.");

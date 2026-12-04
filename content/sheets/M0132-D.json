@@ -4,6 +4,7 @@
  "form": "D",
  "type": "bills-pay",
  "title": "Pay at Mata Mart",
+ "icon": "pictures/cart",
  "strand": "Mata Mart Money",
  "directions": "Touch each bill until you reach the price. Then pick Pay.",
  "printDirections": "Count each bill. Circle the bill where you reach the price.",

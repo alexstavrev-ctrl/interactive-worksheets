@@ -4,6 +4,7 @@
  "form": "F",
  "type": "grid-fill",
  "title": "Fill In the Grid",
+ "icon": "pictures/crayons",
  "strand": "Count by 5s and 10s",
  "directions": "Look at the sample grid. Say each number. Fill in the missing numbers.",
  "printDirections": "Look at the sample grid. Say each number. Fill in the missing numbers.",

@@ -4,6 +4,7 @@
  "form": "D",
  "type": "time-add",
  "title": "When Does It End?",
+ "icon": "home/stop",
  "strand": "My Schedule",
  "directions": "Start time + 30 minutes. Pick the end time.",
  "printDirections": "Start time + 30 minutes. Pick the end time.",

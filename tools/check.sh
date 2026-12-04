@@ -65,6 +65,9 @@ node tests/grid-stop.mjs
 step "Do it together: the cue is said right after the directions, and the example starts at once"
 node tests/together.mjs
 
+step "Do it together: a pointer shows the way and the right pick blinks; Home and Teacher in the top bar"
+node tests/pointer.mjs
+
 step "What's Going On Now?: nothing shows the answer before his pick; the way starts where the activity started"
 node tests/schedule.mjs
 

@@ -149,7 +149,7 @@ export default {
       const at = [];
       for (let j = k > 4 ? k - 3 : 0; j < k; j++) at.push(j);
       const lead = at.map(j => cells[j]);
-      if (at.length) await ctx.sayEach(at.map(j => String(full[j])), n => { light(lead, n); ctx.snd.hop(full[at[n]], max); }, 140);
+      if (at.length) await ctx.sayEach(at.map(j => String(full[j])), n => { light(lead, n); ctx.point(lead[n]); ctx.snd.hop(full[at[n]], max); }, 140);
       pulse(cells[k]);
     };
     /* a finished grid: a quick ripple over every cell */

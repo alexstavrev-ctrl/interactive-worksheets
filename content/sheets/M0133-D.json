@@ -4,6 +4,7 @@
  "form": "D",
  "type": "schedule-next",
  "title": "What's Next?",
+ "icon": "home/walk",
  "strand": "My Schedule",
  "directions": "Look at the time now. Pick the first activity that comes later.",
  "printDirections": "Look at the time now. Pick the first activity that comes later.",

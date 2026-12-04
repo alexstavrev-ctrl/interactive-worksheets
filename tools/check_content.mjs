@@ -193,6 +193,20 @@ for (const f of fs.readdirSync(path.join(root, 'content', 'packets')).filter(f =
   for (const id of p.sheets || []) if (!sheets[id]) bad.push(f + ': sheet ' + id + ' is not in content/sheets');
 }
 
+/* the picture on each sheet's tile (Alex 12/04/2026): an approved library file in assets/pictures or assets/home */
+const homePics = new Set();
+for (const [id, s] of Object.entries(sheets)) {
+  if (!s.icon) { bad.push(id + ': "icon" (the picture on its tile) is missing'); continue; }
+  const f = 'assets/' + s.icon + '.png';
+  if (!/^(pictures|home)\/[a-z0-9-]+$/.test(s.icon)) bad.push(id + ': "icon" must be pictures/<name> or home/<name>');
+  else if (!fs.existsSync(path.join(root, f))) bad.push(id + ': icon ' + f + ' is not there');
+  else if (!lock[f]) bad.push(id + ': icon ' + f + ' is not in assets.lock.json (run assets.py lock)');
+  if (s.icon.startsWith('pictures/')) pictures.add(s.icon.slice(9)); else homePics.add(s.icon.slice(5));
+}
+for (const f of fs.readdirSync(path.join(root, 'assets', 'home')).filter(f => f.endsWith('.png'))) {
+  if (!homePics.has(f.replace('.png', ''))) bad.push('assets/home/' + f + ' is not on any tile');
+}
+
 /* a picture in the app that no sheet uses is a leftover (the art rule: no stray copies) */
 for (const f of fs.readdirSync(path.join(root, 'assets', 'pictures')).filter(f => f.endsWith('.png'))) {
   if (!pictures.has(f.replace('.png', ''))) bad.push('assets/pictures/' + f + ' is not used by any sheet');

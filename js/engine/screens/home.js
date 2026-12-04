@@ -29,7 +29,7 @@ export function showHome(app, startSheet) {
     const run = streakAtGoal(id);
     t.innerHTML =
       '<span class="tnum">' + (k + 1) + '</span>' +
-      '<span class="ticon">' + (type && type.icon ? type.icon : '') + '</span>' +
+      (s.icon ? '<span class="ticon art"><img src="assets/' + esc(s.icon) + '.png" alt=""></span>' : '') +
       '<span class="ttitle">' + esc(s.title) + '</span>' +
       '<span class="tsub">' + esc(s.strand || '') + '</span>' +
       (last

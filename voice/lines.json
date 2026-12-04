@@ -753,6 +753,21 @@
    "say": "It is fifteen dollars."
   },
   {
+   "id": "6ee10e0a",
+   "text": "Press 1.",
+   "say": "Press one."
+  },
+  {
+   "id": "2440511e",
+   "text": "Press 5.",
+   "say": "Press five."
+  },
+  {
+   "id": "53090598",
+   "text": "Press OK.",
+   "say": "Press OK."
+  },
+  {
    "id": "84d5f188",
    "text": "$30. You counted by 10s.",
    "say": "thirty dollars. You counted by tens."
@@ -761,6 +776,16 @@
    "id": "7fd57483",
    "text": "It is $30.",
    "say": "It is thirty dollars."
+  },
+  {
+   "id": "c6fdf8ae",
+   "text": "Press 3.",
+   "say": "Press three."
+  },
+  {
+   "id": "fd20dc90",
+   "text": "Press 0.",
+   "say": "Press zero."
   },
   {
    "id": "23fe7aec",
@@ -783,6 +808,11 @@
    "say": "It is twenty-five dollars."
   },
   {
+   "id": "4104c2a8",
+   "text": "Press 2.",
+   "say": "Press two."
+  },
+  {
    "id": "a63175fa",
    "text": "$40. You counted by 10s.",
    "say": "forty dollars. You counted by tens."
@@ -791,6 +821,11 @@
    "id": "b784e78b",
    "text": "It is $40.",
    "say": "It is forty dollars."
+  },
+  {
+   "id": "4aad8b0a",
+   "text": "Press 4.",
+   "say": "Press four."
   },
   {
    "id": "0a24687c",
@@ -1093,11 +1128,6 @@
    "say": "eight dollars. five plus three is eight."
   },
   {
-   "id": "2440511e",
-   "text": "Press 5.",
-   "say": "Press five."
-  },
-  {
    "id": "c4adc675",
    "text": "plus",
    "say": "plus"
@@ -1111,11 +1141,6 @@
    "id": "888603c3",
    "text": "3",
    "say": "three"
-  },
-  {
-   "id": "c6fdf8ae",
-   "text": "Press 3.",
-   "say": "Press three."
   },
   {
    "id": "513c8d94",
@@ -1181,11 +1206,6 @@
    "id": "2f69f5a5",
    "text": "4",
    "say": "four"
-  },
-  {
-   "id": "4aad8b0a",
-   "text": "Press 4.",
-   "say": "Press four."
   },
   {
    "id": "a73e4d61",

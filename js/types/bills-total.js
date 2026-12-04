@@ -33,7 +33,9 @@ export default {
   lines(item) {
     const v = item.bills[0];
     return ['How much?', 'Count with me.', 'Touch each bill and count.', '$' + item.answer + '. You counted by ' + v + 's.', 'It is $' + item.answer + '.',
-      ...item.bills.map((b, k) => String(v * (k + 1)))];
+      ...item.bills.map((b, k) => String(v * (k + 1))),
+      /* "Do it together" on a part that types: the key to press next is written at the bottom with the pointer */
+      ...[...new Set(String(item.answer).split(''))].map(d => 'Press ' + d + '.'), 'Press OK.'];
   },
 
   async run(ctx, item) {
@@ -59,7 +61,7 @@ export default {
     const countAloud = async () => {
       bills.forEach(b => { showCount(b, null); b.classList.remove('touched', 'lit'); });
       await ctx.sayEach(bills.map((b, k) => String(v * (k + 1))), k => {
-        bills[k].classList.add('lit'); showCount(bills[k], v * (k + 1)); ctx.snd.found(k + 1);
+        bills[k].classList.add('lit'); showCount(bills[k], v * (k + 1)); ctx.snd.found(k + 1); ctx.point(bills[k]);
       }, 160);
     };
 
@@ -114,6 +116,7 @@ function typePad(ctx, total) {
       el: b, again: true,
       get correct() { return typed === want; },
       get label() { return 'Typed $' + (typed || '0'); },
+      hint: 'Press OK.',
       state: () => (typed ? 'open' : 'locked'),
       mark: () => (typed === want ? 'ok' : 'x')
     };
@@ -127,6 +130,7 @@ function typePad(ctx, total) {
     return {
       el: b,
       step: () => { if (typed.length >= MAXLEN) return; typed += k; last = k; show(); ctx.snd.key(); },
+      hint: 'Press ' + k + '.',
       state: () => (typed.length < MAXLEN ? 'open' : 'wait'),
       get once() { return last === k; },
       mark: () => (want.startsWith(typed) && want[typed.length] === k ? 'ok' : '')

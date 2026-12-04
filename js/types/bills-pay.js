@@ -137,7 +137,7 @@ export default {
       bills.forEach(b => { showCount(b, null); b.classList.remove('lit', 'bp-stop'); });
       shown = 0;
       await ctx.sayEach(sums.slice(0, stopAt + 1).map(String), k => {
-        bills[k].classList.add('lit'); showCount(bills[k], sums[k]); ctx.snd.found(k + 1);
+        bills[k].classList.add('lit'); showCount(bills[k], sums[k]); ctx.snd.found(k + 1); ctx.point(bills[k]);
         shown = k + 1;
         if (tick) { bills[k].classList.add('touched'); n = k + 1; }
         if (k === stopAt) { bills[k].classList.add('bp-stop'); pop(); }
