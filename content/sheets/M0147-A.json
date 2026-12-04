@@ -21,6 +21,7 @@
    "name": "digital clock, half hours"
   }
  ],
+ "fixedOrder": true,
  "items": [
   {
    "id": "t",

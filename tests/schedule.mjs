@@ -166,6 +166,22 @@ for (const how of ['click', 'hover']) {
   });
 }
 
+/* 1b. THE CARDS ARE IN TIME ORDER, like a real schedule (Alex's card 12/04: "Yes, time order"): on every problem
+   the cards go from the earliest start time to the latest, left to right, every session */
+check('time order: on every problem the cards go from the earliest start time to the latest, left to right', async () => {
+  for (const [it, k] of sheet.items.map((it, k) => [it, k])) {
+    const want = it.choices.slice().sort((x, y) => mins(x.time) - mins(y.time)).map(c => c.name + ' at ' + c.time);
+    const t = await open('hover=0&item=' + k);
+    try {
+      await answers(t.page);
+      const got = await t.page.locator('#stage .choice').evaluateAll(n => n
+        .map(e => ({ l: e.getAttribute('aria-label'), x: e.getBoundingClientRect().left }))
+        .sort((a, b) => a.x - b.x).map(c => c.l));
+      eq(got, want, 'problem ' + it.id + ': the cards from left to right');
+    } finally { await t.close(); }
+  }
+});
+
 /* 2. THE WAY STARTS WHERE THE ACTIVITY STARTED */
 check('the way, "Do it together": the "Started" flag stands at the start time before the first hop; the hops run from it to "Now", one time to the next; the start time stays at the bottom, not the name', async () => {
   const k = sheet.items.findIndex(i => i.guided), it = sheet.items[k], a = going(it);

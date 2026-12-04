@@ -375,7 +375,7 @@ node tests/all.mjs --quick            # the short version check.sh runs
 node tests/voice.mjs                  # the voice rule: what is said at each level, picking writing to hear it, the record
 node tests/pay.mjs                    # Pay at Mata Mart: the bills as steps, Pay as the answer, the record, the fit on seven screens
 node tests/pay.mjs --only resting     # only the checks whose name has "resting" in it
-node tests/schedule.mjs               # What's Going On Now?: no cue before the first pick, the way (the flag, then the hops), the fit on seven screens
+node tests/schedule.mjs               # What's Going On Now?: no cue before the first pick, the cards in time order, the way (the flag, then the hops), the fit on seven screens
 bash tests/privacy_scan.test.sh       # the privacy step finds a made-up name or word among thousands of files, in a file's path too, and stops on any file it cannot read
 node tests/screens.mjs --out out/     # pictures of the home, menu, Scores and end pages
 ```
