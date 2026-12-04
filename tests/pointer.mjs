@@ -70,6 +70,7 @@ const restsOn = (page, sel, ms = 8000) => page.waitForFunction(sel => {
 const guides = page => page.evaluate(() => ({
   guide: [...document.querySelectorAll('#stage .guide')].map(e => e.dataset.t || '?'),
   pale: document.querySelectorAll('#stage .pale').length,
+  paleSeen: [...document.querySelectorAll('#stage .pale:not(.lit)')].filter(e => +getComputedStyle(e).opacity > .6).map(e => e.textContent.trim())   /* a bill already put in the hand (.lit) stays bright */,
   liveNotPale: [...document.querySelectorAll('#stage .tgt.live:not(.locked)')].filter(e => !e.classList.contains('pale') && !e.classList.contains('guide')).length
 }));
 
@@ -101,6 +102,7 @@ check('pointer: Total the Bills "Do it together": on the keys it shows 1, then 5
       eq((await page.locator(sel).textContent()).trim(), key, 'the key that blinks');
       const g = await guides(page);
       eq([g.guide.length, g.liveNotPale], [1, 0], 'one key blinks and every other open key is pale');
+      eq(g.paleSeen, [], 'keys marked pale that still look as strong as the blinking one (opacity over .6)');
       await restsOn(page, sel);
       await page.waitForTimeout(450);
       await page.locator(sel).click({ force: true });
@@ -134,6 +136,7 @@ for (const s of guidedFirst) {
       const g = await guides(page);
       eq(g.guide, ['ok'], 'what blinks (its mark)');
       eq(g.liveNotPale, 0, 'open targets that are neither blinking nor pale');
+      eq(g.paleSeen, [], 'targets marked pale that still look as strong as the blinking one (opacity over .6)');
       await restsOn(page, '#stage .guide');
       eq(t.errors, [], 'page errors');
     } finally { await t.close(); }

@@ -255,6 +255,8 @@ body.nosound[data-screen]::after{content:"Tap or click once for sound";position:
 .tgt.guide{box-shadow:0 0 0 calc(var(--u)*.9) #FFC93C,0 0 calc(var(--u)*3) calc(var(--u)*1) rgba(255,201,60,.65)!important;animation:gh-blink 1s ease-in-out infinite!important;z-index:3}
 @keyframes gh-blink{50%{box-shadow:0 0 0 calc(var(--u)*.5) #FFC93C,0 0 calc(var(--u)*1) 0 rgba(255,201,60,.25)}}
 .tgt.pale{opacity:.45;transition:opacity .25s}
+/* the number pads set their keys' opacity with !important (bills-total.css, calc-story.css): pale must win there too */
+.bt-pad .bt-key.tgt.pale,.cs-pad .cs-key.tgt.pale{opacity:.45!important}
 @media (prefers-reduced-motion:reduce){#ghost{transition:opacity .2s}#ghost.tap .gh-tap{animation:none}.tgt.guide{animation:none!important}}
 
 /* Home and Teacher (12/04): Home is the student's way back to the page of sheets; Teacher (the old Menu) is smaller */
