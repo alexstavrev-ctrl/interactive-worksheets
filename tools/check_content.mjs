@@ -113,6 +113,12 @@ const RULES = {
     if (!['where', 'when'].includes(i.wh)) say('"wh" must be where or when');
     else if (!new RegExp('^' + i.wh + '\\b', 'i').test(i.question)) say('the question does not start with ' + i.wh);
     if (!uniq(i.sentences)) say('the same sentence twice');
+    if (i.finish) {                                        // the answer sentence he finishes after the line (Alex's card 12/04/2026)
+      const f = i.finish;
+      if (((f.starter || '').match(/___/g) || []).length !== 1) say('the starter must have one blank (___)');
+      if (!Array.isArray(f.choices) || f.choices.length !== 4 || !uniq(f.choices)) say('the answer sentence needs four different choices');
+      else if (!f.choices.includes(f.answer)) say('the answer of the sentence is not among its choices');
+    }
   }
 };
 

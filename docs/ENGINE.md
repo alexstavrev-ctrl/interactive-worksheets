@@ -42,7 +42,7 @@ assets/                 fonts, star, pictures: copies from the shared art librar
 tools/                  check.sh (run before every publish), privacy_scan.sh (its privacy step), voice_lines.mjs,
                         voice_build.py, ff_engine.py
 tests/                  robot.mjs (plays one sheet), all.mjs (every sheet, every way), voice.mjs (the voice rule),
-                        pay.mjs (Pay at Mata Mart: a response in steps), total-type.mjs (Total the Bills Part A: the number pad), schedule.mjs (What's Going On Now?: no
+                        pay.mjs (Pay at Mata Mart: a response in steps), total-type.mjs (Total the Bills Part A: the number pad), finish-sentence.mjs (Where and When?: the answer sentence), schedule.mjs (What's Going On Now?: no
                         cue before the first pick, the way, the fit), screens.mjs (pictures of the pages),
                         serve.mjs (the tests' own web server), privacy_scan.test.sh (the privacy step on made-up
                         names and words)
@@ -376,6 +376,7 @@ node tests/voice.mjs                  # the voice rule: what is said at each lev
 node tests/pay.mjs                    # Pay at Mata Mart: the bills as steps, Pay as the answer, the record, the fit on seven screens
 node tests/pay.mjs --only resting     # only the checks whose name has "resting" in it
 node tests/total-type.mjs             # Total the Bills Part A: typing the total on the number pad, right/wrong/shown/help, robots, the fit on five screens
+node tests/finish-sentence.mjs        # Where and When?: the answer sentence after the line (starter + four choices, one score), robots, fit
 node tests/schedule.mjs               # What's Going On Now?: no cue before the first pick, the cards in time order, the way (the flag, then the hops), the fit on seven screens
 bash tests/privacy_scan.test.sh       # the privacy step finds a made-up name or word among thousands of files, in a file's path too, and stops on any file it cannot read
 node tests/screens.mjs --out out/     # pictures of the home, menu, Scores and end pages

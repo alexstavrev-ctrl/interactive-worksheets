@@ -47,7 +47,17 @@
    "question": "Where does Owen work?",
    "wh": "where",
    "answer": 3,
-   "guided": true
+   "guided": true,
+   "finish": {
+    "starter": "Owen works ___.",
+    "choices": [
+     "at the grocery store",
+     "in the park",
+     "at 3:00",
+     "at 6:00"
+    ],
+    "answer": "at the grocery store"
+   }
   },
   {
    "id": "1",
@@ -64,7 +74,17 @@
    ],
    "question": "Where does Lena run?",
    "wh": "where",
-   "answer": 4
+   "answer": 4,
+   "finish": {
+    "starter": "Lena runs ___.",
+    "choices": [
+     "at the track",
+     "at the gas station",
+     "into town",
+     "at 7:00"
+    ],
+    "answer": "at the track"
+   }
   },
   {
    "id": "2",
@@ -81,7 +101,17 @@
    ],
    "question": "Where does Troy get his eyes checked?",
    "wh": "where",
-   "answer": 4
+   "answer": 4,
+   "finish": {
+    "starter": "Troy gets his eyes checked ___.",
+    "choices": [
+     "at the clinic",
+     "next to the movie theater",
+     "for thirty minutes",
+     "with black frames"
+    ],
+    "answer": "at the clinic"
+   }
   },
   {
    "id": "3",
@@ -98,7 +128,17 @@
    ],
    "question": "Where does Tess put her lunch?",
    "wh": "where",
-   "answer": 3
+   "answer": 3,
+   "finish": {
+    "starter": "Tess puts her lunch ___.",
+    "choices": [
+     "in the fridge",
+     "at the picnic table",
+     "at the food truck",
+     "at 6:30"
+    ],
+    "answer": "in the fridge"
+   }
   },
   {
    "id": "4",
@@ -115,7 +155,17 @@
    ],
    "question": "When does Gus make dinner?",
    "wh": "when",
-   "answer": 4
+   "answer": 4,
+   "finish": {
+    "starter": "Gus makes dinner ___.",
+    "choices": [
+     "every Wednesday night",
+     "on Sunday",
+     "at the market",
+     "with his grandma"
+    ],
+    "answer": "every Wednesday night"
+   }
   },
   {
    "id": "5",
@@ -132,7 +182,17 @@
    ],
    "question": "When does Rita feed the goats?",
    "wh": "when",
-   "answer": 4
+   "answer": 4,
+   "finish": {
+    "starter": "Rita feeds the goats ___.",
+    "choices": [
+     "at 11:30",
+     "at 9:00",
+     "at 3:00",
+     "at the front gate"
+    ],
+    "answer": "at 11:30"
+   }
   },
   {
    "id": "6",
@@ -149,7 +209,17 @@
    ],
    "question": "When does Noah give Bo a bath?",
    "wh": "when",
-   "answer": 4
+   "answer": 4,
+   "finish": {
+    "starter": "Noah gives Bo a bath ___.",
+    "choices": [
+     "on Tuesday",
+     "every morning",
+     "in the yard",
+     "by the door"
+    ],
+    "answer": "on Tuesday"
+   }
   },
   {
    "id": "7",
@@ -166,7 +236,17 @@
    ],
    "question": "When is the big tournament?",
    "wh": "when",
-   "answer": 4
+   "answer": 4,
+   "finish": {
+    "starter": "The big tournament is ___.",
+    "choices": [
+     "on Sunday afternoon",
+     "on Monday after school",
+     "for a trip",
+     "with her dad"
+    ],
+    "answer": "on Sunday afternoon"
+   }
   },
   {
    "id": "8",
@@ -183,7 +263,17 @@
    ],
    "question": "Where does the club meet?",
    "wh": "where",
-   "answer": 2
+   "answer": 2,
+   "finish": {
+    "starter": "The club meets ___.",
+    "choices": [
+     "in the school library",
+     "at the town hall",
+     "on Saturday",
+     "at the diner"
+    ],
+    "answer": "in the school library"
+   }
   },
   {
    "id": "9",
@@ -200,7 +290,17 @@
    ],
    "question": "When does Lucy buy the dress?",
    "wh": "when",
-   "answer": 4
+   "answer": 4,
+   "finish": {
+    "starter": "Lucy buys the dress ___.",
+    "choices": [
+     "on Monday",
+     "on Saturday",
+     "at the mall",
+     "at the wedding"
+    ],
+    "answer": "on Monday"
+   }
   }
  ]
 }

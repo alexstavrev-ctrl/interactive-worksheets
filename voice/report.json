@@ -1,8 +1,8 @@
 {
  "voice": "af_bella",
  "speed": 0.9,
- "lines": 255,
- "with_clip": 255,
+ "lines": 256,
+ "with_clip": 256,
  "no_clip": [],
  "listen_to_these": [],
  "clips": {
@@ -424,6 +424,14 @@
   },
   "30a68746": {
    "say": "Stop at fifteen dollars.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "3138dc20": {
+   "say": "Finish the sentence.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,

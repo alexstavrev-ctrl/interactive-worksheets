@@ -67,6 +67,17 @@
 .fs-row.fs-probe{position:absolute;left:0;right:0;top:0;height:0;min-height:0;max-height:none;overflow:hidden;visibility:hidden;pointer-events:none;box-shadow:none;align-items:flex-start}
 .fs-probe .fs-pickbtn,.fs-probe .fs-hear{border:0;box-shadow:none;height:0;padding:0}
 
+/* FINISH THE ANSWER (js/types/find-sentence.js, item.finish): the starter in the box with its blank, four choices
+   under it in one row (two rows when the question sits beside the story), as in the drawing of 12/04/2026 */
+.fs-ans.fs-start{border-color:var(--blue);background:#fff;gap:.35em}
+.fs-blank{display:inline-block;min-width:6em;height:1.1em;border-bottom:calc(var(--u)*.6) dashed var(--blue)}
+.fs-ans.fs-typed .fs-blank{min-width:0;height:auto;border-bottom:0;color:var(--go)}
+.fs-bank{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*1.8)}
+.fs-bank .choice.fs-word{min-width:0;min-height:calc(var(--u)*11);padding:calc(var(--u)*1.2) calc(var(--u)*1);font-size:calc(var(--u)*3.4);line-height:1.12;
+  flex-direction:row;align-items:center;justify-content:center;text-align:center;white-space:normal;overflow-wrap:break-word;text-wrap:balance;
+  box-shadow:0 calc(var(--u)*.9) 0 rgba(18,48,92,.32),0 0 0 calc(var(--u)*.35) #C9DCF5}
+/* the choices sit on the white question card: a light blue face, until a pick colours them */
+.fs-bank .choice.fs-word:not(.yes):not(.no):not(.pick){background:#EEF5FF}
 /* ---------- a wide screen: the question beside the story ---------- */
 @media (min-aspect-ratio:31/20){
   .fs-page{--fs-f:4.3;flex-direction:row;align-items:stretch;gap:calc(var(--u)*3)}
@@ -75,6 +86,7 @@
   .fs-ans{min-height:calc(var(--u)*17.5);font-size:calc(var(--u)*4.4)}
   .fs-story{flex:0 1 calc(var(--u)*124);width:auto;justify-content:center}
   .fs-pickbtn{flex-basis:calc(var(--u)*13)}
+  .fs-bank{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 @media (prefers-reduced-motion:reduce){.fs-row,.fs-caret,.fs-ans,.fs-text,.fs-ring,.fs-hear,.fs-pickbtn{animation:none!important;transition:none!important}}

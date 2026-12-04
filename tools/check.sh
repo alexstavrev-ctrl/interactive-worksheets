@@ -56,6 +56,9 @@ node tests/pay.mjs
 step "Total the Bills, Part A: he types the total on a number pad and picks OK"
 node tests/total-type.mjs
 
+step "Where and When?: after the right line he finishes the answer sentence from four choices"
+node tests/finish-sentence.mjs
+
 step "What's Going On Now?: nothing shows the answer before his pick; the way starts where the activity started"
 node tests/schedule.mjs
 
