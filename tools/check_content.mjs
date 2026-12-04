@@ -157,6 +157,15 @@ for (const f of fs.readdirSync(path.join(root, 'content', 'sheets')).filter(f =>
   for (const k of ['type', 'title', 'directions']) if (!s[k]) here('"' + k + '" is missing');
   if (!TYPES[s.type]) { here('no sheet type "' + s.type + '"'); continue; }
   if (!(s.goalPct > 0 && s.goalPct <= 100)) here('"goalPct" must be 1 to 100');
+  /* a stop between the parts (runner.js partStop): every part has a short name and problems, in order */
+  if (s.stopBetweenParts) {
+    if (!Array.isArray(s.parts) || s.parts.length < 2) here('"stopBetweenParts" needs two parts or more');
+    else {
+      s.parts.forEach((p, k) => { if (!p.short) here('part ' + (k + 1) + ' has no "short" name (the stop card says it)'); if (!s.items.some(i => (i.part || 0) === k)) here('part ' + (k + 1) + ' has no problems'); });
+      const order = s.items.map(i => i.part || 0);
+      if (order.some((p, k) => k && p < order[k - 1])) here('with "stopBetweenParts" the problems must come part by part, in order');
+    }
+  }
   if (!Array.isArray(s.items) || !s.items.length) { here('no problems'); continue; }
   if (!uniq(s.items.map(i => i.id))) here('two problems share an id');
   if (!s.items.some(i => !i.guided)) here('every problem is "Do it together": nothing is scored');

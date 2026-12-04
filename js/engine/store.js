@@ -126,6 +126,11 @@ export function cleanSession(s) {
   o.done = !!s.done && o.answered === o.scored; o.mode = s.mode === 'hover' ? 'hover' : s.mode === 'both' ? 'both' : 'click';
   o.supports = Array.isArray(s.supports) ? s.supports.slice(0, 8).map(x => text(x, 60)) : [];
   o.missed = Array.isArray(s.missed) ? s.missed.slice(0, 60).map(x => text(x, 160)) : [];
+  /* a sheet in parts with a stop between them: the score of each part done (numbers as numbers) */
+  if (Array.isArray(s.parts)) o.parts = s.parts.slice(0, 4).filter(p => p && typeof p === 'object').map(p => {
+    const n = v => { const x = Math.round(+v); return Number.isFinite(x) && x > 0 ? Math.min(x, 1000) : 0; };
+    return { name: text(p.name, 40), scored: n(p.scored), first: n(p.first), goal: n(p.goal) };
+  });
   o.asks = []; o.from = 'link';
   return o;
 }
@@ -199,6 +204,7 @@ export function toCSV(list) {
     if (s.supports && s.supports.length) helps.push(...s.supports);
     const note = [];
     if (!s.done) note.push('NOT FINISHED: ' + s.answered + ' of ' + s.scored + ' answered');
+    if (s.parts && s.parts.length) note.push(s.parts.map(p => p.name + ' ' + p.first + '/' + p.scored + ' first try (goal ' + p.goal + ')').join(', '));
     if (s.helped) note.push(s.helped + ' right with help');
     note.push(s.fixed + ' fixed on the second try', s.shown + ' answer' + (s.shown === 1 ? '' : 's') + ' shown');
     if (s.skipped) note.push(s.skipped + ' skipped');

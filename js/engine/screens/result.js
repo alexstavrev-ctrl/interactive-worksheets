@@ -48,6 +48,7 @@ export function showResult(app, sheet, session, info, nav) {
     '<p class="rbig"><b>' + session.first + '</b> of ' + info.total + '<span>right on the first try</span></p>' +
     '<p class="rgoal">' + (met ? '<b class="tick"></b> Goal met: ' + info.goal + ' of ' + info.total : 'Goal: ' + info.goal + ' of ' + info.total) +
       (met && run >= 2 ? ' &middot; ' + Math.min(run, 3) + ' of 3 goal sessions in a row' : '') + '</p>' +
+    (session.parts && session.parts.length > 1 ? '<p class="rparts">' + session.parts.map(p => esc(p.name) + ': ' + p.first + ' of ' + p.scored).join(' &middot; ') + '</p>' : '') +
     (lastFew.length > 1 ? '<div class="rbars" style="--goal:' + (session.goalPct || 80) + '"><span class="goalline"><i>Goal</i></span>' + bars + '</div>' : '') +
     '<p class="rline">' + esc(line) + '</p>';
   if (scoresUnsaved()) main.prepend(UI.unsavedNote());

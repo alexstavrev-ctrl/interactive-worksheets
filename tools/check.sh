@@ -59,6 +59,9 @@ node tests/total-type.mjs
 step "Where and When?: after the right line he finishes the answer sentence from four choices"
 node tests/finish-sentence.mjs
 
+step "Fill In the Grid: a stop between the 5s and the 10s, a score for each part"
+node tests/grid-stop.mjs
+
 step "What's Going On Now?: nothing shows the answer before his pick; the way starts where the activity started"
 node tests/schedule.mjs
 

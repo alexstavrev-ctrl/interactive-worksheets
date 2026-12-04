@@ -148,6 +148,21 @@ body.nosound[data-screen]::after{content:"Tap or click once for sound";position:
 .rbars .goalline i{position:absolute;right:0;top:calc(var(--u)*-3);font:800 calc(var(--u)*2)/1 var(--body);font-style:normal}
 .rbtns{justify-content:center;gap:calc(var(--u)*4);min-height:calc(var(--u)*12)}
 .rbtns .nav{font-size:clamp(18px,calc(var(--u)*4.4),60px);padding:.3em 1.2em}
+.rparts{margin:0;font-weight:800;font-size:clamp(15px,calc(var(--u)*3),40px);color:#4A6A96}
+
+/* ---------- the card between two parts of a sheet (runner.js partStop: "Stop here" or "Go on") ---------- */
+.partstop{box-sizing:border-box;width:min(94%,calc(var(--u)*96));background:var(--card,#fff);border-radius:calc(var(--u)*3);box-shadow:0 calc(var(--u)*.8) 0 rgba(18,48,92,.18);
+  padding:calc(var(--u)*5) calc(var(--u)*5) calc(var(--u)*5.5);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*2.6);text-align:center;animation:ps-in .35s cubic-bezier(.3,1.4,.5,1) backwards}
+.ps-title{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(24px,calc(var(--u)*6.4),92px);color:var(--ink);line-height:1.05}
+.ps-score{margin:0;display:flex;align-items:center;gap:.4em;font-family:var(--display);font-weight:800;font-size:clamp(18px,calc(var(--u)*4.4),62px);color:var(--blue)}
+.ps-score img.ai{width:1.3em;height:1.3em}
+.partstop.met .ps-score{color:#127A42}
+.ps-goal{margin:0;font-weight:800;font-size:clamp(15px,calc(var(--u)*3.2),44px);color:#4A6A96}
+.ps-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*5);margin-top:calc(var(--u)*1)}
+.ps-btns .nav{font-size:clamp(18px,calc(var(--u)*3.9),54px);padding:.45em 1.1em;min-height:44px}
+.ps-btns .ps-stop{background:#E3EAF4}
+@keyframes ps-in{from{transform:scale(.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.partstop{animation:none}}
 
 /* ---------- "Slow down. Look first." ---------- */
 .slow{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(221,240,255,.92)}

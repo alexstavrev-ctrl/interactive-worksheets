@@ -9,6 +9,7 @@
  "printDirections": "Look at the sample grid. Say each number. Fill in the missing numbers.",
  "goalLine": "Skip count by 5s and 10s (practice for counting bills).",
  "goalPct": 80,
+  "stopBetweenParts": true,
  "source": {
   "packet": "2026-11-30",
   "status": "OFFICIAL",
@@ -20,6 +21,7 @@
   {
    "label": "Part A",
    "name": "Count by 5s to 50",
+      "short": "Count by 5s",
    "sample": [
     5,
     10,
@@ -38,6 +40,7 @@
   {
    "label": "Part B",
    "name": "Count by 10s to 120",
+      "short": "Count by 10s",
    "sample": [
     10,
     20,

@@ -156,9 +156,26 @@ export async function runSheet(sheet, o = {}) {
   const items = sheet.items.slice(o.from || 0);
   const scoredItems = items.filter(i => !i.guided);
   const counts = scoredItems.map(i => type.count ? type.count(i) : 1);
-  const total = counts.reduce((a, b) => a + b, 0);
+  let total = counts.reduce((a, b) => a + b, 0);
   const goalPct = sheet.goalPct || 80;
-  const goal = goalOf({ scored: total, goalPct });
+  let goal = goalOf({ scored: total, goalPct });
+  /* A SHEET IN PARTS WITH A STOP BETWEEN THEM (sheet.stopBetweenParts: Fill In the Grid, the 5s and then the 10s;
+     Alex's card of 12/04/2026 "Yes, add the stop"). Each part has its own score and its own goal: the score at the
+     top counts the part that is open, and after the last problem of a part a calm card shows that part's score with
+     "Stop here" and "Go on: <next part>". Stop here ends the sheet there: a finished session of the parts done.
+     Never on a start in the middle (a test switch). */
+  const partOf = it => it.part || 0;
+  const byPart = !part && !!sheet.stopBetweenParts && Array.isArray(sheet.parts) && sheet.parts.length > 1;
+  const partList = byPart ? sheet.parts.map((p, ix) => {
+    const scored = scoredItems.reduce((a, it, k) => a + (partOf(it) === ix ? counts[k] : 0), 0);
+    return { name: p.short || p.name || p.label, scored, first: 0, goal: goalOf({ scored, goalPct }) };
+  }) : [];
+  const stripSet = k => {
+    if (!byPart) return UI.scoreSet(session.first, goal, total);
+    const p = partList[k >= 0 ? partOf(scoredItems[k]) : r.partNow];
+    UI.scoreSet(p.first, p.goal, p.scored);
+  };
+  r.partNow = 0; r.stoppedAfter = '';
   const session = r.session = {
     v: 1, id: Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36),
     sheet: sheet.id, title: sheet.title, type: sheet.type, packet: profile().packet || '', student: profile().name || '',
@@ -246,12 +263,15 @@ export async function runSheet(sheet, o = {}) {
     if (r.touched) session.supports.push('touch first');
     if (quick || st.marks) session.supports.push('test mode');           // a test link was used: the record says so
     if (part) session.supports.push('part of the sheet only');
+    if (r.stoppedAfter) session.supports.push('stopped after ' + r.stoppedAfter);
+    if (byPart) session.parts = partList.slice(0, r.partNow + 1).map(p => ({ name: p.name, scored: p.scored, first: p.first, goal: p.goal }));
     addSession(session);
   };
 
   /* one score is written: the counters, the score strip and its bump */
-  function tally(out) {
+  function tally(out, k) {
     session.answered++;
+    if (byPart && out === 'first') partList[partOf(scoredItems[k])].first++;
     /* the sheet is finished the moment its last score is written (not after the praise for it): a page closed
        during that praise must not leave a finished sheet marked "not finished" */
     if (session.answered >= total && !part) session.done = true;
@@ -261,7 +281,7 @@ export async function runSheet(sheet, o = {}) {
     /* "N in a row" counts scores, like the star counter beside it: a problem typed with five right keys is one */
     if (out === 'first') r.streak++; else r.streak = 0;
     if (run !== r) return;                           // the sheet was left ("End sheet" wrote a last score): the strip belongs to the next one
-    UI.scoreSet(session.first, goal, total);
+    stripSet(k);
     if (out === 'first') UI.scoreBump();
     UI.streakSet(r.streak);
   }
@@ -269,7 +289,7 @@ export async function runSheet(sheet, o = {}) {
   /* A problem that counts once but asks several times (type the keys, then pick the total) gets its one score when
      its last response is done: the worst thing that happened in it, in the same order as its stamp. */
   const worst = list => list.includes('skip') ? 'skip' : list.includes('shown') ? 'shown' : list.includes('fixed') ? 'fixed' : list.includes('help') ? 'help' : 'first';
-  function close(k) { if (!closed[k]) { closed[k] = true; tally(worst(outcomes[k])); } }
+  function close(k) { if (!closed[k]) { closed[k] = true; tally(worst(outcomes[k]), k); } }
 
   /* One scored response is over: it goes into the record. w = {rt, how, picks, what, more, wrong}.
      A problem with several scores (a grid: one for each blank) is scored response by response. */
@@ -281,7 +301,7 @@ export async function runSheet(sheet, o = {}) {
     /* "missed" lists the responses whose first pick was wrong, with what was picked */
     if (w.wrong) session.missed.push((item.label || item.id) + (w.what ? ' ' + w.what : '') + ': picked ' + picks.join(', then '));
     session.asks.push({ i: item.id, out, rt: w.rt || 0, how: w.how || '', picks: picks.slice() });
-    if (counts[k] !== 1) tally(out); else if (!w.more) close(k);
+    if (counts[k] !== 1) tally(out, k); else if (!w.more) close(k);
     save();
   }
 
@@ -668,6 +688,30 @@ export async function runSheet(sheet, o = {}) {
     await ctx.wait(450);
   }
 
+  /* the card between two parts: resolves true for "Go on", false for "Stop here". Nothing is said (the voice rule):
+     the card is writing and two buttons, and the buttons are never read aloud. */
+  async function partStop(p) {
+    const now = partList[p], then = partList[p + 1], met = now.first >= now.goal;
+    UI.together(false); UI.coach(''); $('helpbtn').hidden = true;
+    stage.replaceChildren(); stage.className = 'stage t-' + sheet.type + ' t-partstop';
+    const card = stage.appendChild(el('div', 'partstop' + (met ? ' met' : '')));
+    card.appendChild(el('p', 'ps-title', now.name + ': done'));
+    const sc = card.appendChild(el('p', 'ps-score'));
+    sc.innerHTML = '<img class="ai" src="assets/star.png" alt="">';
+    sc.appendChild(document.createTextNode(now.first + ' of ' + now.scored + ' on the first try'));
+    card.appendChild(el('p', 'ps-goal', 'Goal ' + now.goal + '.' + (met ? ' You met the goal.' : '')));
+    const btns = card.appendChild(el('div', 'ps-btns'));
+    const stop = btns.appendChild(el('button', 'nav ps-stop', 'Stop here'));
+    const go = btns.appendChild(el('button', 'nav next ps-go', 'Go on: ' + then.name));
+    if (quick || st.marks) go.dataset.t = 'ok';              // a test robot goes on, so it plays the whole sheet
+    Snd.chime();
+    try {
+      const got = await until(pickOne([{ el: stop }, { el: go }]));
+      alive();
+      return !!got && got.target.el === go;
+    } finally { disarmAll(card); if (!r.alive) card.remove(); }
+  }
+
   /* ---------- go ---------- */
   forget(); warm([sheet.directions, ...allPhrases()]);
   UI.show('play');
@@ -676,10 +720,20 @@ export async function runSheet(sheet, o = {}) {
   UI.setTop(sheet.title, sheet.strand || '', [src.created ? 'Created ' + src.created : '', (sheet.code || sheet.id) + (sheet.form ? ' ' + sheet.form : ''),
     src.interactive ? 'Interactive ' + src.interactive : ''].filter(Boolean).join(' | '));
   UI.stampsInit(scoredItems.length);
-  UI.scoreSet(0, goal, total); UI.streakSet(0); UI.coach('');
+  stripSet(-1); UI.streakSet(0); UI.coach('');
   $('helpbtn').hidden = true;
   try {
-    for (let k = 0; k < items.length; k++) await oneProblem(items[k], k);
+    for (let k = 0; k < items.length; k++) {
+      await oneProblem(items[k], k);
+      const p = partOf(items[k]);
+      if (!byPart || !items[k + 1] || partOf(items[k + 1]) === p) continue;
+      if (await partStop(p)) { r.partNow = p + 1; stripSet(-1); stage.replaceChildren(); continue; }
+      /* Stop here: the sheet is the parts done so far, each with its own score */
+      r.stoppedAfter = partList[p].name;
+      total = session.scored = partList.slice(0, p + 1).reduce((a, x) => a + x.scored, 0);
+      goal = goalOf({ scored: total, goalPct });
+      break;
+    }
     /* every problem has been answered: the sheet is finished, whatever happens in the practice round */
     if (!part) session.done = true;
     save();
