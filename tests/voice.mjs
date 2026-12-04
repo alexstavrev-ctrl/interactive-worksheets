@@ -73,6 +73,7 @@ if (!base) { srv = await serve(root); base = 'http://127.0.0.1:' + srv.address()
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'iw-voice-'));
 const DWELL = 350;                       // the hold time of these runs (ms)
 const HOLD = 950;                        // how long the robot holds: well past the hold time
+const CUE = "problem: Let's do it together first.";   // said right after the directions when the first problem is "Do it together" (Alex, 12/04/2026)
 const AWAY = 400;                        // how long the pointer stays away to have LEFT a target: well past a slip (engine/access.js GRACE, 220 ms)
 const sheetData = id => JSON.parse(fs.readFileSync(path.join(root, 'content', 'sheets', id + '.json'), 'utf8'));
 
@@ -194,16 +195,16 @@ const check = (name, fn) => { if (!only || name.includes(only)) checks.push({ na
 {
   const s = sheetData('M0121-G'), guided = s.items.filter(i => i.guided), scored = s.items.filter(i => !i.guided);
   const counts = it => it.bills.map((b, k) => 'count: ' + it.bills[0] * (k + 1));
-  const dir = 'problem: ' + s.directions, ask = 'problem: How much?';
-  const right = [dir, ...guided.flatMap(counts), ...scored.map(() => ask)];
+  const dir = ['problem: ' + s.directions, CUE], ask = 'problem: How much?';     // the directions, then the "Do it together" cue
+  const right = [...dir, ...guided.flatMap(counts), ...scored.map(() => ask)];
   /* after a miss (or Help) the count is said; the missed problems come back in practice (four at most), where the
      way is shown first: the count again, but the problem is not read a second time */
-  const missed = [dir, ...guided.flatMap(counts), ...scored.flatMap(it => [ask, ...counts(it)]), ...scored.slice(0, 4).flatMap(counts)];
+  const missed = [...dir, ...guided.flatMap(counts), ...scored.flatMap(it => [ask, ...counts(it)]), ...scored.slice(0, 4).flatMap(counts)];
   /* the same with a wrong first pick everywhere, also in "Do it together" and in practice: there the way is shown
      first and again after the miss, so each of those counts is said twice */
   const twice = it => [...counts(it), ...counts(it)];
-  const missedAll = [dir, ...guided.flatMap(twice), ...scored.flatMap(it => [ask, ...counts(it)]), ...scored.slice(0, 4).flatMap(twice)];
-  const problemOnly = [dir, ...scored.map(() => ask)];
+  const missedAll = [...dir, ...guided.flatMap(twice), ...scored.flatMap(it => [ask, ...counts(it)]), ...scored.slice(0, 4).flatMap(twice)];
+  const problemOnly = [...dir, ...scored.map(() => ask)];
   check('levels: default, every answer right: the problem once, and the count of "Do it together"', async () => { const run = await robot('M0121-G', 'click', 'right'); sound(run); eq(run.spoken, right, 'what the voice said'); });
   check('levels: default, every first pick wrong: the count after each miss, and in practice', async () => { const run = await robot('M0121-G', 'click', 'wrong1'); sound(run); eq(run.spoken, missedAll, 'what the voice said'); });
   check('levels: default, Help first: the count on Help, and in practice', async () => { const run = await robot('M0121-G', 'hover', 'help'); sound(run); eq(run.spoken, missed, 'what the voice said'); });
@@ -217,8 +218,8 @@ for (const id of ['M0147-A', 'M0133-D', 'M0134-D', 'M0146-B', 'E0063-D']) {
     const run = await robot(id, 'click', 'wrong2'); sound(run);
     const s = sheetData(id), other = run.spoken.filter(l => !l.startsWith('problem: '));
     eq(other, [], 'lines the voice said that are not the problem');
-    /* each problem's own line once: never more lines than the directions and one for each problem */
-    ok(run.spoken.length <= 1 + s.items.length, 'the voice read ' + run.spoken.length + ' lines for ' + s.items.length + ' problems');
+    /* each problem's own line once: never more lines than the directions, the "Do it together" cue and one for each problem */
+    ok(run.spoken.length <= 1 + (s.items[0].guided ? 1 : 0) + s.items.length, 'the voice read ' + run.spoken.length + ' lines for ' + s.items.length + ' problems');
     if (s.type === 'find-sentence') eq(run.spoken.length, new Set(run.spoken).size, 'a question was read twice');
   });
 }
@@ -227,7 +228,7 @@ for (const id of ['M0147-A', 'M0133-D', 'M0134-D', 'M0146-B', 'E0063-D']) {
    is going on now?" once for each scored problem. Nothing else, also when every first pick is wrong (the way is
    written only) and in practice (a problem is not read again there) */
 {
-  const s = sheetData('M0147-A'), want = ['problem: ' + s.directions, ...s.items.filter(i => !i.guided).map(() => 'problem: What is going on now?')];
+  const s = sheetData('M0147-A'), want = ['problem: ' + s.directions, CUE, ...s.items.filter(i => !i.guided).map(() => 'problem: What is going on now?')];
   check('exactly what is said: What\'s Going On Now?, every answer right: the directions, then "What is going on now?" once for each scored problem', async () => { const run = await robot('M0147-A', 'click', 'right'); sound(run); eq(run.spoken, want, 'what the voice said'); });
   check('exactly what is said: What\'s Going On Now?, every first pick wrong: the same, nothing for the way and nothing in practice', async () => { const run = await robot('M0147-A', 'click', 'wrong1'); sound(run); eq(run.spoken, want, 'what the voice said'); });
 }
@@ -820,7 +821,7 @@ check('written: the reading sheet keeps what the question word asks for after a 
   const counts = it => it.bills.slice(0, it.answer).map((b, k) => 'count: ' + it.bills.slice(0, k + 1).reduce((a, x) => a + x, 0));
   const own = it => 'problem: Touch each bill until you reach $' + it.price + '.';
   /* the first problem has the directions read (they say what its own line says); every later problem its own line */
-  const right = ['problem: ' + s.directions, ...s.items.flatMap((it, k) => [...(k ? [own(it)] : []), ...(it.guided ? counts(it) : [])])];
+  const right = ['problem: ' + s.directions, CUE, ...s.items.flatMap((it, k) => [...(k ? [own(it)] : []), ...(it.guided ? counts(it) : [])])];
   check('no count, nothing said twice: Pay at Mata Mart reads the directions at the first problem, and each later problem\'s line once', async () => {
     const run = await robot('M0132-D', 'click', 'right'); sound(run);
     eq(run.spoken, right, 'what the voice said');
@@ -838,7 +839,7 @@ check('written: Pay at Mata Mart writes its first problem\'s own line at the bot
     const w = await watched(page);
     eq(w.lines.map(l => l[1]), [s.directions, together, line, 'Count with me.', 'Stop at $' + it.price + '.'], 'the lines at the bottom up to the answers');
     const counts = it.bills.slice(0, it.answer).map((b, k) => 'count: ' + it.bills.slice(0, k + 1).reduce((a, x) => a + x, 0));
-    eq(await spoken(page), ['problem: ' + s.directions, ...counts], 'what the voice said');
+    eq(await spoken(page), ['problem: ' + s.directions, CUE, ...counts], 'what the voice said');
     eq((await page.locator('#stage h2.ask').textContent()).trim(), line, 'the line on the page');
     ok(await page.locator('#stage h2.ask.hear').count() === 1, 'the line on the page cannot be picked to hear it');
     eq(t.errors, [], 'page errors');

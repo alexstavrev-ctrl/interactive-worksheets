@@ -59,6 +59,7 @@ try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = requ
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i < 0 ? d : (process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : true); };
+const CUE = "problem: Let's do it together first.";   // said right after the directions when the first problem is "Do it together" (Alex, 12/04/2026)
 const only = String(arg('only', ''));
 let base = arg('base', ''), srv = null;
 if (!base) { srv = await serve(root); base = 'http://127.0.0.1:' + srv.address().port; }
@@ -623,7 +624,7 @@ check('together: the app counts first, then he touches the bills and picks Pay; 
   try {
     ok(it.guided && it.answer === 2, 'the first problem of the sheet is not "Do it together" with two bills any more: this check needs it');
     await answers(page, false);
-    eq(await spoken(page), ['problem: ' + sheet.directions, ...counts(it)], 'what the voice said before he touches');
+    eq(await spoken(page), ['problem: ' + sheet.directions, CUE, ...counts(it)], 'what the voice said before he touches');
     eq(await state(page), { n: 0, touched: '00000', lit: '11000', counts: '5,10,,,', armed: '10000', pay: 'not armed, faded', steps: 0, tries: 0, help: false }, 'the page when the answers open');
     eq(await bottom(page), 'Stop at $10.', 'the line that stays');
     eq((await page.locator('#stage h2.ask').textContent()).trim(), heading(it), 'the heading');
@@ -634,7 +635,7 @@ check('together: the app counts first, then he touches the bills and picks Pay; 
     eq([(await state(page)).steps, (await state(page)).tries], [2, 1], 'full holds: two bills and Pay');
     await nextProblem(page, one.thing);
     eq(await lastSession(page), null, '"Do it together" wrote a score');
-    eq((await spoken(page)).filter(l => l.startsWith('problem: ')), ['problem: ' + sheet.directions, 'problem: ' + heading(one)], 'the problems the voice read');
+    eq((await spoken(page)).filter(l => l.startsWith('problem: ')), ['problem: ' + sheet.directions, CUE, 'problem: ' + heading(one)], 'the problems the voice read');
     eq(t.errors, [], 'page errors');
   } finally { await t.close(); }
 });
@@ -645,7 +646,7 @@ check('together: the app counts first, then he touches the bills and picks Pay; 
   const guided = sheet.items.filter(i => i.guided);
   /* the robot's wrong first pick here is one bill and Pay. After each miss the count is said; the missed problems
      come back in practice (four at most), where the way is shown first and again after the miss there */
-  const missedAll = ['problem: ' + sheet.directions, ...guided.flatMap(twice), ...scoredItems.flatMap(it => ['problem: ' + heading(it), ...counts(it)]), ...scoredItems.slice(0, 4).flatMap(twice)];
+  const missedAll = ['problem: ' + sheet.directions, CUE, ...guided.flatMap(twice), ...scoredItems.flatMap(it => ['problem: ' + heading(it), ...counts(it)]), ...scoredItems.slice(0, 4).flatMap(twice)];
   check('robot: every first Pay wrong, by holds: every problem is "fixed", the missed problems come back in practice, and the voice says the problem once and the counts', async () => {
     const run = await robot('hover', 'wrong1'); sound(run);
     eq([run.r.score, run.r.fixed, run.r.shown, run.r.helped, run.r.practiced, run.r.clicks], ['0/5', 5, 0, 0, 4, 0], 'score, fixed, shown, with help, practiced, clicks');

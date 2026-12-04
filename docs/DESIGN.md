@@ -109,7 +109,7 @@ What passes by itself, at the reading pace, and cannot be picked:
   eight), "You fixed it." or "Now you have it.", "You got it with help.", "That's it.", "Good. Now you try the next
   ones.";
 - "Not that one. Look again." and "Not yet. Look again.";
-- the lines that lead from one part to the next: "Let's do this one together.", "Now you try.", "Let's look at
+- the lines that lead from one part to the next: "Let's do it together first." (said once, right after the directions, as part of the problem; Alex 12/04/2026), "Now you try.", "Let's look at
   this one together." (on Help and in practice), "Let's practice the one you missed." (or "the ones you missed");
 - "Slow down. Look first." and "Take your time.";
 - the first line of a two-line model, which names what the page already shows: "Start at 11:30.", "The time now

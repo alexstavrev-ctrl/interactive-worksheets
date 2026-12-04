@@ -62,6 +62,9 @@ node tests/finish-sentence.mjs
 step "Fill In the Grid: a stop between the 5s and the 10s, a score for each part"
 node tests/grid-stop.mjs
 
+step "Do it together: the cue is said right after the directions, and the example starts at once"
+node tests/together.mjs
+
 step "What's Going On Now?: nothing shows the answer before his pick; the way starts where the activity started"
 node tests/schedule.mjs
 

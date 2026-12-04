@@ -5,7 +5,7 @@
    the frame around it. A wrong answer is said plainly and kindly, with what to do next. */
 
 export const PHRASES = {
-  together: "Let's do this one together.",
+  together: "Let's do it together first.",
   yourTurn: 'Now you try.',
   right: ['Yes.', "That's right.", 'You got it.', 'Correct.'],
   streak3: 'Three in a row.',

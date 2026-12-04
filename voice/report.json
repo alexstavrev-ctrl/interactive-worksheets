@@ -406,14 +406,6 @@
    "checked": true,
    "result": "ok"
   },
-  "308d5f1b": {
-   "say": "Let's do this one together.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
   "308e7b77": {
    "say": "His aunt drives him there at three o'clock.",
    "voice": "af_bella",
@@ -856,6 +848,14 @@
   },
   "60ce2c91": {
    "say": "Sound is on.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "62284634": {
+   "say": "Let's do it together first.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,

@@ -487,7 +487,13 @@ export async function runSheet(sheet, o = {}) {
           else if (spec.writeAlways) await ctx.say(spec.say, Object.assign({}, own, { mute: true }));
         };
         if (guided) {
-          if (!spec.again) await ctx.say(item.guided && !ctx.practice ? PHRASES.together : PHRASES.help);
+          /* "Do it together" (Alex, 12/04/2026): right after the directions the voice says the cue, once, as part of
+             the problem, and the example starts at once: with the voice off for it, it waits only as long as saying
+             it would take, never a reader's time, so he is not left trying to pick while nothing can be picked */
+          if (!spec.again) {
+            if (item.guided && !ctx.practice) await ctx.say(PHRASES.together, { role: 'problem', silentMs: sayTime(PHRASES.together) });
+            else await ctx.say(PHRASES.help);
+          }
           await ownLine();
           if (spec.model && !r.skipping) await spec.model({ guided: true });
         } else {
