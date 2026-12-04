@@ -10,6 +10,15 @@
    Model (Do it together, after a miss, Help, practice): the bills are counted one by one, with the running count
    shown over each bill. The count is the way: the voice says it (ctx.sayEach).
 
+   A PART THAT TYPES ("answer": "type" on a part of the sheet; Alex's card of 12/04/2026 "Type on the first part
+   only": the skill is typing the total). He types the total on a number pad and picks OK, in
+   place of the three cards. The answer is a RESPONSE IN STEPS (engine/runner.js, ask): a key is a step (no try,
+   no score, nothing is said), OK is the one answer, right when the field holds the total. At most three digits;
+   C empties the field; OK is faded while the field is empty. A pointer that rests on the key it has just typed
+   types nothing more: it has to leave the key first (a click types again at once). A wrong total empties the
+   field and the bills are counted (the model); a second miss counts again and puts the total in the field, and
+   he picks OK. The keys say nothing, and nothing names a key: the field shows what he typed.
+
    The voice (engine/runner.js, THE VOICE): "How much?" is the problem, read once. "Count with me.", "It is $15."
    and the praise are written only. "How much?" on the page can be picked to hear it. */
 
@@ -29,14 +38,20 @@ export default {
 
   async run(ctx, item) {
     const v = item.bills[0], total = item.answer;
+    const parts = (ctx.sheet && ctx.sheet.parts) || [];
+    const typing = !!(parts[item.part] && parts[item.part].answer === 'type');
     const row = el('div', 'bills');
     const bills = item.bills.map(b => row.appendChild(bill(b)));
     const ask = el('h2', 'ask', 'How much?');
-    const box = el('div', 'choices');
-    const targets = ctx.order(item.choices, false, total).map(c => {
-      const b = box.appendChild(el('button', 'choice money', '$' + c));
-      return { el: b, correct: c === total, label: '$' + c };
-    });
+    let targets, box, fill = () => {}, clear = () => {};
+    if (typing) ({ box, targets, fill, clear } = typePad(ctx, total));
+    else {
+      box = el('div', 'choices');
+      targets = ctx.order(item.choices, false, total).map(c => {
+        const b = box.appendChild(el('button', 'choice money', '$' + c));
+        return { el: b, correct: c === total, label: '$' + c };
+      });
+    }
     ctx.stage.append(row, ask, box);
     ctx.hear(ask, ['How much?']);
 
@@ -64,9 +79,62 @@ export default {
         ctx.coach('');
       },
       helped: () => counted,
-      model: async () => { await ctx.say('Count with me.', { stays: true }); await countAloud(); },   // the line stays up over the count
-      reveal: async () => { await countAloud(); await ctx.say('It is $' + total + '.'); },
+      model: async () => { clear(); await ctx.say('Count with me.', { stays: true }); await countAloud(); },   // the line stays up over the count
+      reveal: async () => { clear(); await countAloud(); fill(); await ctx.say('It is $' + total + '.'); },
       praise: '$' + total + '. You counted by ' + v + 's.'
     });
   }
 };
+
+/* THE NUMBER PAD of a part that types: the field and the keys, row by row as the drawing Alex saw (12/04/2026).
+   Returns the box for the page, the targets for ctx.ask, and fill/clear for the way shown. */
+const KEYS = ['7', '8', '9', 'C', '4', '5', '6', '0', '1', '2', '3', 'OK'];
+const MAXLEN = 3;
+function typePad(ctx, total) {
+  const want = String(total);
+  let typed = '', last = '';                               // what the field holds; the key typed last (a resting pointer must leave it)
+  const box = el('div', 'bt-typing');
+  const field = box.appendChild(el('div', 'bt-field'));
+  field.appendChild(el('span', 'bt-label', 'Type the total'));
+  const shown = field.appendChild(el('div', 'bt-box'));
+  shown.appendChild(el('span', 'bt-dollar', '$'));
+  const num = shown.appendChild(el('span', 'bt-num'));
+  shown.setAttribute('aria-live', 'polite');
+  const pad = box.appendChild(el('div', 'bt-pad'));
+  const show = () => { num.textContent = typed; };
+  const keys = KEYS.map(k => {
+    const b = pad.appendChild(el('button', 'bt-key cs-key ' + (k === 'OK' ? 'cs-eq' : k === 'C' ? 'cs-clr' : 'cs-digit'), k));
+    b.dataset.key = k;
+    b.setAttribute('aria-label', k === 'C' ? 'clear' : k);
+    return b;
+  });
+  const targets = keys.map((b, i) => {
+    const k = KEYS[i];
+    if (k === 'OK') return {
+      el: b, again: true,
+      get correct() { return typed === want; },
+      get label() { return 'Typed $' + (typed || '0'); },
+      state: () => (typed ? 'open' : 'locked'),
+      mark: () => (typed === want ? 'ok' : 'x')
+    };
+    if (k === 'C') return {
+      el: b,
+      step: () => { if (!typed) return; typed = ''; last = 'C'; show(); ctx.snd.tick(); },
+      state: () => (typed ? 'open' : 'wait'),
+      get once() { return last === 'C'; },
+      mark: () => (typed && !want.startsWith(typed) ? 'ok' : '')
+    };
+    return {
+      el: b,
+      step: () => { if (typed.length >= MAXLEN) return; typed += k; last = k; show(); ctx.snd.key(); },
+      state: () => (typed.length < MAXLEN ? 'open' : 'wait'),
+      get once() { return last === k; },
+      mark: () => (want.startsWith(typed) && want[typed.length] === k ? 'ok' : '')
+    };
+  });
+  return {
+    box, targets,
+    fill: () => { typed = want; last = ''; show(); },
+    clear: () => { typed = ''; last = ''; show(); }
+  };
+}

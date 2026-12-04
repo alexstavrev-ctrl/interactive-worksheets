@@ -1174,6 +1174,14 @@
    "checked": true,
    "result": "ok"
   },
+  "909ae11d": {
+   "say": "Count the bills. Find the total.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "90a2ebaf": {
    "say": "You got it.",
    "voice": "af_bella",
@@ -1984,14 +1992,6 @@
   },
   "f6f6e599": {
    "say": "Where does Tess put her lunch?",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "f9e5aa77": {
-   "say": "Count the bills. Pick the total.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,

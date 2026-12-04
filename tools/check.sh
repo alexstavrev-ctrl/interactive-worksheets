@@ -53,6 +53,9 @@ node tests/voice.mjs
 step "Pay at Mata Mart: he touches each bill, then picks Pay"
 node tests/pay.mjs
 
+step "Total the Bills, Part A: he types the total on a number pad and picks OK"
+node tests/total-type.mjs
+
 step "What's Going On Now?: nothing shows the answer before his pick; the way starts where the activity started"
 node tests/schedule.mjs
 

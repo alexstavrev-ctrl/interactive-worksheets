@@ -74,7 +74,7 @@ the problems, numbers, pictures and printed reminders stay the printed sheet's.
 
 | Type | One problem |
 |---|---|
-| `bills-total` Count bills, pick the total | `{"bills":[5,5,5], "choices":[3,15,10], "answer":15}` |
+| `bills-total` Count bills, pick the total | `{"bills":[5,5,5], "choices":[3,15,10], "answer":15}`. A part with `"answer": "type"` (in the sheet's `parts`) has him type the total on a number pad and pick OK in place of the cards (Total the Bills Part A, Alex's card 12/04/2026 "Type on the first part only"); its problems keep their `choices` |
 | `bills-pay` Pay a price with $5 bills | `{"thing":"Soap", "price":10, "picture":"soap", "bills":[5,5,5,5,5], "answer":2, "reminder":"Count by 5s. Stop at $10."}` (`answer` = how many bills, from the left, count exactly to the price; the check fails a sheet where they do not) |
 | `grid-fill` Fill in a skip-count grid | `{"step":5, "cols":5, "cells":[5,10,null,20,...], "answers":[15,...]}` (`null` = a blank; the sheet's `parts` hold the sample grids) |
 | `schedule-next` What comes next on a schedule | `{"now":"8:30", "choices":[{"name":"Bus","time":"8:00","picture":"bus"}, ...], "answer":"English", "timeline":["8:00","8:30",...]}` |

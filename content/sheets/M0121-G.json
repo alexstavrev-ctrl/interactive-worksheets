@@ -5,7 +5,7 @@
  "type": "bills-total",
  "title": "Total the Bills",
  "strand": "Mata Mart Money",
- "directions": "Count the bills. Pick the total.",
+ "directions": "Count the bills. Find the total.",
  "printDirections": "Count the bills. Circle the total.",
  "goalLine": "Skip count bills of one kind and find the total.",
  "goalPct": 80,
@@ -19,7 +19,8 @@
  "parts": [
   {
    "label": "Part A",
-   "name": "2-3 bills"
+   "name": "2-3 bills",
+   "answer": "type"
   },
   {
    "label": "Part B",

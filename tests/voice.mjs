@@ -73,6 +73,7 @@ if (!base) { srv = await serve(root); base = 'http://127.0.0.1:' + srv.address()
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'iw-voice-'));
 const DWELL = 350;                       // the hold time of these runs (ms)
 const HOLD = 950;                        // how long the robot holds: well past the hold time
+const AWAY = 400;                        // how long the pointer stays away to have LEFT a target: well past a slip (engine/access.js GRACE, 220 ms)
 const sheetData = id => JSON.parse(fs.readFileSync(path.join(root, 'content', 'sheets', id + '.json'), 'utf8'));
 
 /* ---------- small helpers ---------- */
@@ -299,9 +300,9 @@ for (const how of ['click', 'hover']) {
   });
 }
 
-/* 3. PICK TO HEAR (hover, Total the Bills from its first scored problem) */
+/* 3. PICK TO HEAR (hover, Total the Bills from its first problem with three cards: Part B) */
 check('hear: a still hold reads once; resting, passing and following the words read nothing; a click reads; never scored', async () => {
-  const t = await open('sheet=M0121-G&seed=7&test=1&hover=1&dwell=' + DWELL + '&item=1');
+  const t = await open('sheet=M0121-G&seed=7&test=1&hover=1&dwell=' + DWELL + '&item=3');
   const { page } = t, head = '#stage h2.ask';
   try {
     await page.waitForSelector('#play .touchme[data-armed]', { timeout: 15000 });      // the look step: the writing can be picked already
@@ -315,7 +316,7 @@ check('hear: a still hold reads once; resting, passing and following the words r
     const c = await centre(page, head), b = await box(page, head);
     await page.mouse.move(c.x + 11, c.y + 3, { steps: 2 }); await page.waitForTimeout(HOLD);
     eq((await heard(page)).length, 1, 'read again after the resting pointer shifted a little');
-    await rest(page); await page.waitForTimeout(150);
+    await rest(page); await page.waitForTimeout(AWAY);
     await holdOn(page, head);
     eq((await heard(page)).length, 2, 'the pointer left and came back: read again');
     await rest(page);
@@ -350,7 +351,7 @@ check('hear: a still hold reads once; resting, passing and following the words r
     eq((await heard(page)).length, 4, 'a question that came up under the resting pointer was read');
     await page.mouse.move(c.x + 11, c.y + 3, { steps: 2 }); await page.waitForTimeout(HOLD);
     eq((await heard(page)).length, 4, 'and read after the pointer shifted a little');
-    await rest(page); await page.waitForTimeout(150);
+    await rest(page); await page.waitForTimeout(AWAY);
     await holdOn(page, head);
     eq((await heard(page)).length, 5, 'the pointer left and came back: read');
     eq(t.errors, [], 'page errors');
@@ -421,7 +422,7 @@ check('hear: at real speed, a reading shows its frame, and stops when picked aga
 /* the same at real speed for a HOLD (the check above reads the sample by a click, the only way the sample is read):
    plain writing, the question of Total the Bills */
 check('hear: at real speed, a still hold on the question reads it once, with its frame, and not again while the pointer rests', async () => {
-  const t = await open('sheet=M0121-G&seed=7&marks=1&hover=1&dwell=' + DWELL + '&item=1');
+  const t = await open('sheet=M0121-G&seed=7&marks=1&hover=1&dwell=' + DWELL + '&item=3');
   const { page } = t, head = '#stage h2.ask';
   try {
     await page.waitForSelector('#play .touchme[data-armed]', { timeout: 60000 });      // the directions have been read: the look step
@@ -474,7 +475,7 @@ check('hear: a pointer resting on the grid\'s sample reads nothing, and that bla
 
 /* 5. THE RECORD */
 check('record: a wrong first pick stays in the record when "End sheet" comes during its correction', async () => {
-  const t = await open('sheet=M0121-G&seed=7&test=1&hover=0&item=1');
+  const t = await open('sheet=M0121-G&seed=7&test=1&hover=0&item=3');
   const { page } = t;
   try {
     await page.waitForSelector('#play [data-t="x"][data-armed]', { timeout: 15000 });
@@ -493,14 +494,14 @@ check('record: a wrong first pick stays in the record when "End sheet" comes dur
 });
 
 check('record: "Count aloud" says the count on each bill, and the answer then counts as "with help"', async () => {
-  const t = await open('sheet=M0121-G&seed=7&test=1&hover=1&dwell=' + DWELL + '&item=1', { countAloud: true });
+  const t = await open('sheet=M0121-G&seed=7&test=1&hover=1&dwell=' + DWELL + '&item=3', { countAloud: true });
   const { page } = t;
   try {
     await page.waitForSelector('#play .touchme[data-armed]', { timeout: 15000 });
     const before = (await spoken(page)).length;
     await touchAll(page);
     await answersOpen(page);
-    eq((await spoken(page)).slice(before), ['asked: 10', 'asked: 20', 'asked: 30'], 'what the voice said as the bills were touched');
+    eq((await spoken(page)).slice(before), ['asked: 5', 'asked: 10', 'asked: 15', 'asked: 20', 'asked: 25'], 'what the voice said as the bills were touched');
     ok(await page.locator('#helpbtn').isHidden(), 'the Help button shows although the count was given');
     await holdOn(page, '#play [data-t="ok"][data-armed]', 700);
     await page.waitForFunction(() => JSON.parse(localStorage.getItem('iw1.sessions') || '[]').length > 0, null, { timeout: 5000 });
@@ -511,7 +512,7 @@ check('record: "Count aloud" says the count on each bill, and the answer then co
 });
 
 check('record: "count aloud on" stays in the record when the switch is turned off before the answer', async () => {
-  const t = await open('sheet=M0121-G&seed=7&test=1&hover=1&dwell=' + DWELL + '&item=1', { countAloud: true });
+  const t = await open('sheet=M0121-G&seed=7&test=1&hover=1&dwell=' + DWELL + '&item=3', { countAloud: true });
   const { page } = t;
   try {
     await page.waitForSelector('#play .touchme[data-armed]', { timeout: 15000 });
@@ -532,7 +533,7 @@ check('record: "count aloud on" stays in the record when the switch is turned of
 });
 
 check('record: no "count aloud on" when the switch is on but no count was given (click only: no look step)', async () => {
-  const t = await open('sheet=M0121-G&seed=7&test=1&hover=0&item=1', { countAloud: true });
+  const t = await open('sheet=M0121-G&seed=7&test=1&hover=0&item=3', { countAloud: true });
   const { page } = t;
   try {
     await answersOpen(page);
@@ -613,7 +614,7 @@ check('record: at real speed, a reading of the sample stopped before its first n
 });
 
 check('record: a look step ends when the aide switches "Touch first" off in the Menu', async () => {
-  const t = await open('sheet=M0121-G&seed=7&test=1&hover=1&dwell=' + DWELL + '&item=1');
+  const t = await open('sheet=M0121-G&seed=7&test=1&hover=1&dwell=' + DWELL + '&item=3');
   const { page } = t;
   try {
     await page.waitForSelector('#play .touchme[data-armed]', { timeout: 15000 });
@@ -711,7 +712,7 @@ check('end page: nothing is said by itself; its line can be picked to hear it', 
 
 /* 7. WRITTEN LINES */
 check('written: a line that is only written stays long enough to read it (about 100 words a minute)', async () => {
-  const t = await open('sheet=M0121-G&seed=7&marks=1&hover=0&item=1');                // real speed
+  const t = await open('sheet=M0121-G&seed=7&marks=1&hover=0&item=3');                // real speed
   const { page } = t;
   try {
     const ms = await page.evaluate(async () => { const m = await import('/js/engine/speech.js'); return ['Yes.', 'Not that one. Look again.', 'x'.repeat(200)].map(x => m.readTime(x)); });
@@ -761,8 +762,8 @@ check('written: a problem\'s own line that stands on the page waits only as long
 });
 
 check('written: after a miss the line of the way stays; after a second miss the answer\'s line stays with "Pick it to go on."; a pick reads them', async () => {
-  const total = sheetData('M0121-G').items[1].answer, told = 'It is $' + total + '.', line = told + ' Pick it to go on.';
-  const t = await open('sheet=M0121-G&seed=7&test=1&hover=0&item=1');
+  const total = sheetData('M0121-G').items[3].answer, told = 'It is $' + total + '.', line = told + ' Pick it to go on.';
+  const t = await open('sheet=M0121-G&seed=7&test=1&hover=0&item=3');
   const { page } = t;
   try {
     await missByClick(page);
@@ -852,13 +853,13 @@ check('hear: a speaker button of the reading sheet reads its line once for one v
   try {
     await answersOpen(page);
     await page.waitForSelector(btn + '[data-armed]', { timeout: 5000 });
-    await rest(page); await page.waitForTimeout(150);
+    await rest(page); await page.waitForTimeout(AWAY);
     await holdOn(page, btn, HOLD);
     eq(await asked(), ['asked: ' + it.sentences[0]], 'a hold on the first line\'s speaker button');
     const c = await centre(page, btn);
     for (let k = 0; k < 8; k++) { await page.mouse.move(c.x + (k % 2 ? 9 : -9), c.y + (k % 3 ? 4 : -4), { steps: 2 }); await page.waitForTimeout(300); }   // a resting pointer that drifts on the button
     eq((await asked()).length, 1, 'read again while the pointer rested on the button');
-    await rest(page); await page.waitForTimeout(150);
+    await rest(page); await page.waitForTimeout(AWAY);
     await holdOn(page, btn, HOLD);
     eq((await asked()).length, 2, 'the pointer left and came back: read again');
     await rest(page); await page.waitForTimeout(PAUSE);
