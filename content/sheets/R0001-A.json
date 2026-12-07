@@ -6,7 +6,7 @@
  "title": "Morning Routine",
  "icon": "pictures/weather-sunny",
  "strand": "December 2026",
- "directions": "Good morning! Answer every question on the screen.",
+ "directions": "Good morning! Answer the questions one at a time.",
  "goalLine": "Morning routine (set by Alex 12/07): calendar, weather, temperature by 10s, schedule.",
  "goalPct": 80,
  "stopBetweenParts": true,
@@ -340,7 +340,7 @@
   },
   {
    "kind": "cards",
-   "ask": "Count by 10s up to the top of the red line. What is the temperature?",
+   "ask": "Count by 10s up to the top of the line. What is the temperature?",
    "choices": [
     {
      "text": "60°"
@@ -353,7 +353,7 @@
     }
    ],
    "answer": "70°",
-   "way": "Count by 10s: 10, 20, 30, 40, 50, 60, 70. The red line stops at 70.",
+   "way": "Count by 10s: 10, 20, 30, 40, 50, 60, 70. The line stops at 70.",
    "point": "tick:70",
    "id": "20",
    "label": "20",

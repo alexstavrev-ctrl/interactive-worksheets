@@ -1,8 +1,8 @@
 {
  "voice": "af_bella",
  "speed": 0.9,
- "lines": 313,
- "with_clip": 313,
+ "lines": 297,
+ "with_clip": 297,
  "no_clip": [],
  "listen_to_these": [],
  "clips": {
@@ -48,14 +48,6 @@
   },
   "04e955d8": {
    "say": "Jon wins two games.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "05a08956": {
-   "say": "Find the first Friday in December.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -110,14 +102,6 @@
    "checked": true,
    "result": "ok"
   },
-  "0c212faa": {
-   "say": "seventy-six is more than seventy-three and seventy-one. More is warmer.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
   "0cb00d4f": {
    "say": "Which is the coldest day left?",
    "voice": "af_bella",
@@ -128,14 +112,6 @@
   },
   "0d370a66": {
    "say": "Touch each bill until you reach the price. Then pick Pay.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "10302361": {
-   "say": "Find Tuesday in the forecast. Read its number.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -168,14 +144,6 @@
   },
   "12b5f190": {
    "say": "Cara is on the soccer team.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "13af366a": {
-   "say": "Count by tens up to the top of the red line. What is the temperature?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -288,14 +256,6 @@
   },
   "21ca3828": {
    "say": "thirty-five",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "220299ee": {
-   "say": "Count by tens: ten, twenty, thirty, forty, fifty, sixty, seventy. The red line stops at seventy.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -550,14 +510,6 @@
    "checked": true,
    "result": "ok"
   },
-  "34dd7186": {
-   "say": "Thursday: pick its temperature.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
   "354e7d36": {
    "say": "Find the seven on the calendar. Look up to the top of its column.",
    "voice": "af_bella",
@@ -622,14 +574,6 @@
    "checked": true,
    "result": "ok"
   },
-  "3c3b62b0": {
-   "say": "Find Fri at the top. Go down to the first date.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
   "3ca6cb6e": {
    "say": "It is ten dollars.",
    "voice": "af_bella",
@@ -640,14 +584,6 @@
   },
   "3d1dd713": {
    "say": "Rita has a job at the zoo.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "3ded019a": {
-   "say": "P E starts at ten o'clock. It lasts thirty minutes. When does it end?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -768,14 +704,6 @@
   },
   "4bcab403": {
    "say": "It is nine dollars.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "4ca0d1d2": {
-   "say": "Find Monday in the forecast. Read its number.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -976,14 +904,6 @@
   },
   "5dd38ef8": {
    "say": "Math is next.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "5e14f4b9": {
-   "say": "Find Friday in the forecast. Read its number.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1238,14 +1158,6 @@
    "checked": true,
    "result": "ok"
   },
-  "7739a1c1": {
-   "say": "Friday: pick its temperature.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
   "78723d9e": {
    "say": "Keep practicing. You can try again.",
    "voice": "af_bella",
@@ -1358,8 +1270,8 @@
    "checked": true,
    "result": "ok"
   },
-  "83226dcc": {
-   "say": "Good morning! Answer every question on the screen.",
+  "841cc258": {
+   "say": "Good morning! Answer the questions one at a time.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1480,14 +1392,6 @@
   },
   "914f96c5": {
    "say": "seventy",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "92c38cd0": {
-   "say": "Find Thursday in the forecast. Read its number.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1694,6 +1598,14 @@
    "checked": true,
    "result": "ok"
   },
+  "aa61254b": {
+   "say": "Count by tens: ten, twenty, thirty, forty, fifty, sixty, seventy. The line stops at seventy.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "aa6deab2": {
    "say": "The time now is eight o'clock.",
    "voice": "af_bella",
@@ -1878,6 +1790,14 @@
    "checked": true,
    "result": "ok"
   },
+  "bd32bf07": {
+   "say": "Count by tens up to the top of the line. What is the temperature?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "bd93ede1": {
    "say": "fifty",
    "voice": "af_bella",
@@ -1918,14 +1838,6 @@
    "checked": true,
    "result": "ok"
   },
-  "c1576c40": {
-   "say": "Monday: pick its temperature.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
   "c1faa93e": {
    "say": "ninety",
    "voice": "af_bella",
@@ -1952,14 +1864,6 @@
   },
   "c45146cb": {
    "say": "It is one hundred ten.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "c493422f": {
-   "say": "Tuesday: pick its temperature.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1998,24 +1902,8 @@
    "checked": true,
    "result": "ok"
   },
-  "c70d037a": {
-   "say": "ten o'clock and thirty more minutes is ten thirty.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
   "c7a08eef": {
    "say": "twenty-five dollars. You stopped at the price.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "c9869fca": {
-   "say": "Which of these days is the warmest?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2104,14 +1992,6 @@
   },
   "d3f23048": {
    "say": "It started at one thirty.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "d45d7326": {
-   "say": "Wednesday: pick its temperature.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2272,14 +2152,6 @@
   },
   "e26daa7c": {
    "say": "Lucy goes to a wedding on Saturday.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "e3765506": {
-   "say": "Find Wednesday in the forecast. Read its number.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,

@@ -1303,9 +1303,9 @@
    "say": "Mata Mart started at ten o'clock. It is going on now."
   },
   {
-   "id": "83226dcc",
-   "text": "Good morning! Answer every question on the screen.",
-   "say": "Good morning! Answer every question on the screen."
+   "id": "841cc258",
+   "text": "Good morning! Answer the questions one at a time.",
+   "say": "Good morning! Answer the questions one at a time."
   },
   {
    "id": "f6f1fda4",
@@ -1336,16 +1336,6 @@
    "id": "e91aa4ae",
    "text": "Today is the 7th. Tomorrow is the next box.",
    "say": "Today is the 7th. Tomorrow is the next box."
-  },
-  {
-   "id": "05a08956",
-   "text": "Find the first Friday in December.",
-   "say": "Find the first Friday in December."
-  },
-  {
-   "id": "3c3b62b0",
-   "text": "Find Fri at the top. Go down to the first date.",
-   "say": "Find Fri at the top. Go down to the first date."
   },
   {
    "id": "4378407e",
@@ -1398,56 +1388,6 @@
    "say": "Read the number on each day. Find seventy-three."
   },
   {
-   "id": "c1576c40",
-   "text": "Monday: pick its temperature.",
-   "say": "Monday: pick its temperature."
-  },
-  {
-   "id": "4ca0d1d2",
-   "text": "Find Monday in the forecast. Read its number.",
-   "say": "Find Monday in the forecast. Read its number."
-  },
-  {
-   "id": "c493422f",
-   "text": "Tuesday: pick its temperature.",
-   "say": "Tuesday: pick its temperature."
-  },
-  {
-   "id": "10302361",
-   "text": "Find Tuesday in the forecast. Read its number.",
-   "say": "Find Tuesday in the forecast. Read its number."
-  },
-  {
-   "id": "d45d7326",
-   "text": "Wednesday: pick its temperature.",
-   "say": "Wednesday: pick its temperature."
-  },
-  {
-   "id": "e3765506",
-   "text": "Find Wednesday in the forecast. Read its number.",
-   "say": "Find Wednesday in the forecast. Read its number."
-  },
-  {
-   "id": "34dd7186",
-   "text": "Thursday: pick its temperature.",
-   "say": "Thursday: pick its temperature."
-  },
-  {
-   "id": "92c38cd0",
-   "text": "Find Thursday in the forecast. Read its number.",
-   "say": "Find Thursday in the forecast. Read its number."
-  },
-  {
-   "id": "7739a1c1",
-   "text": "Friday: pick its temperature.",
-   "say": "Friday: pick its temperature."
-  },
-  {
-   "id": "5e14f4b9",
-   "text": "Find Friday in the forecast. Read its number.",
-   "say": "Find Friday in the forecast. Read its number."
-  },
-  {
    "id": "c44d3c7a",
    "text": "Which day is the coldest?",
    "say": "Which day is the coldest?"
@@ -1483,14 +1423,14 @@
    "say": "One day is left. It is the warmest."
   },
   {
-   "id": "13af366a",
-   "text": "Count by 10s up to the top of the red line. What is the temperature?",
-   "say": "Count by tens up to the top of the red line. What is the temperature?"
+   "id": "bd32bf07",
+   "text": "Count by 10s up to the top of the line. What is the temperature?",
+   "say": "Count by tens up to the top of the line. What is the temperature?"
   },
   {
-   "id": "220299ee",
-   "text": "Count by 10s: 10, 20, 30, 40, 50, 60, 70. The red line stops at 70.",
-   "say": "Count by tens: ten, twenty, thirty, forty, fifty, sixty, seventy. The red line stops at seventy."
+   "id": "aa61254b",
+   "text": "Count by 10s: 10, 20, 30, 40, 50, 60, 70. The line stops at 70.",
+   "say": "Count by tens: ten, twenty, thirty, forty, fifty, sixty, seventy. The line stops at seventy."
   },
   {
    "id": "fb3e2ab6",
@@ -1501,16 +1441,6 @@
    "id": "1fdc80a3",
    "text": "73 is more than 70 and less than 80.",
    "say": "seventy-three is more than seventy and less than eighty."
-  },
-  {
-   "id": "c9869fca",
-   "text": "Which of these days is the warmest?",
-   "say": "Which of these days is the warmest?"
-  },
-  {
-   "id": "0c212faa",
-   "text": "76 is more than 73 and 71. More is warmer.",
-   "say": "seventy-six is more than seventy-three and seventy-one. More is warmer."
   },
   {
    "id": "6dbe12d0",
@@ -1546,16 +1476,6 @@
    "id": "ae5ae683",
    "text": "Find Reading. Read its time.",
    "say": "Find Reading. Read its time."
-  },
-  {
-   "id": "3ded019a",
-   "text": "PE starts at 10:00. It lasts 30 minutes. When does it end?",
-   "say": "P E starts at ten o'clock. It lasts thirty minutes. When does it end?"
-  },
-  {
-   "id": "c70d037a",
-   "text": "10:00 and 30 more minutes is 10:30.",
-   "say": "ten o'clock and thirty more minutes is ten thirty."
   },
   {
    "id": "7732415f",
