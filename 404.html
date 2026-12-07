@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Worksheets</title>
+<style>body{font:20px system-ui,sans-serif;margin:40px;color:#123;background:#eaf3fd}</style>
+<script>
+/* A short, typable link: .../interactive-worksheets/first-last (letters and one dash) opens the worksheets signed in
+   as First Last. No name is stored in this file or anywhere in this repository: the name comes only from the link
+   the teacher types, and goes after the # (never sent to the server), the same as the long link #n=First&l=Last. */
+(function () {
+  var base = '/interactive-worksheets/';
+  var path = decodeURIComponent(location.pathname);
+  if (path.indexOf(base) !== 0) return;
+  var rest = path.slice(base.length).replace(/\/+$/, '');
+  var m = /^([a-zA-Z]{1,30})(?:-([a-zA-Z]{1,30}))?$/.exec(rest);
+  if (!m) return;
+  var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase(); };
+  var hash = '#n=' + encodeURIComponent(cap(m[1])) + (m[2] ? '&l=' + encodeURIComponent(cap(m[2])) : '');
+  location.replace(base + hash);
+})();
+</script>
+</head>
+<body>
+<p>This page was not found. <a href="/interactive-worksheets/">Open the worksheets</a></p>
+</body>
+</html>
