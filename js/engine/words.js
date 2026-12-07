@@ -44,6 +44,7 @@ export function speakable(text) {
     .replace(/(\d+)\s*\+\s*(\d+)\s*=\s*(\d+)?/g, (_, a, b, c) => num(a) + ' plus ' + num(b) + ' equals' + (c ? ' ' + num(c) : ''))
     .replace(/\+\s*(\d+)\s+minutes/g, (_, n) => 'plus ' + num(n) + ' minutes')
     .replace(/\bPE\b/g, 'P E')
+    .replace(/(\d+)\s*°F?/g, (_, n) => n + ' degrees')
     .replace(/\b\d+\b/g, n => num(n))
     .replace(/\s+/g, ' ').trim();
 }

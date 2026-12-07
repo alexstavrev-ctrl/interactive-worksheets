@@ -71,6 +71,9 @@ node tests/pointer.mjs
 step "What's Going On Now?: nothing shows the answer before his pick; the way starts where the activity started"
 node tests/schedule.mjs
 
+step "Morning Routine: every screen fits, the sign-in shows his name, coldest to warmest takes tied days either way"
+node tests/morning.mjs
+
 step "The robot plays every sheet"
 if [ "${FULL:-}" = 1 ]; then node tests/all.mjs; else node tests/all.mjs --quick; fi
 

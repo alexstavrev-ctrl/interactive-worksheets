@@ -1301,6 +1301,271 @@
    "id": "d1b24691",
    "text": "Mata Mart started at 10:00. It is going on now.",
    "say": "Mata Mart started at ten o'clock. It is going on now."
+  },
+  {
+   "id": "83226dcc",
+   "text": "Good morning! Answer every question on the screen.",
+   "say": "Good morning! Answer every question on the screen."
+  },
+  {
+   "id": "f6f1fda4",
+   "text": "Sign in. Pick your name.",
+   "say": "Sign in. Pick your name."
+  },
+  {
+   "id": "e8ec209e",
+   "text": "Find your own name.",
+   "say": "Find your own name."
+  },
+  {
+   "id": "7efc33a6",
+   "text": "Today is December 7. What day of the week is it?",
+   "say": "Today is December seven. What day of the week is it?"
+  },
+  {
+   "id": "354e7d36",
+   "text": "Find the 7 on the calendar. Look up to the top of its column.",
+   "say": "Find the seven on the calendar. Look up to the top of its column."
+  },
+  {
+   "id": "9ccab6e3",
+   "text": "What is tomorrow's date? Find it on the calendar.",
+   "say": "What is tomorrow's date? Find it on the calendar."
+  },
+  {
+   "id": "e91aa4ae",
+   "text": "Today is the 7th. Tomorrow is the next box.",
+   "say": "Today is the 7th. Tomorrow is the next box."
+  },
+  {
+   "id": "05a08956",
+   "text": "Find the first Friday in December.",
+   "say": "Find the first Friday in December."
+  },
+  {
+   "id": "3c3b62b0",
+   "text": "Find Fri at the top. Go down to the first date.",
+   "say": "Find Fri at the top. Go down to the first date."
+  },
+  {
+   "id": "4378407e",
+   "text": "What month comes after December?",
+   "say": "What month comes after December?"
+  },
+  {
+   "id": "7b2d83ab",
+   "text": "After December, a new year starts with January.",
+   "say": "After December, a new year starts with January."
+  },
+  {
+   "id": "d7515f1c",
+   "text": "What is the weather today?",
+   "say": "What is the weather today?"
+  },
+  {
+   "id": "82cb2a0a",
+   "text": "Today is Monday. Look at Monday.",
+   "say": "Today is Monday. Look at Monday."
+  },
+  {
+   "id": "25db1db3",
+   "text": "What will the weather be tomorrow?",
+   "say": "What will the weather be tomorrow?"
+  },
+  {
+   "id": "0912bf20",
+   "text": "Tomorrow is Tuesday. Look at Tuesday.",
+   "say": "Tomorrow is Tuesday. Look at Tuesday."
+  },
+  {
+   "id": "d321ab26",
+   "text": "How warm will it be on Wednesday?",
+   "say": "How warm will it be on Wednesday?"
+  },
+  {
+   "id": "c5f5b9ef",
+   "text": "Find Wednesday. Read its number.",
+   "say": "Find Wednesday. Read its number."
+  },
+  {
+   "id": "62bf9730",
+   "text": "Which day will be 73°?",
+   "say": "Which day will be seventy-three degrees?"
+  },
+  {
+   "id": "506b462d",
+   "text": "Read the number on each day. Find 73.",
+   "say": "Read the number on each day. Find seventy-three."
+  },
+  {
+   "id": "c1576c40",
+   "text": "Monday: pick its temperature.",
+   "say": "Monday: pick its temperature."
+  },
+  {
+   "id": "4ca0d1d2",
+   "text": "Find Monday in the forecast. Read its number.",
+   "say": "Find Monday in the forecast. Read its number."
+  },
+  {
+   "id": "c493422f",
+   "text": "Tuesday: pick its temperature.",
+   "say": "Tuesday: pick its temperature."
+  },
+  {
+   "id": "10302361",
+   "text": "Find Tuesday in the forecast. Read its number.",
+   "say": "Find Tuesday in the forecast. Read its number."
+  },
+  {
+   "id": "d45d7326",
+   "text": "Wednesday: pick its temperature.",
+   "say": "Wednesday: pick its temperature."
+  },
+  {
+   "id": "e3765506",
+   "text": "Find Wednesday in the forecast. Read its number.",
+   "say": "Find Wednesday in the forecast. Read its number."
+  },
+  {
+   "id": "34dd7186",
+   "text": "Thursday: pick its temperature.",
+   "say": "Thursday: pick its temperature."
+  },
+  {
+   "id": "92c38cd0",
+   "text": "Find Thursday in the forecast. Read its number.",
+   "say": "Find Thursday in the forecast. Read its number."
+  },
+  {
+   "id": "7739a1c1",
+   "text": "Friday: pick its temperature.",
+   "say": "Friday: pick its temperature."
+  },
+  {
+   "id": "5e14f4b9",
+   "text": "Find Friday in the forecast. Read its number.",
+   "say": "Find Friday in the forecast. Read its number."
+  },
+  {
+   "id": "c44d3c7a",
+   "text": "Which day is the coldest?",
+   "say": "Which day is the coldest?"
+  },
+  {
+   "id": "71293244",
+   "text": "Find the smallest number left. It is 71.",
+   "say": "Find the smallest number left. It is seventy-one."
+  },
+  {
+   "id": "0cb00d4f",
+   "text": "Which is the coldest day left?",
+   "say": "Which is the coldest day left?"
+  },
+  {
+   "id": "d77268dc",
+   "text": "Find the smallest number left. It is 73.",
+   "say": "Find the smallest number left. It is seventy-three."
+  },
+  {
+   "id": "3f5c111c",
+   "text": "Find the smallest number left. It is 76.",
+   "say": "Find the smallest number left. It is seventy-six."
+  },
+  {
+   "id": "2297a03d",
+   "text": "Which day is the warmest?",
+   "say": "Which day is the warmest?"
+  },
+  {
+   "id": "756f7389",
+   "text": "One day is left. It is the warmest.",
+   "say": "One day is left. It is the warmest."
+  },
+  {
+   "id": "13af366a",
+   "text": "Count by 10s up to the top of the red line. What is the temperature?",
+   "say": "Count by tens up to the top of the red line. What is the temperature?"
+  },
+  {
+   "id": "220299ee",
+   "text": "Count by 10s: 10, 20, 30, 40, 50, 60, 70. The red line stops at 70.",
+   "say": "Count by tens: ten, twenty, thirty, forty, fifty, sixty, seventy. The red line stops at seventy."
+  },
+  {
+   "id": "fb3e2ab6",
+   "text": "Tomorrow it will be 73°. Where does 73 go on the thermometer?",
+   "say": "Tomorrow it will be seventy-three degrees. Where does seventy-three go on the thermometer?"
+  },
+  {
+   "id": "1fdc80a3",
+   "text": "73 is more than 70 and less than 80.",
+   "say": "seventy-three is more than seventy and less than eighty."
+  },
+  {
+   "id": "c9869fca",
+   "text": "Which of these days is the warmest?",
+   "say": "Which of these days is the warmest?"
+  },
+  {
+   "id": "0c212faa",
+   "text": "76 is more than 73 and 71. More is warmer.",
+   "say": "seventy-six is more than seventy-three and seventy-one. More is warmer."
+  },
+  {
+   "id": "6dbe12d0",
+   "text": "It is sunny and warm today. What do you wear?",
+   "say": "It is sunny and warm today. What do you wear?"
+  },
+  {
+   "id": "cf4a2acc",
+   "text": "70° is warm, and there is no rain today.",
+   "say": "seventy degrees is warm, and there is no rain today."
+  },
+  {
+   "id": "5e552c61",
+   "text": "What are we doing now?",
+   "say": "What are we doing now?"
+  },
+  {
+   "id": "30ba732d",
+   "text": "The time now is 9:00. Find 9:00 in the schedule.",
+   "say": "The time now is nine o'clock. Find nine o'clock in the schedule."
+  },
+  {
+   "id": "d4cfdb9d",
+   "text": "Next is the card after Weather.",
+   "say": "Next is the card after Weather."
+  },
+  {
+   "id": "dbafc707",
+   "text": "When does Reading start?",
+   "say": "When does Reading start?"
+  },
+  {
+   "id": "ae5ae683",
+   "text": "Find Reading. Read its time.",
+   "say": "Find Reading. Read its time."
+  },
+  {
+   "id": "3ded019a",
+   "text": "PE starts at 10:00. It lasts 30 minutes. When does it end?",
+   "say": "P E starts at ten o'clock. It lasts thirty minutes. When does it end?"
+  },
+  {
+   "id": "c70d037a",
+   "text": "10:00 and 30 more minutes is 10:30.",
+   "say": "ten o'clock and thirty more minutes is ten thirty."
+  },
+  {
+   "id": "7732415f",
+   "text": "What did we do just before Weather?",
+   "say": "What did we do just before Weather?"
+  },
+  {
+   "id": "ee927102",
+   "text": "Before is the card just before Weather.",
+   "say": "Before is the card just before Weather."
   }
  ]
 }

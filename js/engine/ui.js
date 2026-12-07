@@ -47,12 +47,13 @@ export const stampEl = k => $('stamps').children[k] || null;
 function drawStamps(now, land) {
   const row = $('stamps'); row.innerHTML = '';
   row.classList.toggle('many', stampState.length > 10);
+  row.classList.toggle('lots', stampState.length > 16);       // a long sheet (the morning routine): small dots, no numbers
   stampState.forEach((s, k) => {
     const d = el('span', 'stamp' + (s ? ' ' + s : '') + (k === now && !s ? ' now' : ''));
     if (s === 'star') { d.classList.add('done', 'art'); d.innerHTML = P('star', '★'); }
     else if (s === 'help' || s === 'fixed') d.innerHTML = '<i class="mk ck"></i>';
     else if (s === 'shown') d.innerHTML = '<i class="mk dot"></i>';
-    else d.textContent = k + 1;
+    else if (stampState.length <= 16) d.textContent = k + 1;
     if (land && k === now && s) d.classList.add('land');
     d.setAttribute('aria-label', 'Problem ' + (k + 1) + (s === 'star' ? ': right on the first try' : s === 'fixed' ? ': fixed on the second try' : s === 'help' ? ': right with help' : s === 'shown' ? ': answer shown' : ''));
     row.appendChild(d);

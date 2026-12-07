@@ -3,7 +3,7 @@
  "game": "interactive-worksheets",
  "library": {
   "repo": "alexstavrev-ctrl/classroom-assets",
-  "commit": "24b42fdab5533860025f75f49c1d37d80a57b346"
+  "commit": "0ea2f0b3d1b52f2a72e4b37397a193e5108a5aa3"
  },
  "approved_baseline": {},
  "note": "Every picture, sound and font in this game must be listed here and come from classroom-assets. Run assets.py check before every publish. The one exception is voice/clips/: the spoken lines are recorded by this game's own tool (tools/voice_build.py) from voice/lines.json, named by the hash of their words and checked by tools/voice_lines.mjs --check, so they are not library art.",
@@ -39,7 +39,7 @@
     203
    ],
    "ref": "'bill5'",
-   "screens": ""
+   "screens": "home page tile picture of \"Total the Bills\" (Alex approved the mock-up 12/04/2026)"
   },
   "assets/home/clockface.png": {
    "asset": "picture.clockface",
@@ -51,7 +51,7 @@
     512
    ],
    "ref": "'clockface'",
-   "screens": ""
+   "screens": "home page tile picture of \"What's Going On Now?\" (Alex approved the mock-up 12/04/2026)"
   },
   "assets/home/stop.png": {
    "asset": "stop.stop-front",
@@ -63,7 +63,7 @@
     1254
    ],
    "ref": "\"stop\"",
-   "screens": ""
+   "screens": "home page tile picture of \"When Does It End?\" (Alex approved the mock-up 12/04/2026)"
   },
   "assets/home/walk.png": {
    "asset": "picture.walk",
@@ -75,7 +75,7 @@
     512
    ],
    "ref": "'walk'",
-   "screens": ""
+   "screens": "home page tile picture of \"What's Next?\" (Alex approved the mock-up 12/04/2026)"
   },
   "assets/pictures/basketball.png": {
    "asset": "picture.basketball",
@@ -172,6 +172,18 @@
    ],
    "ref": "'cart'",
    "screens": "M0133-D What's Next?"
+  },
+  "assets/pictures/coat.png": {
+   "asset": "clothes.coat",
+   "version": 1,
+   "lib": "images/pictures/morning/color/coat.png",
+   "sha256": "2a5862c2fabf8af695e5330348332c9ab70b3d5766f40d17b18d3b07a8740514",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"coat\"",
+   "screens": ""
   },
   "assets/pictures/comb.png": {
    "asset": "picture.comb",
@@ -293,6 +305,18 @@
    "ref": "\"lamp\"",
    "screens": "M0146-B Shopping Story Problems"
   },
+  "assets/pictures/rain-boots.png": {
+   "asset": "clothes.rain-boots",
+   "version": 1,
+   "lib": "images/pictures/morning/color/rain-boots.png",
+   "sha256": "682878b0b263764328097289a86327c63cec212b6a14f52c003d702ae5a26984",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"rain-boots\"",
+   "screens": ""
+  },
   "assets/pictures/sandwich.png": {
    "asset": "picture.sandwich",
    "version": 1,
@@ -341,6 +365,30 @@
    "ref": "\"towel\"",
    "screens": "M0132-D Pay at Mata Mart"
   },
+  "assets/pictures/tshirt.png": {
+   "asset": "clothes.tshirt",
+   "version": 1,
+   "lib": "images/pictures/morning/color/tshirt.png",
+   "sha256": "135c67790f4d1c4262a33bf49462e7ded472a2a24edd9c23bd8df0af021f320e",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"tshirt\"",
+   "screens": ""
+  },
+  "assets/pictures/walk.png": {
+   "asset": "picture.walk",
+   "version": 1,
+   "lib": "images/pictures/walk.png",
+   "sha256": "2c9405bbda791c1162675ae3a0f0412019b21a9c7e319ff8b6547f0bcf00b5d7",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "'walk'",
+   "screens": "home page tile picture of \"What's Next?\" (Alex approved the mock-up 12/04/2026)"
+  },
   "assets/pictures/waterbottle.png": {
    "asset": "picture.waterbottle",
    "version": 1,
@@ -352,6 +400,54 @@
    ],
    "ref": "\"waterbottle\"",
    "screens": "M0132-D Pay at Mata Mart"
+  },
+  "assets/pictures/weather-cloudy.png": {
+   "asset": "weather.cloudy",
+   "version": 1,
+   "lib": "images/pictures/morning/color/weather-cloudy.png",
+   "sha256": "7f04585778879aba336758609be279341b311275bedfefda4889bb6af6dee849",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"weather-cloudy\"",
+   "screens": ""
+  },
+  "assets/pictures/weather-partly-cloudy.png": {
+   "asset": "weather.partly-cloudy",
+   "version": 1,
+   "lib": "images/pictures/morning/color/weather-partly-cloudy.png",
+   "sha256": "c031f506c00dbe55f83eacaa48e73236dee7e67f3235e9cf786fb66516f90ce9",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"weather-partly-cloudy\"",
+   "screens": ""
+  },
+  "assets/pictures/weather-rainy.png": {
+   "asset": "weather.rainy",
+   "version": 1,
+   "lib": "images/pictures/morning/color/weather-rainy.png",
+   "sha256": "eac2eb3bec7a31a994bf570d351ff62f073fd0da4ccb8c9dd3714c179788dd2e",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"weather-rainy\"",
+   "screens": ""
+  },
+  "assets/pictures/weather-sunny.png": {
+   "asset": "weather.sunny",
+   "version": 1,
+   "lib": "images/pictures/morning/color/weather-sunny.png",
+   "sha256": "c89ef2a71917f7d5425f548fc836201856ab7d5fbf0e1b3e72356eec8bec72df",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"weather-sunny\"",
+   "screens": ""
   },
   "assets/star.png": {
    "asset": "picture.star",

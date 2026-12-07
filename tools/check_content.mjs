@@ -106,6 +106,24 @@ const RULES = {
     if (!i.things || i.things.length !== 2 || i.things[0].price !== +k[0] || i.things[1].price !== +k[2]) say('the two things and their prices do not match the keys');
     (i.things || []).forEach(t => { picture(t.picture, where); if (!i.story.includes('$' + t.price)) say('the story does not show $' + t.price); });
   },
+  /* the morning routine (Alex 12/07/2026): every question has its answer among its picks, and a line for the way */
+  morning(i, say) {
+    if (!i.ask) say('no question (ask)');
+    if (!i.way) say('no way (the line written when the way is shown)');
+    if (i.kind === 'cards') {
+      if (!Array.isArray(i.choices) || i.choices.length < 2) say('cards need two choices or more');
+      else {
+        if (i.choices.filter(c => c.text === i.answer).length !== 1) say('the answer is not exactly one of the cards');
+        for (const c of i.choices) if (c.picture) picture(c.picture, 'card ' + c.text);
+      }
+    } else if (i.kind === 'match') {
+      if (!i.day || !Array.isArray(i.choices) || !i.choices.includes(i.answer)) say('a match needs its day and the answer among its tiles');
+    } else if (i.kind === 'panel') {
+      if (i.answer == null || i.answer === '') say('a panel question needs its answer');
+    } else if (i.kind === 'order') {
+      if (!(i.slot >= 0) || typeof i.answer !== 'number') say('an order question needs its slot and the high it takes');
+    } else say('unknown kind "' + i.kind + '"');
+  },
   'find-sentence'(i, say) {
     if (!Array.isArray(i.sentences) || i.sentences.length < 3) return say('needs a story of at least three sentences');
     if (!(i.answer >= 1 && i.answer <= i.sentences.length)) say('the answer must be the number of a sentence');
@@ -180,6 +198,32 @@ for (const f of fs.readdirSync(path.join(root, 'content', 'sheets')).filter(f =>
       const n = TYPES[s.type].count ? TYPES[s.type].count(item) : 1;
       if (!(n >= 1)) say('count(item) must be at least 1');
     } catch (e) { say('could not be checked: ' + e.message); }
+  }
+  /* morning: every panel answer is a thing on its screen, the pictures are there, the schedule is in time order */
+  if (s.type === 'morning') {
+    const m = s.morning || {};
+    if (!m.month || !m.forecast || !m.thermo || !m.schedule) here('"morning" needs month, forecast, thermo and schedule');
+    else {
+      for (const f of m.forecast) picture(f.picture, 'forecast ' + f.day);
+      for (const c of m.schedule.cards) picture(c.picture, 'schedule ' + c.name);
+      const mins = t => { const [h, mm] = t.split(':').map(Number); return h * 60 + mm; };
+      if (m.schedule.cards.some((c, k) => k && mins(c.time) <= mins(m.schedule.cards[k - 1].time))) here('the schedule is not in time order');
+      for (const i of s.items) {
+        const screen = (s.parts[i.part || 0] || {}).screen;
+        if (!['calendar', 'forecast', 'thermometer', 'schedule'].includes(screen)) { here('problem ' + i.id + ': its part has no screen'); continue; }
+        if (i.kind !== 'panel') continue;
+        const a = String(i.answer);
+        const ok = screen === 'calendar' ? (+a >= 1 && +a <= m.month.days) : screen === 'forecast' ? m.forecast.some(f => f.day === a)
+          : screen === 'schedule' ? m.schedule.cards.some(c => c.name === a) : false;
+        if (!ok) here('problem ' + i.id + ': the answer "' + a + '" is not a thing on the ' + screen + ' screen');
+      }
+      /* order (Alex's card 12/07): slot k takes the k-th coldest high; days with the same high go in either order */
+      const highs = m.forecast.map(f => f.temp).sort((a, b) => a - b);
+      const ord = s.items.filter(i => i.kind === 'order');
+      if (ord.length && ord.length !== m.forecast.length) here('the order row needs one problem per forecast day');
+      for (const i of ord) if (highs[i.slot] !== i.answer) here('problem ' + i.id + ': slot ' + i.slot + ' takes ' + highs[i.slot] + ', not ' + i.answer);
+      for (const i of s.items.filter(i => i.kind === 'match')) { const f = m.forecast.find(f => f.day === i.day); if (!f || f.temp !== i.answer) here('problem ' + i.id + ': the match answer is not the forecast\'s temperature'); }
+    }
   }
   try { if (SET_RULES[s.type]) SET_RULES[s.type](s.items.filter(i => !i.guided), here); }
   catch (e) { here('the scored problems could not be checked together: ' + e.message); }

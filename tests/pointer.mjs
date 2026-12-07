@@ -229,7 +229,7 @@ check('home: by hover a resting pointer needs the long hold (not the answer hold
 });
 
 check('home: every sheet tile on the page of sheets shows its own picture from the art library (Alex 12/04)', async () => {
-  const want = { 'Fill In the Grid': 'pictures/crayons', 'Total the Bills': 'home/bill5', 'Pay at Mata Mart': 'pictures/cart',
+  const want = { 'Morning Routine': 'pictures/weather-sunny', 'Fill In the Grid': 'pictures/crayons', 'Total the Bills': 'home/bill5', 'Pay at Mata Mart': 'pictures/cart',
     "What's Going On Now?": 'home/clockface', "What's Next?": 'home/walk', 'When Does It End?': 'home/stop',
     'Shopping Story Problems': 'pictures/calculator', 'Where and When?': 'pictures/book' };
   const t = await open('test=1&hover=0');

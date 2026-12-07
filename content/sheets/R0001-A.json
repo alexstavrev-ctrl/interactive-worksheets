@@ -1,0 +1,617 @@
+{
+ "id": "R0001-A",
+ "code": "R0001",
+ "form": "A",
+ "type": "morning",
+ "title": "Morning Routine",
+ "icon": "pictures/weather-sunny",
+ "strand": "December 2026",
+ "directions": "Good morning! Answer every question on the screen.",
+ "goalLine": "Morning routine (set by Alex 12/07): calendar, weather, temperature by 10s, schedule.",
+ "goalPct": 80,
+ "stopBetweenParts": true,
+ "source": {
+  "packet": "2026-12-07",
+  "status": "DRAFT",
+  "created": "2026-12-07",
+  "interactive": "2026-12-07"
+ },
+ "morning": {
+  "month": {
+   "name": "December 2026",
+   "start": 2,
+   "days": 31
+  },
+  "forecast": [
+   {
+    "day": "Mon",
+    "temp": 71,
+    "weather": "sunny",
+    "picture": "weather-sunny"
+   },
+   {
+    "day": "Tue",
+    "temp": 73,
+    "weather": "sunny",
+    "picture": "weather-sunny"
+   },
+   {
+    "day": "Wed",
+    "temp": 76,
+    "weather": "sunny",
+    "picture": "weather-sunny"
+   },
+   {
+    "day": "Thu",
+    "temp": 76,
+    "weather": "sunny",
+    "picture": "weather-sunny"
+   },
+   {
+    "day": "Fri",
+    "temp": 71,
+    "weather": "sunny",
+    "picture": "weather-sunny"
+   }
+  ],
+  "forecastSource": "weather.gov, read 12/06/2026",
+  "thermo": {
+   "value": 70,
+   "bands": [
+    {
+     "from": 0,
+     "to": 50,
+     "color": "#2F6FC0"
+    },
+    {
+     "from": 50,
+     "to": 70,
+     "color": "#F5C542"
+    },
+    {
+     "from": 70,
+     "to": 100,
+     "color": "#E0503A"
+    }
+   ]
+  },
+  "schedule": {
+   "now": "9:00",
+   "cards": [
+    {
+     "name": "Bus",
+     "time": "8:00",
+     "picture": "bus"
+    },
+    {
+     "name": "Sign In",
+     "time": "8:30",
+     "picture": "walk"
+    },
+    {
+     "name": "Weather",
+     "time": "9:00",
+     "picture": "weather-sunny"
+    },
+    {
+     "name": "Reading",
+     "time": "9:30",
+     "picture": "book"
+    },
+    {
+     "name": "PE",
+     "time": "10:00",
+     "picture": "basketball"
+    },
+    {
+     "name": "Break",
+     "time": "10:30",
+     "picture": "juicebox"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "Screen 1",
+   "name": "Good Morning",
+   "short": "Good Morning",
+   "screen": "calendar"
+  },
+  {
+   "label": "Screen 2",
+   "name": "This Week's Weather",
+   "short": "Weather",
+   "screen": "forecast"
+  },
+  {
+   "label": "Screen 3",
+   "name": "Temperature",
+   "short": "Temperature",
+   "screen": "thermometer"
+  },
+  {
+   "label": "Screen 4",
+   "name": "Morning Schedule",
+   "short": "Schedule",
+   "screen": "schedule"
+  }
+ ],
+ "items": [
+  {
+   "kind": "cards",
+   "ask": "Sign in. Pick your name.",
+   "choices": [
+    {
+     "text": "{name}"
+    },
+    {
+     "text": "Sam"
+    },
+    {
+     "text": "Lee"
+    }
+   ],
+   "answer": "{name}",
+   "way": "Find your own name.",
+   "id": "1",
+   "label": "1",
+   "part": 0
+  },
+  {
+   "kind": "cards",
+   "ask": "Today is December 7. What day of the week is it?",
+   "choices": [
+    {
+     "text": "Sunday"
+    },
+    {
+     "text": "Monday"
+    },
+    {
+     "text": "Tuesday"
+    }
+   ],
+   "answer": "Monday",
+   "way": "Find the 7 on the calendar. Look up to the top of its column.",
+   "point": "date:7",
+   "id": "2",
+   "label": "2",
+   "part": 0
+  },
+  {
+   "kind": "panel",
+   "ask": "What is tomorrow's date? Find it on the calendar.",
+   "answer": "8",
+   "way": "Today is the 7th. Tomorrow is the next box.",
+   "point": "date:7",
+   "id": "3",
+   "label": "3",
+   "part": 0
+  },
+  {
+   "kind": "panel",
+   "ask": "Find the first Friday in December.",
+   "answer": "4",
+   "way": "Find Fri at the top. Go down to the first date.",
+   "point": "col:Fri",
+   "id": "4",
+   "label": "4",
+   "part": 0
+  },
+  {
+   "kind": "cards",
+   "ask": "What month comes after December?",
+   "choices": [
+    {
+     "text": "November"
+    },
+    {
+     "text": "January"
+    },
+    {
+     "text": "February"
+    }
+   ],
+   "answer": "January",
+   "way": "After December, a new year starts with January.",
+   "id": "5",
+   "label": "5",
+   "part": 0
+  },
+  {
+   "kind": "cards",
+   "ask": "What is the weather today?",
+   "choices": [
+    {
+     "text": "sunny",
+     "picture": "weather-sunny"
+    },
+    {
+     "text": "cloudy",
+     "picture": "weather-cloudy"
+    },
+    {
+     "text": "rainy",
+     "picture": "weather-rainy"
+    }
+   ],
+   "answer": "sunny",
+   "way": "Today is Monday. Look at Monday.",
+   "point": "day:Mon",
+   "id": "6",
+   "label": "6",
+   "part": 1
+  },
+  {
+   "kind": "cards",
+   "ask": "What will the weather be tomorrow?",
+   "choices": [
+    {
+     "text": "rainy",
+     "picture": "weather-rainy"
+    },
+    {
+     "text": "sunny",
+     "picture": "weather-sunny"
+    },
+    {
+     "text": "partly cloudy",
+     "picture": "weather-partly-cloudy"
+    }
+   ],
+   "answer": "sunny",
+   "way": "Tomorrow is Tuesday. Look at Tuesday.",
+   "point": "day:Tue",
+   "id": "7",
+   "label": "7",
+   "part": 1
+  },
+  {
+   "kind": "cards",
+   "ask": "How warm will it be on Wednesday?",
+   "choices": [
+    {
+     "text": "71°"
+    },
+    {
+     "text": "73°"
+    },
+    {
+     "text": "76°"
+    }
+   ],
+   "answer": "76°",
+   "way": "Find Wednesday. Read its number.",
+   "point": "day:Wed",
+   "id": "8",
+   "label": "8",
+   "part": 1
+  },
+  {
+   "kind": "panel",
+   "ask": "Which day will be 73°?",
+   "answer": "Tue",
+   "hint": "Pick the day in the forecast.",
+   "way": "Read the number on each day. Find 73.",
+   "id": "9",
+   "label": "9",
+   "part": 1
+  },
+  {
+   "kind": "match",
+   "group": "match",
+   "groupAsk": "Match each day to its temperature.",
+   "ask": "Monday: pick its temperature.",
+   "day": "Mon",
+   "choices": [
+    71,
+    73,
+    76
+   ],
+   "answer": 71,
+   "way": "Find Monday in the forecast. Read its number.",
+   "point": "day:Mon",
+   "id": "10",
+   "label": "10",
+   "part": 1
+  },
+  {
+   "kind": "match",
+   "group": "match",
+   "groupAsk": "Match each day to its temperature.",
+   "ask": "Tuesday: pick its temperature.",
+   "day": "Tue",
+   "choices": [
+    71,
+    73,
+    76
+   ],
+   "answer": 73,
+   "way": "Find Tuesday in the forecast. Read its number.",
+   "point": "day:Tue",
+   "id": "11",
+   "label": "11",
+   "part": 1
+  },
+  {
+   "kind": "match",
+   "group": "match",
+   "groupAsk": "Match each day to its temperature.",
+   "ask": "Wednesday: pick its temperature.",
+   "day": "Wed",
+   "choices": [
+    71,
+    73,
+    76
+   ],
+   "answer": 76,
+   "way": "Find Wednesday in the forecast. Read its number.",
+   "point": "day:Wed",
+   "id": "12",
+   "label": "12",
+   "part": 1
+  },
+  {
+   "kind": "match",
+   "group": "match",
+   "groupAsk": "Match each day to its temperature.",
+   "ask": "Thursday: pick its temperature.",
+   "day": "Thu",
+   "choices": [
+    71,
+    73,
+    76
+   ],
+   "answer": 76,
+   "way": "Find Thursday in the forecast. Read its number.",
+   "point": "day:Thu",
+   "id": "13",
+   "label": "13",
+   "part": 1
+  },
+  {
+   "kind": "match",
+   "group": "match",
+   "groupAsk": "Match each day to its temperature.",
+   "ask": "Friday: pick its temperature.",
+   "day": "Fri",
+   "choices": [
+    71,
+    73,
+    76
+   ],
+   "answer": 71,
+   "way": "Find Friday in the forecast. Read its number.",
+   "point": "day:Fri",
+   "id": "14",
+   "label": "14",
+   "part": 1
+  },
+  {
+   "kind": "order",
+   "group": "order",
+   "groupAsk": "Put the days in order by the high: coldest to warmest.",
+   "ask": "Which day is the coldest?",
+   "slot": 0,
+   "answer": 71,
+   "hint": "Pick the day in the forecast.",
+   "way": "Find the smallest number left. It is 71.",
+   "part": 1,
+   "id": "15",
+   "label": "15"
+  },
+  {
+   "kind": "order",
+   "group": "order",
+   "groupAsk": "Put the days in order by the high: coldest to warmest.",
+   "ask": "Which is the coldest day left?",
+   "slot": 1,
+   "answer": 71,
+   "hint": "Pick the day in the forecast.",
+   "way": "Find the smallest number left. It is 71.",
+   "part": 1,
+   "id": "16",
+   "label": "16"
+  },
+  {
+   "kind": "order",
+   "group": "order",
+   "groupAsk": "Put the days in order by the high: coldest to warmest.",
+   "ask": "Which is the coldest day left?",
+   "slot": 2,
+   "answer": 73,
+   "hint": "Pick the day in the forecast.",
+   "way": "Find the smallest number left. It is 73.",
+   "part": 1,
+   "id": "17",
+   "label": "17"
+  },
+  {
+   "kind": "order",
+   "group": "order",
+   "groupAsk": "Put the days in order by the high: coldest to warmest.",
+   "ask": "Which is the coldest day left?",
+   "slot": 3,
+   "answer": 76,
+   "hint": "Pick the day in the forecast.",
+   "way": "Find the smallest number left. It is 76.",
+   "part": 1,
+   "id": "18",
+   "label": "18"
+  },
+  {
+   "kind": "order",
+   "group": "order",
+   "groupAsk": "Put the days in order by the high: coldest to warmest.",
+   "ask": "Which day is the warmest?",
+   "slot": 4,
+   "answer": 76,
+   "hint": "Pick the day in the forecast.",
+   "way": "One day is left. It is the warmest.",
+   "part": 1,
+   "id": "19",
+   "label": "19"
+  },
+  {
+   "kind": "cards",
+   "ask": "Count by 10s up to the top of the red line. What is the temperature?",
+   "choices": [
+    {
+     "text": "60°"
+    },
+    {
+     "text": "70°"
+    },
+    {
+     "text": "80°"
+    }
+   ],
+   "answer": "70°",
+   "way": "Count by 10s: 10, 20, 30, 40, 50, 60, 70. The red line stops at 70.",
+   "point": "tick:70",
+   "id": "20",
+   "label": "20",
+   "part": 2
+  },
+  {
+   "kind": "cards",
+   "ask": "Tomorrow it will be 73°. Where does 73 go on the thermometer?",
+   "choices": [
+    {
+     "text": "between 60 and 70"
+    },
+    {
+     "text": "between 70 and 80"
+    },
+    {
+     "text": "between 80 and 90"
+    }
+   ],
+   "answer": "between 70 and 80",
+   "way": "73 is more than 70 and less than 80.",
+   "point": "tick:70",
+   "id": "21",
+   "label": "21",
+   "part": 2
+  },
+  {
+   "kind": "cards",
+   "ask": "Which of these days is the warmest?",
+   "choices": [
+    {
+     "text": "Monday 71°"
+    },
+    {
+     "text": "Tuesday 73°"
+    },
+    {
+     "text": "Wednesday 76°"
+    }
+   ],
+   "answer": "Wednesday 76°",
+   "way": "76 is more than 73 and 71. More is warmer.",
+   "id": "22",
+   "label": "22",
+   "part": 2
+  },
+  {
+   "kind": "cards",
+   "ask": "It is sunny and warm today. What do you wear?",
+   "choices": [
+    {
+     "text": "coat",
+     "picture": "coat"
+    },
+    {
+     "text": "T-shirt",
+     "picture": "tshirt"
+    },
+    {
+     "text": "rain boots",
+     "picture": "rain-boots"
+    }
+   ],
+   "answer": "T-shirt",
+   "way": "70° is warm, and there is no rain today.",
+   "id": "23",
+   "label": "23",
+   "part": 2
+  },
+  {
+   "kind": "panel",
+   "ask": "What are we doing now?",
+   "answer": "Weather",
+   "hint": "Pick the card in the schedule.",
+   "way": "The time now is 9:00. Find 9:00 in the schedule.",
+   "point": "clock",
+   "id": "24",
+   "label": "24",
+   "part": 3
+  },
+  {
+   "kind": "panel",
+   "ask": "What comes next?",
+   "answer": "Reading",
+   "hint": "Pick the card in the schedule.",
+   "way": "Next is the card after Weather.",
+   "point": "card:Weather",
+   "id": "25",
+   "label": "25",
+   "part": 3
+  },
+  {
+   "kind": "cards",
+   "ask": "When does Reading start?",
+   "choices": [
+    {
+     "text": "9:00"
+    },
+    {
+     "text": "9:30"
+    },
+    {
+     "text": "10:00"
+    }
+   ],
+   "answer": "9:30",
+   "way": "Find Reading. Read its time.",
+   "point": "card:Reading",
+   "id": "26",
+   "label": "26",
+   "part": 3
+  },
+  {
+   "kind": "cards",
+   "ask": "PE starts at 10:00. It lasts 30 minutes. When does it end?",
+   "choices": [
+    {
+     "text": "10:00"
+    },
+    {
+     "text": "10:30"
+    },
+    {
+     "text": "11:00"
+    }
+   ],
+   "answer": "10:30",
+   "way": "10:00 and 30 more minutes is 10:30.",
+   "point": "card:PE",
+   "id": "27",
+   "label": "27",
+   "part": 3
+  },
+  {
+   "kind": "panel",
+   "ask": "What did we do just before Weather?",
+   "answer": "Sign In",
+   "hint": "Pick the card in the schedule.",
+   "way": "Before is the card just before Weather.",
+   "point": "card:Weather",
+   "id": "28",
+   "label": "28",
+   "part": 3
+  }
+ ]
+}

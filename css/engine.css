@@ -263,3 +263,11 @@ body.nosound[data-screen]::after{content:"Tap or click once for sound";position:
 .tool .ic{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.35em}
 .tool.home .ic{width:1.35em;height:1.35em;vertical-align:-.28em}
 .tool.teacher{font-size:clamp(12px,calc(var(--u)*1.9),24px);opacity:.9}
+
+/* a sheet of more than 16 scored problems (the morning routine): the stamps are small dots without numbers */
+.stamps.lots{gap:calc(var(--u)*.6)}
+.stamps.lots .stamp{width:calc(var(--u)*1.9);border-width:calc(var(--u)*.3);font-size:0}
+.stamps.lots .stamp .mk,.stamps.lots .stamp img{display:none}
+.stamps.lots .stamp.star{background:var(--sun);border-color:var(--sun)}
+.stamps.lots .stamp.fixed,.stamps.lots .stamp.help{background:var(--go);border-color:var(--go)}
+.stamps.lots .stamp.shown{background:var(--soft);border-color:var(--soft)}
