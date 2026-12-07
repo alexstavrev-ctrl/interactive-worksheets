@@ -176,6 +176,13 @@ export async function runSheet(sheet, o = {}) {
     const p = partList[k >= 0 ? partOf(scoredItems[k]) : r.partNow];
     UI.scoreSet(p.first, p.goal, p.scored);
   };
+  /* sheet.stampsByPart (the morning routine): the stamps at the top are the open part's problems only, numbered
+     from 1 like the questions of its page; in the practice round, all of the sheet's again */
+  const stampsOf = p => {
+    if (!byPart || !sheet.stampsByPart) return;
+    const ks = scoredItems.map((it, k) => partOf(it) === p ? k : -1).filter(k => k >= 0);
+    if (ks.length) UI.stampsShow(ks[0], ks.length);
+  };
   r.partNow = 0; r.stoppedAfter = '';
   const session = r.session = {
     v: 1, id: Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36),
@@ -432,6 +439,8 @@ export async function runSheet(sheet, o = {}) {
          say       this problem's own line, read before the answers open (sayRole: 'text' = only written).
                    Right after the directions it is left out, unless sayAlways (said there too) or writeAlways
                    (written there, not said)
+         onPage    true when the page itself shows the line large (a question card): it is still said, but not
+                   written a second time at the bottom, and the line at the bottom is emptied for it
          look      async fn: the look step (usually ctx.touchAll)
          model     async fn({guided, wrong}): show the way (a count in it is said while it is shown). Used for
                    "Do it together", after a first miss, in practice, and by the Help button
@@ -483,11 +492,15 @@ export async function runSheet(sheet, o = {}) {
            price, has it written there without the voice: writeAlways).
            These two are "the problem": the voice reads them once. Every other line here is only written. */
         const own = { role: spec.sayRole || 'problem' };
+        /* spec.onPage (the morning routine, Alex 12/07/2026: "the question is overlapping ..."): the question is
+           written on the page itself, large, and can be picked there to hear it, so it is not written a second
+           time at the bottom. The voice reads it once all the same. The line at the bottom is emptied for it. */
+        if (spec.onPage) own.caption = false;
         let said = false;
         if (!r.saidDirections) { said = true; await ctx.say(sheet.directions, { role: 'problem' }); r.saidDirections = !r.skipping; }
         const ownLine = async () => {
           if (!spec.say) return;
-          if (!said || spec.sayAlways) await ctx.say(spec.say, own);
+          if (!said || spec.sayAlways) { if (spec.onPage) UI.coach('', '', true); await ctx.say(spec.say, own); }
           else if (spec.writeAlways) await ctx.say(spec.say, Object.assign({}, own, { mute: true }));
         };
         if (guided) {
@@ -683,16 +696,16 @@ export async function runSheet(sheet, o = {}) {
   }
 
   /* have the voice clips of a problem ready before they are needed */
-  const warmFor = item => {
+  const warmFor = (item, soon) => {
     if (!item) return;
-    try { if (type.lines) warm(type.lines(item)); } catch (e) { /* the voice is a bonus */ }
+    try { if (type.lines) warm(type.lines(item), soon); } catch (e) { /* the voice is a bonus */ }
     try { JSON.stringify(item, (k, v) => { if (k === 'picture' && typeof v === 'string' && /^[\w-]+$/.test(v)) new Image().src = 'assets/pictures/' + v + '.png'; return v; }); } catch (e) { /* so are the pictures */ }
   };
 
   async function oneProblem(item, k) {
     ctx.item = item;
     r.n++; r.open = true; r.skipping = false;
-    warmFor(item); if (!ctx.practice) warmFor(items[k + 1]);
+    warmFor(item, true); if (!ctx.practice) warmFor(items[k + 1]);
     UI.together(!!item.guided || ctx.practice, ctx.practice ? 'Practice' : 'Do it together');
     const sk = scoredItems.indexOf(item);
     if (!ctx.practice) UI.stampNow(sk);
@@ -740,7 +753,7 @@ export async function runSheet(sheet, o = {}) {
   const src = sheet.source || {};
   UI.setTop(sheet.title, sheet.strand || '', [src.created ? 'Created ' + src.created : '', (sheet.code || sheet.id) + (sheet.form ? ' ' + sheet.form : ''),
     src.interactive ? 'Interactive ' + src.interactive : ''].filter(Boolean).join(' | '));
-  UI.stampsInit(scoredItems.length);
+  UI.stampsInit(scoredItems.length); stampsOf(0);
   stripSet(-1); UI.streakSet(0); UI.coach('');
   $('helpbtn').hidden = true;
   try {
@@ -748,7 +761,7 @@ export async function runSheet(sheet, o = {}) {
       await oneProblem(items[k], k);
       const p = partOf(items[k]);
       if (!byPart || !items[k + 1] || partOf(items[k + 1]) === p) continue;
-      if (await partStop(p)) { r.partNow = p + 1; stripSet(-1); stage.replaceChildren(); continue; }
+      if (await partStop(p)) { r.partNow = p + 1; stampsOf(p + 1); stripSet(-1); stage.replaceChildren(); continue; }
       /* Stop here: the sheet is the parts done so far, each with its own score */
       r.stoppedAfter = partList[p].name;
       total = session.scored = partList.slice(0, p + 1).reduce((a, x) => a + x.scored, 0);
@@ -765,6 +778,7 @@ export async function runSheet(sheet, o = {}) {
       if (again.length) {
         ctx.practice = true;
         stage.replaceChildren(); UI.together(true, 'Practice');
+        if (byPart && sheet.stampsByPart) UI.stampsShow(0, scoredItems.length);
         await ctx.say(again.length === 1 ? PHRASES.practice1 : PHRASES.practice);
         for (let k = 0; k < again.length; k++) { await oneProblem(again[k], k); session.practiced = k + 1; save(); }
       }

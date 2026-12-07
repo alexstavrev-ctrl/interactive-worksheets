@@ -239,9 +239,17 @@ check('home: every sheet tile on the page of sheets shows its own picture from t
     await page.waitForFunction(() => [...document.querySelectorAll('#tiles .tile .ticon img')].every(i => i.complete && i.naturalWidth > 0), null, { timeout: 15000 });
     const got = await page.$$eval('#tiles .tile', ts => ts.map(t => {
       const i = t.querySelector('.ticon img'), r = i && i.getBoundingClientRect();
-      return [t.querySelector('.ttitle').textContent, i ? i.getAttribute('src').replace(/^assets\//, '').replace(/\.png$/, '') : null, r ? Math.round(r.height) : 0];
+      return [t.querySelector('.ttitle').textContent, i ? (i.dataset.full || '').replace(/^assets\//, '').replace(/\.png$/, '') : null, r ? Math.round(r.height) : 0,
+        i ? i.getAttribute('src') : '', i ? getComputedStyle(i).filter : '', r && (r.bottom <= t.getBoundingClientRect().bottom + 1)];
     }));
     eq(Object.fromEntries(got.map(g => [g[0], g[1]])), want, 'the picture of each tile');
+    /* 12/07 (Alex: the pictures looked cut out, a gray line under each, and did not fit): each tile shows the
+       library's trimmed tile copy of its picture, with no shadow, inside the tile */
+    for (const g of got) {
+      ok(g[3] === 'assets/tiles/' + g[1].split('/').pop() + '.png', g[0] + ': shows the tile copy, not ' + g[3]);
+      ok(g[4] === 'none', g[0] + ': the picture has a filter (a shadow draws a line under it): ' + g[4]);
+      ok(g[5], g[0] + ': the picture runs past the tile');
+    }
     for (const g of got) ok(g[2] >= 80, g[0] + ': the picture is only ' + g[2] + ' px high');
     eq(t.errors, [], 'page errors');
   } finally { await t.close(); }

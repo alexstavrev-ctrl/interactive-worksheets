@@ -3,7 +3,7 @@
  "game": "interactive-worksheets",
  "library": {
   "repo": "alexstavrev-ctrl/classroom-assets",
-  "commit": "0ea2f0b3d1b52f2a72e4b37397a193e5108a5aa3"
+  "commit": "1d8b7d5e411a9eb0523ace386735ee5256c7bed5"
  },
  "approved_baseline": {},
  "note": "Every picture, sound and font in this game must be listed here and come from classroom-assets. Run assets.py check before every publish. The one exception is voice/clips/: the spoken lines are recorded by this game's own tool (tools/voice_build.py) from voice/lines.json, named by the hash of their words and checked by tools/voice_lines.mjs --check, so they are not library art.",
@@ -183,7 +183,7 @@
     512
    ],
    "ref": "\"coat\"",
-   "screens": ""
+   "screens": "R0001-A Morning Routine"
   },
   "assets/pictures/comb.png": {
    "asset": "picture.comb",
@@ -315,7 +315,7 @@
     512
    ],
    "ref": "\"rain-boots\"",
-   "screens": ""
+   "screens": "R0001-A Morning Routine"
   },
   "assets/pictures/sandwich.png": {
    "asset": "picture.sandwich",
@@ -375,7 +375,7 @@
     512
    ],
    "ref": "\"tshirt\"",
-   "screens": ""
+   "screens": "R0001-A Morning Routine"
   },
   "assets/pictures/walk.png": {
    "asset": "picture.walk",
@@ -411,7 +411,7 @@
     512
    ],
    "ref": "\"weather-cloudy\"",
-   "screens": ""
+   "screens": "R0001-A Morning Routine"
   },
   "assets/pictures/weather-partly-cloudy.png": {
    "asset": "weather.partly-cloudy",
@@ -423,7 +423,7 @@
     512
    ],
    "ref": "\"weather-partly-cloudy\"",
-   "screens": ""
+   "screens": "R0001-A Morning Routine"
   },
   "assets/pictures/weather-rainy.png": {
    "asset": "weather.rainy",
@@ -435,7 +435,7 @@
     512
    ],
    "ref": "\"weather-rainy\"",
-   "screens": ""
+   "screens": "R0001-A Morning Routine"
   },
   "assets/pictures/weather-sunny.png": {
    "asset": "weather.sunny",
@@ -447,7 +447,7 @@
     512
    ],
    "ref": "\"weather-sunny\"",
-   "screens": ""
+   "screens": "R0001-A Morning Routine"
   },
   "assets/star.png": {
    "asset": "picture.star",
@@ -460,6 +460,114 @@
    ],
    "ref": "assets/star.png",
    "screens": "every sheet: the first-try star"
+  },
+  "assets/tiles/bill5.png": {
+   "asset": "money.bill5",
+   "version": 1,
+   "lib": "images/tiles/bill5.png",
+   "sha256": "0a6e5804a5d585ea44166eff57927a953c49142aa09fc9a3993691b5fd94cc17",
+   "px": [
+    320,
+    147
+   ],
+   "ref": "'bill5'",
+   "screens": "home page tile picture of \"Total the Bills\" (Alex approved the mock-up 12/04/2026)"
+  },
+  "assets/tiles/book.png": {
+   "asset": "picture.book",
+   "version": 1,
+   "lib": "images/tiles/book.png",
+   "sha256": "34f303015a697bdc84d120afd31b2f11b9afebe744beb24fe76ed574eddc5fb4",
+   "px": [
+    320,
+    290
+   ],
+   "ref": "'book'",
+   "screens": "M0133-D What's Next?; home page tile picture of \"Where and When?\" (Alex approved the mock-up 12/04/2026)"
+  },
+  "assets/tiles/calculator.png": {
+   "asset": "picture.calculator",
+   "version": 1,
+   "lib": "images/tiles/calculator.png",
+   "sha256": "1d073d8f07a716de76f1b0c3c8f7354f74107a783fe38c148bd344e6f5306e3e",
+   "px": [
+    247,
+    320
+   ],
+   "ref": "\"calculator\"",
+   "screens": "M0133-D What's Next?; home page tile picture of \"Shopping Story Problems\" (Alex approved the mock-up 12/04/2026)"
+  },
+  "assets/tiles/cart.png": {
+   "asset": "picture.cart",
+   "version": 1,
+   "lib": "images/tiles/cart.png",
+   "sha256": "8866da9d7cf9a54bce8c16ab141a517b4637286c08789d8a9b36833b8c3527d9",
+   "px": [
+    314,
+    320
+   ],
+   "ref": "'cart'",
+   "screens": "M0133-D What's Next?; home page tile picture of \"Pay at Mata Mart\" (Alex approved the mock-up 12/04/2026)"
+  },
+  "assets/tiles/clockface.png": {
+   "asset": "picture.clockface",
+   "version": 1,
+   "lib": "images/tiles/clockface.png",
+   "sha256": "4d6cd472053c8a3f8f6a988e29ba8b2d1995165ff34d899f5baf12c5db947303",
+   "px": [
+    315,
+    320
+   ],
+   "ref": "'clockface'",
+   "screens": "home page tile picture of \"What's Going On Now?\" (Alex approved the mock-up 12/04/2026)"
+  },
+  "assets/tiles/crayons.png": {
+   "asset": "picture.crayons",
+   "version": 1,
+   "lib": "images/tiles/crayons.png",
+   "sha256": "59ed46ddd94c3897fed665076abf6ef648f6050854adf24724e1367b7af32baf",
+   "px": [
+    300,
+    320
+   ],
+   "ref": "\"crayons\"",
+   "screens": "M0133-D What's Next?; home page tile picture of \"Fill In the Grid\" (Alex approved the mock-up 12/04/2026)"
+  },
+  "assets/tiles/stop.png": {
+   "asset": "stop.stop-front",
+   "version": 1,
+   "lib": "images/tiles/stop.png",
+   "sha256": "e49367df5f3941d263bab00096a3c2062698965eac45805d5d77c864c1394c60",
+   "px": [
+    281,
+    320
+   ],
+   "ref": "\"stop\"",
+   "screens": "home page tile picture of \"When Does It End?\" (Alex approved the mock-up 12/04/2026)"
+  },
+  "assets/tiles/walk.png": {
+   "asset": "picture.walk",
+   "version": 1,
+   "lib": "images/tiles/walk.png",
+   "sha256": "a59d04ad5a2c699283a3a5f05cb2facfdda2ba792a570096ccbfa5812dea2659",
+   "px": [
+    220,
+    320
+   ],
+   "ref": "'walk'",
+   "screens": "home page tile picture of \"What's Next?\" (Alex approved the mock-up 12/04/2026)"
+  },
+  "assets/tiles/weather-sunny.png": {
+   "asset": "weather.sunny",
+   "version": 1,
+   "lib": "images/tiles/weather-sunny.png",
+   "sha256": "a155c2ff41ce17e8a06baff5ce0441ec411ff8c99fc29abea9d0c7dae0927c3e",
+   "px": [
+    319,
+    320
+   ],
+   "ref": "\"weather-sunny\"",
+   "screens": "R0001-A Morning Routine"
   }
  },
  "inline": [],

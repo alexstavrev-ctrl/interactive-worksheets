@@ -10,6 +10,7 @@
  "goalLine": "Morning routine (set by Alex 12/07): calendar, weather, temperature by 10s, schedule.",
  "goalPct": 80,
  "stopBetweenParts": true,
+ "stampsByPart": true,
  "source": {
   "packet": "2026-12-07",
   "status": "DRAFT",
@@ -56,24 +57,7 @@
   ],
   "forecastSource": "weather.gov, read 12/06/2026",
   "thermo": {
-   "value": 70,
-   "bands": [
-    {
-     "from": 0,
-     "to": 50,
-     "color": "#2F6FC0"
-    },
-    {
-     "from": 50,
-     "to": 70,
-     "color": "#F5C542"
-    },
-    {
-     "from": 70,
-     "to": 100,
-     "color": "#E0503A"
-    }
-   ]
+   "value": 70
   },
   "schedule": {
    "now": "9:00",
@@ -143,16 +127,16 @@
    "ask": "Sign in. Pick your name.",
    "choices": [
     {
-     "text": "{name}"
+     "text": "{fullname}"
     },
     {
-     "text": "Sam"
+     "text": "Sam Lopez"
     },
     {
-     "text": "Lee"
+     "text": "Lee Carter"
     }
    ],
-   "answer": "{name}",
+   "answer": "{fullname}",
    "way": "Find your own name.",
    "id": "1",
    "label": "1",
@@ -187,16 +171,6 @@
    "point": "date:7",
    "id": "3",
    "label": "3",
-   "part": 0
-  },
-  {
-   "kind": "panel",
-   "ask": "Find the first Friday in December.",
-   "answer": "4",
-   "way": "Find Fri at the top. Go down to the first date.",
-   "point": "col:Fri",
-   "id": "4",
-   "label": "4",
    "part": 0
   },
   {
@@ -296,97 +270,8 @@
    "way": "Read the number on each day. Find 73.",
    "id": "9",
    "label": "9",
-   "part": 1
-  },
-  {
-   "kind": "match",
-   "group": "match",
-   "groupAsk": "Match each day to its temperature.",
-   "ask": "Monday: pick its temperature.",
-   "day": "Mon",
-   "choices": [
-    71,
-    73,
-    76
-   ],
-   "answer": 71,
-   "way": "Find Monday in the forecast. Read its number.",
-   "point": "day:Mon",
-   "id": "10",
-   "label": "10",
-   "part": 1
-  },
-  {
-   "kind": "match",
-   "group": "match",
-   "groupAsk": "Match each day to its temperature.",
-   "ask": "Tuesday: pick its temperature.",
-   "day": "Tue",
-   "choices": [
-    71,
-    73,
-    76
-   ],
-   "answer": 73,
-   "way": "Find Tuesday in the forecast. Read its number.",
-   "point": "day:Tue",
-   "id": "11",
-   "label": "11",
-   "part": 1
-  },
-  {
-   "kind": "match",
-   "group": "match",
-   "groupAsk": "Match each day to its temperature.",
-   "ask": "Wednesday: pick its temperature.",
-   "day": "Wed",
-   "choices": [
-    71,
-    73,
-    76
-   ],
-   "answer": 76,
-   "way": "Find Wednesday in the forecast. Read its number.",
-   "point": "day:Wed",
-   "id": "12",
-   "label": "12",
-   "part": 1
-  },
-  {
-   "kind": "match",
-   "group": "match",
-   "groupAsk": "Match each day to its temperature.",
-   "ask": "Thursday: pick its temperature.",
-   "day": "Thu",
-   "choices": [
-    71,
-    73,
-    76
-   ],
-   "answer": 76,
-   "way": "Find Thursday in the forecast. Read its number.",
-   "point": "day:Thu",
-   "id": "13",
-   "label": "13",
-   "part": 1
-  },
-  {
-   "kind": "match",
-   "group": "match",
-   "groupAsk": "Match each day to its temperature.",
-   "ask": "Friday: pick its temperature.",
-   "day": "Fri",
-   "choices": [
-    71,
-    73,
-    76
-   ],
-   "answer": 71,
-   "way": "Find Friday in the forecast. Read its number.",
-   "point": "day:Fri",
-   "id": "14",
-   "label": "14",
-   "part": 1
+   "part": 1,
+   "preview": "Find a day by its temperature."
   },
   {
    "kind": "order",
@@ -493,27 +378,8 @@
    "point": "tick:70",
    "id": "21",
    "label": "21",
-   "part": 2
-  },
-  {
-   "kind": "cards",
-   "ask": "Which of these days is the warmest?",
-   "choices": [
-    {
-     "text": "Monday 71°"
-    },
-    {
-     "text": "Tuesday 73°"
-    },
-    {
-     "text": "Wednesday 76°"
-    }
-   ],
-   "answer": "Wednesday 76°",
-   "way": "76 is more than 73 and 71. More is warmer.",
-   "id": "22",
-   "label": "22",
-   "part": 2
+   "part": 2,
+   "preview": "Where does a number go on the thermometer?"
   },
   {
    "kind": "cards",
@@ -579,28 +445,8 @@
    "point": "card:Reading",
    "id": "26",
    "label": "26",
-   "part": 3
-  },
-  {
-   "kind": "cards",
-   "ask": "PE starts at 10:00. It lasts 30 minutes. When does it end?",
-   "choices": [
-    {
-     "text": "10:00"
-    },
-    {
-     "text": "10:30"
-    },
-    {
-     "text": "11:00"
-    }
-   ],
-   "answer": "10:30",
-   "way": "10:00 and 30 more minutes is 10:30.",
-   "point": "card:PE",
-   "id": "27",
-   "label": "27",
-   "part": 3
+   "part": 3,
+   "preview": "When does the next activity start?"
   },
   {
    "kind": "panel",

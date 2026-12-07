@@ -222,6 +222,18 @@ body.nosound[data-screen]::after{content:"Tap or click once for sound";position:
 .sempty{font-size:clamp(16px,calc(var(--u)*3),36px);text-align:center;padding:2em}
 .sharebox{width:100%;height:5em;box-sizing:border-box;font:14px monospace}
 .stell{margin:0;padding:.6em 1em;border-radius:calc(var(--u)*1.4);background:#fff;color:var(--ink);font-weight:800;font-size:clamp(12px,calc(var(--u)*2),22px)}
+/* HOME TILES FIT THEIR SPACE (Alex 12/07/2026: the pictures did not fit their tiles, looked cut out with a gray
+   line under each, and "Not done yet" ran over the tile's edge). Every tile gets an equal share of the page
+   (rows of 1fr, nothing taller than its share); the picture takes whatever room is left between the title and
+   the score and shrinks to fit it, centred, never past 17u; the pictures have white grounds, so they are
+   multiplied onto the tile (the white melts into it) and carry no shadow: a shadow on a picture with a ground
+   drew a gray line under its whole rectangle. */
+.tiles{grid-auto-rows:minmax(0,1fr);align-content:stretch;row-gap:calc(var(--u)*2.4)}
+.tile{grid-template-rows:auto auto minmax(0,1fr) auto;min-height:0;overflow:hidden;padding:calc(var(--u)*1.8) calc(var(--u)*2.2)}
+.tile .ticon.art{height:auto;min-height:0;max-height:calc(var(--u)*17);margin:calc(var(--u)*.6) 0;overflow:hidden}
+.tile .ticon.art img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;filter:none;mix-blend-mode:multiply}
+.tile .tlast{min-height:0;line-height:1.1}
+
 /* scores of more than one student on the device: the student's name leads each card */
 .swho{font-family:var(--display);background:var(--ink);color:#fff;padding:.05em .7em;border-radius:99px}
 /* the device would not store the scores: a plain warning on the home page, the end page and the Scores page */
@@ -271,3 +283,22 @@ body.nosound[data-screen]::after{content:"Tap or click once for sound";position:
 .stamps.lots .stamp.star{background:var(--sun);border-color:var(--sun)}
 .stamps.lots .stamp.fixed,.stamps.lots .stamp.help{background:var(--go);border-color:var(--go)}
 .stamps.lots .stamp.shown{background:var(--soft);border-color:var(--soft)}
+/* a short screen (Safari with its bars showing): a smaller number and title, so a long title takes two lines
+   and leaves the picture its room */
+@media (min-aspect-ratio:1/1){
+  .tile{column-gap:calc(var(--u)*1.2)}
+  .tile .tnum{width:calc(var(--u)*5.6);height:calc(var(--u)*5.6);font-size:calc(var(--u)*3.4)}
+  .tile .ttitle{font-size:clamp(17px,calc(var(--u)*3.4),50px)}
+}
+
+/* THE TOP BAR NEVER OVERLAPS (Alex 12/07/2026: "the date is overlapping with ... the scores"). The stamps had a
+   fixed size inside a box that could shrink, so on a long sheet or a narrow screen they ran out of their box, over
+   the words on their left and the score on their right. Now they give way: when the room between the title and
+   the score is too small they shrink, all the same, and stay round. Where they fitted before, nothing changes.
+   Upright (the bar already wraps there) they take a line of their own. */
+#play .top .stamps{align-items:center}
+#play .top .stamp{flex:0 1 auto;min-width:0}
+#play .top .stamps.lots{gap:min(calc(var(--u)*.6),.5vw)}
+@media (max-aspect-ratio:1/1){
+  #play .top .stamps{order:9;flex:1 0 100%}
+}

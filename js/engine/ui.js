@@ -35,27 +35,33 @@ export function together(on, label) { const t = $('together'); t.hidden = !on; i
 
 /* one stamp per scored problem. States: '' (to do), 'star' (first try), 'help' (right with help),
    'fixed' (right on the second try), 'shown' (the answer had to be shown) */
-let stampState = [];
+let stampState = [], stampFrom = 0, stampCount = 0, stampAt = -1;
 export function stampsInit(n) {
   stampState = Array.from({ length: n }, () => '');
+  stampFrom = 0; stampCount = n; stampAt = -1;
   drawStamps(-1);
 }
-export function stampNow(k) { drawStamps(k); }
+/* A sheet in parts may show the stamps of the open part only (sheet.stampsByPart, the morning routine: Alex
+   12/07/2026, each page of it is a few questions on one picture): from = the part's first scored problem, n = how
+   many it has. The stamps are numbered from 1 again, like the questions of the page. */
+export function stampsShow(from, n) { stampFrom = from; stampCount = n; drawStamps(stampAt); }
+export function stampNow(k) { stampAt = k; drawStamps(k); }
 export function stampSet(k, state) { stampState[k] = state; drawStamps(k, true); }
-export const stampEl = k => $('stamps').children[k] || null;
+export const stampEl = k => $('stamps').children[k - stampFrom] || null;
 
 function drawStamps(now, land) {
   const row = $('stamps'); row.innerHTML = '';
-  row.classList.toggle('many', stampState.length > 10);
-  row.classList.toggle('lots', stampState.length > 16);       // a long sheet (the morning routine): small dots, no numbers
+  row.classList.toggle('many', stampCount > 10);
+  row.classList.toggle('lots', stampCount > 16);       // a long row (the morning routine's practice round): small dots, no numbers
   stampState.forEach((s, k) => {
+    if (k < stampFrom || k >= stampFrom + stampCount) return;
     const d = el('span', 'stamp' + (s ? ' ' + s : '') + (k === now && !s ? ' now' : ''));
     if (s === 'star') { d.classList.add('done', 'art'); d.innerHTML = P('star', '★'); }
     else if (s === 'help' || s === 'fixed') d.innerHTML = '<i class="mk ck"></i>';
     else if (s === 'shown') d.innerHTML = '<i class="mk dot"></i>';
-    else if (stampState.length <= 16) d.textContent = k + 1;
+    else if (stampCount <= 16) d.textContent = k - stampFrom + 1;
     if (land && k === now && s) d.classList.add('land');
-    d.setAttribute('aria-label', 'Problem ' + (k + 1) + (s === 'star' ? ': right on the first try' : s === 'fixed' ? ': fixed on the second try' : s === 'help' ? ': right with help' : s === 'shown' ? ': answer shown' : ''));
+    d.setAttribute('aria-label', 'Problem ' + (k - stampFrom + 1) + (s === 'star' ? ': right on the first try' : s === 'fixed' ? ': fixed on the second try' : s === 'help' ? ': right with help' : s === 'shown' ? ': answer shown' : ''));
     row.appendChild(d);
   });
 }

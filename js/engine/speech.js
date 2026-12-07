@@ -37,21 +37,44 @@ export async function loadVoice() {
 export function lineId(text) { return hash(speakable(tidy(text)).toLowerCase()); }
 export const hasClip = text => !!clips[lineId(text)];
 
-function load(id, c) {
+/* LOADING THE CLIPS, a few at a time and the line about to be said first. A sheet asks for its directions and
+   every praise line at once; on school Wi-Fi 35 downloads side by side made the first problem's own clip arrive
+   too late, so the problem was never read and the answers stayed gray in silence (Alex, 12/07/2026). Now at most
+   LOADING clips download at once, in the order asked, and a line that is about to be said goes to the front. */
+const LOADING = 3;
+const FETCH_MAX = 10000;        // ms one download may take; then it is dropped, so a stuck one never holds up the rest
+const waiting = [];             // [{ id, c, go }] not started yet, the first one next
+let loading = 0;
+function get(w, counted) {
+  const stop = typeof AbortController === 'function' ? new AbortController() : null;
+  const t = setTimeout(() => { try { stop && stop.abort(); } catch (e) { /* gone */ } }, FETCH_MAX);
+  fetch(dir + w.id + ext, stop ? { signal: stop.signal } : {}).then(r => r.ok ? r.arrayBuffer() : Promise.reject())
+    .then(b => new Promise((yes, no) => w.c.decodeAudioData(b, yes, no))).catch(() => null)
+    .then(b => { clearTimeout(t); if (counted) loading--; w.go(b); pump(); });
+}
+function pump() {
+  while (loading < LOADING && waiting.length) { loading++; get(waiting.shift(), true); }
+}
+/* soon: the line is said now or next. It downloads at once, beside whatever else is loading */
+function load(id, c, soon) {
+  const k = waiting.findIndex(w => w.id === id);
+  if (k >= 0 && soon) { get(waiting.splice(k, 1)[0], false); return buffers.get(id); }
   if (!buffers.has(id)) {
-    buffers.set(id, fetch(dir + id + ext).then(r => r.ok ? r.arrayBuffer() : Promise.reject())
-      .then(b => new Promise((yes, no) => c.decodeAudioData(b, yes, no))).catch(() => null));
+    const w = { id, c };
+    buffers.set(id, new Promise(go => { w.go = go; }));
+    if (soon) get(w, false); else { waiting.push(w); pump(); }
   }
   return buffers.get(id);
 }
 
 /* drop the loaded clips (at the start of a sheet), so a long session does not fill the device's memory */
-export function forget() { buffers.clear(); }
+export function forget() { buffers.clear(); waiting.length = 0; }
 
-/* get the clips of the next lines ready while the current one plays */
-export function warm(lines) {
+/* get the clips of the next lines ready while the current one plays (soon: they come next, ahead of the rest) */
+export function warm(lines, soon) {
   const c = live(); if (!c) return;
-  for (const t of lines || []) { if (!t) continue; const id = lineId(t); if (clips[id]) load(id, c); }
+  const ids = (lines || []).filter(Boolean).map(lineId).filter(id => clips[id]);
+  ids.forEach(id => load(id, c, soon));
 }
 
 /* a number that changes every time a line starts or the voice is told to stop: whoever reads several lines in a
@@ -82,10 +105,14 @@ export const readTime = text => Math.min(8000, 600 + tidy(text || '').length * 1
    ctx.say). */
 export const sayTime = text => Math.min(3200, 500 + tidy(text || '').length * 38);
 const pause = (ms, my) => new Promise(r => setTimeout(r, quick ? 15 : ms));
+const LATE_WAIT = 6000;        // ms a clip is waited for when there is no device voice to read the line instead
 const CLIP_WAIT = 1500;         // ms a clip may take to arrive. After that the line is read another way: slow Wi-Fi must not stop a lesson
 
-function playClip(id, c, my) {
-  return Promise.race([load(id, c), new Promise(r => setTimeout(r, CLIP_WAIT, null))]).then(b => {
+function playClip(id, c, my, late) {
+  /* the clip may take CLIP_WAIT to arrive; after that the device's own voice reads the line, if the aide allows it.
+     Without it the clip is waited for a little longer (late, LATE_WAIT) and still played: a problem is never
+     passed over in silence because the Wi-Fi was slow */
+  return Promise.race([load(id, c, true), new Promise(r => setTimeout(r, late ? LATE_WAIT : CLIP_WAIT, null))]).then(b => {
     if (!b) return false;
     if (my !== token) return true;
     return new Promise(done => {
@@ -140,7 +167,7 @@ export function say(text, o = {}) {
   const c = st.voice && !o.mute ? live() : null;
   if (!c) return pause(o.silentMs != null ? o.silentMs : readTime(text), my);
   const id = lineId(text);
-  if (clips[id]) return playClip(id, c, my).then(played => played ? null : (st.deviceVoice ? deviceVoice(text, my) : pause(readTime(text), my)));
+  if (clips[id]) return playClip(id, c, my, true).then(played => played ? null : (st.deviceVoice ? deviceVoice(text, my) : pause(readTime(text), my)));
   if (st.deviceVoice) return deviceVoice(text, my);
   return pause(readTime(text), my);
 }

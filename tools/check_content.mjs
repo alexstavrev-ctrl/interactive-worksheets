@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { NAMES, loadTypes } from '../js/types/index.js';
 import { minutes } from '../js/engine/words.js';
+import { givesAway } from '../js/types/morning.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = f => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
@@ -199,6 +200,9 @@ for (const f of fs.readdirSync(path.join(root, 'content', 'sheets')).filter(f =>
       if (!(n >= 1)) say('count(item) must be at least 1');
     } catch (e) { say('could not be checked: ' + e.message); }
   }
+  /* the stamps of the open part only (runner.js stampsOf): a switch for a sheet with a stop between its parts */
+  if (s.stampsByPart != null && typeof s.stampsByPart !== 'boolean') here('"stampsByPart" must be true or false');
+  if (s.stampsByPart && !s.stopBetweenParts) here('"stampsByPart" needs "stopBetweenParts" (the stamps of a part, part by part)');
   /* morning: every panel answer is a thing on its screen, the pictures are there, the schedule is in time order */
   if (s.type === 'morning') {
     const m = s.morning || {};
@@ -217,6 +221,21 @@ for (const f of fs.readdirSync(path.join(root, 'content', 'sheets')).filter(f =>
           : screen === 'schedule' ? m.schedule.cards.some(c => c.name === a) : false;
         if (!ok) here('problem ' + i.id + ': the answer "' + a + '" is not a thing on the ' + screen + ' screen');
       }
+      /* a page has 3 to 5 questions (Alex 12/07: never one question), and the Next card under a question never
+         gives that question's answer away: a "preview" (the words Next shows instead of the question) must not
+         hold it either */
+      s.parts.forEach((p, k) => {
+        const mine = s.items.filter(i => (i.part || 0) === k), groups = [];
+        for (const i of mine) { const g = i.group || i.id; if (!groups.length || groups[groups.length - 1].g !== g) groups.push({ g, items: [i] }); else groups[groups.length - 1].items.push(i); }
+        if (groups.length < 3 || groups.length > 5) here('page ' + (k + 1) + ' has ' + groups.length + ' questions (3 to 5)');
+        groups.forEach((g, n) => {
+          const next = groups[n + 1]; if (!next) return;
+          const f = next.items[0];
+          if (f.preview != null && (typeof f.preview !== 'string' || !f.preview.trim())) here('problem ' + f.id + ': "preview" must be words');
+          if (f.preview && givesAway(f.preview, g.items)) here('problem ' + f.id + ': its "preview" holds the answer (or a card) of the question before it');
+          if (!f.preview && givesAway(f.groupAsk || f.ask, g.items)) here('problem ' + f.id + ': its question holds the answer (or a card) of the question before it, so the Next card cannot show it: give it a "preview"');
+        });
+      });
       /* order (Alex's card 12/07): slot k takes the k-th coldest high; days with the same high go in either order */
       const highs = m.forecast.map(f => f.temp).sort((a, b) => a - b);
       const ord = s.items.filter(i => i.kind === 'order');

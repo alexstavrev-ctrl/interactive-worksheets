@@ -2,6 +2,7 @@
 
    THE LINK
      .../#p=2026-11-30-a&n=Sam        which packet, and the student's first name (kept on this device only;
+     ...&l=Lopez                      the last name too, for a sheet that signs in with the full name;
                                        what comes after # is never sent to the web server)
      .../#scores=...                   a "Share scores" link: opens the Scores page with those scores
    FOR TESTING (after ?)
@@ -91,6 +92,9 @@ async function boot() {
      icon, every morning) does not put its name back over a name typed in the Menu since. */
   const linkName = cleanName(h.n);
   if (linkName && linkName !== profile().linkName) saveProfile({ name: linkName, linkName });
+  /* the last name in the link (&l=), for a sheet that signs in with the full name (Morning Routine, Alex's card
+     12/07/2026); kept like the first name, on this device only */
+  if (h.l != null && cleanName(h.l) !== (profile().last || '')) saveProfile({ last: cleanName(h.l) });
   if (h.p) saveProfile({ packet: h.p });
   if (h.scores) { linkNote = await takeScores(h.scores); history.replaceState(null, '', location.pathname + location.search + '#'); }
   /* the name and packet stay in the link (after #, which is never sent to the server), so "Add to Home Screen" keeps them */
