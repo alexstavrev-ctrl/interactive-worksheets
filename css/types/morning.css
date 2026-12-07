@@ -23,7 +23,7 @@
 .mr-tall.mr-calendar,.mr-tall.mr-forecast,.mr-tall.mr-schedule,.mr-tall.mr-report,.mr-tall.mr-pretend{grid-template-columns:calc(var(--m)*100)}
 .mr-tall.mr-thermometer{grid-template-columns:auto calc(var(--m)*67)}
 
-.mr-panel{background:#fff;border:calc(var(--m)*.8) solid transparent;border-radius:calc(var(--m)*3);box-shadow:0 calc(var(--m)*.8) 0 rgba(18,48,92,.16);padding:calc(var(--m)*1.6);box-sizing:border-box;min-width:0}
+.mr-panel{background:#fff;border:calc(var(--m)*.45) solid transparent;border-radius:calc(var(--m)*3);box-shadow:0 calc(var(--m)*.5) 0 rgba(18,48,92,.14);padding:calc(var(--m)*1.95);box-sizing:border-box;min-width:0}
 .mr-panel button{font:inherit;color:inherit;cursor:pointer;position:relative;margin:0}
 /* the answer is picked in the picture: the picture has the same ring as the open card (the ring is the card's own
    edge, so it never reaches past the page) */
@@ -33,9 +33,9 @@
 /* calendar: 5 weeks of dates 11.2 m tall (6 weeks share the same height) */
 .mr-calgrid{display:grid;grid-template-columns:repeat(7,calc(var(--m)*11.2));gap:calc(var(--m)*.9);--date:calc(min(var(--m)*11.2,var(--m)*57/var(--weeks,5))*var(--v))}
 .mr-tall .mr-calgrid{grid-template-columns:repeat(7,minmax(0,1fr));--date:calc(var(--m)*9*var(--v))}
-.mr-wd{font-weight:800;font-size:calc(var(--m)*3.2);line-height:calc(var(--m)*4);text-align:center;color:#3D5B88;border-radius:calc(var(--m)*1)}
-.mr-panel .mr-date{height:var(--date);box-sizing:border-box;border:calc(var(--m)*.35) solid #B9CBE3;border-radius:calc(var(--m)*1.4);background:#fff;
-  font-family:var(--display);font-weight:800;font-size:calc(var(--m)*3.8);line-height:1;text-align:left;padding:calc(var(--m)*.7) calc(var(--m)*1);display:flex;align-items:flex-start}
+.mr-wd{font-family:var(--body);font-weight:700;font-size:calc(var(--m)*3.2);line-height:calc(var(--m)*4);text-align:center;color:#3D5B88;border-radius:calc(var(--m)*1)}
+.mr-panel .mr-date{height:var(--date);box-sizing:border-box;border:calc(var(--m)*.3) solid #B9CBE3;border-radius:calc(var(--m)*1.4);background:#fff;
+  font-family:var(--display);font-weight:800;font-size:calc(var(--m)*3.8);line-height:1;text-align:left;padding:calc(var(--m)*1.1) calc(var(--m)*1.3);display:flex;align-items:flex-start}
 
 /* forecast: five days in a row. Today has a thicker edge and the word TODAY */
 .mr-fc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--m)*1.8)}
@@ -43,56 +43,46 @@
   gap:calc(var(--m)*.4*var(--v));padding:calc(var(--m)*1.1*var(--v)) calc(var(--m)*.6)}
 .mr-panel .mr-day.mr-today{border:calc(var(--m)*.6) solid var(--blue);background:#EEF5FF}
 .mr-dname{font-family:var(--display);font-weight:800;font-size:calc(var(--m)*4);line-height:1}
-img.pic.mr-wpic{height:calc(var(--m)*9.6*var(--v));width:auto}
+img.pic.mr-wpic{width:calc(var(--m)*9.6*var(--v));height:calc(var(--m)*9.6*var(--v));object-fit:contain;object-position:center;flex:none}      /* one square place for every picture */
 .mr-temp{font-family:var(--display);font-weight:800;font-size:calc(var(--m)*5.4);line-height:1}
-.mr-dsub{font-weight:800;font-size:calc(var(--m)*2.6);line-height:1.1;color:#3D5B88}
-/* coldest to warmest: the days already in the row stay in the forecast, faded */
-.mr-panel .mr-day.mr-placed{opacity:.45}
+.mr-dsub{font-family:var(--body);font-weight:700;font-size:calc(var(--m)*2.6);line-height:1.1;color:#3D5B88}
+/* coldest to warmest: the days already in the row stay in the forecast with a dashed edge, their writing as dark
+   as before (he still reads their temperatures to compare) */
+.mr-panel .mr-day.mr-placed{opacity:1;border-style:dashed;border-color:#8FA6C4;background:#F4F7FA}
+.mr-day.mr-placed :is(.mr-dname,.mr-temp,.mr-dsub){color:#12305C}
 
-/* thermometer, 0 to 100 by 10s. The line is the only filled thing in the tube, and a dark bar caps its top */
-.mr-th{position:relative;width:calc(var(--m)*34);height:calc(var(--m)*78*var(--v));--tx:calc(var(--m)*7)}
-.mr-tall .mr-th{width:calc(var(--m)*30);height:calc(var(--m)*110*var(--v));--tx:calc(var(--m)*5.5)}
-.mr-unit{position:absolute;right:calc(var(--m)*2.6);top:calc(var(--m)*2.2);font-weight:800;font-size:calc(var(--m)*2.8);line-height:1;color:#3D5B88}
-.mr-tube{position:absolute;left:var(--tx);width:calc(var(--m)*8);top:calc(var(--m)*4);bottom:calc(var(--m)*10);box-sizing:border-box;
-  border:calc(var(--m)*.7) solid var(--ink);border-bottom:0;border-radius:calc(var(--m)*4) calc(var(--m)*4) 0 0;background:#fff}
-.mr-axis{position:absolute;left:0;right:0;top:calc(var(--m)*8.5);bottom:calc(var(--m)*18)}
-.mr-mer{position:absolute;left:calc(var(--tx) + var(--m)*2.3);width:calc(var(--m)*3.4);bottom:calc(var(--m)*-9);background:#D8342B}
-.mr-mer::before{content:"";position:absolute;left:calc(var(--m)*-1.1);right:calc(var(--m)*-1.1);top:0;height:calc(var(--m)*1.2);background:var(--ink);border-radius:calc(var(--m)*.3)}
-.mr-bulb{position:absolute;left:calc(var(--tx) - var(--m)*2.5);bottom:calc(var(--m)*3);width:calc(var(--m)*13);height:calc(var(--m)*13);box-sizing:border-box;border-radius:50%;
-  border:calc(var(--m)*.7) solid var(--ink);background:#D8342B}
-.mr-tick{position:absolute;left:calc(var(--tx) + var(--m)*8);transform:translateY(-50%);display:flex;align-items:center;gap:calc(var(--m)*1.2);height:calc(var(--m)*4.4);padding-right:calc(var(--m)*.8);border-radius:calc(var(--m)*.8)}
-.mr-tick i{display:block;width:calc(var(--m)*3.8);height:calc(var(--m)*.6);background:var(--ink)}
-.mr-tick.mr-minor{height:calc(var(--m)*1)}
-.mr-tick.mr-minor i{width:calc(var(--m)*2);height:calc(var(--m)*.3)}
-.mr-tick b{font-family:var(--display);font-weight:800;font-size:calc(var(--m)*3.8);line-height:1}
+/* thermometer, 0 to 100 by 10s: a drawing 1 wide and 3 tall (js/types/morning.js, thermoArt), in the middle of
+   its panel and never stretched. The line is the only filled thing in the tube; a dark arrow-tab sits on its top.
+   The marks of the scale have see-through places over them (.mr-tick, for the way to point at), put in parts of
+   the drawing's own box: a mark is at x 147 to 179 of 300, the numbers end before 272 */
+.mr-th{position:relative;width:calc(var(--m)*34);height:calc(var(--m)*78*var(--v));padding:0;display:grid;place-items:center}
+.mr-tall .mr-th{width:calc(var(--m)*30);height:calc(var(--m)*110*var(--v))}
+.mr-thart{position:relative;--th:calc(var(--m)*78*var(--v) - var(--m)*.9);height:var(--th);width:calc(var(--th)/3)}      /* as tall as the inside of the panel */
+.mr-tall .mr-thart{--tw:calc(var(--m)*29.1);width:var(--tw);height:calc(var(--tw)*3)}                                   /* upright: as wide as the inside of the panel */
+.mr-thsvg{display:block;width:100%;height:100%}
+.mr-tick{position:absolute;left:49%;right:8%;height:5.2%;transform:translateY(-50%);border-radius:calc(var(--m)*.8)}
+.mr-tick.mr-minor{right:43%;height:2%}
 
 /* schedule: the clock (an analog face: hour hand short and thick, minute hand long and thin) and the cards */
 .mr-sched{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;gap:calc(var(--m)*2.4)}
 .mr-now{align-self:center;display:flex;flex-direction:column;align-items:center;gap:calc(var(--m)*.8);border-radius:calc(var(--m)*2);padding:calc(var(--m)*.4) calc(var(--m)*.8)}
 .mr-nowlab{font-family:var(--display);font-weight:800;font-size:calc(var(--m)*3.2);line-height:1;white-space:nowrap}
-.mr-clock{display:block;width:calc(var(--m)*22*var(--v));height:calc(var(--m)*22*var(--v))}
-.mr-cface{fill:#fff;stroke:#12305C;stroke-width:4}
-.mr-cmark{stroke:#12305C;stroke-width:2;stroke-linecap:round}
-.mr-clock text{font-family:var(--display);font-weight:800;font-size:11.5px;fill:#12305C;text-anchor:middle}
-.mr-chour{stroke:#12305C;stroke-width:7;stroke-linecap:round}
-.mr-cmin{stroke:#12305C;stroke-width:3;stroke-linecap:round}
-.mr-cpin{fill:#12305C}
+.mr-clock{display:block;flex:none;overflow:visible;width:calc(var(--m)*22*var(--v));height:calc(var(--m)*22*var(--v))}      /* a drawing: js/types/morning.js, clockArt */
 .mr-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(var(--m)*1.5)}
 .mr-tall .mr-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
 .mr-panel .mr-act{box-sizing:border-box;min-width:0;border:calc(var(--m)*.35) solid #B9CBE3;border-radius:calc(var(--m)*2);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:calc(var(--m)*.5);padding:calc(var(--m)*1.2) calc(var(--m)*.4)}
-img.pic.mr-apic{height:calc(var(--m)*10.5*var(--v));width:auto}
-.mr-tall img.pic.mr-apic{height:calc(var(--m)*8.5)}
-.mr-aname{font-family:var(--display);font-weight:800;font-size:calc(var(--m)*3.5);line-height:1.05}
-.mr-atime{font-family:var(--display);font-weight:800;font-size:calc(var(--m)*3.5);line-height:1.05;color:var(--blue)}
+  gap:calc(var(--m)*.6);padding:calc(var(--m)*1.2) calc(var(--m)*.4)}
+img.pic.mr-apic{width:calc(var(--m)*10.5*var(--v));height:calc(var(--m)*10.5*var(--v));object-fit:contain;object-position:center;flex:none}
+.mr-tall img.pic.mr-apic{width:calc(var(--m)*8.5);height:calc(var(--m)*8.5)}
+.mr-aname{font-family:var(--display);font-weight:700;font-size:calc(var(--m)*3.5);line-height:1.1}
+.mr-atime{font-family:var(--display);font-weight:800;font-size:calc(var(--m)*3.5);line-height:1.1;color:#1F6FD6;font-variant-numeric:tabular-nums;letter-spacing:0}
+.mr-schedule .mr-card{font-variant-numeric:tabular-nums;letter-spacing:0}
 
 /* the picture's things when they are not picks right now, and the way shown on one of them */
 .mr-still{pointer-events:none}
 .mr-panel .tgt.live:not(.yes):not(.no):not(.show):not(.guide){animation:none}      /* the picture's things do not deal in: the picture stays still */
-.mr-pulse{animation:mr-pulse .9s ease-in-out 3;outline:calc(var(--m)*.7) solid var(--sun);outline-offset:calc(var(--m)*.3)}
-@keyframes mr-pulse{50%{transform:scale(1.08)}}
-.mr-tick.mr-pulse{animation-name:mr-pulse-tick}
-@keyframes mr-pulse-tick{50%{transform:translateY(-50%) scale(1.08)}}
+/* the way shown on a thing of the picture: a dark ring that stands still (nothing on the page moves by itself) */
+.mr-pulse{outline:max(3px,calc(var(--m)*.7)) solid #12305C;outline-offset:max(3px,calc(var(--m)*.3))}
 
 /* ---------- the two cards ---------- */
 .mr-side{display:grid;gap:calc(var(--m)*2.4*var(--v));align-content:start;min-width:0}
@@ -103,51 +93,57 @@ img.pic.mr-apic{height:calc(var(--m)*10.5*var(--v));width:auto}
 .mr-open>*{grid-area:1/1;min-width:0}
 .mr-ghost{visibility:hidden;pointer-events:none}
 .mr-q,.mr-ghost{box-sizing:border-box;border-radius:calc(var(--m)*3)}
-.mr-q.on,.mr-ghost{display:flex;flex-direction:column;gap:calc(var(--m)*2);padding:calc(var(--m)*2.2);border:calc(var(--m)*.8) solid transparent;background:#fff;box-shadow:0 calc(var(--m)*.8) 0 rgba(18,48,92,.16)}
+.mr-q.on,.mr-ghost{display:flex;flex-direction:column;gap:calc(var(--m)*2);padding:calc(var(--m)*2.55);border:calc(var(--m)*.45) solid transparent;background:#fff;box-shadow:0 calc(var(--m)*.5) 0 rgba(18,48,92,.14)}
 .mr-q.on{border-color:var(--blue)}
 .mr-head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:calc(var(--m)*1.2) calc(var(--m)*1.8)}
-.mr-head .mr-go{margin-left:auto;align-self:center}
-.mr-head .mr-arrow{width:calc(var(--m)*6);height:calc(var(--m)*5.2)}
+.mr-head .mr-go{margin-left:auto;align-self:center;font-size:calc(var(--m)*3.4);gap:calc(var(--m)*1.2)}
+.mr-head .mr-arrow{width:calc(var(--m)*5.4);height:calc(var(--m)*4.6)}
 .mr-n{flex:0 0 auto;width:calc(var(--m)*7);height:calc(var(--m)*7);margin-top:calc(var(--m)*-.85);border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;
   font-family:var(--display);font-weight:800;font-size:calc(var(--m)*4.2);line-height:1}
 .mr-words{flex:1 1 calc(var(--m)*50);min-width:0}
-.mr-ask{margin:0;font-family:var(--display);font-weight:800;font-size:calc(var(--m)*4.6);line-height:1.15;text-wrap:balance}
-.mr-kicker{margin:0 0 calc(var(--m)*.8);font-weight:800;font-size:calc(var(--m)*3.2);line-height:1.15;color:#3D5B88}
+.mr-ask{margin:0;font-family:var(--display);font-weight:800;font-size:calc(var(--m)*4.6);line-height:1.16;letter-spacing:0;text-wrap:balance}
+.mr-kicker{margin:0 0 calc(var(--m)*.8);font-family:var(--body);font-weight:700;font-size:calc(var(--m)*3);line-height:1.2;color:#3D5B88}
 .mr-body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:calc(var(--m)*1.6)}
 
 /* the answer boxes: three in a row, as tall as the card allows; stacked where the card is narrow */
 .mr-choices{flex:1;display:flex;gap:calc(var(--m)*2.4)}
 .mr-card{flex:1 1 0;min-width:0;min-height:calc(var(--m)*12*var(--v));box-sizing:border-box;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--m)*.6);
-  padding:calc(var(--m)*1) calc(var(--m)*1.2);border:calc(var(--m)*.5) solid #B9CBE3;border-radius:calc(var(--m)*2.6);background:#fff;
-  font-family:var(--display);font-weight:800;font-size:calc(var(--m)*4.2);line-height:1.08;text-align:center}
-.mr-pics .mr-card{min-height:calc(var(--m)*17*var(--v))}
+  padding:calc(var(--m)*1) calc(var(--m)*1.2);border:calc(var(--m)*.35) solid #8FA6C4;border-radius:calc(var(--m)*2.4);background:#fff;box-shadow:0 calc(var(--m)*.5) 0 rgba(18,48,92,.17);
+  font-family:var(--display);font-weight:800;font-size:calc(var(--m)*4.2);line-height:1.12;letter-spacing:0;text-align:center}
+.mr-card:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(18,48,92,.17)}      /* pressed: it goes down a little, its size stays */
+.mr-pics .mr-card{min-height:calc(var(--m)*17*var(--v));padding:calc(var(--m)*.65) calc(var(--m)*1.2);gap:calc(var(--m)*.4)}
 img.pic.mr-cpic{height:calc(var(--m)*9.5);width:auto}
+.mr-pics img.pic.mr-cpic{width:calc(var(--m)*10.2);height:calc(var(--m)*10.2);object-fit:contain;object-position:center;flex:none}
+.mr-pics .mr-ctext{line-height:1.08}
 .mr-ctext{max-width:100%;overflow-wrap:break-word;text-wrap:balance}
+/* "between 70 and 80": the numbers are the big line */
+.mr-rlead{display:block;font-family:var(--body);font-weight:700;font-size:calc(var(--m)*3.3);line-height:1.15;margin-bottom:calc(var(--m)*.5)}
+.mr-rval{display:block;font-family:var(--display);font-weight:800;font-size:calc(var(--m)*4.2);line-height:1.12}
 .mr-calendar:not(.mr-tall) .mr-choices,.mr-thermometer.mr-tall .mr-choices{flex-direction:column;gap:calc(var(--m)*1.6)}
 .mr-calendar:not(.mr-tall) .mr-card,.mr-thermometer.mr-tall .mr-card{flex:1 0 auto}
 .mr-thermometer.mr-tall .mr-pics .mr-card{flex-direction:row;gap:calc(var(--m)*2.4)}
-.mr-thermometer.mr-tall img.pic.mr-cpic{height:calc(var(--m)*9)}
-/* no dealing of cards here: a question comes in with one soft move (see below) */
+.mr-thermometer.mr-tall img.pic.mr-cpic{width:calc(var(--m)*9);height:calc(var(--m)*9)}
+/* no dealing of cards here: the page stands still */
 .mr-page .choice:not(.yes):not(.no):not(.pick):not(.soft):not(.show){animation:none}
 
 /* "Pick it in the calendar.": an arrow that points at the picture, and the words */
-.mr-hint{margin:0;font-weight:800;font-size:calc(var(--m)*3.6);line-height:1.15;color:var(--ink)}
+.mr-hint{margin:0;font-family:var(--body);font-weight:700;font-size:calc(var(--m)*3.6);line-height:1.2;color:var(--ink)}
 .mr-go{display:flex;align-items:center;gap:calc(var(--m)*1.8)}
-.mr-arrow{flex:0 0 auto;display:block;width:calc(var(--m)*7.5);height:calc(var(--m)*6.4);background:var(--blue);
+.mr-arrow{flex:0 0 auto;display:block;width:calc(var(--m)*6);height:calc(var(--m)*5.2);background:var(--blue);
   -webkit-clip-path:polygon(0 50%,46% 0,46% 30%,100% 30%,100% 70%,46% 70%,46% 100%);clip-path:polygon(0 50%,46% 0,46% 30%,100% 30%,100% 70%,46% 70%,46% 100%)}
 .mr-forecast .mr-arrow,.mr-schedule .mr-arrow,.mr-report .mr-arrow,.mr-pretend .mr-arrow,.mr-tall.mr-calendar .mr-arrow{transform:rotate(90deg)}      /* the picture is on top: the arrow points up */
 .mr-k-panel .mr-body{justify-content:center}
-.mr-k-panel .mr-go{justify-content:center;font-size:calc(var(--m)*4.2)}
+.mr-k-panel .mr-go{justify-content:center;gap:calc(var(--m)*1.5);font-size:calc(var(--m)*3.8)}
 
 /* the rows of five places: match each day, coldest to warmest */
 .mr-match{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--m)*1.8)}
 .mr-mcol{display:flex;flex-direction:column;align-items:center;gap:calc(var(--m)*.5);border-radius:calc(var(--m)*1.6);padding:calc(var(--m)*.6);min-width:0}
-.mr-mcol.mr-mnow{outline:calc(var(--m)*.6) solid var(--blue);background:#EEF5FF}
+.mr-mcol.mr-mnow{outline:calc(var(--m)*.45) solid #12305C;outline-offset:0;background:#EEF5FF}
 .mr-mday{font-family:var(--display);font-weight:800;font-size:calc(var(--m)*3.4);line-height:1}
 .mr-olab{font-size:calc(var(--m)*2.8);color:#3D5B88}
-.mr-mslot{width:100%;box-sizing:border-box;min-height:calc(var(--m)*7.6*var(--v));display:flex;flex-direction:column;align-items:center;justify-content:center;border:calc(var(--m)*.4) dashed var(--soft);border-radius:calc(var(--m)*1.4);
+.mr-mslot{width:100%;box-sizing:border-box;min-height:calc(var(--m)*7.6*var(--v));display:flex;flex-direction:column;align-items:center;justify-content:center;border:calc(var(--m)*.3) dashed var(--soft);border-radius:calc(var(--m)*1.2);
   font-family:var(--display);font-weight:800;font-size:calc(var(--m)*3.8);line-height:1;background:#fff}
-.mr-mslot.filled{border-style:solid;border-color:var(--go);background:#E8F8EE}
+.mr-mslot.filled{border-style:solid;border-color:#8FA6C4;background:#E8F8EE;color:#12305C}
 .mr-tiles{flex:0 0 auto;width:70%;margin:0 auto}
 .mr-tile{background:#FFF3C4}
 .mr-ptiles .mr-tile{background:#fff}
@@ -156,16 +152,17 @@ img.pic.mr-cpic{height:calc(var(--m)*9.5);width:auto}
 
 /* the Next card: words only, nothing to pick. A dashed edge and the word "Next"; its writing is as dark as the
    rest (not pale). Two lines of room always, so the card keeps its size */
-.mr-q.next{display:flex;align-items:center;gap:calc(var(--m)*1.8);min-height:calc(var(--m)*12);padding:calc(var(--m)*1.6) calc(var(--m)*3);border:calc(var(--m)*.35) dashed #46638F;background:rgba(255,255,255,.5);pointer-events:none}
-.mr-nextlab{flex:0 0 auto;font-family:var(--display);font-weight:800;font-size:calc(var(--m)*2.8);line-height:1;letter-spacing:.03em;background:var(--ink);color:#fff;border-radius:99px;padding:calc(var(--m)*.7) calc(var(--m)*1.6)}
-.mr-nextask{margin:0;min-width:0;font-weight:800;font-size:calc(var(--m)*3.4);line-height:1.2;color:var(--ink)}
+.mr-q.next{display:flex;align-items:center;gap:calc(var(--m)*1.8);min-height:calc(var(--m)*12);padding:calc(var(--m)*1.6) calc(var(--m)*3);border:calc(var(--m)*.3) dashed #46638F;border-radius:calc(var(--m)*2.4);background:rgba(255,255,255,.42);box-shadow:none;pointer-events:none}
+.mr-nextlab{flex:0 0 auto;font-family:var(--display);font-weight:800;font-size:calc(var(--m)*2.7);line-height:1;letter-spacing:0;background:var(--ink);color:#fff;border-radius:99px;padding:calc(var(--m)*.7) calc(var(--m)*1.5)}
+.mr-nextask{margin:0;min-width:0;font-family:var(--body);font-weight:700;font-size:calc(var(--m)*3.2);line-height:1.25;color:var(--ink)}
 .mr-last .mr-nextask{color:#3D5B88}
 
-/* how a question comes in: one soft move, no bounce. The picture comes in the same way, once, with its page */
-.mr-q.on{animation:mr-in .28s ease-out backwards}
-.mr-q.next{animation:mr-in .28s ease-out .1s backwards}
-.mr-new>.mr-panel,.mr-new>.mr-rep{animation:mr-in .3s ease-out backwards}
-@keyframes mr-in{from{opacity:0;transform:translateY(calc(var(--m)*1))}}
+/* a question does not come in with a move: the page stands still, the new question is simply there */
+.mr-q.on,.mr-q.next,.mr-new>.mr-panel,.mr-new>.mr-rep{animation:none}
+
+/* the keyboard's place (Tab, a switch): a dark ring. It is weaker than every mark of an answer (right, wrong, the
+   way shown), so those are seen over it */
+:where(.mr-page) :where(button,[role="button"]):focus-visible{outline:3px solid #12305C;outline-offset:3px}
 
 /* ---------- the strip at the bottom, on a morning page ---------- */
 /* The feedback and the way are written here (the question is not: it stands in its card). The strip has a fixed
@@ -187,7 +184,7 @@ img.pic.mr-cpic{height:calc(var(--m)*9.5);width:auto}
 .mr-tvtitle{font-family:var(--display);font-weight:800;font-size:calc(var(--m)*3.4);letter-spacing:.04em}
 .mr-tvhead .mr-pretend{font-weight:800;font-size:calc(var(--m)*2.6);border:calc(var(--m)*.35) dashed var(--ink);border-radius:calc(var(--m)*1.2);padding:0 calc(var(--m)*1.2);background:#FFF3C4}
 .mr-tv .mr-day{padding:calc(var(--m)*.4)}
-.mr-tv img.pic.mr-wpic{height:calc(var(--m)*7.4)}
+.mr-tv img.pic.mr-wpic{width:calc(var(--m)*7.4);height:calc(var(--m)*7.4)}
 .mr-lines{margin:0;background:#fff;border-radius:calc(var(--m)*2.4);box-shadow:0 calc(var(--m)*.8) 0 rgba(18,48,92,.16);padding:calc(var(--m)*1.2) calc(var(--m)*1.6) calc(var(--m)*1.2) calc(var(--m)*4.6);
   font-weight:700;font-size:calc(var(--m)*2.6);line-height:1.25;display:flex;flex-direction:column;justify-content:space-evenly}
 .mr-lines li::marker{font-family:var(--display);font-weight:800;color:var(--blue)}
@@ -205,4 +202,3 @@ img.pic.mr-cpic{height:calc(var(--m)*9.5);width:auto}
 .mr-mtick.mr-minor{width:calc(var(--m)*1);border-top-width:calc(var(--m)*.2)}
 .mr-mtick b{position:absolute;left:calc(var(--m)*2.3);top:0;transform:translateY(-55%);font-size:calc(var(--m)*2.4);line-height:1}
 
-@media (prefers-reduced-motion:reduce){.mr-pulse,.mr-q.on,.mr-q.next,.mr-new>.mr-panel,.mr-new>.mr-rep{animation:none}}
