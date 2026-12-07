@@ -324,7 +324,9 @@ export default {
     const open = card(groups[gi], item, true);
     place.appendChild(open.box);
     mine.forEach(it => { if (it !== item) place.appendChild(card(groups.find(g => g.items.includes(it)), it, false).box); });
-    ctx.hear(open.ask, [item.ask]);
+    /* heard only by a tap (hover: false): a new card opens right under the pointer still resting where "Start" or
+       "Go on" was, and a hover would read the problem a second time by itself (review 12/07) */
+    ctx.hear(open.ask, [item.ask], { hover: false });
     const targets = open.targets;
 
     /* the Next card: words only. Nothing in it can be picked, held, focused or heard */

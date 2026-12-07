@@ -110,8 +110,9 @@ const CLIP_WAIT = 1500;         // ms a clip may take to arrive. After that the 
 
 function playClip(id, c, my, late) {
   /* the clip may take CLIP_WAIT to arrive; after that the device's own voice reads the line, if the aide allows it.
-     Without it the clip is waited for a little longer (late, LATE_WAIT) and still played: a problem is never
-     passed over in silence because the Wi-Fi was slow */
+     A PROBLEM's own line, or any line when there is no device voice, waits longer (late, LATE_WAIT) and is still
+     played: the iPad's own voice can stay silent (Alex 12/07: the problem was not read), and a problem is never
+     passed over in silence because the Wi-Fi was slow. Other lines (praise) keep the short wait. */
   return Promise.race([load(id, c, true), new Promise(r => setTimeout(r, late ? LATE_WAIT : CLIP_WAIT, null))]).then(b => {
     if (!b) return false;
     if (my !== token) return true;
@@ -167,7 +168,7 @@ export function say(text, o = {}) {
   const c = st.voice && !o.mute ? live() : null;
   if (!c) return pause(o.silentMs != null ? o.silentMs : readTime(text), my);
   const id = lineId(text);
-  if (clips[id]) return playClip(id, c, my, true).then(played => played ? null : (st.deviceVoice ? deviceVoice(text, my) : pause(readTime(text), my)));
+  if (clips[id]) return playClip(id, c, my, !st.deviceVoice || o.role === 'problem').then(played => played ? null : (st.deviceVoice ? deviceVoice(text, my) : pause(readTime(text), my)));
   if (st.deviceVoice) return deviceVoice(text, my);
   return pause(readTime(text), my);
 }

@@ -37,11 +37,13 @@
 .mr-panel .mr-date{height:var(--date);box-sizing:border-box;border:calc(var(--m)*.3) solid #B9CBE3;border-radius:calc(var(--m)*1.4);background:#fff;
   font-family:var(--display);font-weight:800;font-size:calc(var(--m)*3.8);line-height:1;text-align:left;padding:calc(var(--m)*1.1) calc(var(--m)*1.3);display:flex;align-items:flex-start}
 
-/* forecast: five days in a row. Today has a thicker edge and the word TODAY */
+/* forecast: five days in a row. Today is told by the word TODAY on a dark tag and a pale ground, never by a thick
+   ring (a thick blue ring is the "pick here" / "the way" ring; review 12/07) */
 .mr-fc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--m)*1.8)}
 .mr-panel .mr-day{box-sizing:border-box;min-width:0;border:calc(var(--m)*.35) solid #B9CBE3;border-radius:calc(var(--m)*2);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:calc(var(--m)*.4*var(--v));padding:calc(var(--m)*1.1*var(--v)) calc(var(--m)*.6)}
-.mr-panel .mr-day.mr-today{border:calc(var(--m)*.6) solid var(--blue);background:#EEF5FF}
+.mr-panel .mr-day.mr-today{background:#EEF5FF}
+.mr-panel .mr-day.mr-today .mr-dsub{background:var(--ink);color:#fff;border-radius:99px;padding:.1em .6em}
 .mr-dname{font-family:var(--display);font-weight:800;font-size:calc(var(--m)*4);line-height:1}
 img.pic.mr-wpic{width:calc(var(--m)*9.6*var(--v));height:calc(var(--m)*9.6*var(--v));object-fit:contain;object-position:center;flex:none}      /* one square place for every picture */
 .mr-temp{font-family:var(--display);font-weight:800;font-size:calc(var(--m)*5.4);line-height:1}
