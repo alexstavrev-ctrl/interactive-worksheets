@@ -38,6 +38,9 @@ fi
 step "Worksheet data: every answer is the right answer, every picture is here"
 node tools/check_content.mjs
 
+step "Morning Routine: every content rule finds its break (no sign-in, Do it together on every page, marks with no right answer, no name in the content, no ties)"
+node tests/content_rules.mjs
+
 step "The voice list is current"
 node tools/voice_lines.mjs --check
 
@@ -71,8 +74,11 @@ node tests/pointer.mjs
 step "What's Going On Now?: nothing shows the answer before his pick; the way starts where the activity started"
 node tests/schedule.mjs
 
-step "Morning Routine: every screen fits, the sign-in shows his name, coldest to warmest takes tied days either way"
+step "Morning Routine: every screen of both forms fits on each of their days, Do it together opens every page, a tied place is never asked, one tile"
 node tests/morning.mjs
+
+step "Morning Routine, the class sheet: the class list only from after the #, names refused and never cut, marks not scored, the count, Fix a mark"
+node tests/roster.mjs
 
 step "The robot plays every sheet"
 if [ "${FULL:-}" = 1 ]; then node tests/all.mjs; else node tests/all.mjs --quick; fi

@@ -1,38 +1,43 @@
-/* MORNING ROUTINE (sheet type morning, R0001-A), checked in a real browser (Playwright + Chromium).
+/* MORNING ROUTINE (sheet type morning, R0001 forms A and B, design v3.1), checked in a real browser (Playwright +
+   Chromium). The class list of the test is made up (stand-in names), given after the # of the link like a teacher
+   would; no real name is in this file.
 
      node tests/morning.mjs
      node tests/morning.mjs --base http://127.0.0.1:8765
+     node tests/morning.mjs --sizes 1024x690        only these sizes
 
    What must be true:
-   1. EVERY SCREEN IS COMPOSED (Alex 12/07: "those specific overlaps shouldn't really happen"). The whole sheet is
-      played from its first problem, twice (every answer right at once; then a wrong pick first on every problem, so
-      the way is written at the bottom and Help is there), at every size of an iPad in Safari: landscape with the
-      bars showing (1180x740, 1080x730, 1024x690), landscape full screen (1180x820, 1366x1024), upright (820x1100).
-      On EVERY problem, on the stop card between two pages and on the first practice problem:
+   1. EVERY SCREEN IS COMPOSED. Each form is played from its first card as it is run on each of its days (form A on
+      a Monday, a Friday and a Wednesday, which has no schedule page; form B on a Tuesday and a Thursday), twice
+      (every answer right at once; then a wrong pick first on every problem, so the way is written at the bottom
+      and Help is there). The two forms' own days at every size of an iPad in Safari: landscape with the bars
+      showing (1180x740, 1080x730, 1024x690), landscape full screen (1180x820, 1366x1024), upright (820x1100); the
+      other days at the smallest landscape and upright.
+      On EVERY card, on the stop card between two pages and on the first practice problem:
         - nothing is off the screen and the page does not scroll,
-        - no two of these overlap: each thing in the top bar (Home, Teacher, the title, the stamps, "N in a row",
-          the score ...), the Help button, the line at the bottom, the tiny created line, the picture, each
-          question card and its number,
+        - no two of these overlap: each thing in the top bar, the Help button, the line at the bottom, the tiny
+          created line, the picture, each question card and its badge; the tiles of the class sheet, and inside
+          a tile its portrait, its name and its mark; the cards of the schedule and the times under them,
         - nothing sticks out of its card or picture, no writing is cut,
         - every answer that can be picked is at least 64 px tall and wide, the question is at least 20 px,
-        - the line at the bottom stays inside its strip, two lines at most (its room is kept: the page above
-          never changes its size for it).
+        - the line at the bottom stays inside its strip, two lines at most.
       And through each page:
-        - THE PICTURE STAYS: it is the same picture from question to question (not drawn again), and the open
-          card's place and the Next card do not move,
-        - THE NEXT CARD GIVES NOTHING AWAY AND IS ONLY WORDS: it never holds the open question's answer or one of
-          its cards; nothing in it can be picked, focused or heard; its words have not been said by the voice,
+        - THE PICTURE STAYS: it is the same picture from card to card (not drawn again), and the open card's
+          place and the Next card do not move,
+        - THE NEXT CARD GIVES NOTHING AWAY AND IS ONLY WORDS,
         - each question is read by the voice once (its own line, once),
-        - A CHANGE OF SIZE in the middle of a question (Safari's bars come: 80 px less height; the iPad is turned)
-          leaves the page composed, with the same picture.
-      At 1024x690, the smallest of them, the weather's picture answers and the coldest-to-warmest row are named
-      in the result (they are the tightest places).
-   2. THE SIGN-IN CARD shows the full name saved on the device (the link's n= and l=), never "{fullname}".
-   3. COLDEST TO WARMEST (Alex's card 12/07: real week, order by the high): days with the same high go in either
-      order. At the first place both 71° days are right; after one is picked, only the other 71° day is right
-      at the next place, and the day already in the row is wrong.
-   4. NOTHING GIVES AN ANSWER AWAY: before a pick, no forecast day, date or schedule card has a mark (.mr-was or
-      .mr-pulse) on the question being asked, and a question that waits shows no answer boxes.
+        - A CHANGE OF SIZE in the middle of a question leaves the page composed, with the same picture.
+   2. NO SIGN-IN: no card asks for his name. "DO IT TOGETHER" opens every page: its first card, and only that one.
+   3. COLDEST TO WARMEST: a tied place is never asked. Monday (71, like Friday) stands in the row when the card
+      opens; only Friday is right; after it the other days go in by themselves and the row is full.
+   4. NOTHING GIVES AN ANSWER AWAY: before a pick on a scored problem nothing in the picture is marked, and a
+      question that waits shows no answer boxes.
+   5. THE WEEKDAY: the schedule page is the day's own (its title, its cards); a Wednesday has none.
+   6. THE THERMOMETER: only 0, 50 and 100 are written on the scale; the star stands at its 10.
+   7. THE NOW FLAG is not on the time line while the clock is read and while "What comes next?" is open; it lands
+      with the way after a miss and stays once that question is done.
+   8. ONE TILE: the page of sheets shows one Morning Routine, the form of the day (A on Monday, Wednesday and
+      Friday, B on Tuesday and Thursday; A on a day with no school).
 
    It starts its own web server on a free port unless --base is given. Exit code 1 when a check fails. */
 
@@ -49,8 +54,17 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i < 0 ? d : process.argv[i + 1]; };
 let base = arg('base', ''), srv = null;
 if (!base) { srv = await serve(root); base = 'http://127.0.0.1:' + srv.address().port; }
-const ID = 'R0001-A';
-const sheet = await (await fetch(base + '/content/sheets/' + ID + '.json')).json();     // the sheet that is served (also with --base)
+const { default: TYPE } = await import('../js/types/morning.js');
+const MATES = [['Ana', true], ['Ben'], ['Kai'], ['Lee'], ['Max'], ['Sam'], ['Zoe', true]].map(([name, girl]) => ({ name, girl: !!girl }));      // made-up stand-ins
+const LINK = '#n=Testname&c=' + MATES.map(x => x.name + (x.girl ? ':g' : '')).join(',');
+const RAW = {};
+for (const id of ['R0001-A', 'R0001-B']) RAW[id] = await (await fetch(base + '/content/sheets/' + id + '.json')).json();     // the sheets that are served (also with --base)
+/* the sheet as it is run on that weekday with this class list (the type's own prepare) */
+const sheetOn = (id, day) => TYPE.prepare(RAW[id], { day, roster: MATES });
+let ID = 'R0001-A', DAY = 'Mon', sheet = sheetOn(ID, DAY);
+const use = (id, day) => { ID = id; DAY = day; sheet = sheetOn(id, day); };
+const names = ['Testname', ...MATES.map(x => x.name)];
+const askOf = it => String(it.ask).replace('{who}', it.kind === 'mark' && it.who !== 'me' ? MATES[it.who].name : '');
 const fails = [];
 const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (!ok) fails.push(what); };
 
@@ -60,7 +74,7 @@ async function open(item, size) {
   const p = await ctx.newPage();
   const errors = [];
   p.on('pageerror', e => errors.push(e.message));
-  await p.goto(base + '/index.html?sheet=' + ID + '&seed=7&test=1&hover=0&item=' + item + '#n=Testname&l=Testlast');
+  await p.goto(base + '/index.html?sheet=' + ID + '&day=' + DAY + '&seed=7&test=1&hover=0&item=' + item + LINK);
   await p.waitForSelector('#startbtn[data-armed]'); await p.click('#startbtn');
   await p.waitForSelector('#open', { state: 'hidden' });
   await p.waitForSelector('#play [data-t="ok"][data-armed]', { timeout: 15000 });
@@ -87,6 +101,17 @@ function composition() {
   add(document.querySelector('#helpbtn')); add(document.querySelector('#coachtext')); add(document.querySelector('#made'));
   document.querySelectorAll('#stage .mr-panel, #stage .mr-lines, #stage .partstop').forEach(n => add(n));
   document.querySelectorAll('#stage .mr-q').forEach((q, k) => { add(q, 'question card ' + (k + 1)); add(q.querySelector('.mr-n'), 'the number of card ' + (k + 1)); });
+  /* the class sheet: the tiles and the title; inside a tile the portrait, the name and the mark. The schedule: the
+     cards, the times under them, the key line */
+  const clear = (list, what) => { const v = list.filter(vis).map(n => ({ n, r: R(n) })); for (let i = 0; i < v.length; i++) for (let j = i + 1; j < v.length; j++) if (hit(v[i].r, v[j].r)) out.push('overlap in ' + what + ': ' + name(v[i].n) + ' ' + words(v[i].n) + ' and ' + name(v[j].n) + ' ' + words(v[j].n)); };
+  clear([...document.querySelectorAll('#stage .mr-att .mr-ptitle, #stage .mr-seat')], 'the class sheet');
+  document.querySelectorAll('#stage .mr-seat').forEach(t => clear([...t.querySelectorAll('.mr-spic, .mr-sname, .mr-smark')], 'a tile'));
+  clear([...document.querySelectorAll('#stage .mr-sched .mr-act, #stage .mr-sched .tl-lab, #stage .mr-sched .mr-key, #stage .mr-sched .tl-flag b')], 'the schedule');
+  clear([...document.querySelectorAll('#stage .mr-q.on .mr-mbtn, #stage .mr-q.on .mr-head')], 'the mark card');
+  clear([...document.querySelectorAll('#stage .mr-thpick')], 'the thermometers');
+  document.querySelectorAll('#stage .mr-sname, #stage .mr-aname, #stage .mr-mlab, #stage .mr-smark').forEach(n => { if (vis(n) && n.scrollWidth > n.clientWidth + 2) out.push('cut: ' + name(n) + ' ' + words(n)); });
+  /* a mark is never a check or an X */
+  if (document.querySelector('#stage .mr-mbtn.yes, #stage .mr-mbtn.no')) out.push('a mark answer has a check or an X');
   for (const b of blocks) if (b.r.l < -1 || b.r.t < -1 || b.r.r > W + 1 || b.r.b > H + 1) out.push('off the screen: ' + b.label + ' ' + words(b.n));
   for (let i = 0; i < blocks.length; i++) for (let j = i + 1; j < blocks.length; j++) {
     const a = blocks[i], b = blocks[j];
@@ -101,7 +126,7 @@ function composition() {
   document.querySelectorAll('#stage .mr-q, #stage .mr-panel').forEach(box => {
     const br = R(box);
     box.querySelectorAll('*').forEach(n => {
-      if (!vis(n) || n.classList.contains('mr-n') || n.closest('.mr-th, .mr-mini')) return;
+      if (!vis(n) || n.classList.contains('mr-n') || n.closest('.mr-thart, .tl-timeline') || n.classList.contains('mr-sme')) return;
       const r = R(n);
       if (r.b > br.b + 1.5 || r.r > br.r + 1.5 || r.l < br.l - 1.5 || r.t < br.t - 1.5) out.push('sticks out of ' + name(box) + ': ' + name(n) + ' ' + words(n));
       if (n.matches('.mr-card, .mr-ask, .mr-hint, .mr-date, .mr-day, .mr-act, .mr-mslot, .mr-ctext, .mr-nextask')) {
@@ -139,9 +164,9 @@ function cards() {
   };
 }
 /* does this writing hold the answer of the open question, or one of its cards (as a whole word)? */
-const DAY = { Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
+const DAYNAME = { Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
 const plain = t => ' ' + String(t).toLowerCase().replace(/[^a-z0-9:]+/g, ' ').trim() + ' ';
-const holds = (text, it) => [String(it.answer), DAY[it.answer] || '', ...(it.kind === 'cards' ? it.choices.map(c => String(c.text)) : [])]
+const holds = (text, it) => [String(it.answer == null ? '' : it.answer), DAYNAME[it.answer] || '', ...(it.kind === 'cards' && it.choices ? it.choices.map(c => String(c.text)) : []), ...(it.kind === 'mark' ? names : [])]
   .filter(w => w && !w.includes('{')).some(w => plain(text).includes(plain(w)));
 
 const DEAF = 700;        // a click right after another pick is not taken (engine/access.js DEAF): wait it out
@@ -163,7 +188,7 @@ async function playAll(w, h, miss) {
         const bad = await p.$('#stage [data-t="x"][data-armed]');
         if (bad) {
           await bad.click({ force: true });
-          await p.waitForFunction(() => document.querySelector('#stage').dataset.tries === '1' && document.querySelector('#stage [data-t="ok"][data-armed]') && !document.querySelector('#helpbtn').hidden, null, { timeout: 20000 });
+          await p.waitForFunction(g => document.querySelector('#stage').dataset.tries === '1' && document.querySelector('#stage [data-t="ok"][data-armed]') && (g || !document.querySelector('#helpbtn').hidden), !!it.guided, { timeout: 20000 });
           await p.waitForTimeout(DEAF);
         }
       }
@@ -175,7 +200,7 @@ async function playAll(w, h, miss) {
       if (c.next == null) say('there is no Next card');
       else if (!c.last && holds(c.next, it)) say('the Next card gives the answer away: "' + c.next + '"');
       if (!miss && c.spoken.length) {
-        const mine = c.spoken.filter(x => x.endsWith(': ' + it.ask)).length, due = sheet.items.slice(0, k + 1).filter(x => x.ask === it.ask).length;
+        const mine = c.spoken.filter(x => x.endsWith(': ' + askOf(it))).length, due = sheet.items.slice(0, k + 1).filter(x => askOf(x) === askOf(it)).length;
         if (mine !== due) say('the question was read ' + mine + ' times by the voice, not ' + due);
         if (!c.last && c.spoken.some(x => x.endsWith(': ' + c.next))) say('the Next card\'s words were said by the voice');
       }
@@ -189,7 +214,7 @@ async function playAll(w, h, miss) {
       if (c.row) { tight.row = tight.row || c.row; if (!c.row.fits) say('the coldest-to-warmest row does not fit its card'); }
       if (c.pics) { tight.pics = tight.pics || c.pics; if (!c.pics.fits) say('the picture answers do not fit their card'); }
       /* a change of size in the middle of a question: Safari's bars come (80 px less height), the iPad is turned */
-      if (!miss && (k === 1 || (it.kind === 'order' && it.slot === 1))) {
+      if (!miss && (k === 1 || it.kind === 'order' || it.count || it.flag === 'now' || /star/.test(it.ask))) {
         for (const [ww, hh, what] of [[w, h - 80, 'with 80 px less height'], [h, w, 'turned']]) {
           await p.setViewportSize({ width: ww, height: hh }); await p.waitForTimeout(300);
           await look(where + ', ' + what + ' (' + ww + 'x' + hh + ')'); seen++;
@@ -222,49 +247,108 @@ async function playAll(w, h, miss) {
   await close();
   return { found, seen, tight };
 }
-for (const [w, h] of SIZES) {
-  const [a, b] = await Promise.all([playAll(w, h, false), playAll(w, h, true)]);
-  const found = [...a.found, ...b.found], kinds = [...new Set(found.map(x => x.replace(/^[^:]*: /, '')))];
-  if (w === 1024 && h === 690) {
-    const t = a.tight;
-    check(!!t.pics && t.pics.fits && t.pics.h >= 64, `1024x690: the weather's picture answers fit their card (${t.pics ? t.pics.n + ' boxes of ' + t.pics.w + 'x' + t.pics.h + ' px' : 'none found'})`);
-    check(!!t.row && t.row.fits, `1024x690: the coldest-to-warmest row fits its card (${t.row ? t.row.w + 'x' + t.row.h + ' px' : 'not found'})`);
+const SMALL = SIZES.filter(([w, h]) => (w === 1024 && h === 690) || (w === 820 && h === 1100));
+for (const [id, day, sizes] of [['R0001-A', 'Mon', SIZES], ['R0001-B', 'Tue', SIZES], ['R0001-A', 'Fri', SMALL], ['R0001-A', 'Wed', SMALL], ['R0001-B', 'Thu', SMALL]]) {
+  use(id, day);
+  for (const [w, h] of sizes) {
+    const [a, b] = await Promise.all([playAll(w, h, false), playAll(w, h, true)]);
+    const found = [...a.found, ...b.found], kinds = [...new Set(found.map(x => x.replace(/^[^:]*: /, '')))];
+    if (w === 1024 && h === 690 && day === 'Mon') {
+      const t = a.tight;
+      check(!!t.pics && t.pics.fits && t.pics.h >= 64, `1024x690: the weather's picture answers fit their card (${t.pics ? t.pics.n + ' boxes of ' + t.pics.w + 'x' + t.pics.h + ' px' : 'none found'})`);
+      check(!!t.row && t.row.fits, `1024x690: the coldest-to-warmest row fits its card (${t.row ? t.row.w + 'x' + t.row.h + ' px' : 'not found'})`);
+    }
+    check(!found.length, `${id} on ${day}, ${w}x${h}: every screen is composed (${a.seen + b.seen} screens looked at)` + (found.length ? `: ${found.length} things wrong, ${kinds.length} kinds:\n       ` + kinds.slice(0, 12).join('\n       ') + '\n       first: ' + found[0] : ''));
   }
-  check(!found.length, `${w}x${h}: every screen is composed (${a.seen + b.seen} screens looked at)` + (found.length ? `: ${found.length} things wrong, ${kinds.length} kinds:\n       ` + kinds.slice(0, 12).join('\n       ') + '\n       first: ' + found[0] : ''));
 }
 
-/* 2 + 4: the first problem of each page */
-const firstOf = sheet.parts.map((_, k) => sheet.items.findIndex(i => (i.part || 0) === k));
-for (const [k, idx] of firstOf.entries()) {
-  const { p, errors, close } = await open(idx);
-  const r = await p.evaluate(() => ({
-    given: document.querySelectorAll('.mr-q.on ~ * .mr-was, .mr-panel .mr-pulse').length,
-    waiting: document.querySelectorAll('.mr-q:not(.on) .mr-card').length }));
-  check(r.given === 0, `page ${k + 1} (${sheet.parts[k].screen}): nothing marked before the pick`);
-  check(r.waiting === 0, `page ${k + 1}: a question that waits shows no answer boxes (${r.waiting})`);
-  check(!errors.length, `page ${k + 1}: no page error ${errors.join(' | ')}`);
-  if (k === 0) {
-    const names = await p.$$eval('.mr-q.on .mr-ctext', ns => ns.map(n => n.textContent));
-    check(names.includes('Testname Testlast') && !names.some(t => t.includes('{')), 'the sign-in card shows the name saved on the device: ' + names.join(', '));
+/* 2: no sign-in; "Do it together" is the first card of every page, and only that one */
+for (const [id, day] of [['R0001-A', 'Mon'], ['R0001-A', 'Fri'], ['R0001-A', 'Wed'], ['R0001-B', 'Tue'], ['R0001-B', 'Thu']]) {
+  use(id, day);
+  check(!sheet.items.some(i => /sign in/i.test(i.ask) || JSON.stringify(i).includes('{fullname}')), `${id} on ${day}: no sign-in card`);
+  const pages = sheet.parts.map((_, k) => sheet.items.filter(i => i.part === k));
+  check(pages.every(mine => mine.length && mine[0].guided && mine.filter(i => i.guided).length === 1), `${id} on ${day}: the first card of every page, and only that one, is "Do it together" (${pages.length} pages)`);
+  check(sheet.parts.some(p => p.screen === 'schedule') === (day !== 'Wed'), `${id} on ${day}: ${day === 'Wed' ? 'no schedule page (the late-start times are not known)' : 'the schedule page is there'}`);
+}
+
+/* 4: the first scored problem of each page: nothing is marked before the pick */
+for (const [id, day] of [['R0001-A', 'Mon'], ['R0001-B', 'Tue']]) {
+  use(id, day);
+  for (const [k, part] of sheet.parts.entries()) {
+    if (part.screen === 'attendance') continue;                               // its scored problem needs a full sheet: tests/roster.mjs
+    const idx = sheet.items.findIndex(i => i.part === k && !i.guided && i.scored !== false);
+    const { p, errors, close } = await open(idx);
+    const r = await p.evaluate(() => ({
+      given: document.querySelectorAll('.mr-panel .mr-pulse, .mr-panel .yes, .mr-panel .show').length,
+      waiting: document.querySelectorAll('.mr-q:not(.on) .mr-card').length,
+      flag: document.querySelectorAll('.mr-panel .tl-flag').length,
+      labels: [...document.querySelectorAll('.mr-thsvg g[data-value]')].filter(g => getComputedStyle(g).display !== 'none').map(g => g.dataset.value),
+      star: (() => { const st = document.querySelector('.mr-thstar'), tick = document.querySelector('.mr-tick[data-k="tick:40"]'); if (!st || !tick) return null; const a = st.getBoundingClientRect(), b = tick.getBoundingClientRect(); return Math.abs((a.top + a.bottom) / 2 - (b.top + b.bottom) / 2); })(),
+      day: (document.querySelector('.mr-keyday') || {}).textContent || '' }));
+    check(r.given === 0, `${id} page ${k + 1} (${part.screen}): nothing marked before the pick`);
+    check(r.waiting === 0, `${id} page ${k + 1}: a question that waits shows no answer boxes (${r.waiting})`);
+    check(!errors.length, `${id} page ${k + 1}: no page error ${errors.join(' | ')}`);
+    if (part.screen === 'thermometer' || part.screen === 'thermo3') check([...new Set(r.labels)].sort((a, b) => a - b).join() === '0,50,100', `${id} page ${k + 1}: only 0, 50 and 100 are written on the scale (${[...new Set(r.labels)].join(', ')})`);
+    if (part.screen === 'thermometer') check(r.star != null && r.star < 2, `${id} page ${k + 1}: the star stands at the mark of 40 (${r.star == null ? 'no star' : r.star.toFixed(1) + ' px off'})`);
+    if (part.screen === 'schedule') {
+      /* 7: the first scored problem here is "What comes next?": no Now flag yet; it lands with the way, and stays */
+      check(r.flag === 0, `${id} schedule: no Now flag while "What comes next?" is open`);
+      check(r.day === sheet.morning.schedule.day, `${id} on ${day}: the schedule is the day's own ("${r.day}")`);
+      await p.click('#stage [data-t="x"][data-armed]', { force: true });
+      await p.waitForFunction(() => document.querySelector('#stage').dataset.tries === '1' && document.querySelector('#stage [data-t="ok"][data-armed]'), null, { timeout: 15000 });
+      check(await p.$$eval('.mr-panel .tl-flag', n => n.length) === 1, `${id} schedule: the Now flag lands with the way after a miss`);
+      await p.waitForTimeout(DEAF); await p.click('#stage [data-t="ok"][data-armed]', { force: true });
+      await p.waitForFunction(() => /^When does/.test((document.querySelector('.mr-q.on .mr-ask') || {}).textContent || ''), null, { timeout: 15000 });
+      check(await p.$$eval('.mr-panel .tl-flag', n => n.length) === 1, `${id} schedule: the Now flag stays once that question is done`);
+    }
+    await close();
   }
+}
+/* 5: the other weekdays' schedule pages are their own */
+for (const [id, day, special] of [['R0001-A', 'Fri', 'Speech'], ['R0001-B', 'Thu', 'Cooking']]) {
+  use(id, day);
+  const { p, close } = await open(sheet.items.findIndex(i => sheet.parts[i.part].screen === 'schedule'));
+  const r = await p.evaluate(() => ({ day: (document.querySelector('.mr-keyday') || {}).textContent, cards: [...document.querySelectorAll('.mr-act .mr-aname')].map(n => n.textContent), cbi: !!document.querySelector('.mr-act img[src*="cbi"]') }));
+  check(r.day === sheet.morning.schedule.day && r.cards.includes(special) && r.cards.join() === sheet.morning.schedule.cards.map(c => c.name).join(), `${id} on ${day}: ${r.day}, with ${special} (${r.cards.join(', ')})`);
+  if (day === 'Thu') check(r.cbi, 'the CBI card has its bus picture');
   await close();
 }
 
-/* 3: coldest to warmest, ties either way */
-const o0 = sheet.items.findIndex(i => i.kind === 'order' && i.slot === 0);
+/* 3: coldest to warmest, a tied place is never asked */
+use('R0001-A', 'Mon');
 {
-  const { p, close } = await open(o0);
+  const { p, close } = await open(sheet.items.findIndex(i => i.kind === 'order'));
   const m0 = await marks(p);
-  check(m0['day:Mon'] === 'ok' && m0['day:Fri'] === 'ok' && m0['day:Tue'] === 'x' && m0['day:Wed'] === 'x',
-    'first place: Monday and Friday (both 71°) are right, the others wrong ' + JSON.stringify(m0));
-  await pickDay(p, 'Fri');
-  await p.waitForFunction(() => document.querySelector('.mr-q.on .mr-mnow') && [...document.querySelectorAll('.mr-order .mr-mslot.filled')].length === 1, null, { timeout: 15000 }).catch(() => {});
-  await p.waitForSelector('#play [data-t="ok"][data-armed]', { timeout: 15000 });
-  const m1 = await marks(p);
-  check(m1['day:Mon'] === 'ok' && m1['day:Fri'] === 'x', 'second place after Friday: only Monday is right, Friday is already in the row ' + JSON.stringify(m1));
-  const slot = await p.$eval('.mr-order .mr-mslot.filled', n => n.textContent).catch(() => '');
-  check(slot === 'Fri', 'Friday is written in the first place of the row: "' + slot + '"');
+  const row0 = await p.$$eval('.mr-q.on .mr-order .mr-mslot', ns => ns.map(n => n.textContent));
+  check(row0.join() === 'Mon,?,?,?,?', 'the row opens with Monday in its first place (Monday and Friday are both 71): ' + row0.join(' '));
+  check(m0['day:Fri'] === 'ok' && ['Mon', 'Tue', 'Wed', 'Thu'].every(d => m0['day:' + d] === 'x'), 'only Friday is right (Monday is in the row already) ' + JSON.stringify(m0));
+  /* the order card is the last of its page: read the row and the line as soon as the row is full, before the page goes on */
+  await p.click('#play button[data-k="day:Fri"]', { force: true });
+  const got = await p.waitForFunction(() => {
+    const row = [...document.querySelectorAll('.mr-q .mr-order .mr-mslot')].map(n => n.textContent).join();
+    const line = document.querySelector('#coachtext').textContent;
+    return row === 'Mon,Fri,Tue,Wed,Thu' && /The days are in order\./.test(line) ? { row, line } : null;
+  }, null, { timeout: 6000, polling: 50 }).then(h => h.jsonValue()).catch(() => null);
+  const seen = got || await p.evaluate(() => ({ row: [...document.querySelectorAll('.mr-q .mr-order .mr-mslot')].map(n => n.textContent).join(), line: document.querySelector('#coachtext').textContent }));
+  check(seen.row === 'Mon,Fri,Tue,Wed,Thu', 'after Friday the other days go in by themselves: ' + seen.row);
+  check(/The days are in order\./.test(seen.line), 'the line says "The days are in order." (' + seen.line + ')');
   await close();
+}
+
+/* 8: one tile on the page of sheets, the form of the day */
+for (const [day, date] of [['Mon', 7], ['Tue', 8], ['Wed', 7], ['Thu', 8], ['Fri', 7], ['Sat', 7]]) {
+  const ctx = await browser.newContext({ viewport: { width: 1180, height: 740 }, hasTouch: true }), p = await ctx.newPage();
+  await p.goto(base + '/index.html?test=1&hover=0&seed=7&day=' + day + '#n=Testname');
+  await p.waitForSelector('#startbtn[data-armed]'); await p.click('#startbtn');
+  await p.waitForSelector('#home:not([hidden]) #tiles .tile[data-armed]', { timeout: 15000 });
+  const tiles = await p.$$eval('#tiles .tile .ttitle', ns => ns.map(n => n.textContent).filter(t => t === 'Morning Routine').length);
+  await p.waitForTimeout(DEAF);
+  await p.click('#tiles .tile:has(.ttitle:text-is("Morning Routine"))');
+  await p.waitForSelector('#startbtn[data-armed]'); await p.click('#startbtn');
+  await p.waitForSelector('#play .mr-q.on .mr-ask', { timeout: 15000 });
+  const q = await p.$eval('#play .mr-q.on .mr-ask', n => n.textContent);
+  check(tiles === 1 && new RegExp('^Today is December ' + date + '\\.').test(q), `on a ${day} the page of sheets has one Morning Routine tile, and it opens form ${date === 7 ? 'A' : 'B'} (${tiles} tile${tiles === 1 ? '' : 's'}; "${q}")`);
+  await ctx.close();
 }
 
 await browser.close(); if (srv) srv.close();

@@ -50,7 +50,8 @@ page.on('requestfailed', r => { if (!/voice\/clips\.json|assets\/pictures\//.tes
 page.on('response', r => { if (r.status() >= 400 && !/voice\/clips\.json|assets\/pictures\//.test(r.url())) errors.push(r.status() + ': ' + r.url()); });
 
 const says = arg('says', '');
-const url = base + '/index.html?sheet=' + sheet + '&seed=' + seed + (real ? '&marks=1' : '&test=1') + '&hover=' + (how === 'hover' ? 1 : 0) + '&dwell=' + dwell + (from ? '&item=' + from : '') + (says ? '&says=' + says : '');
+const url = base + '/index.html?sheet=' + sheet + '&seed=' + seed + (real ? '&marks=1' : '&test=1') + '&hover=' + (how === 'hover' ? 1 : 0) + '&dwell=' + dwell + (from ? '&item=' + from : '') + (says ? '&says=' + says : '') + (arg('day', '') ? '&day=' + arg('day', '') : '') +
+  (arg('class', '') ? '#n=Testname&c=' + arg('class', '') : '');      // --class Ana:g,Ben,...: a made-up class list, for the Morning Routine's attendance page
 await page.goto(url);
 await page.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('iw1.sessions')) localStorage.removeItem(k); });
 if (shots) fs.mkdirSync(shots, { recursive: true });

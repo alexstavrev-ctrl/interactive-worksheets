@@ -78,6 +78,30 @@ for (const s of sheets) {
   });
 }
 
+/* Morning Routine (design of 12/08/2026): EVERY page opens with a "Do it together", so the cue is said on the first
+   card of each page, once, and on no other card. (No class list on this device: the sheet opens on the calendar.) */
+{
+  const { default: TYPE } = await import('../js/types/morning.js');
+  const all = fs.readdirSync(path.join(root, 'content', 'sheets')).filter(f => /^R0001-/.test(f)).map(f => JSON.parse(fs.readFileSync(path.join(root, 'content', 'sheets', f), 'utf8')));
+  for (const raw of all) {
+    const day = Object.keys(raw.morning.schedules)[0], run = TYPE.prepare(raw, { day, roster: [] });
+    check('cue: ' + raw.id + ' on ' + day + ': "' + CUE + '" is said on the first card of each of its ' + run.parts.length + ' pages, and on no second card', async () => {
+      for (let k = 0; k < run.items.length; k++) {
+        const first = k === 0 || run.items[k - 1].part !== run.items[k].part, second = !first && (k === 1 || run.items[k - 2].part !== run.items[k - 1].part);
+        if (!first && !second) continue;
+        const t = await open(raw.id, 'test=1&hover=0&day=' + day + '&item=' + k);
+        try {
+          await t.page.waitForSelector('#play [data-t="ok"][data-armed]', { timeout: 30000 });
+          const said = await t.page.evaluate(() => (window.__spoken || []).filter(l => /^problem: /.test(l)));
+          eq(said.filter(l => l === 'problem: ' + CUE).length, first ? 1 : 0, 'page ' + (run.items[k].part + 1) + ' (' + run.parts[run.items[k].part].name + '), card ' + (first ? 1 : 2) + ': times the cue was said');
+          if (first) ok(said.indexOf('problem: ' + CUE) < said.indexOf('problem: ' + run.items[k].ask), 'the cue comes before the question');
+          eq(t.errors, [], 'page errors');
+        } finally { await t.close(); }
+      }
+    });
+  }
+}
+
 check('pause: with "Voice by itself: none" the cue waits only as long as saying it takes (M0121-G, real speed)', async () => {
   const t = await open('M0121-G', 'marks=1&hover=0&says=none');
   const { page } = t;

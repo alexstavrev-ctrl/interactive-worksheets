@@ -39,17 +39,32 @@ let base = arg('base', ''), srv = null;
 if (!base) { srv = await serve(root); base = 'http://127.0.0.1:' + srv.address().port; }
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'iw-said-'));
+/* A sheet that is not the same every day (the Morning Routine: a schedule page for each weekday of the form, an
+   attendance page only with a class list on the device) is played on each of its days, with a made-up class list
+   and, once a day, with none. */
+const CLASS = 'Ana:g,Ben,Kai,Lee,Max,Sam T.,Zoe:g';
+const daysOf = id => { try { const m = JSON.parse(fs.readFileSync(path.join(root, 'content', 'sheets', id + '.json'), 'utf8')).morning; return m && m.schedules ? Object.keys(m.schedules).concat(m.scheduleNone || []) : null; } catch (e) { return null; } };
 const jobs = [];
 if (quickRun) {
-  sheets.forEach((s, k) => { jobs.push({ sheet: s, how: 'click', plan: 'right', size: sizes[0] }); if (k % 3 === 0) jobs.push({ sheet: s, how: 'hover', plan: 'wrong1', size: sizes[0] }); });
+  sheets.forEach((s, k) => {
+    const days = daysOf(s);
+    if (days) { days.forEach((day, n) => jobs.push({ sheet: s, how: n % 2 ? 'hover' : 'click', plan: n % 2 ? 'wrong1' : 'right', size: sizes[0], day, cls: CLASS })); jobs.push({ sheet: s, how: 'click', plan: 'right', size: sizes[0], day: days[0] }); return; }
+    jobs.push({ sheet: s, how: 'click', plan: 'right', size: sizes[0] }); if (k % 3 === 0) jobs.push({ sheet: s, how: 'hover', plan: 'wrong1', size: sizes[0] });
+  });
 } else {
-  for (const size of sizes) for (const sheet of sheets) for (const how of hows) for (const plan of plans) jobs.push({ sheet, how, plan, size });
+  for (const size of sizes) for (const sheet of sheets) {
+    const days = daysOf(sheet);
+    if (!days) { for (const how of hows) for (const plan of plans) jobs.push({ sheet, how, plan, size }); continue; }
+    for (const day of days) { for (const how of hows) for (const plan of plans) jobs.push({ sheet, how, plan, size, day, cls: CLASS }); jobs.push({ sheet, how: 'click', plan: 'right', size, day }); }
+  }
 }
 
 function runOne(job, n) {
   return new Promise(resolve => {
     const saidFile = path.join(tmp, n + '.json');
     const a = ['tests/robot.mjs', '--sheet', job.sheet, '--how', job.how, '--plan', job.plan, '--size', job.size, '--base', base, '--quiet', '--said', saidFile, '--max', '300'];
+    if (job.day) a.push('--day', job.day);
+    if (job.cls) a.push('--class', job.cls);
     const c = spawn(process.execPath, a, { cwd: root });
     let out = '', err = '';
     c.stdout.on('data', d => { out += d; }); c.stderr.on('data', d => { err += d; });

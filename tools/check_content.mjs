@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { NAMES, loadTypes } from '../js/types/index.js';
 import { minutes } from '../js/engine/words.js';
 import { givesAway } from '../js/types/morning.js';
+import { check as morningDay, checkRaw as morningRaw, STANDINS } from './morning_rules.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = f => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
@@ -107,18 +108,24 @@ const RULES = {
     if (!i.things || i.things.length !== 2 || i.things[0].price !== +k[0] || i.things[1].price !== +k[2]) say('the two things and their prices do not match the keys');
     (i.things || []).forEach(t => { picture(t.picture, where); if (!i.story.includes('$' + t.price)) say('the story does not show $' + t.price); });
   },
-  /* the morning routine (Alex 12/07/2026): every question has its answer among its picks, and a line for the way */
+  /* the morning routine: every question has its answer among its picks, and a line for the way. A mark has no
+     right answer and no way (his own row is the one that is modelled); a count takes answer and picks from his marks */
   morning(i, say) {
     if (!i.ask) say('no question (ask)');
+    if (!['routine', 'questions', 'skip-count', 'schedule'].includes(i.practises)) say('"practises" says what the problem practises: routine, questions, skip-count or schedule');
+    if (i.kind === 'mark') {
+      if (i.who !== 'me' && (i.way || i.answer != null)) say('a classmate\'s mark has no right answer and no way');
+      if (i.who === 'me' && !i.way) say('his own row needs its way (it is modelled)');
+      return;
+    }
+    if (i.count) { if (i.kind !== 'cards' || i.choices || i.answer != null || i.way) say('a count is a pick of cards with no fixed answer, choices or way: all three are made from his marks'); return; }
     if (!i.way) say('no way (the line written when the way is shown)');
     if (i.kind === 'cards') {
-      if (!Array.isArray(i.choices) || i.choices.length < 2) say('cards need two choices or more');
+      if (!Array.isArray(i.choices) || i.choices.length < 3) say('cards need three choices or more');
       else {
         if (i.choices.filter(c => c.text === i.answer).length !== 1) say('the answer is not exactly one of the cards');
         for (const c of i.choices) if (c.picture) picture(c.picture, 'card ' + c.text);
       }
-    } else if (i.kind === 'match') {
-      if (!i.day || !Array.isArray(i.choices) || !i.choices.includes(i.answer)) say('a match needs its day and the answer among its tiles');
     } else if (i.kind === 'panel') {
       if (i.answer == null || i.answer === '') say('a panel question needs its answer');
     } else if (i.kind === 'order') {
@@ -188,7 +195,7 @@ for (const f of fs.readdirSync(path.join(root, 'content', 'sheets')).filter(f =>
   if (!Array.isArray(s.items) || !s.items.length) { here('no problems'); continue; }
   if (!uniq(s.items.map(i => i.id))) here('two problems share an id');
   if (!s.items.some(i => !i.guided)) here('every problem is "Do it together": nothing is scored');
-  if (s.items.findIndex(i => i.guided) > 0) here('"Do it together" must be the first problem');
+  if (s.type !== 'morning' && s.items.findIndex(i => i.guided) > 0) here('"Do it together" must be the first problem');   // morning: the first of EVERY page (tools/morning_rules.mjs)
   for (const item of s.items) {
     const where = f + ' problem ' + item.id;
     const say = m => bad.push(where + ': ' + m);
@@ -203,45 +210,44 @@ for (const f of fs.readdirSync(path.join(root, 'content', 'sheets')).filter(f =>
   /* the stamps of the open part only (runner.js stampsOf): a switch for a sheet with a stop between its parts */
   if (s.stampsByPart != null && typeof s.stampsByPart !== 'boolean') here('"stampsByPart" must be true or false');
   if (s.stampsByPart && !s.stopBetweenParts) here('"stampsByPart" needs "stopBetweenParts" (the stamps of a part, part by part)');
-  /* morning: every panel answer is a thing on its screen, the pictures are there, the schedule is in time order */
+  /* morning: the rules of tools/morning_rules.mjs, on the file and on the sheet as it is run on each of its days
+     (with a class list of made-up names, and with none: the attendance page is then left out) */
   if (s.type === 'morning') {
     const m = s.morning || {};
-    if (!m.month || !m.forecast || !m.thermo || !m.schedule) here('"morning" needs month, forecast, thermo and schedule');
-    else {
-      for (const f of m.forecast) picture(f.picture, 'forecast ' + f.day);
-      for (const c of m.schedule.cards) picture(c.picture, 'schedule ' + c.name);
-      const mins = t => { const [h, mm] = t.split(':').map(Number); return h * 60 + mm; };
-      if (m.schedule.cards.some((c, k) => k && mins(c.time) <= mins(m.schedule.cards[k - 1].time))) here('the schedule is not in time order');
-      for (const i of s.items) {
-        const screen = (s.parts[i.part || 0] || {}).screen;
-        if (!['calendar', 'forecast', 'thermometer', 'schedule'].includes(screen)) { here('problem ' + i.id + ': its part has no screen'); continue; }
-        if (i.kind !== 'panel') continue;
-        const a = String(i.answer);
-        const ok = screen === 'calendar' ? (+a >= 1 && +a <= m.month.days) : screen === 'forecast' ? m.forecast.some(f => f.day === a)
-          : screen === 'schedule' ? m.schedule.cards.some(c => c.name === a) : false;
-        if (!ok) here('problem ' + i.id + ': the answer "' + a + '" is not a thing on the ' + screen + ' screen');
-      }
-      /* a page has 3 to 5 questions (Alex 12/07: never one question), and the Next card under a question never
-         gives that question's answer away: a "preview" (the words Next shows instead of the question) must not
-         hold it either */
-      s.parts.forEach((p, k) => {
-        const mine = s.items.filter(i => (i.part || 0) === k), groups = [];
-        for (const i of mine) { const g = i.group || i.id; if (!groups.length || groups[groups.length - 1].g !== g) groups.push({ g, items: [i] }); else groups[groups.length - 1].items.push(i); }
-        if (groups.length < 3 || groups.length > 5) here('page ' + (k + 1) + ' has ' + groups.length + ' questions (3 to 5)');
-        groups.forEach((g, n) => {
-          const next = groups[n + 1]; if (!next) return;
-          const f = next.items[0];
-          if (f.preview != null && (typeof f.preview !== 'string' || !f.preview.trim())) here('problem ' + f.id + ': "preview" must be words');
-          if (f.preview && givesAway(f.preview, g.items)) here('problem ' + f.id + ': its "preview" holds the answer (or a card) of the question before it');
-          if (!f.preview && givesAway(f.groupAsk || f.ask, g.items)) here('problem ' + f.id + ': its question holds the answer (or a card) of the question before it, so the Next card cannot show it: give it a "preview"');
+    for (const f of m.forecast || []) picture(f.picture, 'forecast ' + f.day);
+    for (const f of m.pretend || []) picture(f.picture, 'pretend week ' + f.day);
+    for (const [d, sc] of Object.entries(m.schedules || {})) for (const c of sc.cards || []) picture(c.picture, 'schedule ' + d + ' ' + c.name);
+    if (m.attendance) for (const n of ['classmate-boy', 'classmate-girl', 'chair-empty']) picture(n, 'the class sheet');
+    if (s.items.some(i => i.says)) picture('tv-reporter', 'the reporter');
+    /* what each problem practises is one of the sheet's kinds (the scores are added up by them), one kind is the routine */
+    const kinds = (s.kinds || []).map(k => k.id);
+    if (!kinds.length || !uniq(kinds) || (s.kinds || []).some(k => !k.name) || (s.kinds || []).filter(k => k.routine).length !== 1) here('"kinds" names what the problems practise: each once, with a name, one of them the routine');
+    for (const i of s.items) if (!kinds.includes(i.practises)) here('problem ' + i.id + ': "practises" (' + i.practises + ') is not one of the sheet\'s kinds');
+    for (const x of morningRaw(s)) here(x);
+    const list = STANDINS.map((name, k) => ({ name, girl: k % 3 === 0 }));
+    const days = Object.keys(m.schedules || {}).concat(m.scheduleNone || []);
+    for (const day of days.length ? days : ['Mon']) {
+      try {
+        const run = TYPES.morning.prepare(s, { day, roster: list });
+        for (const x of morningDay(run)) here('on ' + day + ': ' + x);
+        const has = run.parts.some(p => p.screen === 'schedule');
+        if ((m.scheduleNone || []).includes(day) ? has : !has && s.parts.some(p => p.screen === 'schedule')) here('on ' + day + ': ' + (has ? 'a schedule page on a day that has none' : 'no schedule page'));
+        const bare = TYPES.morning.prepare(s, { day, roster: [] });
+        if (bare.parts.some(p => p.screen === 'attendance') || bare.items.some(i => i.kind === 'mark' || i.count)) here('on ' + day + ': with no class list on the device the attendance page is left out');
+        if (bare.items.some((i, k) => (k === 0 || bare.items[k - 1].part !== i.part) !== !!i.guided)) here('on ' + day + ', with no class list: the first question of every page (and only that one) is guided');
+        /* the Next card under a question never gives that question's answer away */
+        run.parts.forEach((p, k) => {
+          const mine = run.items.filter(i => (i.part || 0) === k), groups = [];
+          for (const i of mine) { const g = i.group || i.id; if (!groups.length || groups[groups.length - 1].g !== g) groups.push({ g, items: [i] }); else groups[groups.length - 1].items.push(i); }
+          groups.forEach((g, n) => {
+            const next = groups[n + 1]; if (!next) return;
+            const f = next.items[0];
+            if (f.preview != null && (typeof f.preview !== 'string' || !f.preview.trim())) here('problem ' + f.id + ': "preview" must be words');
+            if (f.preview && givesAway(f.preview, g.items, STANDINS)) here('on ' + day + ': problem ' + f.id + ': its "preview" holds the answer (or a card) of the question before it');
+            if (!f.preview && givesAway(f.groupAsk || f.ask, g.items, STANDINS)) here('on ' + day + ': problem ' + f.id + ': its question holds the answer (or a card) of the question before it, so the Next card cannot show it: give it a "preview"');
+          });
         });
-      });
-      /* order (Alex's card 12/07): slot k takes the k-th coldest high; days with the same high go in either order */
-      const highs = m.forecast.map(f => f.temp).sort((a, b) => a - b);
-      const ord = s.items.filter(i => i.kind === 'order');
-      if (ord.length && ord.length !== m.forecast.length) here('the order row needs one problem per forecast day');
-      for (const i of ord) if (highs[i.slot] !== i.answer) here('problem ' + i.id + ': slot ' + i.slot + ' takes ' + highs[i.slot] + ', not ' + i.answer);
-      for (const i of s.items.filter(i => i.kind === 'match')) { const f = m.forecast.find(f => f.day === i.day); if (!f || f.temp !== i.answer) here('problem ' + i.id + ': the match answer is not the forecast\'s temperature'); }
+      } catch (e) { here('on ' + day + ': could not be checked: ' + e.message); }
     }
   }
   try { if (SET_RULES[s.type]) SET_RULES[s.type](s.items.filter(i => !i.guided), here); }

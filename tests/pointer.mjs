@@ -228,6 +228,51 @@ check('home: by hover a resting pointer needs the long hold (not the answer hold
   } finally { await t.close(); }
 });
 
+/* Morning Routine (design of 12/08/2026): "Do it together" opens EVERY page. The class list here is made up. */
+check('pointer: Morning Routine, his own row of the class sheet: Present blinks, Absent is pale, the pointer rests on the Present picture', async () => {
+  const t = await open('sheet=R0001-A&day=Mon&seed=7&test=1&hover=0#n=Testname&c=Ana:g,Ben,Kai,Lee,Max,Sam,Zoe:g');
+  const { page } = t;
+  try {
+    const sel = '#stage .mr-q.on .mr-mbtn.guide';
+    await page.waitForSelector(sel + '[data-armed]', { timeout: 15000 });
+    eq(await page.locator(sel).getAttribute('data-k'), 'mark:present', 'the answer that blinks');
+    const g = await guides(page);
+    eq([g.guide.length, g.pale, g.liveNotPale], [1, 1, 0], 'Present blinks and Absent is pale');
+    await restsOn(page, sel + ' .mr-mpic');
+    ok(!(await page.locator('#together').isHidden()), 'the "Do it together" pill shows');
+    eq((await page.locator('#coachtext').textContent()).trim(), 'You are here. Pick Present.', 'the way, written at the bottom');
+    await page.waitForTimeout(700);
+    await page.locator(sel).click({ force: true });
+    /* the classmates' card is not modelled: no pointer, nothing blinks, nothing is pale */
+    await page.waitForFunction(() => /^Is Ana here today\?$/.test((document.querySelector('.mr-q.on .mr-ask') || {}).textContent || '') && document.querySelector('#stage .mr-q.on .mr-mbtn[data-armed]'), null, { timeout: 15000 });
+    const g2 = await guides(page), gh = await ghost(page);
+    eq([g2.guide.length, g2.pale, !!(gh && gh.on)], [0, 0, false], 'on a classmate\'s card: nothing blinks, nothing is pale, no pointer');
+    ok(await page.locator('#together').isHidden(), 'the "Do it together" pill is gone on a classmate\'s card');
+    eq(t.errors, [], 'page errors');
+  } finally { await t.close(); }
+});
+
+check('pointer: Morning Routine: the first card of every page is shown by the pointer, and no other card is', async () => {
+  const sheet = sheets.find(s => s.id === 'R0001-B');
+  const { default: TYPE } = await import('../js/types/morning.js');
+  const run = TYPE.prepare(sheet, { day: 'Tue', roster: [] });            // no class list: the sheet opens on the calendar
+  for (let k = 0; k < run.items.length; k++) {
+    const first = k === 0 || run.items[k - 1].part !== run.items[k].part, second = k > 0 && !first && (k === 1 || run.items[k - 2].part !== run.items[k - 1].part);
+    if (!first && !second) continue;
+    const t = await open('sheet=R0001-B&day=Tue&seed=7&test=1&hover=0&item=' + k + '#n=Testname');
+    const { page } = t;
+    try {
+      await page.waitForSelector('#stage [data-t="ok"][data-armed]', { timeout: 15000 });
+      await page.waitForTimeout(500);
+      const g = await guides(page), gh = await ghost(page), pill = !(await page.locator('#together').isHidden());
+      const where = 'page ' + (run.items[k].part + 1) + ' (' + run.parts[run.items[k].part].name + '), card ' + (first ? 1 : 2);
+      if (first) { eq([g.guide.length, pill], [1, true], where + ': one answer blinks and the pill shows'); eq(g.guide, ['ok'], where + ': the answer that blinks is the right one'); await restsOn(page, '#stage .guide'); }
+      else eq([g.guide.length, g.pale, pill, !!(gh && gh.on)], [0, 0, false, false], where + ': nothing blinks, no pill, no pointer');
+      eq(t.errors, [], 'page errors');
+    } finally { await t.close(); }
+  }
+});
+
 check('home: every sheet tile on the page of sheets shows its own picture from the art library (Alex 12/04)', async () => {
   const want = { 'Morning Routine': 'pictures/weather-sunny', 'Fill In the Grid': 'pictures/crayons', 'Total the Bills': 'home/bill5', 'Pay at Mata Mart': 'pictures/cart',
     "What's Going On Now?": 'home/clockface', "What's Next?": 'home/walk', 'When Does It End?': 'home/stop',
