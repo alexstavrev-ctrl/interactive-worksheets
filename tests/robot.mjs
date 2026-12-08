@@ -119,11 +119,12 @@ while (Date.now() - t0 < maxSecs * 1000) {
   const tried = await page.evaluate(() => Math.max(document.querySelectorAll('#play [data-t].soft, #play [data-t].no').length, +(document.getElementById('stage').dataset.tries || 0)));
   let target = ok;
   if (plan === 'wrong1' || (mixN >= 0 && wrongDone < mixN)) { if (tried === 0 && nBad) { target = bad.first(); wrongDone++; } }
-  else if (plan === 'wrong2') { if (nBad) target = bad.nth(0); }
-  else if (plan === 'help') { if (await help.count()) target = help; }           // Help shows once per response, so: whenever it is there
+  else if (plan === 'wrong2') { if (nBad && tried < 2) target = bad.nth(0); }   // two misses show the answer; a mark in Do it together never shows one, so two misses there too, then the right pick
+  else if (plan === 'help') { if (!helpedThis && await help.count()) target = help; }   // Help once per response (on a class sheet mark, Help can be picked again and again)
   else if (plan === 'mash') { const all = page.locator('#play [data-t][data-armed]'); const n = await all.count(); target = all.nth(Math.floor(Math.random() * n)); }
   if (!(await target.count())) { await page.waitForTimeout(20); continue; }
   await act(target); picks++;
+  helpedThis = target === help;
   if (shotAll) { await page.waitForTimeout(260); await shot('pick' + picks); }
   await page.waitForTimeout(real ? 120 : 480);                    // the page ignores clicks for a moment after a pick
 }
