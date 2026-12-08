@@ -110,8 +110,7 @@ function composition() {
   clear([...document.querySelectorAll('#stage .mr-q.on .mr-mbtn, #stage .mr-q.on .mr-head')], 'the mark card');
   clear([...document.querySelectorAll('#stage .mr-thpick')], 'the thermometers');
   document.querySelectorAll('#stage .mr-sname, #stage .mr-aname, #stage .mr-mlab, #stage .mr-smark').forEach(n => { if (vis(n) && n.scrollWidth > n.clientWidth + 2) out.push('cut: ' + name(n) + ' ' + words(n)); });
-  /* a mark is never a check or an X */
-  if (document.querySelector('#stage .mr-mbtn.yes, #stage .mr-mbtn.no')) out.push('a mark answer has a check or an X');
+  /* (that a mark never gets a check or an X is watched the whole time by tests/roster.mjs) */
   for (const b of blocks) if (b.r.l < -1 || b.r.t < -1 || b.r.r > W + 1 || b.r.b > H + 1) out.push('off the screen: ' + b.label + ' ' + words(b.n));
   for (let i = 0; i < blocks.length; i++) for (let j = i + 1; j < blocks.length; j++) {
     const a = blocks[i], b = blocks[j];
@@ -344,9 +343,7 @@ for (const [day, date] of [['Mon', 7], ['Tue', 8], ['Wed', 7], ['Thu', 8], ['Fri
   const tiles = await p.$$eval('#tiles .tile .ttitle', ns => ns.map(n => n.textContent).filter(t => t === 'Morning Routine').length);
   await p.waitForTimeout(DEAF);
   await p.click('#tiles .tile:has(.ttitle:text-is("Morning Routine"))');
-  await p.waitForSelector('#startbtn[data-armed]'); await p.click('#startbtn');
-  await p.waitForSelector('#play .mr-q.on .mr-ask', { timeout: 15000 });
-  const q = await p.$eval('#play .mr-q.on .mr-ask', n => n.textContent);
+  const q = await p.waitForSelector('#play .mr-q.on .mr-ask', { timeout: 15000 }).then(n => n.textContent()).catch(() => '(the sheet did not open)');
   check(tiles === 1 && new RegExp('^Today is December ' + date + '\\.').test(q), `on a ${day} the page of sheets has one Morning Routine tile, and it opens form ${date === 7 ? 'A' : 'B'} (${tiles} tile${tiles === 1 ? '' : 's'}; "${q}")`);
   await ctx.close();
 }
