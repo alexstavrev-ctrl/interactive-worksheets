@@ -45,7 +45,7 @@
 
 import { el, esc } from '../engine/util.js';
 import { picture } from '../parts/picture.js';
-import { profile, roster, settings, rollRead, rollWrite, rollClear } from '../engine/store.js';
+import { profile, roster, settings, rollRead, rollWrite, rollClear, rollIdentity } from '../engine/store.js';
 
 const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const myName = () => (profile().name || 'Me').trim() || 'Me';
@@ -59,8 +59,8 @@ const HELP_MARK = 'Look around the class. Pick Present or Absent.';
 const runs = new WeakMap();              // ctx -> { done: item id -> what was picked right, marks: who -> mark, counted, rollSaid, flags }
 function stateOf(ctx) {
   if (!runs.has(ctx)) {
-    const kept = rollRead(ctx.sheet.id);
-    runs.set(ctx, { done: new Map(), marks: new Map(Object.entries(kept.marks)), counted: false, rollSaid: false, flags: new Set() });
+    const identity = ctx.sheet.morning.attendance.identity, kept = rollRead(ctx.sheet.id, identity);
+    runs.set(ctx, { identity, done: new Map(), marks: new Map(Object.entries(kept.marks)), counted: false, rollSaid: false, flags: new Set() });
   }
   return runs.get(ctx);
 }
@@ -382,10 +382,10 @@ function prepare(sheet, o = {}) {
   if (ap >= 0) {
     const mates = (o.roster || roster().mates).slice(0, 7);
     if (o.fresh && settings().rollFresh) rollClear(sheet.id);
-    const kept = rollRead(sheet.id);
+    const identity = rollIdentity(mates), kept = rollRead(sheet.id, identity);
     if (!mates.length || kept.done) drop.add(ap);
     else {
-      out.morning.attendance = Object.assign({}, m.attendance, { mates });
+      out.morning.attendance = Object.assign({}, m.attendance, { mates, identity });
       items = items.filter(i => (i.part || 0) !== ap || i.kind !== 'mark' || ((i.who === 'me' || i.who < mates.length) && !kept.marks[String(i.who)]));
     }
   }
@@ -424,7 +424,7 @@ function fixDialog(done) {
       b.type = 'button'; b.setAttribute('aria-label', 'Change the mark of ' + p.name);
       b.addEventListener('click', () => {
         f.st.marks.set(p.key, mk === 'present' ? 'absent' : 'present');
-        if (!f.st.counted) rollWrite(f.sheet.id, Object.fromEntries(f.st.marks), false);
+        if (!f.st.counted) rollWrite(f.sheet.id, Object.fromEntries(f.st.marks), false, f.st.identity);
         if (f.panel.isConnected) f.panel.sync(f.st.marks, f.cur, null);
         changed = true; draw();
       });
@@ -647,7 +647,7 @@ export default {
         onRight: t => {
           if (mark) {
             st.marks.set(who.key, t.mk);
-            rollWrite(sheet.id, Object.fromEntries(st.marks), false);
+            rollWrite(sheet.id, Object.fromEntries(st.marks), false, st.identity);
             t.el.classList.add('mr-picked');
             if (fixing) fixing.cur = null;
             panel.sync(st.marks, null, null);
@@ -657,7 +657,7 @@ export default {
           if (it.flag === 'now') { st.flags.add(pk); flagNow(panel, m); }
           if (it.count) {
             /* the page is finished: his marks are not kept any longer (only that today's sheet is done) */
-            st.counted = true; rollWrite(sheet.id, {}, true);
+            st.counted = true; rollWrite(sheet.id, {}, true, st.identity);
             if (fixing) fixing.countOpen = false;
           }
           /* only a right pick fills its place (a problem the aide skipped stays open) */
@@ -686,10 +686,10 @@ export default {
         if (r.out !== 'marked' && r.out !== 'guided') return;
       }
       if (!countOpens(st.marks, all.length)) return;
-      let r = await one(item), missed = 0, picks = [];
+      let r = await one(item);
       /* an adult changed a mark while the count was open: the card is made again from the new marks. A miss he
          already made on it still counts (it is not a first try any more); the wrong number's X is gone */
-      while (r.out === 'redo') { missed = Math.min(1, r.tries || 0); picks = r.picks || []; r = await one(item, { tries: missed, picks }); }
+      while (r.out === 'redo') r = await one(item, r);
       return;
     }
     await one(item);

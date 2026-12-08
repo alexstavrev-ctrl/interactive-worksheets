@@ -2,7 +2,7 @@
    Everything stays in this browser on this device (localStorage). Nothing is sent anywhere.
    The Scores page reads from here; "Share scores" and the CSV file are the way out. */
 
-import { todayISO } from './util.js';
+import { todayISO, hash } from './util.js';
 
 const KEY = 'iw1.';
 const DETAIL = 40;        // the response-by-response list is kept for this many of the newest sessions; every summary is kept for good
@@ -122,17 +122,21 @@ export function takeLinkRoster(c, id) {
    What he marked on the attendance page, kept ONLY for as long as the page is worked on, in the tab's short-lived
    storage (sessionStorage: gone when the tab closes, never in the score record, never sent), so a reload or a
    return from Home does not lose them. { day, marks: { me: 'present', 0: 'absent', ... }, done } per sheet. */
-export function rollRead(sheetId) {
+// Bind positional marks to the student and ordered roster, without copying names into tab storage.
+export const rollIdentity = (mates = roster().mates) => hash(JSON.stringify([
+  (profile().name || '').trim().toLowerCase(), mates.map(p => p.name.toLowerCase())
+]));
+export function rollRead(sheetId, identity = rollIdentity()) {
   try {
     const v = JSON.parse(sessionStorage.getItem(KEY + 'roll.' + sheetId) || 'null');
-    if (!v || typeof v !== 'object' || v.day !== todayISO() || !v.marks || typeof v.marks !== 'object') return { marks: {}, done: false };
+    if (!v || typeof v !== 'object' || v.day !== todayISO() || v.identity !== identity || !v.marks || typeof v.marks !== 'object') return { marks: {}, done: false };
     const marks = {};
     for (const [k, m] of Object.entries(v.marks)) if (m === 'present' || m === 'absent') marks[k] = m;
     return { marks, done: !!v.done };
   } catch (e) { return { marks: {}, done: false }; }
 }
-export function rollWrite(sheetId, marks, done) {
-  try { sessionStorage.setItem(KEY + 'roll.' + sheetId, JSON.stringify({ day: todayISO(), marks: done ? {} : marks, done: !!done })); } catch (e) { /* the marks then live in the page only */ }
+export function rollWrite(sheetId, marks, done, identity = rollIdentity()) {
+  try { sessionStorage.setItem(KEY + 'roll.' + sheetId, JSON.stringify({ day: todayISO(), identity, marks: done ? {} : marks, done: !!done })); } catch (e) { /* the marks then live in the page only */ }
 }
 export function rollClear(sheetId) { try { sessionStorage.removeItem(KEY + 'roll.' + sheetId); } catch (e) { /* nothing kept */ } }
 

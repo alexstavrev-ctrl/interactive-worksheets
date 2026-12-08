@@ -80,6 +80,9 @@ node tests/morning.mjs
 step "Morning Routine, the class sheet: the class list only from after the #, names refused and never cut, marks not scored, the count, Fix a mark"
 node tests/roster.mjs
 
+step "Morning Routine, the class sheet's marks: Fix a mark at any moment keeps help and misses, a new class list or student never takes old marks"
+node --experimental-vm-modules --no-warnings tests/roll-logic.mjs
+
 step "The robot plays every sheet"
 if [ "${FULL:-}" = 1 ]; then node tests/all.mjs; else node tests/all.mjs --quick; fi
 

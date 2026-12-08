@@ -152,8 +152,8 @@ export const nowOpen = () => run && run.alive ? { sheet: run.sheet, item: run.it
    card again and asks again (spec.resume). Between two responses there is nothing to make again. */
 export function redoNow() {
   const r = run;
-  if (!r || !r.alive || !r.open || !r.skip) return false;
-  r.redo = true; r.skip();
+  if (!r || !r.alive || !r.open) return false;
+  r.redo = true; if (r.skip) r.skip();
   return true;
 }
 
@@ -559,15 +559,19 @@ export async function runSheet(sheet, o = {}) {
         await ctx.wait(spec.light ? 120 : LOOK[st.look] || LOOK.normal);
       }
 
-      let tries = resume ? resume.tries || 0 : 0, helped = !!(!guided && spec.helped && spec.helped()), shown = false, rt = 0, how = '', firstPick = null, out = '';
-      if (helped) r.counted = true;                                            // "Count aloud" gave him the count: a support that was really used, so it is in the record
+      let tries = resume ? resume.tries || 0 : 0, helped = !!((resume && resume.helped) || (!guided && spec.helped && spec.helped())),
+        shown = !!(resume && resume.shown), rt = resume ? resume.rt || 0 : 0, how = resume ? resume.how || '' : '',
+        firstPick = resume ? resume.firstPick || null : null, out = '';
+      if (helped && !(resume && resume.helped)) r.counted = true;                                            // "Count aloud" gave him the count: a support that was really used, so it is in the record
       let written = false;                                                     // this response is in the record
       const picks = resume ? (resume.picks || []).slice() : [];
-      let live = all.slice();
+      let live = shown ? all.filter(t => t.correct) : all.slice();
+      if (shown) live.forEach(t => t.el.classList.add('show'));
       /* a response in steps: was the last pick a step; the steps since the answers opened, by hold and by click;
          all steps (for a test robot); when the answers opened and how long the Menu had been open by then; what
          the first pick was at its own moment (right or wrong), and how many holds and clicks it took in all */
-      let stepped = false, sinceH = 0, sinceC = 0, steps = 0, tOpen = 0, hOpen = 0, firstRight = false, firstH = 0, firstC = 0;
+      let stepped = false, sinceH = 0, sinceC = 0, steps = 0, tOpen = 0, hOpen = 0,
+        firstRight = !!(resume && resume.firstRight), firstH = resume ? resume.firstH || 0 : 0, firstC = resume ? resume.firstC || 0 : 0;
       let sinceDwell = 0;                                                     // the hold time used for each step, before a Menu change can replace it
       try {
       while (true) {
@@ -604,6 +608,7 @@ export async function runSheet(sheet, o = {}) {
         if (!stepped) { tOpen = performance.now(); hOpen = heldMs(); sinceH = 0; sinceC = 0; sinceDwell = 0; }
         stepped = false;
         const picking = pickOne(set, { onCancel: f => { r.skip = f; } });
+        if (r.redo) r.skip(); // A fix made during speech/model waits is consumed before a pick can be accepted.
         const offHear = hearOn();                                               // the writing can be picked to hear it, for as long as the answers are open
         let got;
         try { got = await picking; } finally { offHear(); all.forEach(t => t.el.classList.remove('guide', 'pale')); }
@@ -618,7 +623,7 @@ export async function runSheet(sheet, o = {}) {
           continue;
         }
         all.forEach(t => t.el.classList.add('locked'));
-        if (!got && r.redo && !r.skipping) { r.redo = false; return { out: 'redo', tries, picks: picks.slice() }; }   // made again from new facts (redoNow): nothing is written
+        if (!got && r.redo && !r.skipping) { r.redo = false; return { out: 'redo', tries, picks: picks.slice(), helped, shown, rt, how, firstPick, firstRight, firstH, firstC }; }   // made again from new facts (redoNow): nothing is written
         r.redo = false;
         if (!got) { out = 'skip'; break; }                                     // the aide skipped it
         if (r.helpHeard) {                                                      // he picked writing to hear that gave him the way (the sample's count): "with help", and the record says which support
