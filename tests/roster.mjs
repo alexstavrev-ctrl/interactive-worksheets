@@ -17,8 +17,9 @@
       recorded line has a name in it.
    8. THE MARKS ARE KEPT FOR THE PAGE in the tab (a reload does not lose them, and nobody is asked twice).
    9. THE COUNT is made from his marks, on a full sheet only; it is the page's one scored problem.
-  10. "FIX A MARK" (Teacher menu): a dialog for a tap or a click only; a change shows at once; an open count is made
-      again; once the count is answered the score stands.
+  10. "FIX A MARK" (Teacher menu): a dialog for a tap or a click only; every button 64 px tall or more; two columns
+      of four in landscape, one column upright; a change shows at once; an open count is made again; once the count
+      is answered the score stands.
   11. "MY CLASS" (Teacher menu): the list can be typed there; a name that does not fit is not kept. */
 
 import { createRequire } from 'node:module';
@@ -256,6 +257,25 @@ for (const [what, c, why] of [
   const dlg = await p.evaluate(() => ({ rows: [...document.querySelectorAll('#fixm .fixm-row')].map(r => r.querySelector('.fixm-name').textContent + ':' + r.querySelector('.fixm-mark').textContent.trim()), armed: document.querySelectorAll('#fixm [data-armed]').length, btns: document.querySelectorAll('#fixm button.fixm-btn').length, under: document.querySelectorAll('#stage [data-armed]').length }));
   check(dlg.rows.length === 8 && dlg.btns === 8, 'the dialog has a row and a Change button for each of the eight: ' + dlg.rows.join(', '));
   check(dlg.armed === 0, 'nothing in the dialog can be picked by holding the pointer still (a tap or a click only)');
+  /* the dialog as it is drawn: every button 64 px tall or more; two columns of four in landscape (down the left,
+     then the right), one column upright; his own row has the "Me" tab; nothing off the screen */
+  const shape = () => p.evaluate(() => {
+    const R = n => n.getBoundingClientRect(), rows = [...document.querySelectorAll('#fixm .fixm-row')].map(R), box = R(document.querySelector('#fixm .fixm-box'));
+    const btns = [...document.querySelectorAll('#fixm button.fixm-btn')].map(R), done = R(document.querySelector('#fixm .fixm-done'));
+    return { cols: new Set(rows.map(r => Math.round(r.left))).size, order: rows.map(r => Math.round(r.left) + ':' + Math.round(r.top)), minH: Math.min(...btns.map(b => b.height)), minW: Math.min(...btns.map(b => b.width)), done: [done.height, done.width],
+      inside: box.left >= 0 && box.top >= 0 && box.right <= innerWidth && box.bottom <= innerHeight && rows.concat(btns, [done]).every(r => r.left >= box.left && r.right <= box.right && r.top >= box.top && r.bottom <= box.bottom),
+      over: rows.some((a, i) => rows.some((b, j) => j > i && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1)),
+      me: [...document.querySelectorAll('#fixm .fixm-row')].map(r => !!r.querySelector('.fixm-me')).join(), cut: [...document.querySelectorAll('#fixm .fixm-name, #fixm .fixm-mark')].some(n => n.scrollWidth > n.clientWidth + 2) };
+  });
+  for (const [w, h, cols] of [[1180, 740, 2], [1024, 690, 2], [820, 1100, 1]]) {
+    await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(250);
+    const d = await shape(), xs = [...new Set(d.order.map(o => +o.split(':')[0]))];
+    const downFirst = cols === 1 || (d.order.slice(0, 4).every(o => +o.split(':')[0] === xs[0]) && d.order.slice(4).every(o => +o.split(':')[0] === xs[1]) && xs[0] < xs[1]);
+    check(d.minH >= 64 && d.minW >= 116 && d.done[0] >= 64 && d.done[1] >= 150, `${w}x${h}: every Change button is 64 px tall and 116 px wide or more, Done 64 x 150 or more (Change ${Math.round(d.minW)} x ${Math.round(d.minH)}, Done ${Math.round(d.done[1])} x ${Math.round(d.done[0])})`);
+    check(d.cols === cols && downFirst && d.inside && !d.over && !d.cut, `${w}x${h}: the list is ${cols === 2 ? 'two columns of four, down the left and then the right' : 'one column'}, inside the screen, nothing over anything, no writing cut`);
+    check(d.me === 'true,false,false,false,false,false,false,false', `${w}x${h}: his own row has the "Me" tab`);
+  }
+  await p.setViewportSize({ width: 1180, height: 740 }); await p.waitForTimeout(250);
   await p.click('#fixm button[aria-label="Change the mark of Ben"]');
   check((await seats(p))[2].mark === 'present', 'a changed mark shows on the sheet at once (Ben is now Present)');
   await p.click('#fixm .fixm-done'); await p.waitForSelector('#fixm', { state: 'detached' });

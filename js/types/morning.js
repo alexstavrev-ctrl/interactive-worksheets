@@ -87,10 +87,11 @@ function counted(item, m, marks) {
   return Object.assign({}, item, { answer: String(n), choices: countChoices(n, all.length - n, all.length).map(c => ({ text: String(c) })), way: countWay(item.count, n) });
 }
 
-/* the two small signs of the attendance sheet: an empty chair, a person */
+/* the two small signs of the attendance sheet: a person, an empty chair. Both are outlines of the same line
+   (24 x 24, stroke 2.4), so neither mark weighs more than the other */
 export const SIGN = {
-  absent: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#12305C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="10" rx="2"/><path d="M9 12.5V15M15 12.5V15"/><rect x="5" y="15" width="14" height="2.6" rx="1.3"/><path d="M7 17.6V22M17 17.6V22"/></svg>',
-  present: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="#12305C"><circle cx="12" cy="7.2" r="4.6"/><path d="M3 22.5C3 16.6 6.8 13.6 12 13.6S21 16.6 21 22.5Z"/></svg>'
+  absent: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#12305C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="10.5" rx="2.3"/><path d="M8 13v3.4m8-3.4v3.4M4 16.4h16M6 16.4v4.6m12-4.6V21"/></svg>',
+  present: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#12305C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3.4"/><path d="M4 21v-1.2c0-4.2 3.1-6.8 8-6.8s8 2.6 8 6.8V21Z"/></svg>'
 };
 const CLIP = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#12305C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17.5" rx="2.2"/><rect x="9" y="2" width="6" height="4" rx="1.3" fill="#fff"/><path d="M8.5 11h7M8.5 15h7"/></svg>';
 const ARROW = '<svg viewBox="0 0 40 56" aria-hidden="true"><path d="M4 3 L4 44 L14 35 L21 51 L29 47.5 L22 32 L36 32 Z"/></svg>';      // the pointer's own shape (engine/ghost.js)
@@ -398,7 +399,8 @@ function prepare(sheet, o = {}) {
 /* ---------- the Teacher menu: "Fix a mark" ----------
    For an adult, when he marked someone wrongly (he cannot undo a mark himself: a mark that stays pickable could be
    picked by a pointer resting on it). The dialog takes a tap or a click only: it is never armed for hold-to-pick.
-   One row for each person: the name, the mark as it stands, "Change". A person not marked yet has no button: the
+   One row for each person: the name (his own with the "Me" tab of his tile), the mark as it stands, "Change"
+   (64 px tall; two columns of four in landscape, one column upright). A person not marked yet has no button: the
    student makes first marks, the adult only corrects. A change shows on the sheet at once; no sound, nothing
    scored, nothing logged. What the count does: before it has opened it is simply made from the marks as they then
    stand; while it is open and not answered it is made again (a miss he made on it stays a miss); once it is
@@ -415,7 +417,7 @@ function fixDialog(done) {
     list.innerHTML = '';
     people(f.m).forEach(p => {
       const mk = f.st.marks.get(p.key), row = list.appendChild(el('div', 'fixm-row'));
-      row.appendChild(el('span', 'fixm-name', esc(p.name) + (p.me ? ' (the student)' : '')));
+      row.appendChild(el('span', 'fixm-name', (p.me ? '<span class="fixm-me">Me</span>' : '') + '<span>' + esc(p.name) + '</span>'));
       row.appendChild(el('span', 'fixm-mark' + (mk ? '' : ' none'), mk ? SIGN[mk] + '<span>' + MARKWORD[mk] + '</span>' : 'not marked yet'));
       if (!mk) { row.appendChild(el('span', 'fixm-btn none', '')); return; }
       const b = row.appendChild(el('button', 'fixm-btn', 'Change'));

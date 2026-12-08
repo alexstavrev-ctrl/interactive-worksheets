@@ -443,3 +443,61 @@ img.pic.mr-cpic{height:calc(var(--m)*9.5);width:auto}
 /* ---------- 11. where the pointer of "Do it together" rests on a thermometer: on the bulb (low, left), so the
    numbers of the scale stay readable. A place only: nothing is drawn there. ---------- */
 .mr-bulbat{position:absolute;left:30%;top:90%;width:2px;height:2px;pointer-events:none}
+
+/* ---------- 12. THE VISUAL POLISH PASS of 12/08/2026, as verified against the design. Paint only, appended last. ---------- */
+/* item 1: an answer's edge is darker than a passive frame */
+.mr-card:not(.yes):not(.no):not(.pick):not(.show):not(.mr-picked),
+.mr-inpic .mr-panel .tgt:not(.yes):not(.no):not(.pick):not(.show):not(.mr-placed){border-color:#647E9F}
+/* item 2: keyboard focus, also in the Teacher dialog */
+.mr-page :is(button,[role="button"]):focus-visible,.fixm-btn:focus-visible,.fixm-done:focus-visible{outline:3px solid #12305C;outline-offset:3px}
+/* item 3: the Next card is quieter than the open question */
+.mr-q.next{border-color:#8FA6C4;background:#EEF6FD}
+.mr-nextlab{background:#3D5B88}
+/* item 4: shallower bottom edges */
+.mr-panel:not(.mr-tvp),.mr-q.on{box-shadow:0 calc(var(--m)*.35) 0 rgba(18,48,92,.14)}
+.mr-card:not(.yes):not(.no):not(.pick):not(.show):not(.mr-picked){box-shadow:0 calc(var(--m)*.35) 0 rgba(18,48,92,.16)}
+/* item 7, CHANGED: only after a mark. The answer he did not pick stays whole (it was not wrong); the picked one
+   keeps its dark edge. The Do it together of his own row is untouched (Present blinks, Absent is pale). */
+.mr-attendance .mr-card.mr-mbtn.rest{opacity:1}
+/* item 9 (with the designer's 64 px dialog below): passive rows, clear Change buttons */
+.fixm-row{border-color:#D1DCEB;background:#F8FBFE}
+.fixm-btn:not(.none){border-color:#647E9F;background:#FFFFFF;box-shadow:0 2px 0 rgba(18,48,92,.14)}
+.fixm-mark:not(.none){font-weight:700}
+/* item 10: a made mark is calmer than the face and the name; solid = made, dashed with "?" = not made */
+.mr-smark.filled{border-color:#8FA6C4;background:#F4F7FA;font-weight:700}
+/* item 11, CHANGED: only after a pick (.rest); cards that are closed (.locked) or pale in a Do it together stay as they are */
+.mr-sched .mr-act.rest:not(.yes):not(.no):not(.pick):not(.show){opacity:1}
+/* item 12, CHANGED: the blue ring of the TV is as wide as the blue edge of a pick-here panel (0.45 m), not thinner */
+.mr-inpic .mr-tv{box-shadow:0 0 0 calc(var(--m)*.45) #FFFFFF,0 0 0 calc(var(--m)*.9) #1F6FD6}
+/* item 14: the two small signs have the same line (the svg files sign-present.svg and sign-absent.svg) */
+.mr-smark svg,.mr-mlab svg,.fixm-mark svg{fill:none;stroke:#12305C;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* item 15: the portrait of a person marked Absent is not faded */
+.mr-seat.mr-sabsent .mr-spic{opacity:1}
+/* item 16 */
+.fixm-box{box-shadow:0 8px 24px rgba(18,48,92,.20)}
+/* item 17: the calendar as a reference */
+.mr-calendar:not(.mr-inpic) .mr-panel .mr-date:not(.mr-today){border-color:#CBD7E7}
+/* item 18 */
+.mr-mslot.filled{background:#F0F7F3}
+/* item 19 */
+.mr-tvtitle{letter-spacing:.035em}
+/* item 20: the three thermometers as a reference */
+.mr-thermo3:not(.mr-inpic) .mr-panel .mr-thpick{border-color:#CBD7E7}
+/* item 22 */
+.mr-bubble,.mr-bubble::before{border-color:#647E9F}
+
+/* THE DIALOG'S BUTTONS: every button of "Fix a mark" is 64 px tall or more. Eight rows of 64 px do
+   not fit a 690 px screen, so in landscape the list is two columns of four (the order of the sheet: down the left
+   column, then the right); upright it is one column. The student's row has the "Me" tab of his tile. */
+.fixm-box{width:min(1010px,96vw);padding:18px 22px}
+.fixm-list{grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:8px 14px}
+.fixm-row{grid-template-columns:minmax(0,1fr) 124px 116px;gap:10px;min-height:76px;padding:0 6px 0 12px}
+.fixm-name{display:flex;align-items:center;gap:8px;font-size:22px}
+.fixm-me{flex:none;background:var(--ink);color:#fff;border-radius:8px;padding:3px 8px 1px;font-size:20px;line-height:1.1}
+.fixm-btn{height:64px}
+.fixm-done{height:64px;min-width:150px}
+@media (max-height:720px){.fixm-row{min-height:72px}.fixm-btn{height:64px}}
+@media (orientation:portrait){.fixm-box{width:min(680px,94vw)}.fixm-list{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}
+  .fixm-row{grid-template-columns:minmax(0,1fr) 150px 130px}}
+.fixm-mark.none{grid-column:2 / 4;white-space:nowrap}
+.fixm-btn.none{display:none}
