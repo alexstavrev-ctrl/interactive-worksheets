@@ -6,15 +6,16 @@
 <title>My Worksheets</title>
 <style>body{font:20px system-ui,sans-serif;margin:40px;color:#123;background:#eaf3fd}</style>
 <script>
-/* A short, typable link: .../interactive-worksheets/first-last (letters and one dash) opens the worksheets signed in
+/* A short, typable link: .../w/first-last (letters and one dash) opens the worksheets signed in
    as First Last. No name is stored in this file or anywhere in this repository: the name comes only from the link
    the teacher types, and goes after the # (never sent to the server), the same as the long link #n=First&l=Last.
    The class list (#c=...) is NEVER read from here: the path can only be letters and one dash, the query is thrown
    away, and the address is replaced with one that has his name and nothing else. */
 (function () {
-  var base = '/interactive-worksheets/';
   var path = decodeURIComponent(location.pathname);
-  if (path.indexOf(base) !== 0) return;
+  var seg = /^\/[^\/]+\//.exec(path);                     // the site's own folder (/w/), whatever the repository is named
+  if (!seg) return;
+  var base = seg[0];
   var rest = path.slice(base.length).replace(/\/+$/, '');
   var m = /^([a-zA-Z]{1,30})(?:-([a-zA-Z]{1,30}))?$/.exec(rest);
   if (!m) return;
@@ -25,6 +26,6 @@
 </script>
 </head>
 <body>
-<p>This page was not found. <a href="/interactive-worksheets/">Open the worksheets</a></p>
+<p>This page was not found. <a href="/w/">Open the worksheets</a></p>
 </body>
 </html>

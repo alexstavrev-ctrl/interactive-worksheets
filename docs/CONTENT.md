@@ -6,7 +6,7 @@ in a packet file, the voice recorded, the check run.
 ## A student's link
 
 ```
-https://alexstavrev-ctrl.github.io/interactive-worksheets/#p=2026-11-30-a&n=FirstName
+https://alexstavrev-ctrl.github.io/w/#p=2026-11-30-a&n=FirstName
 ```
 
 - `p` is the packet (a file in `content/packets/`). `n` is the first name shown on the home page.

@@ -4,7 +4,7 @@ A small engine for interactive worksheets, built for students who use a pointer 
 picked by a click, a tap, or by holding the pointer still on it (no click). Worksheets are data files; kinds of
 activity are plug-ins; the scoring and reward rules are the same everywhere.
 
-Live: https://alexstavrev-ctrl.github.io/interactive-worksheets/
+Live: https://alexstavrev-ctrl.github.io/w/
 
 - A student's link names the packet and the first name after `#`: `.../#p=2026-11-30-a&n=FirstName`
 - Scores are kept on the device. The Scores page (Menu > Scores) charts them, shares them as a link, or saves a CSV.
