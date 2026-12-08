@@ -1,0 +1,776 @@
+{
+ "id": "R0001-B",
+ "code": "R0001",
+ "form": "B",
+ "type": "morning",
+ "title": "Morning Routine",
+ "icon": "pictures/weather-sunny",
+ "strand": "December 2026",
+ "day": "Tuesday",
+ "directions": "Good morning! Answer the questions one at a time.",
+ "goalLine": "Morning routine (teacher-set): attendance, calendar, weather, temperature by 10s, the day's schedule.",
+ "goalPct": 80,
+ "kinds": [
+  {"id": "questions", "name": "Questions"},
+  {"id": "skip-count", "name": "Count by 10s"},
+  {"id": "schedule", "name": "Schedule"},
+  {"id": "routine", "name": "Routine", "routine": true}
+ ],
+ "stopBetweenParts": true,
+ "stampsByPart": true,
+ "source": {
+  "packet": "2026-12-07",
+  "status": "DRAFT",
+  "created": "2026-12-07",
+  "interactive": "2026-12-08"
+ },
+ "morning": {
+  "month": {
+   "name": "December 2026",
+   "start": 2,
+   "days": 31,
+   "today": 8
+  },
+  "attendance": {
+   "title": "My class today",
+   "roster": "device",
+   "me": "{name}"
+  },
+  "week": "This week: December 7 – 11",
+  "today": "Tue",
+  "forecast": [
+   {
+    "day": "Mon",
+    "temp": 71,
+    "weather": "sunny",
+    "picture": "weather-sunny"
+   },
+   {
+    "day": "Tue",
+    "temp": 73,
+    "weather": "sunny",
+    "picture": "weather-sunny"
+   },
+   {
+    "day": "Wed",
+    "temp": 76,
+    "weather": "sunny",
+    "picture": "weather-sunny"
+   },
+   {
+    "day": "Thu",
+    "temp": 76,
+    "weather": "sunny",
+    "picture": "weather-sunny"
+   },
+   {
+    "day": "Fri",
+    "temp": 71,
+    "weather": "sunny",
+    "picture": "weather-sunny"
+   }
+  ],
+  "pretend": [
+   {
+    "day": "Mon",
+    "weather": "sunny",
+    "picture": "weather-sunny"
+   },
+   {
+    "day": "Tue",
+    "weather": "cloudy",
+    "picture": "weather-cloudy"
+   },
+   {
+    "day": "Wed",
+    "weather": "rainy",
+    "picture": "weather-rainy"
+   },
+   {
+    "day": "Thu",
+    "weather": "windy",
+    "picture": "weather-windy"
+   },
+   {
+    "day": "Fri",
+    "weather": "sunny",
+    "picture": "weather-sunny"
+   }
+  ],
+  "thermo3": [
+   {
+    "tag": "A",
+    "value": 90
+   },
+   {
+    "tag": "B",
+    "value": 50
+   },
+   {
+    "tag": "C",
+    "value": 70
+   }
+  ],
+  "schedules": {
+   "Tue": {
+    "day": "Tuesday's schedule",
+    "now": "10:00",
+    "pretend": true,
+    "key": "FAST = Functional Academic Skills",
+    "cards": [
+     {
+      "name": "FAST",
+      "time": "8:30",
+      "picture": "book"
+     },
+     {
+      "name": "Art",
+      "time": "9:33",
+      "picture": "crayons"
+     },
+     {
+      "name": "Snack",
+      "time": "10:31",
+      "picture": "juicebox"
+     },
+     {
+      "name": "FAST",
+      "time": "10:51",
+      "picture": "book"
+     },
+     {
+      "name": "Guitar",
+      "time": "11:54",
+      "picture": "guitar"
+     },
+     {
+      "name": "Lunch",
+      "time": "12:59",
+      "picture": "sandwich"
+     },
+     {
+      "name": "FAST",
+      "time": "1:34",
+      "picture": "book"
+     },
+     {
+      "name": "FAST",
+      "time": "2:37",
+      "picture": "book"
+     }
+    ]
+   },
+   "Thu": {
+    "day": "Thursday's schedule",
+    "now": "12:15",
+    "pretend": true,
+    "key": "FAST = Functional Academic Skills",
+    "cards": [
+     {
+      "name": "FAST",
+      "time": "8:30",
+      "picture": "book"
+     },
+     {
+      "name": "Art",
+      "time": "9:33",
+      "picture": "crayons"
+     },
+     {
+      "name": "Snack",
+      "time": "10:31",
+      "picture": "juicebox"
+     },
+     {
+      "name": "CBI",
+      "time": "10:51",
+      "picture": "cbi"
+     },
+     {
+      "name": "Lunch",
+      "time": "12:59",
+      "picture": "sandwich"
+     },
+     {
+      "name": "FAST",
+      "time": "1:34",
+      "picture": "book"
+     },
+     {
+      "name": "Cooking",
+      "time": "2:00",
+      "picture": "cooking"
+     },
+     {
+      "name": "FAST",
+      "time": "3:15",
+      "picture": "book"
+     }
+    ]
+   }
+  },
+  "forecastSource": "weather.gov, read 12/06/2026"
+ },
+ "parts": [
+  {
+   "label": "Screen 1",
+   "name": "Good Morning",
+   "short": "Good Morning",
+   "screen": "attendance"
+  },
+  {
+   "label": "Screen 2",
+   "name": "Calendar",
+   "short": "Calendar",
+   "screen": "calendar"
+  },
+  {
+   "label": "Screen 3",
+   "name": "This Week's Weather",
+   "short": "Weather",
+   "screen": "report"
+  },
+  {
+   "label": "Screen 4",
+   "name": "Pretend Week",
+   "short": "Pretend Week",
+   "screen": "pretend"
+  },
+  {
+   "label": "Screen 5",
+   "name": "Temperature",
+   "short": "Temperature",
+   "screen": "thermo3"
+  },
+  {
+   "label": "Screen 6",
+   "name": "Morning Schedule",
+   "short": "Schedule",
+   "screen": "schedule"
+  }
+ ],
+ "items": [
+  {
+   "kind": "mark",
+   "guided": true,
+   "who": "me",
+   "groupAsk": "Take attendance.",
+   "ask": "Are you here today?",
+   "answer": "present",
+   "way": "You are here. Pick Present.",
+   "point": "seat:me",
+   "part": 0,
+   "practises": "routine",
+   "id": "1",
+   "label": "1"
+  },
+  {
+   "kind": "mark",
+   "scored": false,
+   "group": "roll",
+   "groupAsk": "Look around the class.",
+   "rollSay": "Take attendance. Look around the class.",
+   "voice": "device",
+   "who": 0,
+   "ask": "Is {who} here today?",
+   "preview": "Take attendance: your 7 classmates.",
+   "praise": "You took attendance.",
+   "part": 0,
+   "practises": "routine",
+   "id": "2",
+   "label": "2"
+  },
+  {
+   "kind": "mark",
+   "scored": false,
+   "group": "roll",
+   "groupAsk": "Look around the class.",
+   "rollSay": "Take attendance. Look around the class.",
+   "voice": "device",
+   "who": 1,
+   "ask": "Is {who} here today?",
+   "preview": "Take attendance: your 7 classmates.",
+   "praise": "You took attendance.",
+   "part": 0,
+   "practises": "routine",
+   "id": "3",
+   "label": "3"
+  },
+  {
+   "kind": "mark",
+   "scored": false,
+   "group": "roll",
+   "groupAsk": "Look around the class.",
+   "rollSay": "Take attendance. Look around the class.",
+   "voice": "device",
+   "who": 2,
+   "ask": "Is {who} here today?",
+   "preview": "Take attendance: your 7 classmates.",
+   "praise": "You took attendance.",
+   "part": 0,
+   "practises": "routine",
+   "id": "4",
+   "label": "4"
+  },
+  {
+   "kind": "mark",
+   "scored": false,
+   "group": "roll",
+   "groupAsk": "Look around the class.",
+   "rollSay": "Take attendance. Look around the class.",
+   "voice": "device",
+   "who": 3,
+   "ask": "Is {who} here today?",
+   "preview": "Take attendance: your 7 classmates.",
+   "praise": "You took attendance.",
+   "part": 0,
+   "practises": "routine",
+   "id": "5",
+   "label": "5"
+  },
+  {
+   "kind": "mark",
+   "scored": false,
+   "group": "roll",
+   "groupAsk": "Look around the class.",
+   "rollSay": "Take attendance. Look around the class.",
+   "voice": "device",
+   "who": 4,
+   "ask": "Is {who} here today?",
+   "preview": "Take attendance: your 7 classmates.",
+   "praise": "You took attendance.",
+   "part": 0,
+   "practises": "routine",
+   "id": "6",
+   "label": "6"
+  },
+  {
+   "kind": "mark",
+   "scored": false,
+   "group": "roll",
+   "groupAsk": "Look around the class.",
+   "rollSay": "Take attendance. Look around the class.",
+   "voice": "device",
+   "who": 5,
+   "ask": "Is {who} here today?",
+   "preview": "Take attendance: your 7 classmates.",
+   "praise": "You took attendance.",
+   "part": 0,
+   "practises": "routine",
+   "id": "7",
+   "label": "7"
+  },
+  {
+   "kind": "mark",
+   "scored": false,
+   "group": "roll",
+   "groupAsk": "Look around the class.",
+   "rollSay": "Take attendance. Look around the class.",
+   "voice": "device",
+   "who": 6,
+   "ask": "Is {who} here today?",
+   "preview": "Take attendance: your 7 classmates.",
+   "praise": "You took attendance.",
+   "part": 0,
+   "practises": "routine",
+   "id": "8",
+   "label": "8"
+  },
+  {
+   "kind": "cards",
+   "count": "absent",
+   "ask": "How many people are absent today?",
+   "point": "sheet",
+   "part": 0,
+   "practises": "routine",
+   "id": "9",
+   "label": "9"
+  },
+  {
+   "kind": "cards",
+   "ask": "Today is December 8. What day of the week is it?",
+   "choices": [
+    {
+     "text": "Monday"
+    },
+    {
+     "text": "Tuesday"
+    },
+    {
+     "text": "Wednesday"
+    }
+   ],
+   "answer": "Tuesday",
+   "way": "Find the 8 on the calendar. Look up to the top of its column.",
+   "point": "date:8",
+   "part": 1,
+   "guided": true,
+   "practises": "routine",
+   "id": "10",
+   "label": "10"
+  },
+  {
+   "kind": "panel",
+   "ask": "What is tomorrow's date? Find it on the calendar.",
+   "answer": "9",
+   "way": "Today is the 8th. Tomorrow is the next box.",
+   "point": "date:8",
+   "part": 1,
+   "practises": "routine",
+   "id": "11",
+   "label": "11"
+  },
+  {
+   "kind": "cards",
+   "ask": "What is the date 1 week after today?",
+   "choices": [
+    {
+     "text": "December 9"
+    },
+    {
+     "text": "December 15"
+    },
+    {
+     "text": "December 22"
+    }
+   ],
+   "answer": "December 15",
+   "way": "One week is 7 days. Go down one row: under 8 is 15.",
+   "point": "date:8",
+   "part": 1,
+   "practises": "routine",
+   "id": "12",
+   "label": "12"
+  },
+  {
+   "kind": "cards",
+   "ask": "What is the weather today?",
+   "choices": [
+    {
+     "text": "cloudy",
+     "picture": "weather-cloudy"
+    },
+    {
+     "text": "rainy",
+     "picture": "weather-rainy"
+    },
+    {
+     "text": "sunny",
+     "picture": "weather-sunny"
+    }
+   ],
+   "answer": "sunny",
+   "way": "Today is Tuesday. Look at Tuesday.",
+   "point": "day:Tue",
+   "part": 2,
+   "guided": true,
+   "practises": "questions",
+   "id": "13",
+   "label": "13"
+  },
+  {
+   "kind": "cards",
+   "ask": "How warm will it be on Wednesday?",
+   "choices": [
+    {
+     "text": "71°"
+    },
+    {
+     "text": "73°"
+    },
+    {
+     "text": "76°"
+    }
+   ],
+   "answer": "76°",
+   "way": "Find Wednesday. Read its number.",
+   "point": "day:Wed",
+   "part": 2,
+   "practises": "questions",
+   "id": "14",
+   "label": "14"
+  },
+  {
+   "kind": "cards",
+   "ask": "How warm will it be on Friday?",
+   "choices": [
+    {
+     "text": "71°"
+    },
+    {
+     "text": "73°"
+    },
+    {
+     "text": "76°"
+    }
+   ],
+   "answer": "71°",
+   "way": "Find Friday. Read its number.",
+   "point": "day:Fri",
+   "part": 2,
+   "practises": "questions",
+   "id": "15",
+   "label": "15"
+  },
+  {
+   "kind": "cards",
+   "ask": "In the pretend week, what is the weather on Wednesday?",
+   "choices": [
+    {
+     "text": "windy",
+     "picture": "weather-windy"
+    },
+    {
+     "text": "rainy",
+     "picture": "weather-rainy"
+    },
+    {
+     "text": "sunny",
+     "picture": "weather-sunny"
+    }
+   ],
+   "answer": "rainy",
+   "way": "Find Wednesday on the TV. Look at its picture.",
+   "point": "day:Wed",
+   "part": 3,
+   "guided": true,
+   "practises": "questions",
+   "id": "16",
+   "label": "16"
+  },
+  {
+   "kind": "panel",
+   "ask": "In the pretend week, when will it be windy?",
+   "answer": "Thu",
+   "hint": "Pick the day in the weather report.",
+   "way": "Look for the windy picture. Read the day over it.",
+   "preview": "Find a day by its weather.",
+   "part": 3,
+   "practises": "questions",
+   "id": "17",
+   "label": "17"
+  },
+  {
+   "kind": "cards",
+   "ask": "In the pretend week, what is the weather on Friday?",
+   "says": "Friday will be rainy!",
+   "saysNote": "The reporter made a mistake.",
+   "choices": [
+    {
+     "text": "sunny",
+     "picture": "weather-sunny"
+    },
+    {
+     "text": "rainy",
+     "picture": "weather-rainy"
+    },
+    {
+     "text": "cloudy",
+     "picture": "weather-cloudy"
+    }
+   ],
+   "answer": "sunny",
+   "way": "Find Friday on the TV. Look at its picture.",
+   "point": "day:Fri",
+   "preview": "Check the reporter.",
+   "part": 3,
+   "practises": "questions",
+   "id": "18",
+   "label": "18"
+  },
+  {
+   "kind": "panel",
+   "ask": "Count by 10s. Which thermometer shows 70°?",
+   "answer": "thermo:C",
+   "hint": "Pick the thermometer.",
+   "way": "Count by 10s up each line: 10, 20, 30, 40, 50, 60, 70.",
+   "part": 4,
+   "guided": true,
+   "practises": "skip-count",
+   "id": "19",
+   "label": "19"
+  },
+  {
+   "kind": "cards",
+   "ask": "Count by 10s on thermometer A. What is the temperature?",
+   "choices": [
+    {
+     "text": "80°"
+    },
+    {
+     "text": "90°"
+    },
+    {
+     "text": "100°"
+    }
+   ],
+   "answer": "90°",
+   "way": "Count by 10s: 10, 20, 30, 40, 50, 60, 70, 80, 90. The line stops at 90.",
+   "point": "tick:A:90",
+   "preview": "Count by 10s on one thermometer.",
+   "part": 4,
+   "practises": "skip-count",
+   "id": "20",
+   "label": "20"
+  },
+  {
+   "kind": "panel",
+   "ask": "Which thermometer shows the coldest day?",
+   "answer": "thermo:B",
+   "hint": "Pick the thermometer.",
+   "way": "Count by 10s on each thermometer. The smallest number is the coldest day.",
+   "part": 4,
+   "practises": "skip-count",
+   "id": "21",
+   "label": "21"
+  },
+  {
+   "kind": "cards",
+   "ask": "Pretend it is later. Look at the clock. What time is it?",
+   "choices": [
+    {
+     "text": "10:00"
+    },
+    {
+     "text": "10:12"
+    },
+    {
+     "text": "12:50"
+    }
+   ],
+   "answer": "10:00",
+   "way": "The short hand points to 10. The long hand points to 12. It is 10:00.",
+   "point": "clock",
+   "part": 5,
+   "guided": true,
+   "day": "Tue",
+   "practises": "schedule",
+   "id": "22",
+   "label": "22"
+  },
+  {
+   "kind": "panel",
+   "ask": "What comes next?",
+   "answer": "Snack",
+   "hint": "Pick the card in the schedule.",
+   "flag": "now",
+   "way": "Find Now on the line. Go to the next mark. Look at the card over it.",
+   "part": 5,
+   "day": "Tue",
+   "practises": "schedule",
+   "id": "23",
+   "label": "23"
+  },
+  {
+   "kind": "cards",
+   "ask": "When does Snack start?",
+   "choices": [
+    {
+     "text": "9:33"
+    },
+    {
+     "text": "10:31"
+    },
+    {
+     "text": "10:51"
+    }
+   ],
+   "answer": "10:31",
+   "way": "Find Snack. Read the time under it.",
+   "point": "card:Snack",
+   "preview": "When does the next activity start?",
+   "part": 5,
+   "day": "Tue",
+   "practises": "schedule",
+   "id": "24",
+   "label": "24"
+  },
+  {
+   "kind": "panel",
+   "ask": "Today is Tuesday. What do we do just before Lunch?",
+   "answer": "Guitar",
+   "hint": "Pick the card in the schedule.",
+   "way": "Find Lunch. Look at the card before it.",
+   "point": "card:Lunch",
+   "part": 5,
+   "day": "Tue",
+   "practises": "schedule",
+   "id": "25",
+   "label": "25"
+  },
+  {
+   "kind": "cards",
+   "ask": "Pretend it is later. Look at the clock. What time is it?",
+   "choices": [
+    {
+     "text": "12:03"
+    },
+    {
+     "text": "12:15"
+    },
+    {
+     "text": "3:00"
+    }
+   ],
+   "answer": "12:15",
+   "way": "The short hand is just past 12. The long hand points to 3. Count by 5s: 5, 10, 15. It is 12:15.",
+   "point": "clock",
+   "part": 5,
+   "guided": true,
+   "day": "Thu",
+   "practises": "schedule",
+   "id": "26",
+   "label": "26"
+  },
+  {
+   "kind": "panel",
+   "ask": "What comes next?",
+   "answer": "Lunch",
+   "hint": "Pick the card in the schedule.",
+   "flag": "now",
+   "way": "Find Now on the line. Go to the next mark. Look at the card over it.",
+   "part": 5,
+   "day": "Thu",
+   "practises": "schedule",
+   "id": "27",
+   "label": "27"
+  },
+  {
+   "kind": "cards",
+   "ask": "When does Lunch start?",
+   "choices": [
+    {
+     "text": "10:51"
+    },
+    {
+     "text": "12:59"
+    },
+    {
+     "text": "1:34"
+    }
+   ],
+   "answer": "12:59",
+   "way": "Find Lunch. Read the time under it.",
+   "point": "card:Lunch",
+   "preview": "When does the next activity start?",
+   "part": 5,
+   "day": "Thu",
+   "practises": "schedule",
+   "id": "28",
+   "label": "28"
+  },
+  {
+   "kind": "panel",
+   "ask": "Today is Thursday. What starts at 2:00?",
+   "answer": "Cooking",
+   "hint": "Pick the card in the schedule.",
+   "way": "Find 2:00 on the line. Look at the card over it.",
+   "point": "time:2:00",
+   "part": 5,
+   "day": "Thu",
+   "practises": "schedule",
+   "id": "29",
+   "label": "29"
+  }
+ ]
+}

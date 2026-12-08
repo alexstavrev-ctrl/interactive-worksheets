@@ -3,7 +3,7 @@
  "game": "interactive-worksheets",
  "library": {
   "repo": "alexstavrev-ctrl/classroom-assets",
-  "commit": "1d8b7d5e411a9eb0523ace386735ee5256c7bed5"
+  "commit": "d7ebb6cd67a1add6c4880d7848f17f4d4d820ceb"
  },
  "approved_baseline": {},
  "note": "Every picture, sound and font in this game must be listed here and come from classroom-assets. Run assets.py check before every publish. The one exception is voice/clips/: the spoken lines are recorded by this game's own tool (tools/voice_build.py) from voice/lines.json, named by the hash of their words and checked by tools/voice_lines.mjs --check, so they are not library art.",
@@ -173,6 +173,54 @@
    "ref": "'cart'",
    "screens": "M0133-D What's Next?"
   },
+  "assets/pictures/cbi.png": {
+   "asset": "morning.cbi-bus",
+   "version": 1,
+   "lib": "images/pictures/morning/color/cbi.png",
+   "sha256": "bcbc9ccafea9e73bc4dba7c61488ffa9b181c06850044aa4410c28867bf7428b",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"cbi\"",
+   "screens": ""
+  },
+  "assets/pictures/chair-empty.png": {
+   "asset": "morning.chair-empty",
+   "version": 1,
+   "lib": "images/pictures/morning/color/chair-empty.png",
+   "sha256": "94820a78db4d05d24dbd1186084a9612ab65d71b099887266535ab68bd18f033",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "'chair-empty'",
+   "screens": ""
+  },
+  "assets/pictures/classmate-boy.png": {
+   "asset": "morning.classmate-boy",
+   "version": 1,
+   "lib": "images/pictures/morning/color/classmate-boy.png",
+   "sha256": "41fb5d4693acb4a6c31d8a8bc095853448f796f6b91117f5548c8513a7e6fd0d",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "'classmate-boy'",
+   "screens": ""
+  },
+  "assets/pictures/classmate-girl.png": {
+   "asset": "morning.classmate-girl",
+   "version": 1,
+   "lib": "images/pictures/morning/color/classmate-girl.png",
+   "sha256": "001f99574ced78ed0d95a9a81b6bff8f44175c675afbf9c7dcd67ea6e57e2377",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "'classmate-girl'",
+   "screens": ""
+  },
   "assets/pictures/coat.png": {
    "asset": "clothes.coat",
    "version": 1,
@@ -196,6 +244,18 @@
    ],
    "ref": "\"comb\"",
    "screens": "M0146-B Shopping Story Problems"
+  },
+  "assets/pictures/cooking.png": {
+   "asset": "morning.cooking",
+   "version": 1,
+   "lib": "images/pictures/morning/color/cooking.png",
+   "sha256": "833567c2d03896e8bfe663e07b3db5a87cc46d1316935050756bfad29570c4a2",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"cooking\"",
+   "screens": ""
   },
   "assets/pictures/crayons.png": {
    "asset": "picture.crayons",
@@ -232,6 +292,18 @@
    ],
    "ref": "\"flashlight\"",
    "screens": "M0132-D Pay at Mata Mart"
+  },
+  "assets/pictures/guitar.png": {
+   "asset": "morning.guitar",
+   "version": 1,
+   "lib": "images/pictures/morning/color/guitar.png",
+   "sha256": "59f88e374d2f802d9aef5ba6046ecfd7b2f05aade2a60fce430aa21953f749a1",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"guitar\"",
+   "screens": ""
   },
   "assets/pictures/hairbrush.png": {
    "asset": "picture.hairbrush",
@@ -353,6 +425,18 @@
    "ref": "'soda'",
    "screens": "M0146-B Shopping Story Problems"
   },
+  "assets/pictures/speech.png": {
+   "asset": "morning.speech",
+   "version": 1,
+   "lib": "images/pictures/morning/color/speech.png",
+   "sha256": "a405ac31ce96fdd1dda64003a961e5faa116968290ca91d68b02c73e84bd75ff",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"speech\"",
+   "screens": ""
+  },
   "assets/pictures/towel.png": {
    "asset": "picture.towel",
    "version": 1,
@@ -377,17 +461,17 @@
    "ref": "\"tshirt\"",
    "screens": "R0001-A Morning Routine"
   },
-  "assets/pictures/walk.png": {
-   "asset": "picture.walk",
+  "assets/pictures/tv-reporter.png": {
+   "asset": "morning.tv-reporter",
    "version": 1,
-   "lib": "images/pictures/walk.png",
-   "sha256": "2c9405bbda791c1162675ae3a0f0412019b21a9c7e319ff8b6547f0bcf00b5d7",
+   "lib": "images/pictures/morning/color/tv-reporter.png",
+   "sha256": "1751c77c4dfc6b89f4e2506eff1b5d1dd4b4ef60dd9e6cdca1eb26a6552cf449",
    "px": [
-    512,
-    512
+    495,
+    600
    ],
-   "ref": "'walk'",
-   "screens": "home page tile picture of \"What's Next?\" (Alex approved the mock-up 12/04/2026)"
+   "ref": "'tv-reporter'",
+   "screens": ""
   },
   "assets/pictures/waterbottle.png": {
    "asset": "picture.waterbottle",
@@ -413,18 +497,6 @@
    "ref": "\"weather-cloudy\"",
    "screens": "R0001-A Morning Routine"
   },
-  "assets/pictures/weather-partly-cloudy.png": {
-   "asset": "weather.partly-cloudy",
-   "version": 1,
-   "lib": "images/pictures/morning/color/weather-partly-cloudy.png",
-   "sha256": "c031f506c00dbe55f83eacaa48e73236dee7e67f3235e9cf786fb66516f90ce9",
-   "px": [
-    512,
-    512
-   ],
-   "ref": "\"weather-partly-cloudy\"",
-   "screens": "R0001-A Morning Routine"
-  },
   "assets/pictures/weather-rainy.png": {
    "asset": "weather.rainy",
    "version": 1,
@@ -448,6 +520,18 @@
    ],
    "ref": "\"weather-sunny\"",
    "screens": "R0001-A Morning Routine"
+  },
+  "assets/pictures/weather-windy.png": {
+   "asset": "weather.windy",
+   "version": 1,
+   "lib": "images/pictures/morning/color/weather-windy.png",
+   "sha256": "640407f649ab351663cd9c921cd3305c37118578c53d1e87f5e64c56496d36cb",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"weather-windy\"",
+   "screens": ""
   },
   "assets/star.png": {
    "asset": "picture.star",
@@ -571,5 +655,14 @@
   }
  },
  "inline": [],
- "removed": []
+ "removed": [
+  {
+   "path": "assets/pictures/walk.png",
+   "note": "No sheet uses it since the Morning Routine design of 12/08/2026 (the content check refuses a picture no sheet uses). To be confirmed with the teacher before the publish."
+  },
+  {
+   "path": "assets/pictures/weather-partly-cloudy.png",
+   "note": "No sheet uses it since the Morning Routine design of 12/08/2026 (the content check refuses a picture no sheet uses). To be confirmed with the teacher before the publish."
+  }
+ ]
 }
