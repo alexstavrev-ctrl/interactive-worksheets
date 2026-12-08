@@ -97,6 +97,8 @@ export function streakSet(n) {
   else s.hidden = true;
 }
 
+export function streakHide() { $('streak').hidden = true; }
+
 /* a plain warning for the top of a page, for as long as the device will not store the scores (see store.js) */
 export function unsavedNote() {
   const p = el('p', 'unsaved', 'Scores could not be saved on this iPad. Use Share scores now.');

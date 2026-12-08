@@ -151,6 +151,36 @@ function deviceVoice(text, my) {
   });
 }
 
+/* A LINE THAT IS READ BY THE DEVICE'S OWN VOICE ONLY (o.device): a line that holds a name from the class list on
+   this device ("Is ... here today?"). There is never a recorded clip of it (recorded clips live in the public
+   files, a classmate's name must not), and the name must not leave the iPad: so only a voice that works ON the
+   device itself (voice.localService) may read it. With no such voice, or with the device voice off in the Teacher
+   menu, the line is not read: it is only written. */
+export function localVoice() {
+  try {
+    if (!window.speechSynthesis) return null;
+    const all = speechSynthesis.getVoices().filter(v => v.localService && /^en/i.test(v.lang || ''));
+    let best = null; try { best = bestVoice; } catch (e) { /* engine not loaded */ }
+    return (best && all.includes(best) ? best : null) || all.find(v => /en[-_]US/i.test(v.lang)) || all[0] || null;
+  } catch (e) { return null; }
+}
+/* would a name be read aloud on this device right now? (the Teacher menu says so) */
+export function deviceReads() { const st = settings(); return !!(st.voice && st.sounds && st.deviceVoice && localVoice()); }
+function deviceOnly(text, my) {
+  return new Promise(done => {
+    try {
+      const v = localVoice();
+      if (!v || my !== token) return done();
+      const u = new SpeechSynthesisUtterance(speakable(text));
+      u.voice = v; u.lang = v.lang || 'en-US'; u.rate = .92; u.pitch = 1;
+      let over = false; const fin = () => { if (!over) { over = true; done(); } };
+      u.onend = fin; u.onerror = fin;
+      setTimeout(fin, 1560 + text.length * 95);
+      setTimeout(() => { try { if (my === token) speechSynthesis.speak(u); else fin(); } catch (e) { fin(); } }, 60);
+    } catch (e) { done(); }
+  });
+}
+
 /* say one line (and show it). The promise ends when the line is over. A new line cuts the old one off.
    o.mute: the line is only shown, for as long as it takes to read it (readTime; the same as with the voice off). */
 export function say(text, o = {}) {
@@ -161,12 +191,14 @@ export function say(text, o = {}) {
   if (o.caption !== false && captionTo) captionTo(text, o.kind || '');
   const st = settings();
   if (quick) {                                    // test mode: the robot checks every line has a place in voice/lines.json (__said),
-    (window.__said = window.__said || new Set()).add(text);                // and which lines the voice would have said aloud, and why (__spoken:
+    if (o.device) (window.__device = window.__device || []).push(text);   // a device-only line is in no list of recorded lines: it is counted by itself
+    else (window.__said = window.__said || new Set()).add(text);                // and which lines the voice would have said aloud, and why (__spoken:
     if (st.voice && st.sounds && !o.mute) (window.__spoken = window.__spoken || []).push((o.role || 'no role') + ': ' + text);   // "problem: How much?")
     return pause(15, my);
   }
   const c = st.voice && !o.mute ? live() : null;
   if (!c) return pause(o.silentMs != null ? o.silentMs : readTime(text), my);
+  if (o.device) return st.deviceVoice && localVoice() ? deviceOnly(text, my) : pause(o.silentMs != null ? o.silentMs : readTime(text), my);
   const id = lineId(text);
   if (clips[id]) return playClip(id, c, my, !st.deviceVoice || o.role === 'problem').then(played => played ? null : (st.deviceVoice ? deviceVoice(text, my) : pause(readTime(text), my)));
   if (st.deviceVoice) return deviceVoice(text, my);

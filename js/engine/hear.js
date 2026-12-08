@@ -44,7 +44,9 @@ function stop(node) {
    o.onHeard(list)   called once for every use (the runner counts the uses for the teacher)
    o.each(k)         called as line k starts (a count can light its numbers)
    o.end()           called when the reading is over or was cut off
-   o.hover           false: only a click or a tap reads it (for writing the pointer follows while it is read) */
+   o.hover           false: only a click or a tap reads it (for writing the pointer follows while it is read)
+   o.device          true: the lines hold a name from this device's class list: they are read by the device's own
+                     voice only, never from a recorded clip (engine/speech.js) */
 export function hearable(node, lines, o = {}) {
   if (!node || !canHear()) return () => {};
   node.classList.add('hear');
@@ -71,7 +73,7 @@ async function read(node, lines, o) {
   try {
     for (let k = 0; k < list.length; k++) {
       if (o.each) o.each(k);
-      const p = say(list[k], { caption: false, role: 'picked' }), mine = voiceTurn();
+      const p = say(list[k], { caption: false, role: 'picked', device: !!o.device }), mine = voiceTurn();
       await p;
       if (my !== turn || voiceTurn() !== mine) break;     // another line, an answer or the Menu took the voice: stop here
       if (k < list.length - 1 && !quick) { await new Promise(r => setTimeout(r, BEAT)); if (my !== turn || voiceTurn() !== mine) break; }

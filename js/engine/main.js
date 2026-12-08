@@ -4,6 +4,10 @@
      .../#p=2026-11-30-a&n=Sam        which packet, and the student's first name (kept on this device only;
      ...&l=Lopez                      the last name too, for a sheet that signs in with the full name;
                                        what comes after # is never sent to the web server)
+     ...&c=Ana:g,Ben,Sam T.,...       the class list of the Morning Routine's attendance page: the classmates' first
+                                       names (":g" = the girl portrait). Read ONLY here, after the #: a c= or an n=
+                                       before the # (the query) or in the path reaches the server and its logs,
+                                       so it is ignored and never stored. Kept on this device only (iw1.roster)
      .../#scores=...                   a "Share scores" link: opens the Scores page with those scores
    FOR TESTING (after ?)
      ?sheet=M0121-G   straight into one sheet        ?item=3      start at that problem (0 = first; with test=1 or marks=1 only)
@@ -13,9 +17,13 @@
      ?marks=1         marks the right and wrong answers in the page for a test robot, at normal speed with the
                       real voice (test mode marks them too). For this visit only. Nothing on the screen changes.
      ?says=count|problem|none   what the voice says by itself (the Menu's "Voice by itself"), for this visit only
-     ?screen=scores   straight to the Scores page                                                    */
+     ?screen=scores   straight to the Scores page
+     ?day=Mon|Tue|Wed|Thu|Fri   the weekday a sheet that follows the week takes (the Morning Routine's schedule
+                      page), for this visit only                                                     */
 
-import { settings, visitSettings, profile, saveProfile, cleanName, readShare, mergeSessions } from './store.js';
+import { settings, visitSettings, profile, saveProfile, cleanName, readShare, mergeSessions, takeLinkRoster } from './store.js';
+import { hash as shortId } from './util.js';
+import { TYPES } from '../types/index.js';
 import { initAccess, arm, disarmAll } from './access.js';
 import { unlock, resumeAudio, voicePrimed, applySoundSetting, awake, Snd } from './audio.js';
 import { loadVoice, onCaption, setQuick, say } from './speech.js';
@@ -51,6 +59,19 @@ async function loadPacket(id) {
   app.order = app.packet.sheets.slice();
   const list = await Promise.all(app.order.map(s => getJSON('content/sheets/' + s + '.json')));
   list.forEach(s => { app.sheets[s.id] = s; });
+  /* a sheet with several forms (the same "code": Morning Routine A and B) has ONE tile: the form of today. A sheet
+     type says which days a form is for (type.today); with no form for today (a weekend) the first one stands in.
+     Every form stays loaded: ?sheet=<id> opens any of them, and the scores page lists them all. */
+  const day = app.q.get('day') || ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date().getDay()];
+  const byCode = {};
+  list.forEach(s => { if (s.code) (byCode[s.code] = byCode[s.code] || []).push(s); });
+  const hide = new Set();
+  for (const forms of Object.values(byCode)) {
+    if (forms.length < 2) continue;
+    const on = forms.find(s => TYPES[s.type] && TYPES[s.type].today && TYPES[s.type].today(s, day)) || forms[0];
+    forms.forEach(s => { if (s !== on) hide.add(s.id); });
+  }
+  app.order = app.order.filter(id => !hide.has(id));
 }
 
 export function goHome() {
@@ -59,8 +80,12 @@ export function goHome() {
 }
 
 export function startSheet(id, o = {}) {
-  const sheet = app.sheets[id];
-  if (!sheet) return goHome();
+  const raw = app.sheets[id];
+  if (!raw) return goHome();
+  /* a sheet type may make today's sheet from the sheet's data (type.prepare: the Morning Routine takes the
+     weekday's schedule page, and leaves the class sheet out while this device has no class list) */
+  const type = TYPES[raw.type], day = app.q.get('day');
+  const sheet = type && type.prepare ? type.prepare(raw, { day: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(day) ? day : undefined, fresh: true }) : raw;
   disarmAll();
   runSheet(sheet, Object.assign({
     onDone: (session, info) => showResult(app, sheet, session, info, { startSheet, goHome })
@@ -96,6 +121,9 @@ async function boot() {
      12/07/2026); kept like the first name, on this device only */
   if (h.l != null && cleanName(h.l) !== (profile().last || '')) saveProfile({ last: cleanName(h.l) });
   if (h.p) saveProfile({ packet: h.p });
+  /* the class list: from the part after the # only (readHash reads nothing else). app.q, the query, is never
+     asked for a name. */
+  if (h.c != null) takeLinkRoster(h.c, shortId(String(h.c)));
   if (h.scores) { linkNote = await takeScores(h.scores); history.replaceState(null, '', location.pathname + location.search + '#'); }
   /* the name and packet stay in the link (after #, which is never sent to the server), so "Add to Home Screen" keeps them */
   applySoundSetting();

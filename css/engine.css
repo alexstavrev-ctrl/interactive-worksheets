@@ -302,3 +302,21 @@ body.nosound[data-screen]::after{content:"Tap or click once for sound";position:
 @media (max-aspect-ratio:1/1){
   #play .top .stamps{order:9;flex:1 0 100%}
 }
+
+/* ---------- the Teacher menu: "My class" (the class list of the Morning Routine's attendance page) ---------- */
+.mclass{flex-wrap:wrap;align-items:flex-start}
+.mclass .mlabel span{display:block}
+.mclass-state,.mclass-voice{margin-top:.35em;color:var(--ink)!important}
+.mclass-note{margin-top:.35em;color:#9A2B1E!important}
+.mclass-note:empty{display:none!important}
+.mclass-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*1) calc(var(--u)*1.6)}
+.mclass-row{display:flex;align-items:center;gap:calc(var(--u)*.8);min-width:0}
+.mclass-row .mname{flex:1;min-width:0;width:auto}
+.mclass-girl{flex:none;min-width:4.2em}
+.mname.bad{border-color:#C0392B;background:#FDEDEA}
+.mclass-opt{flex:1 0 100%;align-items:center}
+.mclass-optlab{font-weight:700;font-size:clamp(14px,calc(var(--u)*2.2),26px);color:#4A6A96}
+
+/* the scores page: a session added up by what its problems practise (the morning routine) */
+.skinds{margin:8px 0 0;font-size:16px;color:#24406B}
+.skinds.routine{margin-top:2px;color:#4A6A96}

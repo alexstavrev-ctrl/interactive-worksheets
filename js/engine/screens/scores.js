@@ -32,6 +32,16 @@ function when(iso) {
 }
 
 /* note: one line to show at the top (what a "Share scores" link that was just opened brought) */
+/* a sheet whose problems say what they practise (the morning routine): the newest session added up by kind, the
+   teacher-set routine problems on a line of their own, so they do not thin out the numbers of the skills */
+function kindsLine(s) {
+  if (!s || !Array.isArray(s.kinds) || !s.kinds.length) return '';
+  const one = p => esc(p.name) + ' <b>' + p.first + '/' + p.scored + '</b>';
+  const skills = s.kinds.filter(p => !p.routine), routine = s.kinds.filter(p => p.routine);
+  return '<p class="skinds">Newest session, by what the problems practise' + (s.done ? '' : ' (of the whole sheet; not finished)') + ': ' + skills.map(one).join(' &middot; ') + '</p>' +
+    (routine.length ? '<p class="skinds routine">Routine problems, set by the teacher: ' + routine.map(one).join(' &middot; ') + '</p>' : '');
+}
+
 export function showScores(app, goBack, note) {
   disarmAll();
   UI.show('scores');
@@ -70,6 +80,7 @@ export function showScores(app, goBack, note) {
         (s.mode === 'hover' ? 'hover ' + (s.dwellMs / 1000) + ' s' : s.mode === 'both' ? 'hover and click' : 'click') + (s.done ? '' : ', not finished') +
         ((s.supports || []).includes('test mode') ? ', test' : '') + '</td></tr>').join('');
       grid.appendChild(el('div', 'stable', '<table><thead><tr><th>When</th><th>First try</th><th>%</th><th>With help</th><th>Fixed</th><th>Shown</th><th>Fast guesses</th><th>Min</th><th>How</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        kindsLine(list[list.length - 1]) +
         (list.length > 8 ? '<p class="more">' + (list.length - 8) + ' older sessions are in the CSV file.</p>' : '')));
     }
   }

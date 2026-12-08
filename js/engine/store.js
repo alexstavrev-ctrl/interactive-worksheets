@@ -20,7 +20,8 @@ export const DEFAULTS = {
   countAloud: false,      // say the running count as bills are touched (a support; it is written in the score record)
   touchFirst: true,       // hover only: touch every bill before the answers open
   look: 'normal',         // look-first time before answers open: short, normal, long
-  typing: false           // reading sheet: type the sentence instead of picking it (not built yet)
+  typing: false,          // reading sheet: type the sentence instead of picking it (not built yet)
+  rollFresh: false        // the class sheet when he comes back to it the same day: false = his marks are kept, true = the page starts fresh
 };
 
 function read(name, fallback) {
@@ -61,6 +62,79 @@ export function saveProfile(patch) {
   if (patch && patch.name != null) patch = Object.assign({}, patch, { name: cleanName(patch.name) });
   const p = Object.assign(profile(), patch); write('profile', p); return p;
 }
+
+/* ---------- the class list (the roster) ----------
+   The first names of the classmates on the attendance page of the Morning Routine. They live ONLY on this device,
+   under a key of their own (iw1.roster), never inside the profile or the scores: nothing that reads, shares or
+   exports those can carry a classmate's name by accident. They get here two ways: the link, in the part after the
+   # (c=Name:g,Name,...; a browser never sends that part to a server), or the Teacher menu ("My class").
+   A name: a first name of letters (with ' or -), and if needed a space, one capital letter and a period ("Sam T."),
+   10 characters at the most, all counted. A name that does not fit is REFUSED, never cut: a shortened or wrong
+   name is never shown. Two people with the same name are refused too (add a last initial). */
+export const ROSTER_MAX = 7;                             // the page holds the student and up to 7 classmates
+export const ROSTER_NAME = /^[A-Za-zÀ-ɏ'\-]{1,10}( [A-Z]\.)?$/;
+export const goodName = x => typeof x === 'string' && ROSTER_NAME.test(x) && x.length <= 10;
+export const ROSTER_SAYS = {
+  long: 'Use a first name of up to 10 letters. A last initial is fine: Sam T.',
+  same: 'Two people have the same name. Add a last initial.',
+  count: 'The class list in a link has ' + ROSTER_MAX + ' classmates.'
+};
+/* what is wrong with a list of {name, girl}: '' (nothing), 'long', 'same' or 'count' */
+export function rosterFault(list, exact) {
+  if (!Array.isArray(list) || !list.length || list.length > ROSTER_MAX || (exact && list.length !== ROSTER_MAX)) return 'count';
+  if (!list.every(x => x && goodName(x.name))) return 'long';
+  const low = list.map(x => x.name.toLowerCase());
+  return new Set(low).size === low.length ? '' : 'same';
+}
+const sorted = list => list.map(x => ({ name: x.name, girl: !!x.girl })).sort((a, b) => a.name.localeCompare(b.name));
+/* the classmates as a link carries them: "Ana:g,Ben,Sam T." (":g" = the girl portrait; a boy is the default).
+   Gives { mates } (A to Z) or { refused: 'long' | 'same' | 'count' }. A link's list has all seven classmates. */
+export function parseRoster(c) {
+  const list = String(c == null ? '' : c).split(',').map(x => x.trim()).filter(Boolean).map(x => ({ name: x.replace(/:[gb]$/, ''), girl: /:g$/.test(x) }));
+  const fault = rosterFault(list, true);
+  return fault ? { refused: fault } : { mates: sorted(list) };
+}
+/* the class list on this device: { mates: [{name, girl}] A to Z, refused: '' or why the link's list was not taken }.
+   Something stored that is not a good list counts as no list. */
+export function roster() {
+  const r = read('roster', null), ok = r && typeof r === 'object' && Array.isArray(r.mates) && !rosterFault(r.mates);
+  return { mates: ok ? sorted(r.mates) : [], refused: r && typeof r.refused === 'string' && !ok ? r.refused : '', link: r && typeof r.link === 'string' ? r.link : '' };
+}
+/* keep a list typed in the Teacher menu. Gives '' when it was kept, or what is wrong with it (nothing is kept then) */
+export function saveRoster(list) {
+  const fault = rosterFault(list);
+  if (fault) return fault;
+  write('roster', { mates: sorted(list), link: roster().link });
+  return '';
+}
+export function clearRoster() { write('roster', { mates: [], link: roster().link }); }
+/* the list of a link (the text after c=). It is taken when the link is new to this device: the same link opened
+   again (the Home Screen icon, every morning) does not put its list back over one fixed in the Teacher menu since.
+   id: a short number made from the text, so the link's own text is not kept twice. A list that is refused stores
+   NO names at all, only why. */
+export function takeLinkRoster(c, id) {
+  if (c == null || roster().link === id) return;
+  const r = parseRoster(c);
+  write('roster', r.mates ? { mates: r.mates, link: id } : { mates: [], refused: r.refused, link: id });
+}
+
+/* ---------- the marks of the class sheet ----------
+   What he marked on the attendance page, kept ONLY for as long as the page is worked on, in the tab's short-lived
+   storage (sessionStorage: gone when the tab closes, never in the score record, never sent), so a reload or a
+   return from Home does not lose them. { day, marks: { me: 'present', 0: 'absent', ... }, done } per sheet. */
+export function rollRead(sheetId) {
+  try {
+    const v = JSON.parse(sessionStorage.getItem(KEY + 'roll.' + sheetId) || 'null');
+    if (!v || typeof v !== 'object' || v.day !== todayISO() || !v.marks || typeof v.marks !== 'object') return { marks: {}, done: false };
+    const marks = {};
+    for (const [k, m] of Object.entries(v.marks)) if (m === 'present' || m === 'absent') marks[k] = m;
+    return { marks, done: !!v.done };
+  } catch (e) { return { marks: {}, done: false }; }
+}
+export function rollWrite(sheetId, marks, done) {
+  try { sessionStorage.setItem(KEY + 'roll.' + sheetId, JSON.stringify({ day: todayISO(), marks: done ? {} : marks, done: !!done })); } catch (e) { /* the marks then live in the page only */ }
+}
+export function rollClear(sheetId) { try { sessionStorage.removeItem(KEY + 'roll.' + sheetId); } catch (e) { /* nothing kept */ } }
 
 /* ---------- sessions ---------- */
 let mem = null;           // the list, kept in memory while the device will not store it (storage full or blocked)
@@ -127,9 +201,13 @@ export function cleanSession(s) {
   o.supports = Array.isArray(s.supports) ? s.supports.slice(0, 8).map(x => text(x, 60)) : [];
   o.missed = Array.isArray(s.missed) ? s.missed.slice(0, 60).map(x => text(x, 160)) : [];
   /* a sheet in parts with a stop between them: the score of each part done (numbers as numbers) */
-  if (Array.isArray(s.parts)) o.parts = s.parts.slice(0, 4).filter(p => p && typeof p === 'object').map(p => {
+  if (Array.isArray(s.parts)) o.parts = s.parts.slice(0, 8).filter(p => p && typeof p === 'object').map(p => {
     const n = v => { const x = Math.round(+v); return Number.isFinite(x) && x > 0 ? Math.min(x, 1000) : 0; };
     return { name: text(p.name, 40), scored: n(p.scored), first: n(p.first), goal: n(p.goal) };
+  });
+  if (Array.isArray(s.kinds)) o.kinds = s.kinds.slice(0, 8).filter(p => p && typeof p === 'object').map(p => {
+    const n = v => { const x = Math.round(+v); return Number.isFinite(x) && x > 0 ? Math.min(x, 1000) : 0; };
+    return { name: text(p.name, 40), scored: n(p.scored), first: n(p.first), routine: !!p.routine };
   });
   o.asks = []; o.from = 'link';
   return o;
@@ -205,6 +283,7 @@ export function toCSV(list) {
     const note = [];
     if (!s.done) note.push('NOT FINISHED: ' + s.answered + ' of ' + s.scored + ' answered');
     if (s.parts && s.parts.length) note.push(s.parts.map(p => p.name + ' ' + p.first + '/' + p.scored + ' first try (goal ' + p.goal + ')').join(', '));
+    if (s.kinds && s.kinds.length) note.push('by kind (of the whole sheet): ' + s.kinds.map(p => p.name + (p.routine ? ' (routine, teacher-set)' : '') + ' ' + p.first + '/' + p.scored).join(', '));
     if (s.helped) note.push(s.helped + ' right with help');
     note.push(s.fixed + ' fixed on the second try', s.shown + ' answer' + (s.shown === 1 ? '' : 's') + ' shown');
     if (s.skipped) note.push(s.skipped + ' skipped');

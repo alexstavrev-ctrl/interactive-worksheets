@@ -6,11 +6,12 @@
    "End sheet" and, in a sheet, "Scores" (it ends the sheet). A click or a tap on them works at once. */
 
 import { el, esc } from '../util.js';
-import { settings, saveSettings, profile, saveProfile } from '../store.js';
+import { settings, saveSettings, profile, saveProfile, roster, saveRoster, clearRoster, goodName, ROSTER_MAX, ROSTER_SAYS } from '../store.js';
 import { arm, disarmAll, setScope } from '../access.js';
 import { applySoundSetting, Snd, unlock } from '../audio.js';
-import { hush } from '../speech.js';
-import { running, skipNow, holdRun } from '../runner.js';
+import { hush, deviceReads } from '../speech.js';
+import { running, skipNow, holdRun, nowOpen } from '../runner.js';
+import { TYPES } from '../../types/index.js';
 
 const $ = id => document.getElementById(id);
 let app = null, nav = null, isOpen = false;
@@ -68,6 +69,16 @@ function draw() {
     act('Skip this problem', '', () => { close(); skipNow(); }, true);
     act('End sheet', '', () => { close(); nav.goHome(); }, true);
   }
+  /* what the open sheet's type offers an adult right now (the Morning Routine's class sheet: "Fix a mark"). Such
+     a tool is a dialog of its own over the page, for a tap or a click only: the Menu's own box goes, the sheet
+     stays held, and nothing under the dialog can be picked until it is done. */
+  const now = inSheet ? nowOpen() : null, type = now && TYPES[now.sheet.type];
+  if (type && type.teacher) for (const tool of type.teacher(now.item, now.sheet)) {
+    act(tool.label, 'mtool', () => {
+      disarmAll(m); m.innerHTML = ''; m.hidden = true;
+      setScope(tool.open(() => close()));
+    });
+  }
   act('Scores', '', () => { close(); nav.openScores(); }, inSheet);
   act(inSheet ? 'Back to the sheet' : 'Close', 'next', () => close());
 
@@ -92,6 +103,9 @@ function draw() {
     chip('Count aloud', st.countAloud, set({ countAloud: !st.countAloud })),
     chip('Touch first, then answer', st.touchFirst, set({ touchFirst: !st.touchFirst }))));
 
+  body.appendChild(row('Look first', 'How long a question stands before its answers open.',
+    ...[['short', 'Short'], ['normal', 'Normal'], ['long', 'Long']].map(([v, label]) => chip(label, (st.look || 'normal') === v, set({ look: v })))));
+
   const nameRow = el('div', 'mrow');
   nameRow.appendChild(el('div', 'mlabel', '<b>Student</b><span>First name. It stays on this device only.</span>'));
   const nk = nameRow.appendChild(el('div', 'mchips'));
@@ -100,7 +114,63 @@ function draw() {
   input.setAttribute('autocomplete', 'off'); input.setAttribute('autocapitalize', 'words');
   input.addEventListener('input', () => saveProfile({ name: input.value }));   // kept letter by letter: the Menu can be closed with no click
   body.appendChild(nameRow);
+  body.appendChild(classBlock(st, chip, set));
   box.appendChild(el('p', 'mfoot', 'Scores are saved on this device after every problem. Open Scores to see, share or save them.'));
+}
+
+/* MY CLASS: the classmates' first names for the attendance page of the Morning Routine, each with a boy / girl
+   switch (which generic portrait). They stay on this device only (their own storage key), and this is also where a
+   name is fixed, a classmate added or taken off. A name is never cut: a box whose name does not fit the rule is
+   marked, and nothing is kept until every box is good. Typed letter by letter, like the student's name. */
+function classBlock(st, chip, set) {
+  const r = roster(), box = el('div', 'mrow mclass');
+  const state = el('span', 'mclass-state');
+  const says = () => {
+    const now = roster();
+    state.textContent = now.mates.length ? 'Class list: ' + now.mates.length + ' classmate' + (now.mates.length === 1 ? '' : 's') + ', on this device only.'
+      : now.refused === 'long' ? 'Class list: not set (a name in the link was too long).'
+        : now.refused === 'same' ? 'Class list: not set (two names in the link were the same).'
+          : now.refused === 'count' ? 'Class list: not set (the link did not have ' + ROSTER_MAX + ' classmates).' : 'Class list: not set.';
+  };
+  const label = box.appendChild(el('div', 'mlabel', '<b>My class</b><span>First names of the classmates, for the attendance page. Up to 10 letters; a last initial is fine: Sam T. Without a class list that page is left out.</span>'));
+  label.appendChild(state);
+  label.appendChild(el('span', 'mclass-voice', 'Names are read aloud: ' + (deviceReads() ? 'yes' : 'no') + ' on this iPad.'));
+  const note = label.appendChild(el('span', 'mclass-note')); note.setAttribute('role', 'alert');
+  const list = box.appendChild(el('div', 'mchips mclass-list'));
+  const rows = Array.from({ length: ROSTER_MAX }, (_, k) => {
+    const have = r.mates[k] || { name: '', girl: false };
+    const line = list.appendChild(el('div', 'mclass-row'));
+    const input = line.appendChild(el('input', 'mname mclass-name'));
+    input.type = 'text'; input.maxLength = 14; input.value = have.name; input.placeholder = 'Classmate ' + (k + 1);
+    input.setAttribute('autocomplete', 'off'); input.setAttribute('autocapitalize', 'words'); input.setAttribute('aria-label', 'Classmate ' + (k + 1) + ', first name');
+    const girl = line.appendChild(el('button', 'tool chip mclass-girl'));
+    const row = { input, girl: !!have.girl };
+    const show = () => { girl.textContent = row.girl ? 'Girl' : 'Boy'; girl.setAttribute('aria-label', 'Portrait of classmate ' + (k + 1) + ': ' + (row.girl ? 'girl' : 'boy')); };
+    show();
+    girl.addEventListener('click', () => { row.girl = !row.girl; show(); keep(); });      // a tap or a click only
+    input.addEventListener('input', () => keep());
+    return row;
+  });
+  /* every change: the whole list is kept when every box is good, and nothing is kept (and nothing lost) when one is not */
+  function keep() {
+    const typed = rows.map(x => ({ name: x.input.value.replace(/\s+/g, ' ').trim(), girl: x.girl, x })).filter(x => x.name);
+    const low = typed.map(x => x.name.toLowerCase());
+    let fault = '';
+    rows.forEach(x => x.input.classList.remove('bad'));
+    typed.forEach((t, k) => {
+      const long = !goodName(t.name), same = low.indexOf(t.name.toLowerCase()) !== k || low.lastIndexOf(t.name.toLowerCase()) !== k;
+      if (long || same) { t.x.input.classList.add('bad'); fault = fault || (long ? 'long' : 'same'); }
+    });
+    if (fault) note.textContent = ROSTER_SAYS[fault];
+    else { note.textContent = ''; if (typed.length) saveRoster(typed.map(t => ({ name: t.name, girl: t.girl }))); else clearRoster(); }
+    says();
+  }
+  says();
+  const opt = box.appendChild(el('div', 'mchips mclass-opt'));
+  opt.appendChild(el('span', 'mclass-optlab', 'When he comes back to the class sheet the same day:'));
+  opt.appendChild(chip('Keep his marks', !st.rollFresh, set({ rollFresh: false })));
+  opt.appendChild(chip('Start fresh', !!st.rollFresh, set({ rollFresh: true })));
+  return box;
 }
 
 export const menuOpen = () => isOpen;

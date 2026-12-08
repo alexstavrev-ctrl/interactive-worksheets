@@ -144,6 +144,19 @@ export function skipNow() {
   r.sig.fire();
 }
 
+/* what is open right now: { sheet, item } (the Teacher menu asks: "Fix a mark" is there on the class sheet only) */
+export const nowOpen = () => run && run.alive ? { sheet: run.sheet, item: run.item } : null;
+
+/* The response that is open is to be MADE AGAIN from new facts (an adult changed a mark while the count of the
+   marks was open): its ctx.ask ends at once with {out: 'redo'} and nothing is written; the sheet type draws the
+   card again and asks again (spec.resume). Between two responses there is nothing to make again. */
+export function redoNow() {
+  const r = run;
+  if (!r || !r.alive || !r.open || !r.skip) return false;
+  r.redo = true; r.skip();
+  return true;
+}
+
 export async function runSheet(sheet, o = {}) {
   stopRun();
   const type = TYPES[sheet.type];
@@ -152,10 +165,12 @@ export async function runSheet(sheet, o = {}) {
   const seed = o.seed != null ? o.seed : (Date.now() % 2147483647);
   const r = run = { alive: true, sig: signal(), skip: null, open: false, skipping: false, n: 0,
     saidDirections: false, streak: 0, hot: 0, place: { n: 0, at: -1, run: 0 }, fastRun: 0, careful: [], responded: false, woke: false, counted: false,
-    readAloud: false, hears: [], helpHeard: null, helps: [] };
+    readAloud: false, hears: [], helpHeard: null, helps: [], sheet, item: null, redo: false };
   const part = (o.from || 0) > 0;                   // started in the middle (a test switch): never a finished sheet, never a goal
   const items = sheet.items.slice(o.from || 0);
-  const scoredItems = items.filter(i => !i.guided);
+  /* a problem = an item that is scored: not "Do it together" (guided) and not an item that never counts
+     (scored: false: an attendance mark of the morning routine). Only problems have a stamp and a score. */
+  const scoredItems = items.filter(i => !i.guided && i.scored !== false);
   const counts = scoredItems.map(i => type.count ? type.count(i) : 1);
   let total = counts.reduce((a, b) => a + b, 0);
   const goalPct = sheet.goalPct || 80;
@@ -171,6 +186,10 @@ export async function runSheet(sheet, o = {}) {
     const scored = scoredItems.reduce((a, it, k) => a + (partOf(it) === ix ? counts[k] : 0), 0);
     return { name: p.short || p.name || p.label, scored, first: 0, goal: goalOf({ scored, goalPct }) };
   }) : [];
+  /* sheet.kinds (the morning routine): what each problem practises (item.practises), so the scores can be added up
+     by kind, with the teacher-set routine problems (kind.routine) on a line of their own */
+  const kindList = Array.isArray(sheet.kinds) ? sheet.kinds.map(kd => ({ id: kd.id, name: kd.name, routine: !!kd.routine, first: 0,
+    scored: scoredItems.reduce((a, it, k) => a + (it.practises === kd.id ? counts[k] : 0), 0) })).filter(kd => kd.scored) : [];
   const stripSet = k => {
     if (!byPart) return UI.scoreSet(session.first, goal, total);
     const p = partList[k >= 0 ? partOf(scoredItems[k]) : r.partNow];
@@ -241,7 +260,7 @@ export async function runSheet(sheet, o = {}) {
          (h.helpFrom: the first number of a count, not the words before it). A reading that is cut off before
          that line has given nothing away, and is only counted as a use of the voice. */
       const each = h.help ? k => { if (k >= (h.helpFrom || 0)) r.helpHeard = h.help; if (h.each) h.each(k); } : h.each;
-      offs.push(hearable(h.node, h.lines, { onHeard: heard, each, end: h.end, hover: h.hover }));
+      offs.push(hearable(h.node, h.lines, { onHeard: heard, each, end: h.end, hover: h.hover, device: h.device }));
     }
     return () => offs.forEach(f => f());
   }
@@ -273,6 +292,7 @@ export async function runSheet(sheet, o = {}) {
     if (part) session.supports.push('part of the sheet only');
     if (r.stoppedAfter) session.supports.push('stopped after ' + r.stoppedAfter);
     if (byPart) session.parts = partList.slice(0, r.partNow + 1).map(p => ({ name: p.name, scored: p.scored, first: p.first, goal: p.goal }));
+    if (kindList.length) session.kinds = kindList.map(kd => ({ name: kd.name, scored: kd.scored, first: kd.first, routine: kd.routine }));
     addSession(session);
   };
 
@@ -280,6 +300,7 @@ export async function runSheet(sheet, o = {}) {
   function tally(out, k) {
     session.answered++;
     if (byPart && out === 'first') partList[partOf(scoredItems[k])].first++;
+    if (out === 'first') { const kd = kindList.find(x => x.id === scoredItems[k].practises); if (kd) kd.first++; }
     /* the sheet is finished the moment its last score is written (not after the praise for it): a page closed
        during that praise must not leave a finished sheet marked "not finished" */
     if (session.answered >= total && !part) session.done = true;
@@ -375,8 +396,10 @@ export async function runSheet(sheet, o = {}) {
        opt.helpFrom: the first line of the reading that gives the way (default 0, the whole reading): a reading
        that is cut off before it is no help. Hand such writing over with hover false, so that a pointer that
        only rests on it never starts the reading by itself: he asks for it with a click or a tap. */
-    hear(node, lines, opt = {}) { if (node) r.hears.push({ node, lines, each: opt.each, end: opt.end, hover: opt.hover, help: opt.help, helpFrom: opt.helpFrom }); },
+    hear(node, lines, opt = {}) { if (node) r.hears.push({ node, lines, each: opt.each, end: opt.end, hover: opt.hover, help: opt.help, helpFrom: opt.helpFrom, device: opt.device }); },
     coach: UI.coach,
+    /* the response that is open is made again from new facts (see redoNow) */
+    redo: () => redoNow(),
     confetti: UI.confettiAt,
     warm,
     /* The printed order, or a new order for this session (so "the second box" is not something to remember).
@@ -455,6 +478,19 @@ export async function runSheet(sheet, o = {}) {
          scored    false for a response that never counts
          pickIt    this sheet type's own words for "Pick it to go on." after a second miss, where "it" would
                    name nothing on the page ("Pick Pay to go on.")
+         neutral   true for a pick that has NO right or wrong (an attendance mark: he marks what he sees in the
+                   room, the iPad cannot know it). Whatever is picked is taken: no check, no X, no star, no
+                   confetti, no sound of right or wrong (a soft tick), nothing in the record. after(target) gives
+                   the line that is written then. Help shows the model and counts for nothing. In "Do it
+                   together" the model's pick is still shown (target.correct), but it gets no check either
+         sayDevice true when the problem's line holds a name from this device's class list: it is read by the
+                   device's own voice only (engine/speech.js), once, like every problem
+         before    a line said before the problem's own line (a card's one recorded line that names nobody)
+         opened    fn(): called when the answers open for the first time
+         resume    {picks, tries}: the same response asked again after ctx.ask gave {out: 'redo'} (redoNow): its
+                   lines are not said again, and what was picked before still counts (a miss stays a miss)
+       A target may also carry point: the element the pointer of "Do it together" rests on (the picture of an
+       answer, so the word under it stays readable).
        A RESPONSE IN STEPS (a payment: he touches each bill, then picks Pay). A target may carry:
          step      fn(how): picking this target is a STEP, not an answer: no try, no score, nothing is said. The
                    sheet type marks what was touched, at once (the engine does not wait for it), and the same
@@ -475,7 +511,8 @@ export async function runSheet(sheet, o = {}) {
        While the aide's skip is on, it resolves with {out: 'skip'} at once. */
     async ask(spec) {
       alive();
-      const item = ctx.item, guided = !!(item.guided || ctx.practice), scored = !guided && spec.scored !== false;
+      const item = ctx.item, guided = !!(item.guided || ctx.practice), scored = !guided && spec.scored !== false && item.scored !== false;
+      const neutral = !!spec.neutral, resume = spec.resume || null;
       const k = scoredItems.indexOf(item);
       const all = spec.targets || [];
       all.forEach(t => { t.el.classList.add('tgt', 'locked'); t.el.classList.remove('yes', 'no', 'soft', 'show', 'rest', 'live'); });
@@ -485,13 +522,14 @@ export async function runSheet(sheet, o = {}) {
       if (marked) { all.forEach(setMark); delete stage.dataset.tries; delete stage.dataset.steps; }
       const help = $('helpbtn');
       r.helpHeard = null;                                                      // what he hears from here on belongs to this response
-      if (!r.skipping) {
+      if (!r.skipping && !resume) {
         /* the sheet's directions once, then this problem's own line (not both in a row: at the first problem the
            directions say what its own line says. A type whose line is not in the directions, a story problem or a
            question, asks for both with sayAlways. A type whose line names something the directions do not, a
            price, has it written there without the voice: writeAlways).
            These two are "the problem": the voice reads them once. Every other line here is only written. */
         const own = { role: spec.sayRole || 'problem' };
+        if (spec.sayDevice) own.device = true;
         /* spec.onPage (the morning routine, Alex 12/07/2026: "the question is overlapping ..."): the question is
            written on the page itself, large, and can be picked there to hear it, so it is not written a second
            time at the bottom. The voice reads it once all the same. The line at the bottom is emptied for it. */
@@ -499,6 +537,7 @@ export async function runSheet(sheet, o = {}) {
         let said = false;
         if (!r.saidDirections) { said = true; await ctx.say(sheet.directions, { role: 'problem' }); r.saidDirections = !r.skipping; }
         const ownLine = async () => {
+          if (spec.before) await ctx.say(spec.before, { role: 'problem' });
           if (!spec.say) return;
           if (!said || spec.sayAlways) { if (spec.onPage) UI.coach('', '', true); await ctx.say(spec.say, own); }
           else if (spec.writeAlways) await ctx.say(spec.say, Object.assign({}, own, { mute: true }));
@@ -520,10 +559,10 @@ export async function runSheet(sheet, o = {}) {
         await ctx.wait(spec.light ? 120 : LOOK[st.look] || LOOK.normal);
       }
 
-      let tries = 0, helped = !!(!guided && spec.helped && spec.helped()), shown = false, rt = 0, how = '', firstPick = null, out = '';
+      let tries = resume ? resume.tries || 0 : 0, helped = !!(!guided && spec.helped && spec.helped()), shown = false, rt = 0, how = '', firstPick = null, out = '';
       if (helped) r.counted = true;                                            // "Count aloud" gave him the count: a support that was really used, so it is in the record
       let written = false;                                                     // this response is in the record
-      const picks = [];
+      const picks = resume ? (resume.picks || []).slice() : [];
       let live = all.slice();
       /* a response in steps: was the last pick a step; the steps since the answers opened, by hold and by click;
          all steps (for a test robot); when the answers opened and how long the Menu had been open by then; what
@@ -551,9 +590,10 @@ export async function runSheet(sheet, o = {}) {
           const isNext = t => (t.mark ? t.mark() === 'ok' : !!t.correct);
           const next = open.find(isNext);
           live.forEach(t => { t.el.classList.toggle('guide', t === next); t.el.classList.toggle('pale', !!next && t !== next && !t.el.classList.contains('locked')); });
-          if (next) { pointAt(next.el); if (next.hint) UI.coach(next.hint); } else ghostOff();
+          if (next) { pointAt(next.point || next.el); if (next.hint) UI.coach(next.hint); } else ghostOff();
         }
-        if (tries === 0 && !spec.light && !stepped) Snd.open();
+        if (tries === 0 && !spec.light && !stepped && !resume) Snd.open();
+        if (tries === 0 && !stepped && spec.opened) spec.opened();                // the answers open for the first time: the sheet type's own moment (a look-first line goes)
         const canHelp = !!spec.model && !shown && !guided && !helped;
         help.hidden = !canHelp;
         if (!open.length && !canHelp) { out = 'skip'; break; }                  // nothing can be picked and nothing can open it: never wait for that
@@ -578,10 +618,16 @@ export async function runSheet(sheet, o = {}) {
           continue;
         }
         all.forEach(t => t.el.classList.add('locked'));
+        if (!got && r.redo && !r.skipping) { r.redo = false; return { out: 'redo', tries, picks: picks.slice() }; }   // made again from new facts (redoNow): nothing is written
+        r.redo = false;
         if (!got) { out = 'skip'; break; }                                     // the aide skipped it
         if (r.helpHeard) {                                                      // he picked writing to hear that gave him the way (the sample's count): "with help", and the record says which support
           if (!guided) { helped = true; if (!r.helps.includes(r.helpHeard)) r.helps.push(r.helpHeard); }
           r.helpHeard = null;
+        }
+        if (got.target.t === 'help' && neutral) {                               // Help where nothing is right or wrong: the way is said again, and it counts for nothing
+          Snd.chime(); await spec.model({ guided: false, help: true });
+          continue;
         }
         if (got.target.t === 'help') {                                          // asked for help: show the way, then go on waiting
           helped = true; UI.coach(PHRASES.help); Snd.chime();
@@ -603,9 +649,21 @@ export async function runSheet(sheet, o = {}) {
         session[got.how === 'hover' ? 'holds' : 'clicks']++;
         if (marked) stage.dataset.tries = String(tries);
 
+        if (right && neutral && !guided) {
+          /* a pick with no right or wrong: it is taken as it is. No check, no star, no praise, nothing written
+             in the record; the line says what was marked, in writing only */
+          out = 'marked';
+          live.forEach(x => { if (x !== t) x.el.classList.add('rest'); });
+          Snd.tick();
+          const fx = spec.onRight ? spec.onRight(t, out) : null;
+          const line = spec.after ? spec.after(t) : null;
+          if (line && line.written) UI.coach(line.text);                           // written only: an answer is never read aloud
+          await Promise.all([line && line.text && !line.written ? ctx.say(line.text, { role: line.role, kind: line.kind || '', device: !!line.device }) : ctx.wait(line && line.written ? 900 : 500), fx]);
+          break;
+        }
         if (right) {
           out = guided ? 'guided' : shown ? 'shown' : tries > 1 ? 'fixed' : helped ? 'help' : 'first';
-          t.el.classList.add('yes');
+          if (!neutral) t.el.classList.add('yes');
           live.forEach(x => { if (x !== t) x.el.classList.add('rest'); });
           if (out === 'first') {
             r.hot++; r.careful.push(rt);                                 // the bells climb with every right first pick
@@ -631,6 +689,13 @@ export async function runSheet(sheet, o = {}) {
           break;
         }
 
+        if (neutral) {
+          /* the modelled mark (his own row in Do it together) and he picked the other one: no X, no wrong sound,
+             no "try again". The way is shown again and the same two answers stay open */
+          Snd.tick();
+          if (spec.model) await spec.model({ guided, wrong: t });
+          continue;
+        }
         /* wrong */
         t.el.classList.add('no'); Snd.wrong();
         if (scored && tries === 1) { r.streak = 0; r.hot = 0; UI.streakSet(0); }
@@ -703,8 +768,11 @@ export async function runSheet(sheet, o = {}) {
   };
 
   async function oneProblem(item, k) {
-    ctx.item = item;
-    r.n++; r.open = true; r.skipping = false;
+    ctx.item = item; r.item = item;
+    r.n++; r.open = true; r.skipping = false; r.redo = false;
+    /* sheet.stampsByPart (the morning routine): "N in a row" counts the scored problems of the open page, and
+       shows only right after a right pick: it goes as the next card opens */
+    if (sheet.stampsByPart && !ctx.practice) { if (k > 0 && partOf(items[k - 1]) !== partOf(item)) r.streak = 0; UI.streakHide(); }
     warmFor(item, true); if (!ctx.practice) warmFor(items[k + 1]);
     UI.together(!!item.guided || ctx.practice, ctx.practice ? 'Practice' : 'Do it together');
     const sk = scoredItems.indexOf(item);
