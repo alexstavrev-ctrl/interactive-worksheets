@@ -448,6 +448,26 @@ What it costs him: one pick for each of 4 problems on a first-try sheet ("Do it 
 hover with "Touch first, then answer" on (the default), a touch of the clock before each of the 3 scored problems,
 as on What's Next?. The packet `2026-11-30-a` has eight sheets instead of seven.
 
+### The Morning Routine's attendance page (the design of 12/08/2026)
+
+- **A mark is not a problem.** Nobody but the student can know who is in the room, so a classmate's mark has no
+  right answer anywhere: both answers are taken, with no check, no X, no star, no stamp and no line in the record.
+  Present and Absent look the same (the same frame, a sign and a word). The page's scored problem is the count of
+  his own marks, asked only when every person has a mark.
+- **No sign-in.** No card asks for his name. His name shows on his own tile only.
+- **"Do it together" opens every page**, not only the sheet: its first card, and only that one. On the attendance
+  page it is his own row (he is here: the pointer shows Present; the other answer is not taken and is not an X).
+- **The names never leave the device.** They come from the link after the `#` or from the Teacher menu, are kept
+  apart from the scores, and are never cut. Each classmate's question is read once by a voice that runs on the
+  device itself; what he marked is never read aloud; no recorded line has a name in it.
+- **He cannot undo a mark himself** (a mark that stayed pickable could be picked by a pointer resting on it). An
+  adult can, in the Teacher menu ("Fix a mark", a tap or a click only). A count that is open is then made again;
+  a count that was answered keeps its score.
+- **The marks are kept only as long as the page lasts**, in the tab, by place on the list. A reload does not lose
+  them and nobody is asked twice; when the count is answered they are dropped. The same day the page is then not
+  asked again, unless the Teacher menu says "Start fresh".
+- **The "in a row" pill** counts the scored problems of the page he is on, and shows only after a right pick.
+
 ## Known risks to watch
 
 - A run of problems with no star (new, hard material) is where a student may start to refuse. If he misses most

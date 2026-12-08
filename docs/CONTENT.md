@@ -17,6 +17,28 @@ https://alexstavrev-ctrl.github.io/interactive-worksheets/#p=2026-11-30-a&n=Firs
   icon keeps the packet and the name. Always open it from that icon: the icon and Safari keep separate scores.
 - Another student is another link, with that student's packet and name. Scores are kept per device.
 
+### The class list (Morning Routine, the attendance page)
+
+The attendance page shows the student and up to seven classmates. Their first names are **never** in this
+repository. They live on the student's device only, and get there in one of two ways:
+
+- **In the link, after the `#`**, typed once in Safari on that iPad:
+  `.../interactive-worksheets/#p=2026-11-30-a&n=FirstName&c=Ana:g,Ben,Kai,Lee,Max,Sam T.,Zoe:g`
+  `c` is the seven classmates, with commas between them. `:g` after a name gives that tile the girl portrait (a boy
+  is the default). The list is put in A-to-Z order by the app.
+- **In the Teacher menu, "My class"**: seven boxes, a Boy / Girl switch beside each. One to seven names.
+
+A name is a first name of up to 10 characters in all; a last initial is allowed and counted (`Sam T.`). A name that
+does not fit is refused, never cut, and so are two people with the same name (add a last initial); a link's list
+must have all seven. When a link's list is refused no name of it is kept, and the Teacher menu says why.
+
+A list in the query (`?c=`) or in the path is not read: only the part after `#` never reaches a server. Type the
+link by hand on the iPad. Do not put it through a QR-code maker, a link shortener, mail or chat: each of those
+would hand the names to someone else's server. A link opened again (the Home Screen icon, every morning) does not
+put its list back over one changed in the Teacher menu since.
+
+With no class list on the device the attendance page is left out, and the sheet opens on the calendar.
+
 ## A packet
 
 `content/packets/<id>.json`: the sheets a student sees on the home page, in order.
@@ -82,6 +104,18 @@ the problems, numbers, pictures and printed reminders stay the printed sheet's.
 | `time-add` Start time plus minutes | `{"start":"11:30", "add":30, "choices":["12:30","12:00","11:00","1:00"], "answer":"12:00", "timeline":[...]}` |
 | `calc-story` Story problem with a calculator | `{"story":"How much for a hamburger at $5 and a soda at $3?", "keys":["5","+","3","="], "things":[{"name":"hamburger","price":5,"picture":"hamburger"}, ...], "choices":[2,8,15], "answer":8}` |
 | `find-sentence` Find the sentence that answers | `{"who":"Owen", "sentences":[six sentences], "question":"Where does Owen work?", "wh":"where", "answer":3}` (`answer` = the number of the sentence). The story is never read to him by itself: he reads it, and can have any line read (its speaker button, or a click on its words). Every line of the story is an answer, and an answer is never read aloud by itself (the teacher's rule of 2026-12-02 for every game and worksheet), so there is no setting that reads the story to him. Optional `"finish": {"starter":"Lena runs ___.", "choices":[four], "answer":"at the track"}`: after the right line he finishes the answer sentence from the four choices (one score for the problem; Alex's card 12/04/2026). The choices are never read aloud. |
+| `morning` Morning routine | Several kinds, by `kind`: `cards` (`choices: [{text, picture?}]`, `answer`), `panel` (the answer is a thing in the picture: a date, a day, a schedule card, a thermometer), `order` (`slot`, `answer` = the high that place takes), `mark` (an attendance mark), and a `cards` problem with `count: "present" | "absent"` (answer and choices are made from his marks). Each has `ask`, `way`, `part`, and `practises` (`routine`, `questions`, `skip-count` or `schedule`). See below. |
+
+**Morning Routine** (`R0001-A`, `R0001-B`; the design of 12/08/2026). One file per form; the home page shows one
+tile, the form of the day (`morning.schedules` names a form's days: A has Monday and Friday and, in
+`morning.scheduleNone`, Wednesday, which has no schedule page; B has Tuesday and Thursday). `?day=Tue` in the query
+plays another day. Every schedule question says its `day`. The first problem of every page is `guided` (Do it
+together), and only that one. The attendance page: `morning.attendance` is `{title, roster: "device", me: "{name}"}`
+and nothing else; his own row is a guided `mark` (`who: "me"`, `answer: "present"`), the seven classmates are marks
+with `scored: false`, `group: "roll"`, `voice: "device"`, `who: 0..6`, no answer, and the question
+`Is {who} here today?` word for word. The rules are in `tools/morning_rules.mjs` (run by the content check on the
+sheet as it is played on each of its days); `tests/content_rules.mjs` proves that each rule finds its break.
+The calendar and the weather of a form are fixed in its file (the week of 12/07/2026): a new week is a new file.
 
 Wrong choices are named mistakes taken from the printed sheet (the number of bills instead of the total, one bill
 too few). Do not invent easier or harder ones.

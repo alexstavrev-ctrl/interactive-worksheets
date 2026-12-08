@@ -128,6 +128,25 @@ export default {
 };
 ```
 
+Three more hooks, all optional (the Morning Routine uses them):
+
+- `prepare(sheet, {day, roster, fresh})` gives the sheet as it is run today, made from the sheet's data (`main.js`
+  calls it when a sheet is started; the tests and the content check call it with a day and a made-up class list).
+- `today(sheet, day)` says whether this form is the one for that weekday. Sheets with the same `code` share one
+  tile on the home page: the form of the day (`loadPacket` in `main.js`).
+- `teacher(item, sheet)` gives tools for the Teacher menu while this problem is open: `[{label, open(done)}]`.
+  `open` puts up a dialog of its own and calls `done` when it is closed. A tool is for a tap or a click only.
+
+In `ctx.ask(spec)`: `neutral: true` is a pick with no right or wrong (an attendance mark): no check, no X, a soft
+tick, nothing in the record, and `after(target)` gives the line that is then written (`written: true`: not read
+aloud). With `scored: false` the response has no stamp and is not counted in the sheet's score. `sayDevice` /
+`ctx.hear(..., {device: true})` reads a line with the device's own on-device voice and never with a recorded
+clip (a line with a classmate's name in it); with no such voice the line is not read.
+
+The class list is in `store.js` (`roster`, `parseRoster`, `saveRoster`, `takeLinkRoster`; storage key `iw1.roster`,
+apart from the profile and the scores). The marks of the attendance page are kept in the tab only
+(`sessionStorage`, `iw1.roll.<sheet>`: by place on the list, no names) until the count is answered.
+
 `count(item)` is how many scores a problem has; with no `count` it is 1. A problem with one score may still ask
 several times (`more: true` on every scored response but the last): every response is written in the record, and the
 problem gets its one score when its last response is done, by the worst thing that happened in it (skipped or shown,
@@ -380,6 +399,9 @@ node tests/finish-sentence.mjs        # Where and When?: the answer sentence aft
 node tests/grid-stop.mjs              # Fill In the Grid: the card between the 5s and the 10s (Stop here / Go on), a score for each part, robots, fit
 node tests/together.mjs               # "Do it together": the cue said once right after the directions, no reader's pause before the example
 node tests/schedule.mjs               # What's Going On Now?: no cue before the first pick, the cards in time order, the way (the flag, then the hops), the fit on seven screens
+node tests/morning.mjs                # Morning Routine: every screen of both forms on each of their days at six screen sizes, the page rules, one tile
+node tests/roster.mjs                 # the class sheet: the list only from after the #, names refused not cut, marks not scored, the count, Fix a mark
+node tests/content_rules.mjs          # every content rule of the Morning Routine finds its break
 bash tests/privacy_scan.test.sh       # the privacy step finds a made-up name or word among thousands of files, in a file's path too, and stops on any file it cannot read
 node tests/screens.mjs --out out/     # pictures of the home, menu, Scores and end pages
 ```
@@ -394,4 +416,6 @@ Not testable from a desk: hover and sound on a real iPad with a trackpad. A clic
 This repository is public. It holds no student names and no student data, and must never hold any: the check greps
 for them (tools/privacy_scan.sh: in every file and every file's path; a file it cannot read stops the check). A
 student's first name lives on the device and in the part of the link after `#`, which a browser does not send to the
-server. Scores stay on the device until the teacher shares or saves them.
+server. Scores stay on the device until the teacher shares or saves them. The classmates' first names of the
+Morning Routine's attendance page are kept the same way, in a place of their own on the device, and are in no
+score record, scores file or scores link; a name is read aloud only by a voice that runs on the device itself.
