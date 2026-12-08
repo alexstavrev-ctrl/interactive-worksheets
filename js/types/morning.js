@@ -1,57 +1,102 @@
-/* SHEET TYPE: morning. The morning routine (Alex 12/07/2026): sign in, the calendar, the week's weather, the
-   temperature on a thermometer and the morning schedule, in the order of his class slides.
+/* SHEET TYPE: morning. The morning routine: the class sheet (attendance), the calendar, the week's weather in a TV,
+   the temperature on a thermometer and the day's schedule, in the order of the class slides. Design v3.1 (12/08/2026).
 
-   Each part of the sheet is one PAGE: a picture of the day (a month calendar, a 5-day forecast, a thermometer, a
-   schedule with a clock) and 3 to 5 questions about it. THE PICTURE STAYS, THE QUESTIONS TAKE TURNS (Alex 12/07:
-   "calendar can stay on one side, and then you can have 1 or 2 questions on the other side ... the new questions
-   can come in ... and the old ones could disappear"). On the screen at any moment:
+   Each part of the sheet is one PAGE: a picture of the day and 3 or 4 question cards about it. THE PICTURE STAYS,
+   THE QUESTIONS TAKE TURNS. On the screen at any moment:
      the picture   it never moves and is not drawn again between the questions of its page
-     the OPEN card the one question being asked, with its big answer boxes (a thick ring, a filled number)
-     the NEXT card the question after it, closed: its words only, no boxes, nothing to pick, never read aloud
-                   (a dashed edge and the word "Next"); on the last question it says so instead
+     the OPEN card the one question being asked, with its big answer boxes
+     the NEXT card the question after it, closed: its words only, nothing to pick, never read aloud
    The open card is as tall as the tallest card of its page, so the Next card never moves.
+   The first question of every page is "Do it together" (guided: true): the pointer shows the way, not scored.
 
-   Each question is one problem of the engine (one item), so every rule of the engine holds for it: the first pick
-   scores, a miss shows the way, missed ones come back once as practice, the stop card between the pages. The
-   number on the open card is the number of its stamp at the top (the stamps are the open page's: sheet.stampsByPart).
+   Each question is one problem of the engine (one item), so every rule of the engine holds for it. The number on
+   the open card is the number of its stamp at the top (sheet.stampsByPart). "Do it together" has the pointer's
+   sign in a yellow badge instead, an attendance mark a clipboard.
 
-   SIZES: one unit for the page, --m, taken from the real size of the stage (measured here, again on every change
-   of size: Safari's bars, full screen, turning the iPad), so a page always fits its place and nothing scrolls.
-   Styles and the design boxes: css/types/morning.css.
+   SIZES: one unit for the page, --m, taken from the real size of the stage (fit, below). Styles: css/types/morning.css.
 
+   screens (a part's "screen"): attendance, calendar, report (the real week in a TV), pretend (the pretend week),
+   thermometer, thermo3 (three thermometers), schedule.
    item kinds:
      cards   pick one of the item's own cards       { kind:'cards', ask, choices:[{text, picture?}], answer }
-     panel   pick a thing in the page's picture      { kind:'panel', ask, answer: '7' (a date) | 'Tue' (a day) | 'Reading' (a card) }
-     match   one day of the "match each day" row     { kind:'match', group:'match', ask, day:'Mon', choices:[71,73,76], answer:71 }
-     order   one place in the "coldest to warmest" row (Alex's card 12/07): the day is picked in the forecast
-             { kind:'order', group:'order', ask, slot:0, answer:71 }   answer = the high this place takes; a day
-             with that high that is not in the row yet is right, so days with the same high go in either order
-   every item: way (the line written when the way is shown), point (what the way points at: 'col:Mon', 'day:Tue',
-   'date:7', 'card:Weather', 'tick:70', 'clock'), group (items of one group share one question card), preview (the
-   words the Next card shows for it, where its own question would give the open one's answer away: "When does
-   Reading start?" under "What comes next?"). A Next line that holds the open answer is never shown: a plain
-   "One more question about the schedule." stands there instead.
+             says / saysNote: what the TV reporter says beside the cards (written only; the reporter is wrong)
+             count: 'present' | 'absent': the answer, the three choices and the way are made from HIS OWN MARKS
+     panel   pick a thing in the page's picture      { kind:'panel', ask, answer: '8' (a date) | 'Tue' (a day) | 'Art' (a card) | 'thermo:C' }
+     order   one place in the "coldest to warmest" row: the day is picked in the TV
+             { kind:'order', group:'order', slot:1, answer:71 }. Only a place with ONE right day is a problem
+             (orderPlan); the other places fill themselves.
+     mark    one person of the class sheet, marked Present or Absent in the open card. NOT SCORED and with no right
+             answer: he looks around the room, the iPad cannot know who is there (scored: false). who: 'me' (his
+             own row: the page's "Do it together") or the place on the class list, 0 to 6: never a name. The
+             classmates are one card (group 'roll') that stays open while the person in it changes.
+   every item: way, point (what the way points at: 'date:7', 'day:Tue', 'card:Snack', 'time:2:00', 'tick:70',
+   'tick:A:90', 'clock', 'seat:me', 'sheet'), group, preview (the Next card's words where the question itself would
+   give the open one's answer away), flag: 'now' (the schedule's Now flag belongs to this question: it lands as its
+   way and stays once it is done), day (a schedule question's weekday), practises (which practice the problem
+   counts for in the teacher's view: 'schedule', 'skip-count', 'questions' or 'routine').
 
-   The student's own name: a card text "{name}" is the first name saved on this device, "{fullname}" the first and
-   last name (the link's &l=, Alex's card 12/07: he signs in with his full name) (never a name in the data: the
-   public files hold no student names).
+   NAMES. The public data holds no name. The student's own first name ("{name}") and the classmates' names
+   ("{who}") come from this device only (engine/store.js: the profile, the class list iw1.roster). While the device
+   has no class list, the attendance page is left out (prepare, below): made-up names are never shown instead.
 
-   The voice: the question (ask) is the problem, read once. Everything else is written only; the cards are never
-   read aloud, and neither is the Next card. */
+   THE VOICE: the question (ask) is the problem, read once. Everything else is written only; the cards are never
+   read aloud, and neither is the Next card. A question with a classmate's name in it (voice: 'device') has no
+   recorded clip: the device's own voice reads it once, and again only when he taps the words. */
 
 import { el, esc } from '../engine/util.js';
 import { picture } from '../parts/picture.js';
-import { profile } from '../engine/store.js';
+import { profile, roster, settings, rollRead, rollWrite, rollClear } from '../engine/store.js';
 
 const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const answered = new WeakMap();          // per run: item id -> what was picked right (kept for the boxes of the screen)
-const shown = ctx => { if (!answered.has(ctx)) answered.set(ctx, new Map()); return answered.get(ctx); };
 const myName = () => (profile().name || 'Me').trim() || 'Me';
-const fullName = () => { const p = profile(); return (myName() + ' ' + (p.last || '')).trim(); };
-const cardText = t => String(t).replace('{fullname}', fullName()).replace('{name}', myName());
+const cardText = t => String(t).replace('{name}', myName());
 const deg = v => v + '°';
+const isProblem = x => !x.guided && x.scored !== false;
+export const MARKWORD = { present: 'Present', absent: 'Absent' };
+const HELP_MARK = 'Look around the class. Pick Present or Absent.';
 
-/* ---------- the shared pictures of the screens ---------- */
+/* ---------- what one run of the sheet remembers ---------- */
+const runs = new WeakMap();              // ctx -> { done: item id -> what was picked right, marks: who -> mark, counted, rollSaid, flags }
+function stateOf(ctx) {
+  if (!runs.has(ctx)) {
+    const kept = rollRead(ctx.sheet.id);
+    runs.set(ctx, { done: new Map(), marks: new Map(Object.entries(kept.marks)), counted: false, rollSaid: false, flags: new Set() });
+  }
+  return runs.get(ctx);
+}
+
+/* ---------- the class sheet: who is on it, the count of his marks ---------- */
+/* the people of the sheet: the student first, then the class list of this device (A to Z). key = 'me' or the place
+   on the list, as the items name it (who) */
+const people = m => [{ key: 'me', name: myName(), me: true }, ...(m.attendance.mates || []).map((p, k) => ({ key: String(k), name: p.name, girl: !!p.girl }))];
+/* the count card opens only on a FULL sheet: every person has a mark */
+export const countOpens = (marks, total) => marks.size === total;
+/* what the count offers: the answer, then two numbers he could land on by a slip (the count of the other mark, the
+   whole class, one less, one more), until there are three. In counting order, so a place never hints. */
+export function countChoices(n, other, total) {
+  const out = [n];
+  for (const c of [other, total, n - 1, n + 1, n + 2]) if (out.length < 3 && c >= 0 && c <= total && !out.includes(c)) out.push(c);
+  return out.sort((a, b) => a - b);
+}
+/* what the count does when an adult changes a mark in the Teacher menu ("Fix a mark") */
+export const countAfterFix = (marks, total, answered) => answered ? 'keep the score' : countOpens(marks, total) ? 'make the count again' : 'not open';
+const countWay = (which, n) => n ? 'Count the ' + MARKWORD[which] + ' marks: ' + Array.from({ length: n }, (_, k) => k + 1).join(', ') + '.' : 'Look for an ' + MARKWORD[which] + ' mark. There is none. That is 0.';
+/* the count problem as it stands with these marks */
+function counted(item, m, marks) {
+  const all = people(m), n = all.filter(p => marks.get(p.key) === item.count).length;
+  return Object.assign({}, item, { answer: String(n), choices: countChoices(n, all.length - n, all.length).map(c => ({ text: String(c) })), way: countWay(item.count, n) });
+}
+
+/* the two small signs of the attendance sheet: an empty chair, a person */
+export const SIGN = {
+  absent: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#12305C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="10" rx="2"/><path d="M9 12.5V15M15 12.5V15"/><rect x="5" y="15" width="14" height="2.6" rx="1.3"/><path d="M7 17.6V22M17 17.6V22"/></svg>',
+  present: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="#12305C"><circle cx="12" cy="7.2" r="4.6"/><path d="M3 22.5C3 16.6 6.8 13.6 12 13.6S21 16.6 21 22.5Z"/></svg>'
+};
+const CLIP = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#12305C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17.5" rx="2.2"/><rect x="9" y="2" width="6" height="4" rx="1.3" fill="#fff"/><path d="M8.5 11h7M8.5 15h7"/></svg>';
+const ARROW = '<svg viewBox="0 0 40 56" aria-hidden="true"><path d="M4 3 L4 44 L14 35 L21 51 L29 47.5 L22 32 L36 32 Z"/></svg>';      // the pointer's own shape (engine/ghost.js)
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6 5.7 21.2l1.5-7.1L1.8 9.2 9 8.4z" fill="#12305C"/></svg>';
+
+/* ---------- the pictures of the pages ---------- */
 function calendar(m) {
   const box = el('div', 'mr-panel mr-cal');
   box.appendChild(el('div', 'mr-ptitle', esc(m.month.name)));
@@ -59,110 +104,163 @@ function calendar(m) {
   grid.style.setProperty('--weeks', Math.ceil((m.month.start + m.month.days) / 7));     // 5 weeks, or 6: the dates share the height
   WEEK.forEach(d => { const h = grid.appendChild(el('b', 'mr-wd', d)); h.dataset.k = 'col:' + d; });
   for (let i = 0; i < m.month.start; i++) grid.appendChild(el('span', 'mr-blank'));
-  for (let d = 1; d <= m.month.days; d++) { const c = grid.appendChild(el('button', 'mr-date', String(d))); c.dataset.k = 'date:' + d; }
-  return box;
-}
-function forecast(m) {
-  const box = el('div', 'mr-panel mr-fc');
-  m.forecast.forEach((f, i) => {
-    const c = box.appendChild(el('button', 'mr-day' + (i === 0 ? ' mr-today' : '')));
-    c.dataset.k = 'day:' + f.day;
-    c.appendChild(el('span', 'mr-dname', f.day));
-    c.appendChild(picture(f.picture, 'mr-wpic'));
-    c.appendChild(el('span', 'mr-temp', deg(f.temp)));
-    c.appendChild(el('span', 'mr-dsub', i === 0 ? 'TODAY' : esc(f.weather)));
-    c.setAttribute('aria-label', f.day + ', ' + f.weather + ', ' + f.temp + ' degrees');
-  });
-  return box;
-}
-/* The thermometer, 0 to 100 by 10s: a drawing (thermoArt, at the foot of this file) in a box of its own shape,
-   1 wide and 3 tall, so it is never stretched. Nothing in it is told by colour (Alex's student did not pass a
-   colour screening): the line is the only filled thing in the tube, and a dark arrow-tab sits on its top and
-   points at the scale, so "the top of the line" is a shape. No coloured bands: a band that ends at the
-   temperature would give the answer away.
-   Over each mark of the scale lies a see-through place (data-k "tick:70") for the way to point at; it is put in
-   parts of the drawing's own box (a mark for v degrees is at 720 - 6v of 900), so it stays on its mark at every size. */
-function thermometer(m) {
-  const t = m.thermo, box = el('div', 'mr-panel mr-th');
-  const y = v => 720 - 6 * Math.max(0, Math.min(100, Number(v) || 0));
-  const art = box.appendChild(el('div', 'mr-thart', thermoArt(y(t.value))));
-  for (let v = 0; v <= 100; v += 5) {
-    const k = art.appendChild(el('span', 'mr-tick' + (v % 10 ? ' mr-minor' : '')));
-    k.style.top = (y(v) / 9).toFixed(3) + '%'; k.dataset.k = 'tick:' + v;
+  for (let d = 1; d <= m.month.days; d++) {
+    const c = grid.appendChild(el('button', 'mr-date', String(d))); c.dataset.k = 'date:' + d;
+    /* today: a band across the foot of the date with the word. Never a thick ring: that is "pick here" and "the way" */
+    if (d === m.month.today) { c.classList.add('mr-today'); c.appendChild(el('span', 'mr-dtoday', 'Today')); }
   }
-  box.setAttribute('role', 'img'); box.setAttribute('aria-label', 'A thermometer from 0 to 100 degrees');
   return box;
 }
-/* The clock of the schedule: an analog face (his goal names "an analog clock showing the current time"), a
-   drawing (clockArt, at the foot of this file). The hands are told apart by shape: the hour hand short and broad,
-   the minute hand long and thin. */
-function analog(time) {
-  const [h, mi] = String(time).split(':').map(Number);
-  return clockArt(((h % 12) * 30 + (mi || 0) * .5).toFixed(1), ((mi || 0) * 6).toFixed(1));
-}
-function schedule(m) {
-  const s = m.schedule, box = el('div', 'mr-panel mr-sched');
-  const now = box.appendChild(el('div', 'mr-now'));
-  now.dataset.k = 'clock';
-  now.appendChild(el('span', 'mr-nowlab', 'The time now'));
-  now.insertAdjacentHTML('beforeend', analog(s.now));
-  now.setAttribute('role', 'img'); now.setAttribute('aria-label', 'The time now: ' + s.now);
-  const row = box.appendChild(el('div', 'mr-cards'));
-  s.cards.forEach(c => {
-    const b = row.appendChild(el('button', 'mr-act'));
-    b.dataset.k = 'card:' + c.name;
-    b.appendChild(picture(c.picture, 'mr-apic'));
-    b.appendChild(el('span', 'mr-aname', esc(c.name)));
-    b.appendChild(el('span', 'mr-atime', esc(c.time)));
-    b.setAttribute('aria-label', c.name + ' at ' + c.time);
-  });
-  return box;
-}
-/* the TV weather report (from the paper packets Alex liked, 12/07): the real week's days and highs in a TV frame,
-   and the reporter's numbered lines under it (lows too) */
-function tvDays(days, opts) {
-  const tv = el('div', 'mr-panel mr-tv');
-  const head = tv.appendChild(el('div', 'mr-tvhead'));
-  if (opts.pretend) head.appendChild(el('span', 'mr-pretend', 'PRETEND WEEK - not the real weather'));
+/* the week in a TV. pretend: the pretend week (no temperatures; the dashed label stands in the title band) */
+function tv(m, pretend) {
+  const box = el('div', 'mr-panel mr-tvp' + (pretend ? ' mr-tvpretend' : ''));
+  const set = box.appendChild(el('div', 'mr-tv'));
+  const head = set.appendChild(el('div', 'mr-tvhead'));
   head.appendChild(el('span', 'mr-tvtitle', 'WEATHER REPORT'));
-  const row = tv.appendChild(el('div', 'mr-fc mr-tvdays'));
-  days.forEach((f, i) => {
-    const c = row.appendChild(el('button', 'mr-day' + (opts.today && i === 0 ? ' mr-today' : '')));
+  if (!pretend && m.week) head.appendChild(el('span', 'mr-tvweek', esc(m.week)));
+  if (pretend) head.appendChild(el('span', 'mr-ptag', 'PRETEND WEEK – not the real weather'));
+  const row = set.appendChild(el('div', 'mr-fc mr-tvdays'));
+  (pretend ? m.pretend : m.forecast).forEach(f => {
+    const today = !pretend && f.day === m.today;
+    const c = row.appendChild(el('button', 'mr-day' + (today ? ' mr-today' : '')));
     c.dataset.k = 'day:' + f.day;
     c.appendChild(el('span', 'mr-dname', f.day));
     c.appendChild(picture(f.picture, 'mr-wpic'));
     if (f.temp != null) c.appendChild(el('span', 'mr-temp', deg(f.temp)));
-    c.appendChild(el('span', 'mr-dsub', esc(f.weather)));
+    c.appendChild(el('span', 'mr-dsub', today ? 'TODAY' : esc(f.weather)));
     c.setAttribute('aria-label', f.day + ', ' + f.weather + (f.temp != null ? ', ' + f.temp + ' degrees' : ''));
   });
-  return tv;
-}
-function report(m) {
-  const box = el('div', 'mr-rep');
-  box.appendChild(tvDays(m.forecast, { today: true }));
-  const lines = box.appendChild(el('ol', 'mr-lines'));
-  m.report.forEach(t => lines.appendChild(el('li', '', esc(t))));
   return box;
 }
-function pretend(m) { return tvDays(m.pretend, { pretend: true }); }
-const PANELS = { calendar, forecast, thermometer, schedule, report, pretend };
-
-/* a small thermometer drawn on a card ("Which thermometer shows 71?"): the scale from..to, the red line at value */
-function miniThermo(t) {
-  const b = el('span', 'mr-mini');
-  const tube = b.appendChild(el('span', 'mr-mtube'));
-  const pct = v => (v - t.from) / (t.to - t.from) * 100;
-  const mer = tube.appendChild(el('i', 'mr-mmer')); mer.style.height = pct(t.value) + '%';
-  const sc = b.appendChild(el('span', 'mr-mscale'));
-  for (let v = t.from; v <= t.to; v += (t.step || 1)) {
-    const k = sc.appendChild(el('span', 'mr-mtick' + ((v - t.from) % (t.label || 5) ? ' mr-minor' : ''), (v - t.from) % (t.label || 5) ? '' : '<b>' + v + '</b>'));
-    k.style.bottom = pct(v) + '%';
+/* The thermometer, 0 to 100 by 10s: a drawing (thermoArt, at the foot of this file) in a box of its own shape,
+   1 wide and 3 tall, so it is never stretched. Nothing in it is told by colour: the line is the only filled thing
+   in the tube, and a dark arrow-tab sits on its top and points at the scale.
+   Only 0, 50 and 100 are written on the scale (.mr-fewlab on the page), so a temperature is found by counting by
+   10s, never by reading the number beside the line.
+   Over each mark of the scale lies a see-through place (data-k "tick:70") for the way to point at; a mark for v
+   degrees is at 720 - 6v of the drawing's 900.
+   pre: the drawing's ids begin with mrt-; three drawings on one page need three sets of ids. */
+const yOf = v => 720 - 6 * Math.max(0, Math.min(100, Number(v) || 0));
+function thermoDrawing(value, pre, key) {
+  const art = el('div', 'mr-thart', thermoArt(yOf(value)).replace(/mrt-/g, pre));
+  for (let v = 0; v <= 100; v += 5) {
+    const k = art.appendChild(el('span', 'mr-tick' + (v % 10 ? ' mr-minor' : '')));
+    k.style.top = (yOf(v) / 9).toFixed(3) + '%'; k.dataset.k = key + v;
   }
-  b.appendChild(el('i', 'mr-mbulb'));
-  return b;
+  return art;
 }
+function thermometer(m) {
+  const box = el('div', 'mr-panel mr-th');
+  const art = box.appendChild(thermoDrawing(m.thermo.value, 'mrt-', 'tick:'));
+  /* a star beside one line of the scale: the place the second count goes to */
+  if (m.thermo.star != null) { const st = art.appendChild(el('span', 'mr-thstar', STAR)); st.style.top = (yOf(m.thermo.star) / 9).toFixed(3) + '%'; st.dataset.k = 'star'; }
+  box.setAttribute('role', 'img'); box.setAttribute('aria-label', 'A thermometer from 0 to 100 degrees');
+  return box;
+}
+/* three thermometers, each an answer box with a letter tag */
+function thermo3(m) {
+  const box = el('div', 'mr-panel mr-th3');
+  m.thermo3.forEach(t => {
+    const b = box.appendChild(el('button', 'mr-thpick'));
+    b.dataset.k = 'thermo:' + t.tag;
+    b.appendChild(el('span', 'mr-thtag', esc(t.tag)));
+    b.appendChild(thermoDrawing(t.value, 'mrt' + t.tag + '-', 'tick:' + t.tag + ':'));
+    b.appendChild(el('i', 'mr-bulbat'));                 // where the pointer of "Do it together" rests: on the bulb, clear of the scale
+    b.setAttribute('aria-label', 'Thermometer ' + t.tag);
+  });
+  return box;
+}
+/* The clock of the schedule: an analog face (clockArt, at the foot of this file). The hands are told apart by
+   shape: the hour hand short and broad, the minute hand long and thin. */
+function analog(time) {
+  const [h, mi] = String(time).split(':').map(Number);
+  return clockArt(((h % 12) * 30 + (mi || 0) * .5).toFixed(1), ((mi || 0) * 6).toFixed(1));
+}
+/* a time of the school day in minutes: 8:30 to 12:59 as written, 1:00 to 6:59 are after noon */
+const minutes = t => { let [h, mi] = String(t).split(':').map(Number); if (h < 7) h += 12; return h * 60 + (mi || 0); };
+/* The schedule of the real day. The clock; the day's activities in one row (picture and name); under them a time
+   line (the markup and the styles of js/parts/timeline.js): each card has its mark right under it, with its start
+   time. A card whose name comes more than once in the day (FAST) is known by its name and its time.
+   A day whose clock is not the real time has the dashed PRETEND tag over "The time now". */
+function schedule(m) {
+  const s = m.schedule, n = s.cards.length, box = el('div', 'mr-panel mr-sched');
+  const now = box.appendChild(el('div', 'mr-now'));
+  now.dataset.k = 'clock';
+  const words = now.appendChild(el('span', 'mr-nowwords'));
+  if (s.pretend) words.appendChild(el('span', 'mr-pclock', 'PRETEND'));
+  words.appendChild(el('span', 'mr-nowlab', 'The time now'));
+  now.insertAdjacentHTML('beforeend', analog(s.now));
+  now.setAttribute('role', 'img'); now.setAttribute('aria-label', (s.pretend ? 'A pretend time: ' : 'The time now: ') + s.now);
+  const strip = box.appendChild(el('div', 'mr-strip'));
+  const row = strip.appendChild(el('div', 'mr-cards'));
+  row.style.setProperty('--n', n);
+  const twice = name => s.cards.filter(c => c.name === name).length > 1;
+  s.cards.forEach(c => {
+    const b = row.appendChild(el('button', 'mr-act'));
+    b.dataset.k = 'card:' + c.name + (twice(c.name) ? ':' + c.time : '');
+    b.appendChild(picture(c.picture, 'mr-apic'));
+    b.appendChild(el('span', 'mr-aname', esc(c.name)));
+    b.setAttribute('aria-label', c.name + ' at ' + c.time);
+  });
+  const tl = strip.appendChild(el('div', 'tl-timeline')), place = k => ((k + .5) / n * 100) + '%';
+  tl.setAttribute('role', 'img'); tl.setAttribute('aria-label', 'Timeline: ' + s.cards.map(c => c.time).join(', '));
+  tl.appendChild(el('i', 'tl-line'));
+  s.cards.forEach((c, k) => {
+    const tick = tl.appendChild(el('span', 'tl-tick', '<i class="tl-knob"></i><b class="tl-lab">' + esc(c.time) + '</b>'));
+    tick.dataset.at = c.time; tick.style.left = place(k); tick.lastChild.dataset.k = 'time:' + c.time;
+  });
+  const key = strip.appendChild(el('p', 'mr-key'));
+  key.appendChild(el('span', 'mr-keyday', esc(s.day)));
+  if (s.key) key.appendChild(el('span', '', esc(s.key)));
+  return box;
+}
+/* THE "NOW" FLAG stands on the line MIDWAY between the two marks the clock's time lies between (the line is times
+   in order, not to scale; there the tag is clear of both stems). It is not on the line while the clock is read and
+   while "What comes next?" (flag: 'now') is open; it lands as that question's way and stays once it is done. */
+function flagNow(panel, m) {
+  const tl = panel.querySelector('.tl-timeline');
+  if (!tl || tl.querySelector('.tl-flag')) return;
+  const s = m.schedule, n = s.cards.length, mins = s.cards.map(c => minutes(c.time)), t = minutes(s.now);
+  let at = t < mins[0] ? -.4 : n - .6;
+  for (let j = 0; j < n - 1; j++) if (t > mins[j] && t < mins[j + 1]) { at = j + .5; break; }
+  const f = tl.appendChild(el('span', 'tl-flag tl-flag-a', '<b>Now</b><i></i>'));
+  f.dataset.at = s.now; f.style.left = ((at + .5) / n * 100) + '%'; f.firstChild.dataset.k = 'now';
+}
+/* THE CLASS SHEET (the picture of page 1). Up to eight people in two rows of four: the student first (a "Me" tab),
+   then the classmates A to Z. A person = a portrait (a generic boy or girl), the first name, and a place for the
+   mark: "?" until he marks it, then a sign and the word. Nothing here is picked: the marks are made in the open
+   card. The sheet never shows an absence by itself. box.sync(marks, cur, count) draws what changes: who is marked
+   what, whose turn it is, and the way of the count (a number on each mark of that kind). */
+const portrait = p => picture(p.girl ? 'classmate-girl' : 'classmate-boy');
+const nameSize = n => n.length > 8 ? ' mr-long2' : n.length > 6 ? ' mr-long1' : '';
+function attendance(m) {
+  const a = m.attendance, box = el('div', 'mr-panel mr-att');
+  box.appendChild(el('div', 'mr-ptitle', esc(a.title)));
+  const seats = box.appendChild(el('div', 'mr-seats')); seats.dataset.k = 'sheet';
+  const tiles = people(m).map(p => {
+    const d = seats.appendChild(el('div', 'mr-seat')); d.dataset.k = 'seat:' + p.key;
+    if (p.me) d.appendChild(el('span', 'mr-sme', 'Me'));
+    d.appendChild(el('div', 'mr-spic')).appendChild(portrait(p));
+    d.appendChild(el('span', 'mr-sname' + nameSize(p.name), esc(p.name)));
+    const mark = d.appendChild(el('span', 'mr-smark', '?'));
+    return { p, d, mark };
+  });
+  box.sync = (marks, cur, count) => {
+    let n = 0;
+    tiles.forEach(({ p, d, mark }) => {
+      const mk = marks.get(p.key);
+      d.className = 'mr-seat' + (mk ? ' mr-s' + mk : '') + (cur === p.key ? ' mr-snow' : '') + (d.classList.contains('mr-pulse') ? ' mr-pulse' : '');
+      mark.className = 'mr-smark' + (mk ? ' filled' : '');
+      mark.innerHTML = mk ? SIGN[mk] + '<span>' + MARKWORD[mk] + '</span>' : '?';
+      const old = d.querySelector('.mr-scount'); if (old) old.remove();
+      if (count && mk === count) d.appendChild(el('span', 'mr-scount', String(++n)));
+    });
+  };
+  return box;
+}
+const PANELS = { calendar, thermometer, schedule, attendance, thermo3, report: m => tv(m, false), pretend: m => tv(m, true) };
 
-/* ---------- the questions of the screen ---------- */
+/* ---------- the questions of the page ---------- */
 function groupsOf(items) {
   const out = [];
   for (const it of items) {
@@ -175,10 +273,9 @@ function groupsOf(items) {
 /* ---------- the size of the page ---------- */
 /* The page has its own unit, --m: the smaller of stage width / design width and stage height / design height, from
    the stage's REAL size, so the page always fits its place. A page taller than wide (the iPad upright) is "mr-tall":
-   its picture goes on top and its design box is the upright one. Where the stage is taller than the design needs
-   (the iPad in full screen), --v (1 to 1.25) lets the tall things grow into the room: the dates, the pictures, the
-   answer boxes, the thermometer. Measured again whenever the stage changes its size (Safari's bars come and go,
-   full screen, the iPad is turned): the page is sized again, nothing is drawn again. */
+   its picture goes on top and its design box is the upright one. Where the stage is taller than the design needs,
+   --v (1 to 1.25) lets the tall things grow into the room. Measured again whenever the stage changes its size:
+   the page is sized again, nothing is drawn again. */
 const BOX = { wide: [172, 84], tall: [100, 118] };       // design width and height in m (css/types/morning.css is drawn to them)
 const watched = new WeakSet();
 function fit(stage) {
@@ -206,162 +303,394 @@ const kept = new WeakMap();              // per run: { part, panel }
 const LEFT = ['tgt', 'locked', 'live', 'yes', 'no', 'soft', 'show', 'rest', 'guide', 'pale', 'dwelling', 'prs', 'sprg', 'mr-pulse', 'mr-placed', 'mr-still'];
 function panelFor(ctx, pk, screen, m) {
   let k = kept.get(ctx), fresh = false;
-  if (!k || k.part !== pk) { k = { part: pk, panel: PANELS[screen](m) }; kept.set(ctx, k); fresh = true; }
+  if (!k || k.part !== pk || !k.panel) { k = { part: pk, panel: PANELS[screen](m) }; kept.set(ctx, k); fresh = true; }
   k.panel.querySelectorAll('[data-k]').forEach(n => { n.classList.remove(...LEFT); delete n.dataset.t; n.removeAttribute('tabindex'); n.style.removeProperty('--i'); });
   return { panel: k.panel, fresh };
 }
 
 /* ---------- the Next card ---------- */
 const DAYS = { Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
-const ABOUT = { calendar: 'the calendar', forecast: 'the weather', report: 'the weather', pretend: 'the weather', thermometer: 'the temperature', schedule: 'the schedule' };
-/* does this writing hold the answer of one of these questions, or one of their cards (as a whole word)? */
-export function givesAway(text, items) {
+const ABOUT = { calendar: 'the calendar', report: 'the weather', pretend: 'the weather', thermometer: 'the temperature', thermo3: 'the temperature', schedule: 'the schedule', attendance: 'the class' };
+/* does this writing hold the answer of one of these questions, or one of their cards (as a whole word)? names: the
+   names on the class sheet, while a mark is open */
+export function givesAway(text, items, names) {
   const t = ' ' + String(text).toLowerCase().replace(/[^a-z0-9:]+/g, ' ') + ' ';
   return items.some(it => {
     /* the answer, and every card of the open question: a wrong card's words under it would pull him to that card */
-    const a = String(it.answer), list = [a, DAYS[a] || '', ...(it.kind === 'cards' ? it.choices.map(c => String(c.text)) : [])];
+    const a = String(it.answer == null ? '' : it.answer);
+    const list = [a, DAYS[a] || '', ...(it.kind === 'cards' && it.choices ? it.choices.map(c => String(c.text)) : []), ...(it.kind === 'mark' ? names || [] : [])];
     return list.some(w => { w = w.toLowerCase().replace(/[^a-z0-9:{}]+/g, ' ').trim(); return w && !w.includes('{') && t.includes(' ' + w + ' '); });
   });
 }
-function nextWords(next, open, screen) {
-  const first = next.items[0], words = first.preview || first.groupAsk || first.ask;
-  return givesAway(words, open.items) ? 'One more question about ' + (ABOUT[screen] || 'the picture') + '.' : words;
+function nextWords(next, open, screen, m) {
+  const first = next.items[0];
+  let words = first.preview || first.groupAsk || first.ask;
+  if (first.kind === 'mark' && first.group === 'roll') { const n = next.items.length; words = 'Take attendance: your ' + n + ' classmate' + (n === 1 ? '' : 's') + '.'; }
+  const names = m.attendance ? people(m).map(p => p.name) : [];
+  return givesAway(words, open.items, names) ? 'One more question about ' + (ABOUT[screen] || 'the picture') + '.' : words;
+}
+
+/* "coldest to warmest": which places can be problems (the tie rule). Walk the places from the coldest. A place is
+   fair to ask (asked) only when exactly ONE of the days still left has the smallest high, and more than one day
+   is left. Otherwise the sheet puts in the earliest day of the week of the tied ones (or the last day) by itself.
+   So every pick has one right answer. The sheet's data says which places are problems (the items' slot). */
+export function orderPlan(forecast) {
+  const left = forecast.slice(), plan = [];
+  while (left.length) {
+    const min = Math.min(...left.map(f => f.temp)), same = left.filter(f => f.temp === min);
+    plan.push({ day: same[0].day, temp: min, asked: same.length === 1 && left.length > 1 });
+    left.splice(left.indexOf(same[0]), 1);
+  }
+  return plan;
+}
+/* the row as it stands when the problems in `done` are done: a place that is not a problem (no item has its slot)
+   fills itself as soon as every place before it is filled */
+function orderRow(g, m, done) {
+  let open = true;
+  return orderPlan(m.forecast).map((p, k) => {
+    const it = g.items.find(x => x.slot === k);
+    const day = it ? (done.has(it.id) ? p.day : null) : (open ? p.day : null);
+    if (!day) open = false;
+    return day;
+  });
+}
+
+/* ---------- today's sheet ---------- */
+/* THE SHEET AS IT IS RUN TODAY, made from the sheet's data (the engine asks every sheet type that has "prepare"):
+   - the SCHEDULE page is the weekday's own: morning.schedules holds a schedule for each day this form is used on,
+     and each schedule question says its day. A weekday named in morning.scheduleNone (a Wednesday: the late-start
+     times are not known) has no schedule page. On any other day the form's first day stands in.
+   - the ATTENDANCE page is there only while this device has a class list (never made-up names on his iPad). Its
+     roll has as many classmates as the list. A person he has marked already today (the page was left and opened
+     again) is not asked again; a page that was finished today is not asked again at all.
+   o.day: 'Mon' ... 'Fri' (default: this device's weekday). o.roster: [{name, girl}] (default: this device's list).
+   o.fresh: the sheet is being started now (the Teacher menu's "start fresh" then clears the kept marks). */
+function prepare(sheet, o = {}) {
+  const m = sheet.morning || {}, out = Object.assign({}, sheet, { morning: Object.assign({}, m) });
+  const drop = new Set();
+  let items = sheet.items.slice();
+  const at = screen => sheet.parts.findIndex(p => p.screen === screen);
+  const sp = at('schedule');
+  if (sp >= 0 && m.schedules) {
+    const day = o.day || WEEK[new Date().getDay()], days = Object.keys(m.schedules);
+    const use = m.schedules[day] ? day : (m.scheduleNone || []).includes(day) ? null : days[0];
+    if (use) { out.morning.schedule = m.schedules[use]; items = items.filter(i => (i.part || 0) !== sp || i.day === use); }
+    else drop.add(sp);
+  }
+  const ap = at('attendance');
+  if (ap >= 0) {
+    const mates = (o.roster || roster().mates).slice(0, 7);
+    if (o.fresh && settings().rollFresh) rollClear(sheet.id);
+    const kept = rollRead(sheet.id);
+    if (!mates.length || kept.done) drop.add(ap);
+    else {
+      out.morning.attendance = Object.assign({}, m.attendance, { mates });
+      items = items.filter(i => (i.part || 0) !== ap || i.kind !== 'mark' || ((i.who === 'me' || i.who < mates.length) && !kept.marks[String(i.who)]));
+    }
+  }
+  const map = new Map(); let n = 0;
+  sheet.parts.forEach((p, k) => { if (!drop.has(k)) map.set(k, n++); });
+  out.parts = sheet.parts.filter((p, k) => !drop.has(k));
+  out.items = items.filter(i => map.has(i.part || 0)).map(i => Object.assign({}, i, { part: map.get(i.part || 0) }));
+  return out;
+}
+
+/* ---------- the Teacher menu: "Fix a mark" ----------
+   For an adult, when he marked someone wrongly (he cannot undo a mark himself: a mark that stays pickable could be
+   picked by a pointer resting on it). The dialog takes a tap or a click only: it is never armed for hold-to-pick.
+   One row for each person: the name, the mark as it stands, "Change". A person not marked yet has no button: the
+   student makes first marks, the adult only corrects. A change shows on the sheet at once; no sound, nothing
+   scored, nothing logged. What the count does: before it has opened it is simply made from the marks as they then
+   stand; while it is open and not answered it is made again (a miss he made on it stays a miss); once it is
+   answered the score stands, and the sheet shows the corrected mark. */
+let fixing = null;                       // the class sheet that is open right now: { m, st, panel, sheet, countOpen, cur, redo }
+function fixDialog(done) {
+  const f = fixing, dlg = el('div', 'fixm'); dlg.id = 'fixm';
+  const box = dlg.appendChild(el('div', 'fixm-box'));
+  box.appendChild(el('div', 'fixm-title', 'Teacher: fix a mark'));
+  box.appendChild(el('p', 'fixm-note', 'Tap Change to switch a mark. Nothing here is scored.'));
+  const list = box.appendChild(el('div', 'fixm-list'));
+  let changed = false;
+  const draw = () => {
+    list.innerHTML = '';
+    people(f.m).forEach(p => {
+      const mk = f.st.marks.get(p.key), row = list.appendChild(el('div', 'fixm-row'));
+      row.appendChild(el('span', 'fixm-name', esc(p.name) + (p.me ? ' (the student)' : '')));
+      row.appendChild(el('span', 'fixm-mark' + (mk ? '' : ' none'), mk ? SIGN[mk] + '<span>' + MARKWORD[mk] + '</span>' : 'not marked yet'));
+      if (!mk) { row.appendChild(el('span', 'fixm-btn none', '')); return; }
+      const b = row.appendChild(el('button', 'fixm-btn', 'Change'));
+      b.type = 'button'; b.setAttribute('aria-label', 'Change the mark of ' + p.name);
+      b.addEventListener('click', () => {
+        f.st.marks.set(p.key, mk === 'present' ? 'absent' : 'present');
+        if (!f.st.counted) rollWrite(f.sheet.id, Object.fromEntries(f.st.marks), false);
+        if (f.panel.isConnected) f.panel.sync(f.st.marks, f.cur, null);
+        changed = true; draw();
+      });
+    });
+  };
+  draw();
+  const ok = box.appendChild(el('button', 'fixm-done', 'Done')); ok.type = 'button';
+  ok.addEventListener('click', () => {
+    dlg.remove();
+    /* the count card is open and not answered: it is made again from the marks as they stand now */
+    if (changed && fixing === f && f.countOpen && countAfterFix(f.st.marks, people(f.m).length, f.st.counted) === 'make the count again') f.redo();
+    done();
+  });
+  document.getElementById('play').appendChild(dlg);
+  return dlg;
 }
 
 export default {
   id: 'morning',
-  name: 'Morning routine: sign in, calendar, weather, temperature, schedule',
+  name: 'Morning routine: attendance, calendar, weather, temperature, schedule',
   practice: true,
+  prepare,
+  /* the days this form is for: the days it has a schedule for, and the days it is used without one */
+  today: (sheet, day) => Object.keys((sheet.morning || {}).schedules || {}).concat((sheet.morning || {}).scheduleNone || []).includes(day),
+  /* what the Teacher menu offers on this sheet right now: on the class sheet, "Fix a mark" */
+  teacher(item, sheet) {
+    const part = item && sheet && sheet.parts[item.part || 0];
+    return fixing && part && part.screen === 'attendance' ? [{ label: 'Fix a mark', open: fixDialog }] : [];
+  },
 
-  lines(item) { return [item.ask, item.way].filter(Boolean); },
+  /* every line this problem can say or show at the bottom. A question with a name in it ("Is {who} here today?")
+     is never in the list: there is no recording of a name. The count's way depends on his marks: every one it can be */
+  lines(item) {
+    const out = [item.voice === 'device' || /\{who\}/.test(item.ask || '') ? '' : item.ask, item.way, item.praise, item.rollSay];
+    if (item.kind === 'mark' && !item.guided) out.push(HELP_MARK);
+    if (item.count) for (let n = 0; n <= 8; n++) out.push(countWay(item.count, n));
+    return out.filter(Boolean);
+  },
 
   async run(ctx, item) {
-    const sheet = ctx.sheet, m = sheet.morning, pk = item.part || 0, part = sheet.parts[pk];
+    const sheet = ctx.sheet, m = sheet.morning, pk = item.part || 0, part = sheet.parts[pk], screen = part.screen;
     const mine = sheet.items.filter(i => (i.part || 0) === pk);
-    const done = shown(ctx);
-    const groups = groupsOf(mine), gi = groups.findIndex(g => g.items.includes(item));
-    const WHERE = { calendar: 'calendar', forecast: 'forecast', report: 'weather report', pretend: 'weather report', schedule: 'schedule', thermometer: 'thermometer' }[part.screen];
+    const st = stateOf(ctx), done = st.done;
+    const att = screen === 'attendance', all = att ? people(m) : [];
+    const WHERE = { calendar: 'calendar', report: 'weather report', pretend: 'weather report', schedule: 'schedule', thermometer: 'thermometer', thermo3: 'picture', attendance: 'class picture' }[screen];
 
-    const page = el('div', 'mr-page mr-' + part.screen);
-    const { panel, fresh } = panelFor(ctx, pk, part.screen, m);
-    if (fresh) page.classList.add('mr-new');
-    const side = el('div', 'mr-side');
-    page.append(panel, side);
-    const find = k => k && page.querySelector('[data-k="' + CSS.escape(k) + '"]');
+    /* one question of the page, drawn and asked. it: the item (a mark that still has to be made before the count
+       can be asked is asked here too); resume: the same response made again (the count, after "Fix a mark") */
+    const one = async (it, resume) => {
+      const view = it.count ? counted(it, m, st.marks) : it;
+      const groups = groupsOf(mine), gi = groups.findIndex(g => g.items.includes(it));
+      const problems = mine.filter(isProblem);
+      const who = it.kind === 'mark' ? all.find(p => p.key === String(it.who)) : null;
+      const askText = String(it.ask).replace('{who}', who ? who.name : '');
 
-    /* one question card. live: the open one (its answers can be picked). Not live: a card nobody sees, only there
-       so that the open card's place is as tall as the tallest card of the page */
-    const card = (g, it, live) => {
-      const first = g.items[0], kind = first.kind;
-      const box = el('div', (live ? 'mr-q on' : 'mr-ghost') + ' mr-k-' + kind);
-      if (!live) box.setAttribute('aria-hidden', 'true');
-      const head = box.appendChild(el('div', 'mr-head'));
-      head.appendChild(el('span', 'mr-n', String(mine.indexOf(it) + 1)));
-      const words = head.appendChild(el('div', 'mr-words'));
-      if (first.groupAsk) words.appendChild(el('p', 'mr-kicker', esc(first.groupAsk)));
-      const ask = words.appendChild(el('p', 'mr-ask', esc(it.ask)));
-      const body = box.appendChild(el('div', 'mr-body'));
-      let targets = [];
-
-      if (kind === 'match') {
-        const row = body.appendChild(el('div', 'mr-match'));
-        g.items.forEach(x => {
-          const col = row.appendChild(el('div', 'mr-mcol' + (x === it ? ' mr-mnow' : '')));
-          col.appendChild(el('span', 'mr-mday', esc(x.day)));
-          const slot = col.appendChild(el('span', 'mr-mslot' + (done.has(x.id) ? ' filled' : ''), done.has(x.id) ? '' : '?'));
-          if (done.has(x.id)) fillTile(slot, x, done.get(x.id));
-        });
-        /* tiles: numbers (a temperature) or a word with its picture (the pretend week's weather) */
-        const tiles = body.appendChild(el('div', 'mr-choices mr-tiles' + (typeof it.choices[0] === 'object' ? ' mr-ptiles' : '')));
-        const key = v => typeof v === 'object' ? v.text : v;
-        const list = live ? ctx.order(it.choices, true, v => key(v) === it.answer) : it.choices;
-        list.forEach(v => {
-          const b = tiles.appendChild(el(live ? 'button' : 'div', 'choice mr-card mr-tile'));
-          fillTile(b, it, key(v));
-          if (live) targets.push({ el: b, correct: key(v) === it.answer, label: typeof v === 'object' ? v.text : deg(v), v });
-        });
-      } else if (kind === 'order') {
-        const row = body.appendChild(el('div', 'mr-match mr-order'));
-        g.items.forEach((x, k) => {
-          const col = row.appendChild(el('div', 'mr-mcol' + (x === it ? ' mr-mnow' : '')));
-          col.appendChild(el('span', 'mr-mday mr-olab', k === 0 ? 'coldest' : k === g.items.length - 1 ? 'warmest' : '&nbsp;'));
-          const d = done.get(x.id);
-          col.appendChild(el('span', 'mr-mslot' + (d ? ' filled' : ''), d ? esc(d) : '?'));
-        });
-        head.appendChild(pickHint(it.hint || first.hint || 'Pick the day in the ' + WHERE + '.'));     // beside the question, where there is room
-        if (live) {
-          const placed = new Set(g.items.filter(x => x.slot < it.slot).map(x => done.get(x.id)).filter(Boolean));
-          targets = [...panel.querySelectorAll('button[data-k^="day:"]')].map(n => {
-            const day = n.dataset.k.slice(4), f = m.forecast.find(x => x.day === day);
-            if (placed.has(day)) n.classList.add('mr-placed');
-            /* the coldest day not yet in the row (the same as item.answer unless the aide skipped a place) */
-            const left = m.forecast.filter(x => !placed.has(x.day)).map(x => x.temp);
-            return { el: n, correct: !placed.has(day) && f.temp === Math.min(...left), label: day, day };
-          });
-        }
-      } else if (kind === 'cards') {
-        /* "Check this card" (the reporter's card with a mistake, from the paper packets) */
-        if (first.check) { const c = body.appendChild(el('div', 'mr-check')); c.appendChild(el('span', 'mr-checklab', 'CHECK THIS CARD')); c.appendChild(el('span', 'mr-checktext', esc(first.check))); }
-        const row = body.appendChild(el('div', 'mr-choices' + (first.choices.some(c => c.picture || c.thermo) ? ' mr-pics' : '')));
-        const list = live ? ctx.order(first.choices, false, c => c.text === first.answer) : first.choices;
-        list.forEach(c => {
-          const b = row.appendChild(el(live ? 'button' : 'div', 'choice mr-card' + (c.picture ? ' mr-haspic' : '')));
-          if (c.picture) b.appendChild(picture(c.picture, 'mr-cpic'));
-          if (c.thermo) b.appendChild(miniThermo(c.thermo));
-          if (!c.thermo) b.appendChild(el('span', 'mr-ctext', rangeText(cardText(c.text))));   // a thermometer card shows no number: he reads the thermometer
-          if (live) targets.push({ el: b, correct: c.text === first.answer, label: cardText(c.text), c });
-        });
-      } else {
-        /* panel: the answer is picked in the page's picture */
-        body.appendChild(pickHint(first.hint || 'Pick it in the ' + WHERE + '.'));
-        if (live) targets = [...panel.querySelectorAll('button[data-k]')].map(n => ({ el: n, correct: n.dataset.k === answerKey(first), label: n.textContent }));
+      ctx.stage.replaceChildren();
+      const page = el('div', 'mr-page mr-' + screen + (screen === 'thermometer' || screen === 'thermo3' ? ' mr-fewlab' : ''));
+      const { panel, fresh } = panelFor(ctx, pk, screen, m);
+      if (fresh && !resume) page.classList.add('mr-new');
+      const side = el('div', 'mr-side');
+      page.append(panel, side);
+      const find = k => k && page.querySelector('[data-k="' + CSS.escape(k) + '"]');
+      if (att) {
+        panel.sync(st.marks, who ? who.key : null, null);
+        fixing = { m, st, panel, sheet, countOpen: !!it.count, cur: who ? who.key : null, redo: ctx.redo };
+      } else fixing = null;
+      /* the Now flag of the schedule: on the line from the start on a page with no question that owns it, and
+         from the moment the question that owns it has shown its way or is done */
+      if (screen === 'schedule') {
+        const fl = mine.findIndex(x => x.flag === 'now'), at = mine.indexOf(it);
+        if (fl < 0 || at > fl || st.flags.has(pk)) flagNow(panel, m);
       }
-      return { box, ask, targets };
+
+      /* one question card. live: the open one (its answers can be picked). Not live: a card nobody sees, only
+         there so that the open card's place is as tall as the tallest card of the page */
+      const card = (g, x, live) => {
+        const first = g.items[0], kind = first.kind, v = live ? view : (x.count ? counted(x, m, st.marks) : x);
+        const box = el('div', (live ? 'mr-q on' : 'mr-ghost') + ' mr-k-' + kind);
+        if (!live) box.setAttribute('aria-hidden', 'true');
+        const head = box.appendChild(el('div', 'mr-head'));
+        if (x.guided) head.appendChild(el('span', 'mr-n mr-tog', ARROW));
+        else if (kind === 'mark') head.appendChild(el('span', 'mr-n mr-nroll', CLIP));
+        else if (isProblem(x)) head.appendChild(el('span', 'mr-n', String(problems.indexOf(x) + 1)));
+        const words = head.appendChild(el('div', 'mr-words'));
+        if (first.groupAsk) words.appendChild(el('p', 'mr-kicker', esc(first.groupAsk)));
+        const p = kind === 'mark' ? all.find(q => q.key === String(x.who)) || all[0] : null;
+        const ask = words.appendChild(el('p', 'mr-ask', esc(String(x.ask).replace('{who}', p ? p.name : ''))));
+        if (kind === 'mark') head.appendChild(el('span', 'mr-step', (all.indexOf(p) + 1) + ' of ' + all.length));
+        const body = box.appendChild(el('div', 'mr-body'));
+        let targets = [], row = null;
+
+        if (kind === 'order') {
+          row = body.appendChild(el('div', 'mr-match mr-order'));
+          const fill = () => {
+            const filled = orderRow(g, m, live ? done : new Map());
+            row.innerHTML = '';
+            filled.forEach((d, k) => {
+              const col = row.appendChild(el('div', 'mr-mcol' + (live && !done.has(x.id) && x.slot === k ? ' mr-mnow' : '')));
+              col.appendChild(el('span', 'mr-mday mr-olab', k === 0 ? 'coldest' : k === filled.length - 1 ? 'warmest' : '&nbsp;'));
+              col.appendChild(el('span', 'mr-mslot' + (d ? ' filled' : ''), d ? esc(d) : '?'));
+            });
+            return filled;
+          };
+          fill(); row.fill = fill;
+          head.appendChild(pickHint(x.hint || 'Pick the day in the ' + WHERE + '.'));     // beside the question, where there is room
+          if (live) {
+            /* the days that were in the row before this pick: his earlier picks, and the days the sheet put in */
+            const before = new Map(done); before.delete(x.id);
+            const placed = new Set(orderRow(g, m, before).filter(Boolean)), plan = orderPlan(m.forecast);
+            targets = [...panel.querySelectorAll('button[data-k^="day:"]')].map(n => {
+              const day = n.dataset.k.slice(4);
+              if (placed.has(day)) n.classList.add('mr-placed');
+              return { el: n, correct: !!plan[x.slot] && day === plan[x.slot].day, label: day, day };
+            });
+          }
+        } else if (kind === 'mark') {
+          /* one person of the class sheet. Two big answers, always in the same places: Present (this person's own
+             portrait) on the left, Absent (the empty chair) on the right; under each picture the sign and the
+             word that will stand on the sheet. Either one is taken. */
+          const marks = body.appendChild(el('div', 'mr-marks'));
+          ['present', 'absent'].forEach(mk => {
+            const b = marks.appendChild(el(live ? 'button' : 'div', 'choice mr-card mr-mbtn mr-m' + mk));
+            b.dataset.k = 'mark:' + mk;
+            const pic = b.appendChild(el('span', 'mr-mpic'));
+            pic.appendChild(mk === 'present' ? portrait(p) : picture('chair-empty'));
+            b.appendChild(el('span', 'mr-mlab', SIGN[mk] + '<span class="mr-mword">' + MARKWORD[mk] + '</span>'));
+            if (live) targets.push({ el: b, correct: x.guided ? mk === x.answer : true, label: MARKWORD[mk], mk, once: true, point: pic });
+          });
+        } else if (kind === 'cards') {
+          if (first.says) {
+            /* the reporter and what the reporter says, to the left of the answer boxes; over them one line that
+               says the reporter is wrong. All of it is written only */
+            body.classList.add('mr-hassays');
+            const s = body.appendChild(el('div', 'mr-says'));
+            if (first.saysNote) s.appendChild(el('p', 'mr-saysnote', esc(first.saysNote)));
+            const r = s.appendChild(el('div', 'mr-saysrow'));
+            r.appendChild(el('div', 'mr-reporter')).appendChild(picture('tv-reporter'));
+            r.appendChild(el('p', 'mr-bubble', esc(first.says)));
+          }
+          const boxes = body.appendChild(el('div', 'mr-choices' + (v.choices.some(c => c.picture) ? ' mr-pics' : '')));
+          /* number choices stand in counting order (the data has them so), so where a choice stands never means
+             anything; word and picture choices get a new order each session */
+          const nums = v.choices.every(c => /^[\d:°]+$/.test(c.text) || /^[A-Z][a-z]+ \d+$/.test(c.text));
+          const list = live && !nums ? ctx.order(v.choices, false, c => c.text === v.answer) : v.choices;
+          list.forEach(c => {
+            const b = boxes.appendChild(el(live ? 'button' : 'div', 'choice mr-card' + (c.picture ? ' mr-haspic' : '')));
+            const pic = c.picture ? b.appendChild(picture(c.picture, 'mr-cpic')) : null;
+            b.appendChild(el('span', 'mr-ctext', esc(cardText(c.text))));
+            /* the record never holds the number he counted: nothing about the class leaves the page */
+            if (live) targets.push({ el: b, correct: c.text === v.answer, label: x.count ? 'a number' : cardText(c.text), c, point: pic || undefined });
+          });
+        } else {
+          /* panel: the answer is picked in the page's picture */
+          body.appendChild(pickHint(first.hint || 'Pick it in the ' + WHERE + '.'));
+          if (live) targets = [...panel.querySelectorAll('button[data-k]')].map(n => ({ el: n, correct: n.dataset.k === answerKey(first), label: n.dataset.k.replace(/^[a-z]+:/, ''), point: n.querySelector('.mr-bulbat') || undefined }));
+        }
+        return { box, ask, targets, row };
+      };
+
+      /* the open card, in a place as tall as the tallest card of this page */
+      const place = side.appendChild(el('div', 'mr-open'));
+      const open = card(groups[gi], it, true);
+      place.appendChild(open.box);
+      const sized = new Set([groups[gi].g + ':' + it.kind]);
+      mine.forEach(x => {
+        if (x === it) return;
+        const g = groups.find(q => q.items.includes(x));
+        if (x.kind === 'mark') { if (sized.has(g.g + ':mark')) return; sized.add(g.g + ':mark'); }      // the people of the roll share one card: one is enough for its size
+        place.appendChild(card(g, x, false).box);
+      });
+      /* heard only by a tap (hover: false): a new card opens right under the pointer still resting where the last
+         pick was made, and a hover would read the problem a second time by itself */
+      const named = it.voice === 'device';
+      ctx.hear(open.ask, [askText], { hover: false, device: named });
+      const targets = open.targets;
+
+      /* the Next card: words only. Nothing in it can be picked, held, focused or heard */
+      const after = groups[gi + 1];
+      const next = side.appendChild(el('div', 'mr-q next' + (after ? '' : ' mr-last')));
+      next.setAttribute('aria-hidden', 'true');
+      if (after) next.appendChild(el('span', 'mr-nextlab', 'Next'));
+      next.appendChild(el('p', 'mr-nextask', esc(after ? nextWords(after, groups[gi], screen, m) : 'Last question on this page.')));
+
+      /* the picture's things are only picks while the answer is picked in the picture: then it has the ring too */
+      if (it.kind === 'panel' || it.kind === 'order') page.classList.add('mr-inpic');
+      else panel.querySelectorAll('button[data-k]').forEach(n => { n.tabIndex = -1; n.classList.add('mr-still'); });
+
+      ctx.stage.appendChild(page);
+      fit(ctx.stage);
+
+      const mark = it.kind === 'mark';
+      const rollLine = mark && !it.guided && it.rollSay && !st.rollSaid ? it.rollSay : '';
+      if (rollLine) st.rollSaid = true;
+      return ctx.ask({
+        targets,
+        say: askText,
+        sayAlways: true,                          // the directions do not say the question: it is read too
+        onPage: true,                             // the question stands in its card: it is not written again at the bottom
+        sayDevice: named,                         // a name is never a recorded clip: the device's own voice, once
+        before: rollLine,                         // the roll's one recorded line, which names nobody, when its first person opens
+        neutral: mark, scored: mark ? false : undefined,
+        resume,
+        /* the look-first time of a mark: he looks around the room; the line goes when the answers open */
+        look: mark && !it.guided ? async () => { ctx.coach(it.groupAsk || '', '', true); } : undefined,
+        opened: mark && !it.guided ? () => ctx.coach('', '', true) : undefined,
+        model: async o => {
+          if (mark && !it.guided) {
+            /* Help on a mark: there is no right answer to show. No ring, no pointer, nothing blinks: the roll's
+               line again (it names nobody), and one written line that says what to do */
+            if (it.rollSay) await ctx.say(it.rollSay, { role: 'problem' });
+            ctx.coach(HELP_MARK, '', true);
+            return;
+          }
+          if (it.flag === 'now') { st.flags.add(pk); flagNow(panel, m); }
+          if (it.count) panel.sync(st.marks, null, it.count);
+          const p = it.kind === 'order' ? (targets.find(t => t.correct) || {}).el : find(it.point);
+          if (p) { p.classList.remove('mr-pulse'); void p.offsetWidth; p.classList.add('mr-pulse'); ctx.point(p.querySelector('.mr-spic') || p); }
+          if (view.way) await ctx.say(view.way);
+        },
+        onRight: t => {
+          if (mark) {
+            st.marks.set(who.key, t.mk);
+            rollWrite(sheet.id, Object.fromEntries(st.marks), false);
+            t.el.classList.add('mr-picked');
+            if (fixing) fixing.cur = null;
+            panel.sync(st.marks, null, null);
+            return;
+          }
+          open.box.classList.add('mr-good');
+          if (it.flag === 'now') { st.flags.add(pk); flagNow(panel, m); }
+          if (it.count) {
+            /* the page is finished: his marks are not kept any longer (only that today's sheet is done) */
+            st.counted = true; rollWrite(sheet.id, {}, true);
+            if (fixing) fixing.countOpen = false;
+          }
+          /* only a right pick fills its place (a problem the aide skipped stays open) */
+          if (!done.has(it.id)) done.set(it.id, it.kind === 'order' ? t.day : view.answer);
+          if (open.row) {
+            /* the row as it stands now: the places that are no problems fill themselves; a full row's days are
+               "placed" in the TV, not dimmed */
+            const filled = open.row.fill();
+            if (filled.every(Boolean)) targets.forEach(x => { if (x !== t) { x.el.classList.remove('rest'); x.el.classList.add('mr-placed'); } });
+          }
+        },
+        /* what is written after a mark, never spoken: "(Name) is marked Absent." After the last one: the sheet is done */
+        after: t => countOpens(st.marks, all.length) && it.praise ? { text: it.praise, role: 'problem', kind: 'good' }
+          : { text: who.name + ' is marked ' + MARKWORD[t.mk] + '.', written: true },
+        praise: it.praise
+      });
     };
 
-    /* the open card, in a place as tall as the tallest card of this page */
-    const place = side.appendChild(el('div', 'mr-open'));
-    const open = card(groups[gi], item, true);
-    place.appendChild(open.box);
-    mine.forEach(it => { if (it !== item) place.appendChild(card(groups.find(g => g.items.includes(it)), it, false).box); });
-    /* heard only by a tap (hover: false): a new card opens right under the pointer still resting where "Start" or
-       "Go on" was, and a hover would read the problem a second time by itself (review 12/07) */
-    ctx.hear(open.ask, [item.ask], { hover: false });
-    const targets = open.targets;
-
-    /* the Next card: words only. Nothing in it can be picked, held, focused or heard */
-    const after = groups[gi + 1];
-    const next = side.appendChild(el('div', 'mr-q next' + (after ? '' : ' mr-last')));
-    next.setAttribute('aria-hidden', 'true');
-    if (after) next.appendChild(el('span', 'mr-nextlab', 'Next'));
-    next.appendChild(el('p', 'mr-nextask', esc(after ? nextWords(after, groups[gi], part.screen) : 'Last question on this page.')));
-
-    /* the picture's things are only picks while the answer is picked in the picture: then it has the ring too */
-    if (item.kind === 'panel' || item.kind === 'order') page.classList.add('mr-inpic');
-    else panel.querySelectorAll('button[data-k]').forEach(n => { n.tabIndex = -1; n.classList.add('mr-still'); });
-
-    ctx.stage.appendChild(page);
-    fit(ctx.stage);
-
-    await ctx.ask({
-      targets,
-      say: item.ask,
-      sayAlways: true,                          // the directions do not say the question: it is read too
-      onPage: true,                             // the question stands in its card: it is not written again at the bottom
-      model: async () => {
-        const p = item.kind === 'order' ? (targets.find(t => t.correct) || {}).el : find(item.point);
-        if (p) { p.classList.remove('mr-pulse'); void p.offsetWidth; p.classList.add('mr-pulse'); ctx.point(p); }
-        if (item.way) await ctx.say(item.way);
-      },
-      /* only a right pick fills its place (a problem the aide skipped stays open). A problem met again in practice
-         keeps the answer already in its place: in the coldest-to-warmest row a new pick of a tied day would put
-         that day in the row twice */
-      onRight: t => {
-        open.box.classList.add('mr-good');
-        if (!done.has(item.id)) done.set(item.id, item.kind === 'order' ? t.day : item.answer);
-      },
-      praise: item.praise
-    });
+    if (item.kind === 'mark' && st.marks.has(String(item.who))) return;          // marked already (the page was left and opened again)
+    if (item.count) {
+      /* THE COUNT IS ONLY EVER ASKED ON A FULL SHEET. A person with no mark yet (the aide skipped that card) is
+         asked first; if that one is skipped too, the count is not asked (it is written as skipped) */
+      for (const x of mine.filter(i => i.kind === 'mark' && !st.marks.has(String(i.who)))) {
+        if (ctx.practice) return;
+        const r = await one(x);
+        if (r.out !== 'marked' && r.out !== 'guided') return;
+      }
+      if (!countOpens(st.marks, all.length)) return;
+      let r = await one(item), missed = 0, picks = [];
+      /* an adult changed a mark while the count was open: the card is made again from the new marks. A miss he
+         already made on it still counts (it is not a first try any more); the wrong number's X is gone */
+      while (r.out === 'redo') { missed = Math.min(1, r.tries || 0); picks = r.picks || []; r = await one(item, { tries: missed, picks }); }
+      return;
+    }
+    await one(item);
   }
 };
 
@@ -374,22 +703,9 @@ function pickHint(text) {
   return h;
 }
 
-/* the words of a card. "between 70 and 80" is set in two lines, the numbers the bigger one: the same words, in
-   the same order */
-function rangeText(text) {
-  const r = /^(between) (.+)$/.exec(text);
-  return r ? '<span class="mr-rlead">' + esc(r[1]) + '</span> <span class="mr-rval">' + esc(r[2]) + '</span>' : esc(text);
-}
-
-/* what a match tile or a filled slot shows: a temperature, or a weather word with its picture */
-function fillTile(node, it, v) {
-  const c = (it.choices || []).find(x => typeof x === 'object' && x.text === v);
-  if (c && c.picture) node.appendChild(picture(c.picture, 'mr-cpic'));
-  node.appendChild(el('span', 'mr-ctext', c ? esc(c.text) : deg(v)));
-}
-
 function answerKey(it) {
   const a = String(it.answer);
+  if (a.includes(':')) return a;                       // a key that is whole already: 'thermo:C'
   if (/^\d+$/.test(a)) return 'date:' + a;
   if (WEEK.includes(a)) return 'day:' + a;
   return 'card:' + a;

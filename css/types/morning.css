@@ -179,28 +179,267 @@ img.pic.mr-cpic{height:calc(var(--m)*9.5);width:auto}
 .stage.t-morning .ps-btns .nav{min-height:max(64px,calc(var(--u)*9))}
 .stage.t-morning>.partstop{margin:auto}                     /* the stop card between two pages stands in the middle */
 
-/* ---------- the TV weather report and the pretend week (from the paper packets, Alex 12/07; not used by the data yet) ---------- */
-.mr-rep{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:calc(var(--m)*1.6);align-items:stretch;min-width:0}
-.mr-tv{border:calc(var(--m)*.9) solid var(--ink);border-radius:calc(var(--m)*3);padding:calc(var(--m)*1) calc(var(--m)*1.4)}
-.mr-tvhead{display:flex;justify-content:center;align-items:center;gap:calc(var(--m)*2);margin-bottom:calc(var(--m)*.6)}
-.mr-tvtitle{font-family:var(--display);font-weight:800;font-size:calc(var(--m)*3.4);letter-spacing:.04em}
-.mr-tvhead .mr-pretend{font-weight:800;font-size:calc(var(--m)*2.6);border:calc(var(--m)*.35) dashed var(--ink);border-radius:calc(var(--m)*1.2);padding:0 calc(var(--m)*1.2);background:#FFF3C4}
-.mr-tv .mr-day{padding:calc(var(--m)*.4)}
-.mr-tv img.pic.mr-wpic{width:calc(var(--m)*7.4);height:calc(var(--m)*7.4)}
-.mr-lines{margin:0;background:#fff;border-radius:calc(var(--m)*2.4);box-shadow:0 calc(var(--m)*.8) 0 rgba(18,48,92,.16);padding:calc(var(--m)*1.2) calc(var(--m)*1.6) calc(var(--m)*1.2) calc(var(--m)*4.6);
-  font-weight:700;font-size:calc(var(--m)*2.6);line-height:1.25;display:flex;flex-direction:column;justify-content:space-evenly}
-.mr-lines li::marker{font-family:var(--display);font-weight:800;color:var(--blue)}
-/* the reporter's card with a mistake */
-.mr-check{align-self:flex-start;display:inline-flex;flex-direction:column;border:calc(var(--m)*.45) solid var(--ink);border-radius:calc(var(--m)*1.2);padding:calc(var(--m)*.4) calc(var(--m)*1.6);background:#FFFBEA}
-.mr-checklab{font-weight:800;font-size:calc(var(--m)*2.4);letter-spacing:.06em;color:#3D5B88}
-.mr-checktext{font-family:var(--display);font-weight:800;font-size:calc(var(--m)*3.4)}
-/* a small thermometer on a card */
-.mr-mini{position:relative;display:block;width:calc(var(--m)*13);height:calc(var(--m)*17)}
-.mr-mtube{position:absolute;left:calc(var(--m)*2.4);top:calc(var(--m)*1);bottom:calc(var(--m)*4);width:calc(var(--m)*2.6);border:calc(var(--m)*.45) solid var(--ink);border-radius:calc(var(--m)*1.4);background:#fff;overflow:hidden}
-.mr-mmer{position:absolute;left:22%;right:22%;bottom:0;background:#D8342B;border-radius:calc(var(--m)*.6)}
-.mr-mbulb{position:absolute;left:calc(var(--m)*1.2);bottom:calc(var(--m)*1);width:calc(var(--m)*5);height:calc(var(--m)*5);border-radius:50%;border:calc(var(--m)*.45) solid var(--ink);background:#D8342B;box-sizing:border-box}
-.mr-mscale{position:absolute;left:calc(var(--m)*5.4);top:calc(var(--m)*1.4);bottom:calc(var(--m)*4.4);width:calc(var(--m)*7)}
-.mr-mtick{position:absolute;left:0;width:calc(var(--m)*1.8);border-top:calc(var(--m)*.35) solid var(--ink)}
-.mr-mtick.mr-minor{width:calc(var(--m)*1);border-top-width:calc(var(--m)*.2)}
-.mr-mtick b{position:absolute;left:calc(var(--m)*2.3);top:0;transform:translateY(-55%);font-size:calc(var(--m)*2.4);line-height:1}
+/* =====================================================================================================================
+   DESIGN V3.1 (12/08/2026): the class sheet and its marks, today's band in the calendar, the TV weather report, the
+   pretend week and the reporter, three thermometers, the star and the short scale labels, the schedule of the real
+   day on a time line, "Fix a mark". The rules are the approved mock-up's, as they were drawn.
+   Sizes are in --m, the page's own unit, like the rest (design boxes: landscape 172 x 84 m, upright 100 x 118 m;
+   --v, 1 to 1.25, lets the tall things grow where the stage is taller).
+   TYPE: every text here is 3.5 m or more in landscape (20.2 px on the smallest stage, 1024 wide) and 2.6 m or more
+   upright (20.5 px at 820 wide).
+   ===================================================================================================================== */
 
+/* ---------- 0. the floor for type on the cards this design uses (landscape; upright these are 22 px and more as they are) ---------- */
+.mr-page:not(.mr-tall) .mr-kicker{font-size:calc(var(--m)*3.5)}               /* "Take attendance.", "Put the days in order ..." (was 3 m) */
+.mr-page:not(.mr-tall) .mr-olab{font-size:calc(var(--m)*3.5)}                 /* "coldest", "warmest" over the row (was 2.8 m) */
+.mr-page:not(.mr-tall) .mr-head .mr-go{font-size:calc(var(--m)*3.5)}          /* "Pick the day in the weather report." in the card's head (was 3.4 m) */
+.mr-page:not(.mr-tall) .mr-wd{font-size:calc(var(--m)*3.5)}                   /* the days of the week over the calendar (was 3.2 m; their line is 4 m tall as before) */
+
+/* ---------- 0b. "Do it together": the badge on the card, in the place of the problem's number ----------
+   The engine's own signs do the rest and are not changed: the yellow pill "Do it together" in the top strip, the
+   pointer (js/engine/ghost.js), the yellow glow on the right next pick (.tgt.guide), the pale other answers
+   (.tgt.pale). The badge is as big as the number's circle; it is yellow like the pill and holds the pointer's
+   arrow, so it is told by its shape too. The name line (scored: false) has no badge at all. */
+.mr-n.mr-tog{background:var(--sun)}
+.mr-n.mr-tog svg{display:block;width:calc(var(--m)*3.1);height:auto;overflow:visible;transform:translate(calc(var(--m)*.25),calc(var(--m)*.15))}
+.mr-n.mr-tog svg path{fill:#fff;stroke:#12305C;stroke-width:4.5;stroke-linejoin:round}
+
+/* ---------- 0c. THE ENGINE'S CHECK AND X BADGE in this type ----------
+   The engine hangs its badge (a disc 7 u across; 7.5 u on a right answer box) out of the top right corner of an
+   answered thing: by 2.4 u, and by 2 u on a right answer box. The answers of this type stand 1.6 to 2.4 m apart
+   (answer boxes, name boxes, the days of the TV, the thermometers, the cards of the schedule), so there the
+   badge lay on the corner of the next one, on the title band of the TV, and over the edge of the schedule's
+   picture. In this type it hangs out by 1.4 u: the reach of the ring of a right or a wrong answer. So wherever a
+   ring has room, the badge has room too.
+   Not on the dates of the calendar: they stay as in the live sheet (dates stand 0.9 m apart, and at 1.4 u the
+   badge would touch the number of a date). */
+.t-morning .tgt.no:not(.mr-date)::before,.t-morning .tgt.yes:not(.choice):not(.mr-date)::before,.t-morning .choice.yes::before,.t-morning .choice.pick::before{top:calc(var(--u)*-1.4);right:calc(var(--u)*-1.4)}
+
+/* ---------- the columns of the new pages ---------- */
+.mr-attendance{grid-template-columns:auto calc(var(--m)*72)}                 /* class sheet 97 m | cards 72 m */
+.mr-thermo3{grid-template-columns:auto calc(var(--m)*72)}                    /* three thermometers 97 m | cards 72 m */
+.mr-tall.mr-attendance{grid-template-columns:calc(var(--m)*100)}             /* upright: the class sheet on top, the card under it */
+.mr-tall.mr-thermo3{grid-template-columns:calc(var(--m)*100)}                /* upright: the thermometers on top */
+
+/* ---------- 1. GOOD MORNING (V3): THE CLASS SHEET (panel "attendance") ----------
+   Eight people, two rows of four: the student first (the "Me" tab), then the classmates A to Z. A person is a
+   white tile: the portrait, the first name, and the place of the mark. The place holds "?" in a dashed frame
+   until he marks that person; then a sign and the word: a person + "Present", an empty chair + "Absent".
+   Nothing is told by colour: the sign and the word tell it, and both marks look alike otherwise. The sheet NEVER shows an absence by itself: every tile opens with the portrait and "?".
+   The person whose turn it is (.mr-snow) has a dark edge twice as thick, and the "?" is dark.
+   Nothing on the sheet is picked: the marks are made in the open card. */
+.mr-att{width:calc(var(--m)*97);display:flex;flex-direction:column}
+.mr-seats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--m)*2.2*var(--v)) calc(var(--m)*2.2);border-radius:calc(var(--m)*2)}
+.mr-seat{position:relative;box-sizing:border-box;min-width:0;display:flex;flex-direction:column;align-items:center;gap:calc(var(--m)*.5);
+  padding:calc(var(--m)*.9) calc(var(--m)*.9) calc(var(--m)*1);border:calc(var(--m)*.35) solid #B9CBE3;border-radius:calc(var(--m)*2);background:#fff}
+.mr-spic{--p:min(calc(var(--m)*16.6*var(--v)),calc(var(--m)*19));width:var(--p);height:var(--p);display:grid;place-items:center}
+.mr-spic>img.pic{width:100%;height:100%;object-fit:contain}
+.mr-sname{max-width:100%;height:calc(var(--m)*4.9);display:flex;align-items:center;font-family:var(--display);font-weight:800;font-size:calc(var(--m)*4.4);line-height:1.1;color:var(--ink);white-space:nowrap}
+.mr-sname.mr-long1{font-size:calc(var(--m)*3.9)}      /* 7 and 8 letters */
+.mr-sname.mr-long2{font-size:calc(var(--m)*3.5)}      /* 9 and 10 letters (the most a name may have) */
+.mr-smark{box-sizing:border-box;width:100%;height:calc(var(--m)*6.6);display:flex;align-items:center;justify-content:center;gap:calc(var(--m)*.8);
+  border:calc(var(--m)*.3) dashed #8FA6C4;border-radius:calc(var(--m)*1.2);background:#fff;font-family:var(--display);font-weight:800;font-size:calc(var(--m)*3.8);line-height:1;color:#6C83A6}
+.mr-smark.filled{border-style:solid;border-color:var(--ink);color:var(--ink);font-size:calc(var(--m)*3.5)}
+.mr-smark svg{flex:none;width:calc(var(--m)*3.8);height:calc(var(--m)*3.8)}
+.mr-seat.mr-snow{border-color:var(--ink);box-shadow:0 0 0 calc(var(--m)*.35) var(--ink)}
+.mr-seat.mr-snow .mr-smark{border-color:var(--ink);color:var(--ink)}
+/* V3.1: the two marks are NEUTRAL: the same white ground, the same dark frame, the same tile. Neither looks right
+   or wrong. The only extra on an Absent tile: the portrait is a little lighter (.72; still clearly that person). */
+.mr-seat.mr-sabsent .mr-spic{opacity:.72}
+/* his own tile: a tab that says so */
+.mr-sme{position:absolute;left:calc(var(--m)*-.35);top:calc(var(--m)*-.35);background:var(--ink);color:#fff;border-radius:calc(var(--m)*2) 0 calc(var(--m)*1.4) 0;padding:calc(var(--m)*.55) calc(var(--m)*1.5) calc(var(--m)*.35);
+  font-family:var(--display);font-weight:800;font-size:calc(var(--m)*3.5);line-height:1}
+/* the way of the count problem: a number on every mark that is counted (1, 2, 3 ...), in the tile's top right corner */
+.mr-scount{position:absolute;right:calc(var(--m)*.7);top:calc(var(--m)*.7);width:calc(var(--m)*6);height:calc(var(--m)*6);border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+  font-family:var(--display);font-weight:800;font-size:calc(var(--m)*4);line-height:1;box-shadow:0 0 0 calc(var(--m)*.4) #fff}
+.mr-seats.mr-pulse{outline-offset:calc(var(--m)*.5)}
+.mr-seat.mr-pulse{outline-offset:0}                        /* the ring of "Do it together" around his own tile lies close on it */
+/* upright: the sheet on top, still two rows of four; smaller portraits */
+.mr-tall .mr-att{width:auto}
+.mr-tall .mr-spic{--p:calc(var(--m)*12.6)}
+.mr-tall .mr-seats{gap:calc(var(--m)*2) calc(var(--m)*2)}
+
+/* ---------- 2. TAKE ATTENDANCE (V3): the mark card (item kind "mark") ----------
+   One person at a time. In the head: the clipboard badge (not a number: a mark is not a problem), the small line
+   over the question, the question with the person's name, and at the right "3 of 8".
+   Two big answers, always in the same places: PRESENT on the left with this person's own portrait, ABSENT on the
+   right with the empty chair; under each picture the sign and the word that will stand on the sheet. There is no
+   check and no X: the picked one gets a dark edge (.mr-picked), the other goes pale, the mark lands on the sheet. */
+.mr-n.mr-nroll{background:#fff;box-shadow:inset 0 0 0 calc(var(--m)*.45) var(--ink)}
+.mr-n.mr-nroll svg{width:calc(var(--m)*4.4);height:calc(var(--m)*4.4)}
+.mr-k-mark .mr-head{flex-wrap:nowrap}
+.mr-k-mark .mr-words{flex:1;min-width:0}
+.mr-step{flex:none;align-self:flex-start;border:calc(var(--m)*.3) solid #8FA6C4;border-radius:99px;padding:calc(var(--m)*.6) calc(var(--m)*1.6) calc(var(--m)*.4);background:#F4F7FA;
+  font-family:var(--display);font-weight:800;font-size:calc(var(--m)*3.5);line-height:1;color:var(--ink);white-space:nowrap}
+.mr-marks{flex:1;display:flex;gap:calc(var(--m)*2.4)}
+.mr-card.mr-mbtn{padding:calc(var(--m)*1.2) calc(var(--m)*1.2) calc(var(--m)*1.3);gap:calc(var(--m)*.8)}
+.mr-mpic{--p:min(calc(var(--m)*19*var(--v)),calc(var(--m)*24));flex:none;width:var(--p);height:var(--p);display:grid;place-items:center}
+.mr-mpic>img.pic{width:100%;height:100%;object-fit:contain}
+.mr-mlab{display:flex;align-items:center;justify-content:center;gap:calc(var(--m)*1.1);font-size:calc(var(--m)*5);line-height:1}
+.mr-mlab svg{flex:none;width:calc(var(--m)*5);height:calc(var(--m)*5)}
+.mr-card.mr-mbtn.mr-picked{border-color:var(--ink);box-shadow:0 0 0 calc(var(--m)*.5) var(--ink)}
+/* the count problem: three numbers in a row, in counting order */
+.mr-attendance .mr-k-cards .mr-card{min-height:calc(var(--m)*17*var(--v));font-size:calc(var(--m)*6.4)}
+.mr-attendance .mr-side{align-self:center}
+/* upright: the picture beside the word, so the card stays low */
+.mr-tall .mr-card.mr-mbtn{flex-direction:row;gap:calc(var(--m)*2.4);padding:calc(var(--m)*1) calc(var(--m)*1.6)}
+.mr-tall .mr-mpic{--p:calc(var(--m)*13)}
+.mr-tall.mr-attendance .mr-k-cards .mr-card{min-height:calc(var(--m)*14)}
+
+/* ---------- 3. CALENDAR: today has a band (the same sign as in the weather report: a pale ground and the word
+   on a dark ground; never a thick ring, which is the "pick here" and "the way" ring). The band lies across the
+   foot of the date, from edge to edge, so the word can be 3.5 m in a date that is 11.2 m wide ("Today" is 9.6 m
+   wide; in capitals it would be 10.7 m and would not fit). It is 3.9 m tall: under the date's number there are
+   2.1 m of air in a month of 5 weeks and 0.4 m in a month of 6 weeks (dates 9.5 m tall). ---------- */
+.mr-panel .mr-date.mr-today{background:#EEF5FF}
+.mr-dtoday{position:absolute;left:0;right:0;bottom:0;background:var(--ink);color:#fff;border-radius:0 0 calc(var(--m)*1.05) calc(var(--m)*1.05);padding:calc(var(--m)*.25) 0 calc(var(--m)*.15);
+  font-family:var(--display);font-weight:800;font-size:calc(var(--m)*3.5);line-height:1;text-align:center;white-space:nowrap}
+.mr-tall .mr-dtoday{font-size:calc(var(--m)*2.6)}
+/* the way's ring around a date lies close on it (0.7 m): the dates stand 0.9 m apart, and the ring of the live
+   sheet (1 m and more) lay on the edges of the dates beside it */
+.mr-cal .mr-date.mr-pulse{outline-offset:0}
+
+/* ---------- 4. THE TV WEATHER REPORT (screens "report" = the real week, "pretend" = the pretend week) ----------
+   The week's days stand in a TV: a dark frame with a title band (no antenna: its height is the rings' room now).
+   The frame is always dark; when the answer is picked in the TV, the blue "pick here" ring comes around it (a ring that was not there before, as on
+   every other page), and the card's arrow points at it. The ring lies in the gap under the TV and in the side
+   room of the picture's box, so it never reaches past the page.
+   ROOM FOR THE RINGS: around the days there are 1.9 m of white screen, and the days stand 1.8 m apart. The largest
+   ring the engine puts around a day (1.6 u, the dashed ring that shows the answer; a right, a wrong or a held day
+   has 1.4 u) and the way's ring (1 m) stay on the white screen: clear of the frame, of the title band and of the
+   next day. The label of the pretend week stands in the title band, so nothing lies between the band and the days. */
+.mr-panel.mr-tvp{background:none;box-shadow:none;border:0;border-radius:0;padding:0 calc(var(--m)*1.2);display:flex;flex-direction:column;align-items:stretch}
+.mr-tv{position:relative;background:#fff;border:calc(var(--m)*.9) solid var(--ink);border-radius:calc(var(--m)*3.4);box-shadow:0 calc(var(--m)*.5) 0 rgba(18,48,92,.14)}
+.mr-inpic .mr-tv{box-shadow:0 0 0 calc(var(--m)*.45) #fff,0 0 0 calc(var(--m)*1) var(--blue)}
+.mr-tvhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:calc(var(--m)*.6) calc(var(--m)*3.4);background:var(--ink);color:#fff;border-radius:calc(var(--m)*2) calc(var(--m)*2) 0 0;padding:calc(var(--m)*.1) calc(var(--m)*2) calc(var(--m)*.9)}
+.mr-tvtitle{font-family:var(--display);font-weight:800;font-size:calc(var(--m)*3.5);line-height:1;letter-spacing:.06em}
+.mr-tvweek{font-family:var(--body);font-weight:700;font-size:calc(var(--m)*3.5);line-height:1;color:#DCE9FB}
+.mr-tvdays{padding:calc(var(--m)*1.9)}
+.mr-tv .mr-dsub{font-size:calc(var(--m)*3.5);line-height:1.05}                /* the weather's word and TODAY (the forecast's 2.6 m, raised) */
+.mr-tv .mr-day{padding:calc(var(--m)*.5*var(--v)) calc(var(--m)*.6);gap:calc(var(--m)*.3*var(--v))}
+.mr-tv img.pic.mr-wpic{width:calc(var(--m)*8*var(--v));height:calc(var(--m)*8*var(--v))}
+.mr-tv .mr-temp{font-size:calc(var(--m)*5)}
+/* the pretend week: the dashed label says so, in words, in the title band; its days have no temperatures */
+.mr-ptag,.mr-pclock{font-family:var(--display);font-weight:800;font-size:calc(var(--m)*3.5);line-height:1;color:var(--ink);background:#FFF3C4;border:calc(var(--m)*.35) dashed var(--ink);border-radius:calc(var(--m)*1.2);padding:calc(var(--m)*.5) calc(var(--m)*1.8) calc(var(--m)*.35)}
+.mr-tvhead .mr-ptag{padding:calc(var(--m)*.4) calc(var(--m)*1.6) calc(var(--m)*.25)}
+.mr-tvpretend img.pic.mr-wpic{width:calc(var(--m)*8*var(--v));height:calc(var(--m)*8*var(--v))}
+
+/* ---------- 5. THE REPORTER (a card with a field "says") ----------
+   To the left of the three answer boxes, in the same row (no more height): one line that says the reporter is
+   wrong (saysNote, 3.5 m), and under it the reporter with the speech bubble. All of it is written only: never
+   read aloud, never picked. The question is answered from the TV; it stands without this block. */
+.mr-k-cards .mr-body.mr-hassays{flex-direction:row;align-items:stretch;justify-content:flex-start;gap:calc(var(--m)*3)}
+.mr-says{flex:0 0 calc(var(--m)*56);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--m)*.8);min-width:0}
+.mr-saysnote{margin:0;font-family:var(--body);font-weight:800;font-size:calc(var(--m)*3.5);line-height:1.15;color:var(--ink);white-space:nowrap}
+.mr-saysrow{display:flex;align-items:center;gap:calc(var(--m)*2);min-width:0}
+.mr-reporter{flex:none;width:calc(var(--m)*9.9*var(--v));height:calc(var(--m)*12*var(--v));display:grid;place-items:center}
+.mr-reporter>img.pic{width:100%;height:100%;object-fit:contain}
+.mr-bubble{position:relative;flex:1;min-width:0;margin:0;background:#fff;border:calc(var(--m)*.35) solid var(--ink);border-radius:calc(var(--m)*2.4);padding:calc(var(--m)*1.4) calc(var(--m)*1.6);
+  font-family:var(--display);font-weight:800;font-size:calc(var(--m)*4);line-height:1.15;text-align:center;text-wrap:balance}
+.mr-bubble::before{content:"";position:absolute;left:calc(var(--m)*-1.2);top:50%;width:calc(var(--m)*2);height:calc(var(--m)*2);background:#fff;border-left:calc(var(--m)*.35) solid var(--ink);border-bottom:calc(var(--m)*.35) solid var(--ink);transform:translateY(-50%) rotate(45deg)}
+.mr-tall .mr-k-cards .mr-body.mr-hassays{flex-direction:column;gap:calc(var(--m)*2)}
+.mr-tall .mr-says{flex:none}
+.mr-tall .mr-reporter{width:calc(var(--m)*9.9);height:calc(var(--m)*12)}
+
+/* ---------- 6. THREE THERMOMETERS (screen "thermo3") ----------
+   The same drawing as on the thermometer page (thermoArt), three times, each in an answer box of its own with a
+   letter tag (a dark square, so it is not taken for the round blue number of the question). The drawings are as
+   tall as the page allows (never more than 74 m, so the tag always stays clear of the tube), and the numbers of
+   the scale stay as readable as on the single thermometer. */
+.mr-th3{width:calc(var(--m)*97);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--m)*1.8)}
+.mr-panel .mr-thpick{position:relative;box-sizing:border-box;min-width:0;height:min(calc(var(--m)*73.2*var(--v)),calc(var(--m)*76.4));padding:0 calc(var(--m)*1.1) 0 0;
+  border:calc(var(--m)*.35) solid #B9CBE3;border-radius:calc(var(--m)*2);background:#fff;display:grid;align-items:center;justify-items:end}
+.mr-th3 .mr-thart{--th:min(calc(var(--m)*70.8*var(--v)),calc(var(--m)*74));height:var(--th);width:calc(var(--th)/3)}
+.mr-thtag{position:absolute;left:calc(var(--m)*1.1);top:calc(var(--m)*1.1);width:calc(var(--m)*6);height:calc(var(--m)*6);border-radius:calc(var(--m)*1.4);background:var(--ink);color:#fff;display:grid;place-items:center;
+  font-family:var(--display);font-weight:800;font-size:calc(var(--m)*4.2);line-height:1}
+.mr-thermo3 .mr-side{align-self:center}
+.mr-thermo3:not(.mr-tall) .mr-card{min-height:calc(var(--m)*17*var(--v))}
+.mr-thermo3:not(.mr-tall) .mr-arrow{transform:none}                           /* the picture is on the left: the arrow points left */
+.mr-tall.mr-thermo3 .mr-arrow{transform:rotate(90deg)}                        /* upright: the picture is on top */
+.mr-tall .mr-th3{width:auto}
+.mr-tall .mr-panel .mr-thpick{height:calc(var(--m)*62)}
+.mr-tall .mr-th3 .mr-thart{--th:calc(var(--m)*59.6);height:var(--th);width:calc(var(--th)/3)}
+/* V3.1 (design check, must-fix 4): THE RULE NOW, on both thermometer pages: only 0, 50 and 100 are written on the
+   scale, so a temperature is found by counting by 10s, not by reading the number beside the line. The marks stay.
+   The star (.mr-thstar) stands where the number of its line would be: the place the second count goes to. */
+.mr-thstar{position:absolute;left:63%;width:14%;aspect-ratio:1;transform:translateY(-50%);display:grid;place-items:center}
+.mr-thstar svg{width:100%;height:100%;display:block}
+.mr-fewlab .mr-thsvg g[data-value]:not([data-value="0"]):not([data-value="50"]):not([data-value="100"]){display:none}
+
+/* ---------- 7. THE SCHEDULE OF HIS REAL DAY, on a time line (screen "schedule", changed) ----------
+   The clock (an analog face: the time now, always on a 5-minute mark) stands on the left. To its right the day's
+   activities stand in one row, in order, each a card with its picture and its name (7, 8 or 9 cards; a card is
+   an answer box when the answer is picked in the schedule). Under the row runs the time line: js/parts/timeline.js
+   as it is (css/parts-time.css), sized in --m here. Each card has its mark on the line right under it, joined to
+   the card by a thin stem, and its start time is written under the mark (the times are on the line, not on the
+   cards: one line of numbers in order).
+   THE "NOW" FLAG stands on the line midway between the two marks the clock's time lies between. It is not there
+   while the clock is read and while "What comes next?" is open; it lands as the way and stays once that question
+   is done (js: flag: 'now').
+   THE ROOM OVER THE LINE (--flagh, 8.2 m) is made for the flag: the tag is 4.55 m tall and its foot is 0.85 m over
+   the line's room, so its top is 5.4 m over it and 2.8 m under the cards. The largest ring of a card reaches
+   1.6 u under the card (the dashed ring that shows the answer; a wrong or a right card has 1.4 u; u is the
+   engine's unit: 1 m on an iPad, 1.1 m at most, on a very wide stage), so 1 m of air and more is always left
+   between any ring of a card and the tag. Midway between two marks the tag (10 m wide) is 2.3 m and more from
+   both stems. */
+.mr-sched{align-items:center;gap:calc(var(--m)*2.4)}
+.mr-panel.mr-sched{padding-top:calc(var(--m)*1.6);padding-bottom:calc(var(--m)*1.5)}
+.mr-sched .mr-clock{width:calc(var(--m)*24*var(--v));height:calc(var(--m)*24*var(--v))}
+.mr-nowwords{display:flex;flex-direction:column;align-items:center;gap:calc(var(--m)*.6)}
+.mr-sched .mr-nowlab{font-size:calc(var(--m)*3.5)}                             /* "The time now" (was 3.2 m) */
+/* a clock that does not show the real time: the dashed PRETEND tag over "The time now" (.mr-pclock: the same
+   sign as the label of the pretend week, a dashed edge and the word; its rule is with .mr-ptag above) */
+.mr-pclock{padding:calc(var(--m)*.45) calc(var(--m)*1.6) calc(var(--m)*.3)}
+.mr-strip{min-width:0;display:flex;flex-direction:column}
+.mr-sched .mr-cards,.mr-tall .mr-sched .mr-cards{grid-template-columns:repeat(var(--n,7),minmax(0,1fr));gap:calc(var(--m)*1.8)}      /* 1.8 m apart: the largest ring of a card (1.6 u) does not reach the next card */
+.mr-sched .mr-act.mr-pulse{outline-offset:0}      /* the way's ring around a card lies close on it (0.7 m) */
+.mr-panel.mr-sched .mr-act{padding:calc(var(--m)*.6) calc(var(--m)*.3) calc(var(--m)*.5);gap:calc(var(--m)*.4)}
+.mr-sched img.pic.mr-apic,.mr-sched .mr-apic{width:calc(var(--m)*9*var(--v));height:calc(var(--m)*9*var(--v));max-width:100%}
+.mr-sched .mr-aname{font-size:min(calc(var(--m)*3.6),calc(var(--m)*31.5/var(--n,7)));line-height:1}      /* 3.6 m; with 9 cards 3.5 m, so "Speech" keeps its margin */
+.mr-sched .tl-timeline{--u:var(--m);--air:0px;--flagh:calc(var(--m)*8.2);--railh:calc(var(--m)*2.4);--labh:calc(var(--m)*5.1);width:auto;margin:0 calc(var(--m)*-.75)}
+.mr-sched .tl-knob{width:calc(var(--m)*2.4);height:calc(var(--m)*2.4);margin:calc(var(--m)*-1.2) 0 0 calc(var(--m)*-1.2);border-width:calc(var(--m)*.5)}
+.mr-sched .tl-lab{top:calc(var(--railh) + var(--m)*.9);font-size:calc(var(--m)*3.5);font-variant-numeric:tabular-nums;letter-spacing:0;padding:.14em .4em .06em}
+.mr-sched .tl-lab.mr-pulse{outline-offset:0}      /* the way's ring around a time lies close on it (0.7 m): clear of the time's own mark over it and of the words under it */
+.mr-sched .tl-tick::before{content:"";position:absolute;left:calc(var(--m)*-.15);bottom:100%;width:calc(var(--m)*.3);height:var(--flagh);background:#B9CBE3}      /* the stem from the card to its mark */
+.mr-sched .tl-flag b{bottom:calc(var(--m)*.85);font-size:calc(var(--m)*3.5);padding:.2em .4em .1em}
+/* the day, and what FAST stands for: once, under the line, 3.5 m, 1.1 m under the times */
+.mr-key{margin:calc(var(--m)*1.1) 0 0;display:flex;justify-content:space-between;gap:calc(var(--m)*2);font-family:var(--body);font-weight:700;font-size:calc(var(--m)*3.5);line-height:1.1;color:#3D5B88}
+.mr-keyday{font-weight:800;color:var(--ink)}
+/* upright: the clock on top with its words beside it, the row of cards and the line under it. Type 2.6 m and more */
+.mr-tall .mr-sched{grid-template-columns:minmax(0,1fr);justify-items:center;gap:calc(var(--m)*2)}
+.mr-tall .mr-sched .mr-now{flex-direction:row;gap:calc(var(--m)*3)}
+.mr-tall .mr-strip{width:100%}
+.mr-tall .mr-sched .mr-cards{gap:calc(var(--m)*1)}      /* upright the engine's unit is 0.59 m: its largest ring is 0.94 m */
+.mr-tall .mr-panel.mr-sched .mr-act{padding:calc(var(--m)*.9) calc(var(--m)*.1) calc(var(--m)*.8)}
+.mr-tall .mr-sched .tl-timeline{margin:0 calc(var(--m)*-.4)}
+.mr-tall .mr-sched img.pic.mr-apic,.mr-tall .mr-sched .mr-apic{width:calc(var(--m)*68/var(--n,7));height:calc(var(--m)*68/var(--n,7))}      /* 7 cards 9.7 m, 8 cards 8.5 m, 9 cards 7.6 m */
+.mr-tall .mr-sched .mr-aname{font-size:max(calc(var(--m)*2.6),calc(var(--m)*20/var(--n,7)))}                                               /* 7 cards 2.9 m; 8 and 9 cards 2.6 m */
+.mr-tall .mr-sched .tl-lab,.mr-tall .mr-sched .tl-flag b,.mr-tall .mr-key{font-size:calc(var(--m)*2.6)}
+
+/* ---------- 9. V3.1: the names on the schedule cards keep an inner margin upright ----------
+   Upright with 8 or 9 cards a card is 76 to 87 px wide and "Speech" and "Cooking" (at the 20.5 px floor) came within
+   0.6 m of its edge. The picture's side padding is smaller upright (0.7 m, was 1.95 m) so every card is wider, and
+   the names are set a hair tighter. Every name now keeps 0.8 m or more to each side (in the composition check). */
+.mr-tall .mr-panel.mr-sched{padding-left:calc(var(--m)*.7);padding-right:calc(var(--m)*.7)}
+.mr-tall .mr-sched .mr-aname{letter-spacing:-.02em}
+
+/* ---------- 10. V3.1: THE TEACHER MENU, "Fix a mark" (drawn in the menu's own look: a dialog over the page) ----------
+   An adult's control: click or tap only, never hold-to-pick, so a resting pointer cannot change a mark. */
+.fixm{position:fixed;inset:0;z-index:45;background:rgba(18,48,92,.5);display:grid;place-items:center;padding:16px}
+.fixm-box{box-sizing:border-box;width:min(680px,94vw);max-height:96vh;background:#fff;border-radius:22px;padding:18px 22px 18px;display:flex;flex-direction:column;gap:8px;font-family:var(--body);color:var(--ink);box-shadow:0 10px 30px rgba(18,48,92,.3)}
+.fixm-title{font-family:var(--display);font-weight:800;font-size:28px;line-height:1.1}
+.fixm-note{margin:0;font-weight:700;font-size:20px;color:#3D5B88}
+.fixm-list{display:grid;gap:6px}
+.fixm-row{display:grid;grid-template-columns:minmax(0,1fr) 170px 130px;align-items:center;gap:12px;min-height:50px;padding:0 6px 0 12px;border:2px solid #B9CBE3;border-radius:12px}
+.fixm-name{font-family:var(--display);font-weight:800;font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fixm-mark{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:22px}
+.fixm-mark svg{width:24px;height:24px;flex:none}
+.fixm-mark.none{font-family:var(--body);font-weight:700;font-size:20px;color:#3D5B88}
+.fixm-btn{box-sizing:border-box;height:44px;border:2px solid var(--ink);border-radius:10px;background:#EEF5FF;font-family:var(--display);font-weight:800;font-size:22px;color:var(--ink)}
+.fixm-btn.none{border:0;background:none}
+.fixm-done{align-self:flex-end;margin-top:6px;height:50px;padding:0 34px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-family:var(--display);font-weight:800;font-size:24px}
+@media (max-height:720px){.fixm-row{min-height:46px}.fixm-btn{height:40px}.fixm-title{font-size:26px}}
+
+/* ---------- 11. where the pointer of "Do it together" rests on a thermometer: on the bulb (low, left), so the
+   numbers of the scale stay readable. A place only: nothing is drawn there. ---------- */
+.mr-bulbat{position:absolute;left:30%;top:90%;width:2px;height:2px;pointer-events:none}
