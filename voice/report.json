@@ -1,8 +1,8 @@
 {
  "voice": "af_bella",
  "speed": 0.9,
- "lines": 297,
- "with_clip": 297,
+ "lines": 350,
+ "with_clip": 350,
  "no_clip": [],
  "listen_to_these": [],
  "clips": {
@@ -70,16 +70,16 @@
    "checked": true,
    "result": "ok"
   },
-  "07cc2b2a": {
-   "say": "fifteen",
+  "07a1d681": {
+   "say": "Look for the windy picture. Read the day over it.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
    "checked": true,
    "result": "ok"
   },
-  "0912bf20": {
-   "say": "Tomorrow is Tuesday. Look at Tuesday.",
+  "07cc2b2a": {
+   "say": "fifteen",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -118,6 +118,22 @@
    "checked": true,
    "result": "ok"
   },
+  "0df7f068": {
+   "say": "Look around the class. Pick Present or Absent.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "0fdf3401": {
+   "say": "Find Guitar. Read the time under it.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "1144750e": {
    "say": "Math at eight thirty. That comes next.",
    "voice": "af_bella",
@@ -150,8 +166,24 @@
    "checked": true,
    "result": "ok"
   },
+  "13bf929b": {
+   "say": "Find Lunch. Look at the card before it.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "14127f08": {
    "say": "It is eighty.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "142b48c5": {
+   "say": "Count by tens: ten, twenty, thirty, forty. The star is on forty.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -166,8 +198,24 @@
    "checked": true,
    "result": "ok"
   },
+  "15242198": {
+   "say": "Today is Tuesday. Look at Tuesday.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "15422736": {
    "say": "You got it with help.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "17d05e7f": {
+   "say": "Count by tens on each thermometer. The smallest number is the coldest day.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -192,6 +240,14 @@
   },
   "1912c8cb": {
    "say": "Then Lena runs at the track.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "1a223c98": {
+   "say": "Count by tens up to the star. What number is the star on?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -238,16 +294,16 @@
    "checked": true,
    "result": "ok"
   },
-  "1fdc80a3": {
-   "say": "seventy-three is more than seventy and less than eighty.",
+  "2156d72e": {
+   "say": "Pick a sheet.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
    "checked": true,
    "result": "ok"
   },
-  "2156d72e": {
-   "say": "Pick a sheet.",
+  "218c347e": {
+   "say": "The short hand is just past eleven. The long hand points to three. Count by fives: five, ten, fifteen. It is eleven fifteen.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -262,8 +318,24 @@
    "checked": true,
    "result": "ok"
   },
-  "2297a03d": {
-   "say": "Which day is the warmest?",
+  "22c80ccc": {
+   "say": "Today is December eight. What day of the week is it?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "22db5368": {
+   "say": "Count the Absent marks: one, two.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "23afa25b": {
+   "say": "Today is Tuesday. What do we do just before Lunch?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -294,8 +366,8 @@
    "checked": true,
    "result": "ok"
   },
-  "25db1db3": {
-   "say": "What will the weather be tomorrow?",
+  "260cfb3f": {
+   "say": "Look at the clock. What time is it now?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -342,8 +414,24 @@
    "checked": true,
    "result": "ok"
   },
+  "29fb2044": {
+   "say": "Find the eight on the calendar. Look up to the top of its column.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "2a8ca541": {
    "say": "It is twenty.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "2aaaa163": {
+   "say": "The short hand points to ten. The long hand points to twelve. It is ten o'clock.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -376,6 +464,14 @@
   },
   "2ba4b5cb": {
    "say": "one hundred",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "2d298c27": {
+   "say": "What is the date three days after today?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -438,6 +534,14 @@
    "checked": true,
    "result": "ok"
   },
+  "2f7f1783": {
+   "say": "When does Lunch start?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "303ea226": {
    "say": "On Saturday they play at the town hall.",
    "voice": "af_bella",
@@ -456,14 +560,6 @@
   },
   "30a68746": {
    "say": "Stop at fifteen dollars.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "30ba732d": {
-   "say": "The time now is nine o'clock. Find nine o'clock in the schedule.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -494,8 +590,24 @@
    "checked": true,
    "result": "ok"
   },
+  "31d35f26": {
+   "say": "Count the Present marks: one.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "3277f7f5": {
    "say": "It is fifty dollars.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "32aa05b5": {
+   "say": "How warm will it be on Friday?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -510,8 +622,24 @@
    "checked": true,
    "result": "ok"
   },
+  "32be676c": {
+   "say": "Count the Absent marks: one, two, three.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "354e7d36": {
    "say": "Find the seven on the calendar. Look up to the top of its column.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "3580d69d": {
+   "say": "In the pretend week, what is the weather on Friday?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -598,14 +726,6 @@
    "checked": true,
    "result": "ok"
   },
-  "3f5c111c": {
-   "say": "Find the smallest number left. It is seventy-six.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
   "401603c0": {
    "say": "ten dollars. six plus four is ten.",
    "voice": "af_bella",
@@ -638,16 +758,16 @@
    "checked": true,
    "result": "ok"
   },
-  "432a1ef0": {
-   "say": "Touch the price.",
+  "4313122f": {
+   "say": "Look for an Present mark. There is none. That is zero.",
    "voice": "af_bella",
    "recipe": 2,
-   "speed": 0.9,
+   "speed": 0.84,
    "checked": true,
    "result": "ok"
   },
-  "4378407e": {
-   "say": "What month comes after December?",
+  "432a1ef0": {
+   "say": "Touch the price.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -664,6 +784,14 @@
   },
   "4648dec1": {
    "say": "P E at ten thirty. That comes next.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "46d38b60": {
+   "say": "When does Art start?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -750,8 +878,24 @@
    "checked": true,
    "result": "ok"
   },
+  "4ec1f36f": {
+   "say": "Count the Present marks: one, two, three, four, five, six, seven.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "4ef30478": {
    "say": "Take your time.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "4f2aff62": {
+   "say": "What is the date one week after today?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -816,6 +960,22 @@
   },
   "5461dbb5": {
    "say": "It is fifteen.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "54bcdf94": {
+   "say": "Count by tens up each line: ten, twenty, thirty, forty, fifty, sixty, seventy.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "556cd84c": {
+   "say": "Count the Present marks: one, two, three, four, five, six, seven, eight.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -910,14 +1070,6 @@
    "checked": true,
    "result": "ok"
   },
-  "5e552c61": {
-   "say": "What are we doing now?",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
   "5e6739c6": {
    "say": "Bo shakes water everywhere.",
    "voice": "af_bella",
@@ -934,6 +1086,14 @@
    "checked": true,
    "result": "ok"
   },
+  "5e85b32f": {
+   "say": "Find Lunch. Read the time under it.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "5f82ec61": {
    "say": "Let's practice the ones you missed.",
    "voice": "af_bella",
@@ -944,6 +1104,14 @@
   },
   "5fe7cfd7": {
    "say": "Her mom drives her to the mall.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "5ff8a00d": {
+   "say": "Find Snack. Read the time under it.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -990,6 +1158,22 @@
    "checked": true,
    "result": "ok"
   },
+  "648ae254": {
+   "say": "Find two o'clock on the line. Look at the card over it.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "6666cd85": {
+   "say": "Look for an Absent mark. There is none. That is zero.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "66af024b": {
    "say": "It is forty-five.",
    "voice": "af_bella",
@@ -1000,6 +1184,14 @@
   },
   "6719b11b": {
    "say": "It is ninety.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "67761445": {
+   "say": "The short hand points to nine. The long hand points to twelve. It is nine o'clock.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1062,6 +1254,22 @@
    "checked": true,
    "result": "ok"
   },
+  "6bf3c328": {
+   "say": "Count the Present marks: one, two, three, four, five.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "6c6eb9e6": {
+   "say": "The days are in order.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "6caec2db": {
    "say": "It is ten.",
    "voice": "af_bella",
@@ -1110,14 +1318,6 @@
    "checked": true,
    "result": "ok"
   },
-  "756f7389": {
-   "say": "One day is left. It is the warmest.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
   "75797c6e": {
    "say": "Her cousin runs with her.",
    "voice": "af_bella",
@@ -1150,14 +1350,6 @@
    "checked": true,
    "result": "ok"
   },
-  "7732415f": {
-   "say": "What did we do just before Weather?",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
   "78723d9e": {
    "say": "Keep practicing. You can try again.",
    "voice": "af_bella",
@@ -1176,14 +1368,6 @@
   },
   "7a96db9c": {
    "say": "English is next.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "7b2d83ab": {
-   "say": "After December, a new year starts with January.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1238,8 +1422,24 @@
    "checked": true,
    "result": "ok"
   },
+  "801e31c4": {
+   "say": "Find Art. Read the time under it.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "805fb675": {
    "say": "Then he sleeps by the door.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "81f8e8dd": {
+   "say": "How many people are here today?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1310,6 +1510,14 @@
    "checked": true,
    "result": "ok"
   },
+  "86099f39": {
+   "say": "Start at seven. Count three days: eight, nine, ten.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "86ef85b1": {
    "say": "It is one hundred twenty.",
    "voice": "af_bella",
@@ -1350,6 +1558,22 @@
    "checked": true,
    "result": "ok"
   },
+  "88e320a9": {
+   "say": "When does Snack start?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "89f72c2e": {
+   "say": "Find Wednesday on the TV. Look at its picture.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "8c02b412": {
    "say": "It is thirty.",
    "voice": "af_bella",
@@ -1360,6 +1584,38 @@
   },
   "8c3db803": {
    "say": "Mata Mart is going on now.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "8df6807a": {
+   "say": "You are here. Pick Present.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "8ea48aa3": {
+   "say": "Count the Absent marks: one, two, three, four, five, six, seven.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "8fcd3822": {
+   "say": "The short hand is just past twelve. The long hand points to three. Count by fives: five, ten, fifteen. It is twelve fifteen.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "8fcdc580": {
+   "say": "Count the Absent marks: one, two, three, four.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1406,6 +1662,22 @@
    "checked": true,
    "result": "ok"
   },
+  "95561d90": {
+   "say": "Count the Absent marks: one, two, three, four, five, six.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "9565f5bf": {
+   "say": "It is warm. There is no rain today.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "95f55345": {
    "say": "Good. Now you try the next ones.",
    "voice": "af_bella",
@@ -1414,8 +1686,24 @@
    "checked": true,
    "result": "ok"
   },
+  "98e5f702": {
+   "say": "Find Now on the line. Go to the next mark. Look at the card over it.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "994c6ddb": {
    "say": "You fixed it.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "9b555624": {
+   "say": "Count by tens. Which thermometer shows seventy degrees?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1438,6 +1726,14 @@
    "checked": true,
    "result": "ok"
   },
+  "9c45425c": {
+   "say": "Count the Present marks: one, two.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "9c8a5ba2": {
    "say": "Jon is in the chess club.",
    "voice": "af_bella",
@@ -1448,6 +1744,14 @@
   },
   "9ccab6e3": {
    "say": "What is tomorrow's date? Find it on the calendar.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "9dbabb8d": {
+   "say": "Today is the 8th. Tomorrow is the next box.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1472,6 +1776,14 @@
   },
   "9ebca5c2": {
    "say": "The time now is eight thirty.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "9eeb82c1": {
+   "say": "Count by tens on thermometer A. What is the temperature?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1542,6 +1854,14 @@
    "checked": true,
    "result": "ok"
   },
+  "a3ff98ac": {
+   "say": "Count the Present marks: one, two, three, four, five, six.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "a4346689": {
    "say": "It started at ten o'clock.",
    "voice": "af_bella",
@@ -1598,6 +1918,14 @@
    "checked": true,
    "result": "ok"
   },
+  "a977b2b8": {
+   "say": "Count the Present marks: one, two, three.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "aa61254b": {
    "say": "Count by tens: ten, twenty, thirty, forty, fifty, sixty, seventy. The line stops at seventy.",
    "voice": "af_bella",
@@ -1646,16 +1974,24 @@
    "checked": true,
    "result": "ok"
   },
-  "ae5ae683": {
-   "say": "Find Reading. Read its time.",
+  "aeb44395": {
+   "say": "five",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
    "checked": true,
    "result": "ok"
   },
-  "aeb44395": {
-   "say": "five",
+  "af8ec128": {
+   "say": "Take attendance. Look around the class.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "afad3e3c": {
+   "say": "Which thermometer shows the coldest day?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1672,6 +2008,14 @@
   },
   "b1d71d45": {
    "say": "The time now is two o'clock.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "b2d6729f": {
+   "say": "Today is Monday. What do we do after Snack?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1766,6 +2110,14 @@
    "checked": true,
    "result": "ok"
   },
+  "bcb90fb1": {
+   "say": "Today is Thursday. What starts at two o'clock?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "bd01f454": {
    "say": "ten",
    "voice": "af_bella",
@@ -1792,6 +2144,14 @@
   },
   "bd32bf07": {
    "say": "Count by tens up to the top of the line. What is the temperature?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "bd8523fc": {
+   "say": "Count the Absent marks: one, two, three, four, five.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1846,6 +2206,14 @@
    "checked": true,
    "result": "ok"
   },
+  "c20b62fb": {
+   "say": "In the pretend week, when will it be windy?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "c28e2a41": {
    "say": "P E started at ten o'clock. It is going on now.",
    "voice": "af_bella",
@@ -1854,8 +2222,8 @@
    "checked": true,
    "result": "ok"
   },
-  "c44d3c7a": {
-   "say": "Which day is the coldest?",
+  "c3868544": {
+   "say": "Find Friday. Read its number.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1902,6 +2270,14 @@
    "checked": true,
    "result": "ok"
   },
+  "c775268e": {
+   "say": "Find Snack. Look at the next card.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "c7a08eef": {
    "say": "twenty-five dollars. You stopped at the price.",
    "voice": "af_bella",
@@ -1936,14 +2312,6 @@
   },
   "ccac3f26": {
    "say": "The time now is ten o'clock.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "cf4a2acc": {
-   "say": "seventy degrees is warm, and there is no rain today.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1998,16 +2366,16 @@
    "checked": true,
    "result": "ok"
   },
-  "d49a8011": {
-   "say": "Press equals.",
+  "d465f7e4": {
+   "say": "You took attendance.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
    "checked": true,
    "result": "ok"
   },
-  "d4cfdb9d": {
-   "say": "Next is the card after Weather.",
+  "d49a8011": {
+   "say": "Press equals.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2054,6 +2422,14 @@
    "checked": true,
    "result": "ok"
   },
+  "d5d487f8": {
+   "say": "Count the Absent marks: one, two, three, four, five, six, seven, eight.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "d67b11e2": {
    "say": "The time now is eleven thirty.",
    "voice": "af_bella",
@@ -2078,14 +2454,6 @@
    "checked": true,
    "result": "ok"
   },
-  "d77268dc": {
-   "say": "Find the smallest number left. It is seventy-three.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
   "d7b60ba5": {
    "say": "Add thirty minutes. Pick the end time.",
    "voice": "af_bella",
@@ -2102,14 +2470,6 @@
    "checked": true,
    "result": "ok"
   },
-  "dbafc707": {
-   "say": "When does Reading start?",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
   "dc4aaed0": {
    "say": "Not that one. Look again.",
    "voice": "af_bella",
@@ -2120,6 +2480,22 @@
   },
   "dd294a6d": {
    "say": "Mata Mart is next.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "decf44cc": {
+   "say": "Count the Present marks: one, two, three, four.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "df70a524": {
+   "say": "Pretend it is later. Look at the clock. What time is it?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2166,6 +2542,22 @@
    "checked": true,
    "result": "ok"
   },
+  "e5b15949": {
+   "say": "Find two thirty-five on the line. Look at the card over it.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "e653ad9a": {
+   "say": "Count the Absent marks: one.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "e691610b": {
    "say": "He puts cans on the shelf.",
    "voice": "af_bella",
@@ -2176,14 +2568,6 @@
   },
   "e78c10f5": {
    "say": "Gus likes to cook.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "e8ec209e": {
-   "say": "Find your own name.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2238,8 +2622,16 @@
    "checked": true,
    "result": "ok"
   },
-  "ee927102": {
-   "say": "Before is the card just before Weather.",
+  "edd3f931": {
+   "say": "Find Friday on the TV. Look at its picture.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "ede4af8f": {
+   "say": "One week is seven days. Go down one row: under eight is fifteen.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2256,6 +2648,14 @@
   },
   "f0f03739": {
    "say": "What number goes here?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "f14430af": {
+   "say": "Today is Friday. What starts at two thirty-five?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2302,16 +2702,16 @@
    "checked": true,
    "result": "ok"
   },
-  "f6f1fda4": {
-   "say": "Sign in. Pick your name.",
+  "f6f6e599": {
+   "say": "Where does Tess put her lunch?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
    "checked": true,
    "result": "ok"
   },
-  "f6f6e599": {
-   "say": "Where does Tess put her lunch?",
+  "f87a4bd9": {
+   "say": "Count by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety. The line stops at ninety.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2326,14 +2726,6 @@
    "checked": true,
    "result": "ok"
   },
-  "fb3e2ab6": {
-   "say": "Tomorrow it will be seventy-three degrees. Where does seventy-three go on the thermometer?",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
   "fc0532bd": {
    "say": "Lena likes to run.",
    "voice": "af_bella",
@@ -2342,8 +2734,24 @@
    "checked": true,
    "result": "ok"
   },
+  "fc5e28dd": {
+   "say": "When does Guitar start?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "fd20dc90": {
    "say": "Press zero.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "fd604aee": {
+   "say": "Are you here today?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2376,6 +2784,22 @@
   },
   "ff4a21e0": {
    "say": "Gus makes dinner every Wednesday night.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "ff5d4878": {
+   "say": "How many people are absent today?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "ff88701e": {
+   "say": "In the pretend week, what is the weather on Wednesday?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,

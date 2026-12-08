@@ -1308,14 +1308,79 @@
    "say": "Good morning! Answer the questions one at a time."
   },
   {
-   "id": "f6f1fda4",
-   "text": "Sign in. Pick your name.",
-   "say": "Sign in. Pick your name."
+   "id": "fd604aee",
+   "text": "Are you here today?",
+   "say": "Are you here today?"
   },
   {
-   "id": "e8ec209e",
-   "text": "Find your own name.",
-   "say": "Find your own name."
+   "id": "8df6807a",
+   "text": "You are here. Pick Present.",
+   "say": "You are here. Pick Present."
+  },
+  {
+   "id": "d465f7e4",
+   "text": "You took attendance.",
+   "say": "You took attendance."
+  },
+  {
+   "id": "af8ec128",
+   "text": "Take attendance. Look around the class.",
+   "say": "Take attendance. Look around the class."
+  },
+  {
+   "id": "0df7f068",
+   "text": "Look around the class. Pick Present or Absent.",
+   "say": "Look around the class. Pick Present or Absent."
+  },
+  {
+   "id": "81f8e8dd",
+   "text": "How many people are here today?",
+   "say": "How many people are here today?"
+  },
+  {
+   "id": "4313122f",
+   "text": "Look for an Present mark. There is none. That is 0.",
+   "say": "Look for an Present mark. There is none. That is zero."
+  },
+  {
+   "id": "31d35f26",
+   "text": "Count the Present marks: 1.",
+   "say": "Count the Present marks: one."
+  },
+  {
+   "id": "9c45425c",
+   "text": "Count the Present marks: 1, 2.",
+   "say": "Count the Present marks: one, two."
+  },
+  {
+   "id": "a977b2b8",
+   "text": "Count the Present marks: 1, 2, 3.",
+   "say": "Count the Present marks: one, two, three."
+  },
+  {
+   "id": "decf44cc",
+   "text": "Count the Present marks: 1, 2, 3, 4.",
+   "say": "Count the Present marks: one, two, three, four."
+  },
+  {
+   "id": "6bf3c328",
+   "text": "Count the Present marks: 1, 2, 3, 4, 5.",
+   "say": "Count the Present marks: one, two, three, four, five."
+  },
+  {
+   "id": "a3ff98ac",
+   "text": "Count the Present marks: 1, 2, 3, 4, 5, 6.",
+   "say": "Count the Present marks: one, two, three, four, five, six."
+  },
+  {
+   "id": "4ec1f36f",
+   "text": "Count the Present marks: 1, 2, 3, 4, 5, 6, 7.",
+   "say": "Count the Present marks: one, two, three, four, five, six, seven."
+  },
+  {
+   "id": "556cd84c",
+   "text": "Count the Present marks: 1, 2, 3, 4, 5, 6, 7, 8.",
+   "say": "Count the Present marks: one, two, three, four, five, six, seven, eight."
   },
   {
    "id": "7efc33a6",
@@ -1338,14 +1403,14 @@
    "say": "Today is the 7th. Tomorrow is the next box."
   },
   {
-   "id": "4378407e",
-   "text": "What month comes after December?",
-   "say": "What month comes after December?"
+   "id": "2d298c27",
+   "text": "What is the date 3 days after today?",
+   "say": "What is the date three days after today?"
   },
   {
-   "id": "7b2d83ab",
-   "text": "After December, a new year starts with January.",
-   "say": "After December, a new year starts with January."
+   "id": "86099f39",
+   "text": "Start at 7. Count 3 days: 8, 9, 10.",
+   "say": "Start at seven. Count three days: eight, nine, ten."
   },
   {
    "id": "d7515f1c",
@@ -1356,16 +1421,6 @@
    "id": "82cb2a0a",
    "text": "Today is Monday. Look at Monday.",
    "say": "Today is Monday. Look at Monday."
-  },
-  {
-   "id": "25db1db3",
-   "text": "What will the weather be tomorrow?",
-   "say": "What will the weather be tomorrow?"
-  },
-  {
-   "id": "0912bf20",
-   "text": "Tomorrow is Tuesday. Look at Tuesday.",
-   "say": "Tomorrow is Tuesday. Look at Tuesday."
   },
   {
    "id": "d321ab26",
@@ -1388,9 +1443,9 @@
    "say": "Read the number on each day. Find seventy-three."
   },
   {
-   "id": "c44d3c7a",
-   "text": "Which day is the coldest?",
-   "say": "Which day is the coldest?"
+   "id": "0cb00d4f",
+   "text": "Which is the coldest day left?",
+   "say": "Which is the coldest day left?"
   },
   {
    "id": "71293244",
@@ -1398,29 +1453,19 @@
    "say": "Find the smallest number left. It is seventy-one."
   },
   {
-   "id": "0cb00d4f",
-   "text": "Which is the coldest day left?",
-   "say": "Which is the coldest day left?"
+   "id": "6c6eb9e6",
+   "text": "The days are in order.",
+   "say": "The days are in order."
   },
   {
-   "id": "d77268dc",
-   "text": "Find the smallest number left. It is 73.",
-   "say": "Find the smallest number left. It is seventy-three."
+   "id": "6dbe12d0",
+   "text": "It is sunny and warm today. What do you wear?",
+   "say": "It is sunny and warm today. What do you wear?"
   },
   {
-   "id": "3f5c111c",
-   "text": "Find the smallest number left. It is 76.",
-   "say": "Find the smallest number left. It is seventy-six."
-  },
-  {
-   "id": "2297a03d",
-   "text": "Which day is the warmest?",
-   "say": "Which day is the warmest?"
-  },
-  {
-   "id": "756f7389",
-   "text": "One day is left. It is the warmest.",
-   "say": "One day is left. It is the warmest."
+   "id": "9565f5bf",
+   "text": "It is warm. There is no rain today.",
+   "say": "It is warm. There is no rain today."
   },
   {
    "id": "bd32bf07",
@@ -1433,59 +1478,279 @@
    "say": "Count by tens: ten, twenty, thirty, forty, fifty, sixty, seventy. The line stops at seventy."
   },
   {
-   "id": "fb3e2ab6",
-   "text": "Tomorrow it will be 73°. Where does 73 go on the thermometer?",
-   "say": "Tomorrow it will be seventy-three degrees. Where does seventy-three go on the thermometer?"
+   "id": "1a223c98",
+   "text": "Count by 10s up to the star. What number is the star on?",
+   "say": "Count by tens up to the star. What number is the star on?"
   },
   {
-   "id": "1fdc80a3",
-   "text": "73 is more than 70 and less than 80.",
-   "say": "seventy-three is more than seventy and less than eighty."
+   "id": "142b48c5",
+   "text": "Count by 10s: 10, 20, 30, 40. The star is on 40.",
+   "say": "Count by tens: ten, twenty, thirty, forty. The star is on forty."
   },
   {
-   "id": "6dbe12d0",
-   "text": "It is sunny and warm today. What do you wear?",
-   "say": "It is sunny and warm today. What do you wear?"
+   "id": "260cfb3f",
+   "text": "Look at the clock. What time is it now?",
+   "say": "Look at the clock. What time is it now?"
   },
   {
-   "id": "cf4a2acc",
-   "text": "70° is warm, and there is no rain today.",
-   "say": "seventy degrees is warm, and there is no rain today."
+   "id": "67761445",
+   "text": "The short hand points to 9. The long hand points to 12. It is 9:00.",
+   "say": "The short hand points to nine. The long hand points to twelve. It is nine o'clock."
   },
   {
-   "id": "5e552c61",
-   "text": "What are we doing now?",
-   "say": "What are we doing now?"
+   "id": "98e5f702",
+   "text": "Find Now on the line. Go to the next mark. Look at the card over it.",
+   "say": "Find Now on the line. Go to the next mark. Look at the card over it."
   },
   {
-   "id": "30ba732d",
-   "text": "The time now is 9:00. Find 9:00 in the schedule.",
-   "say": "The time now is nine o'clock. Find nine o'clock in the schedule."
+   "id": "46d38b60",
+   "text": "When does Art start?",
+   "say": "When does Art start?"
   },
   {
-   "id": "d4cfdb9d",
-   "text": "Next is the card after Weather.",
-   "say": "Next is the card after Weather."
+   "id": "801e31c4",
+   "text": "Find Art. Read the time under it.",
+   "say": "Find Art. Read the time under it."
   },
   {
-   "id": "dbafc707",
-   "text": "When does Reading start?",
-   "say": "When does Reading start?"
+   "id": "b2d6729f",
+   "text": "Today is Monday. What do we do after Snack?",
+   "say": "Today is Monday. What do we do after Snack?"
   },
   {
-   "id": "ae5ae683",
-   "text": "Find Reading. Read its time.",
-   "say": "Find Reading. Read its time."
+   "id": "c775268e",
+   "text": "Find Snack. Look at the next card.",
+   "say": "Find Snack. Look at the next card."
   },
   {
-   "id": "7732415f",
-   "text": "What did we do just before Weather?",
-   "say": "What did we do just before Weather?"
+   "id": "df70a524",
+   "text": "Pretend it is later. Look at the clock. What time is it?",
+   "say": "Pretend it is later. Look at the clock. What time is it?"
   },
   {
-   "id": "ee927102",
-   "text": "Before is the card just before Weather.",
-   "say": "Before is the card just before Weather."
+   "id": "218c347e",
+   "text": "The short hand is just past 11. The long hand points to 3. Count by 5s: 5, 10, 15. It is 11:15.",
+   "say": "The short hand is just past eleven. The long hand points to three. Count by fives: five, ten, fifteen. It is eleven fifteen."
+  },
+  {
+   "id": "fc5e28dd",
+   "text": "When does Guitar start?",
+   "say": "When does Guitar start?"
+  },
+  {
+   "id": "0fdf3401",
+   "text": "Find Guitar. Read the time under it.",
+   "say": "Find Guitar. Read the time under it."
+  },
+  {
+   "id": "f14430af",
+   "text": "Today is Friday. What starts at 2:35?",
+   "say": "Today is Friday. What starts at two thirty-five?"
+  },
+  {
+   "id": "e5b15949",
+   "text": "Find 2:35 on the line. Look at the card over it.",
+   "say": "Find two thirty-five on the line. Look at the card over it."
+  },
+  {
+   "id": "ff5d4878",
+   "text": "How many people are absent today?",
+   "say": "How many people are absent today?"
+  },
+  {
+   "id": "6666cd85",
+   "text": "Look for an Absent mark. There is none. That is 0.",
+   "say": "Look for an Absent mark. There is none. That is zero."
+  },
+  {
+   "id": "e653ad9a",
+   "text": "Count the Absent marks: 1.",
+   "say": "Count the Absent marks: one."
+  },
+  {
+   "id": "22db5368",
+   "text": "Count the Absent marks: 1, 2.",
+   "say": "Count the Absent marks: one, two."
+  },
+  {
+   "id": "32be676c",
+   "text": "Count the Absent marks: 1, 2, 3.",
+   "say": "Count the Absent marks: one, two, three."
+  },
+  {
+   "id": "8fcdc580",
+   "text": "Count the Absent marks: 1, 2, 3, 4.",
+   "say": "Count the Absent marks: one, two, three, four."
+  },
+  {
+   "id": "bd8523fc",
+   "text": "Count the Absent marks: 1, 2, 3, 4, 5.",
+   "say": "Count the Absent marks: one, two, three, four, five."
+  },
+  {
+   "id": "95561d90",
+   "text": "Count the Absent marks: 1, 2, 3, 4, 5, 6.",
+   "say": "Count the Absent marks: one, two, three, four, five, six."
+  },
+  {
+   "id": "8ea48aa3",
+   "text": "Count the Absent marks: 1, 2, 3, 4, 5, 6, 7.",
+   "say": "Count the Absent marks: one, two, three, four, five, six, seven."
+  },
+  {
+   "id": "d5d487f8",
+   "text": "Count the Absent marks: 1, 2, 3, 4, 5, 6, 7, 8.",
+   "say": "Count the Absent marks: one, two, three, four, five, six, seven, eight."
+  },
+  {
+   "id": "22c80ccc",
+   "text": "Today is December 8. What day of the week is it?",
+   "say": "Today is December eight. What day of the week is it?"
+  },
+  {
+   "id": "29fb2044",
+   "text": "Find the 8 on the calendar. Look up to the top of its column.",
+   "say": "Find the eight on the calendar. Look up to the top of its column."
+  },
+  {
+   "id": "9dbabb8d",
+   "text": "Today is the 8th. Tomorrow is the next box.",
+   "say": "Today is the 8th. Tomorrow is the next box."
+  },
+  {
+   "id": "4f2aff62",
+   "text": "What is the date 1 week after today?",
+   "say": "What is the date one week after today?"
+  },
+  {
+   "id": "ede4af8f",
+   "text": "One week is 7 days. Go down one row: under 8 is 15.",
+   "say": "One week is seven days. Go down one row: under eight is fifteen."
+  },
+  {
+   "id": "15242198",
+   "text": "Today is Tuesday. Look at Tuesday.",
+   "say": "Today is Tuesday. Look at Tuesday."
+  },
+  {
+   "id": "32aa05b5",
+   "text": "How warm will it be on Friday?",
+   "say": "How warm will it be on Friday?"
+  },
+  {
+   "id": "c3868544",
+   "text": "Find Friday. Read its number.",
+   "say": "Find Friday. Read its number."
+  },
+  {
+   "id": "ff88701e",
+   "text": "In the pretend week, what is the weather on Wednesday?",
+   "say": "In the pretend week, what is the weather on Wednesday?"
+  },
+  {
+   "id": "89f72c2e",
+   "text": "Find Wednesday on the TV. Look at its picture.",
+   "say": "Find Wednesday on the TV. Look at its picture."
+  },
+  {
+   "id": "c20b62fb",
+   "text": "In the pretend week, when will it be windy?",
+   "say": "In the pretend week, when will it be windy?"
+  },
+  {
+   "id": "07a1d681",
+   "text": "Look for the windy picture. Read the day over it.",
+   "say": "Look for the windy picture. Read the day over it."
+  },
+  {
+   "id": "3580d69d",
+   "text": "In the pretend week, what is the weather on Friday?",
+   "say": "In the pretend week, what is the weather on Friday?"
+  },
+  {
+   "id": "edd3f931",
+   "text": "Find Friday on the TV. Look at its picture.",
+   "say": "Find Friday on the TV. Look at its picture."
+  },
+  {
+   "id": "9b555624",
+   "text": "Count by 10s. Which thermometer shows 70°?",
+   "say": "Count by tens. Which thermometer shows seventy degrees?"
+  },
+  {
+   "id": "54bcdf94",
+   "text": "Count by 10s up each line: 10, 20, 30, 40, 50, 60, 70.",
+   "say": "Count by tens up each line: ten, twenty, thirty, forty, fifty, sixty, seventy."
+  },
+  {
+   "id": "9eeb82c1",
+   "text": "Count by 10s on thermometer A. What is the temperature?",
+   "say": "Count by tens on thermometer A. What is the temperature?"
+  },
+  {
+   "id": "f87a4bd9",
+   "text": "Count by 10s: 10, 20, 30, 40, 50, 60, 70, 80, 90. The line stops at 90.",
+   "say": "Count by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety. The line stops at ninety."
+  },
+  {
+   "id": "afad3e3c",
+   "text": "Which thermometer shows the coldest day?",
+   "say": "Which thermometer shows the coldest day?"
+  },
+  {
+   "id": "17d05e7f",
+   "text": "Count by 10s on each thermometer. The smallest number is the coldest day.",
+   "say": "Count by tens on each thermometer. The smallest number is the coldest day."
+  },
+  {
+   "id": "2aaaa163",
+   "text": "The short hand points to 10. The long hand points to 12. It is 10:00.",
+   "say": "The short hand points to ten. The long hand points to twelve. It is ten o'clock."
+  },
+  {
+   "id": "88e320a9",
+   "text": "When does Snack start?",
+   "say": "When does Snack start?"
+  },
+  {
+   "id": "5ff8a00d",
+   "text": "Find Snack. Read the time under it.",
+   "say": "Find Snack. Read the time under it."
+  },
+  {
+   "id": "23afa25b",
+   "text": "Today is Tuesday. What do we do just before Lunch?",
+   "say": "Today is Tuesday. What do we do just before Lunch?"
+  },
+  {
+   "id": "13bf929b",
+   "text": "Find Lunch. Look at the card before it.",
+   "say": "Find Lunch. Look at the card before it."
+  },
+  {
+   "id": "8fcd3822",
+   "text": "The short hand is just past 12. The long hand points to 3. Count by 5s: 5, 10, 15. It is 12:15.",
+   "say": "The short hand is just past twelve. The long hand points to three. Count by fives: five, ten, fifteen. It is twelve fifteen."
+  },
+  {
+   "id": "2f7f1783",
+   "text": "When does Lunch start?",
+   "say": "When does Lunch start?"
+  },
+  {
+   "id": "5e85b32f",
+   "text": "Find Lunch. Read the time under it.",
+   "say": "Find Lunch. Read the time under it."
+  },
+  {
+   "id": "bcb90fb1",
+   "text": "Today is Thursday. What starts at 2:00?",
+   "say": "Today is Thursday. What starts at two o'clock?"
+  },
+  {
+   "id": "648ae254",
+   "text": "Find 2:00 on the line. Look at the card over it.",
+   "say": "Find two o'clock on the line. Look at the card over it."
   }
  ]
 }
