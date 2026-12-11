@@ -8,6 +8,7 @@
  "approved_baseline": {},
  "note": "Every picture, sound and font in this game must be listed here and come from classroom-assets. Run assets.py check before every publish. The one exception is voice/clips/: the spoken lines are recorded by this game's own tool (tools/voice_build.py) from voice/lines.json, named by the hash of their words and checked by tools/voice_lines.mjs --check, so they are not library art.",
  "ignore": [
+  "tests/ref/*",
   "voice/clips/*"
  ],
  "files": {
@@ -1096,6 +1097,18 @@
    ],
    "ref": "\"stop\"",
    "screens": "home page tile picture of \"When Does It End?\" (Alex approved the mock-up 12/04/2026)"
+  },
+  "assets/tiles/store.png": {
+   "asset": "picture.store",
+   "version": 1,
+   "lib": "images/pictures/store.png",
+   "sha256": "cdd77d663ef539e7d26be2433b17a7182ed2ccedc8b25c9b77cb041177a97b3e",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "'store'",
+   "screens": ""
   },
   "assets/tiles/walk.png": {
    "asset": "picture.walk",

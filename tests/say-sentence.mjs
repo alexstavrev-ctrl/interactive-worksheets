@@ -31,9 +31,9 @@
    6. RESTING: with the pointer left resting where field 1's right card was, field 2's card that comes up under it is
       not picked until the pointer moves, and then it needs the longer hold (engine/access.js GATE and UNDER).
 
-   The sheet is played with ?sheet=E0105-A. This test's own server adds the sheet to the packet the app opens by
-   default when that packet does not list it, so it runs before the sheet is in a packet. Each BREAK changes one file
-   as this server sends it (the files on disk are never touched). Exit code 1 when a check fails. */
+   The sheet is played with ?sheet=E0105-A and its packet (tests/packet.mjs: &packet=2026-12-14-a). This test's own
+   server is kept only for the broken copies: each BREAK changes one file as this server sends it (the files on disk
+   are never touched). Exit code 1 when a check fails. */
 
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -42,6 +42,7 @@ import path from 'node:path';
 import http from 'node:http';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { packetParam } from './packet.mjs';      // the sheet is in packet 2026-12-14-a: its link names the packet
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -55,7 +56,6 @@ const DWELL = 350, UNDER = 1.6, PAUSE = 520;
 const U = 7.68;                                   // 1u on the iPad Pro in landscape (1366 px wide), in and out of full screen
 const SIZES = [[1366, 1024], [1366, 940]];
 const sheet = JSON.parse(fs.readFileSync(path.join(root, 'content', 'sheets', ID + '.json'), 'utf8'));
-const DEFAULT_PACKET = /DEFAULT_PACKET = '([^']+)'/.exec(fs.readFileSync(path.join(root, 'js/engine/main.js'), 'utf8'))[1];
 const byId = id => sheet.items.find(i => i.id === id);
 const index = id => sheet.items.findIndex(i => i.id === id);
 const form = sheet.items.find(i => i.slip), [F1, F2] = form.slip.fields;
@@ -95,7 +95,6 @@ const srv = await new Promise(resolve => {
     fs.readFile(file, (err, data) => {
       if (err) { res.writeHead(404); return res.end('not found'); }
       try {
-        if (p === '/content/packets/' + DEFAULT_PACKET + '.json') { const j = JSON.parse(data); if (!j.sheets.includes(ID)) j.sheets.push(ID); data = JSON.stringify(j); }
         if (broken && BREAKS[broken][0] === p) data = BREAKS[broken][1](String(data));
       } catch (e) { res.writeHead(500); return res.end(String(e.message)); }
       res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
@@ -208,7 +207,7 @@ async function open(query, size, saved) {
   if (saved) await page.addInitScript(v => { try { localStorage.setItem('iw1.settings', JSON.stringify(v)); } catch (e) { /* no storage */ } }, saved);
   await page.addInitScript(WATCH);
   await page.addInitScript(MEASURE);
-  await page.goto(base + '/index.html?sheet=' + ID + '&seed=7&test=1&' + query);
+  await page.goto(base + '/index.html?sheet=' + ID + packetParam(ID) + '&seed=7&test=1&' + query);
   await page.waitForSelector('#startbtn[data-armed]', { timeout: 15000 });
   await page.click('#startbtn');
   await page.mouse.move(4, 300, { steps: 2 });
@@ -484,7 +483,7 @@ check('order: over 200 sessions the right choice of every choice set stands in e
     try {
       while (next <= SEEDS) {
         const seed = next++;
-        await page.goto(base + '/index.html?sheet=' + ID + '&seed=' + seed + '&test=1&hover=0');
+        await page.goto(base + '/index.html?sheet=' + ID + packetParam(ID) + '&seed=' + seed + '&test=1&hover=0');
         await page.waitForSelector('#startbtn[data-armed]', { timeout: 15000 });
         await page.click('#startbtn');
         const at = [];

@@ -279,7 +279,12 @@ check('home: every sheet tile on a group page of sheets shows its own picture fr
     "What's Going On Now?": 'home/clockface', "What's Next?": 'home/walk', 'When Does It End?': 'home/stop',
     'Shopping Story Problems': 'pictures/calculator', 'Where and When?': 'pictures/book',
     'Javan From Kenya: Words': 'pictures/hpp3-word-grasslands', 'Javan From Kenya: Sentences': 'pictures/hpp3-row-p1-dit-grasslands' };
-  const t = await open('test=1&hover=0');
+  /* the goal pages of 12/14 are their own packet (2026-12-14-a): its page of sheets is checked the same way */
+  const want2 = { 'Shopping Story Problems': 'pictures/calculator', 'Times With the Calculator': 'pictures/calculator',
+    'Divide With the Calculator': 'pictures/calculator', 'What Do You Say at Mata Mart?': 'pictures/store' };
+  for (const [query, wantHere] of [['test=1&hover=0', want], ['test=1&hover=0&packet=2026-12-14-a', want2]]) {
+  const want = wantHere;
+  const t = await open(query);
   const { page } = t;
   try {
     /* 12/11: the sheets sit inside the groups; the Morning Routine group opens its one sheet, so only the
@@ -308,6 +313,7 @@ check('home: every sheet tile on a group page of sheets shows its own picture fr
     for (const g of got) ok(g[2] >= 80, g[0] + ': the picture is only ' + g[2] + ' px high');
     eq(t.errors, [], 'page errors');
   } finally { await t.close(); }
+  }
 });
 
 let failed = 0;
