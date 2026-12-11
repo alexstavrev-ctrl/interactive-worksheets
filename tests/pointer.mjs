@@ -273,21 +273,29 @@ check('pointer: Morning Routine: the first card of every page is shown by the po
   }
 });
 
-check('home: every sheet tile on the page of sheets shows its own picture from the art library (Alex 12/04)', async () => {
-  const want = { 'Morning Routine': 'pictures/weather-sunny', 'Fill In the Grid': 'pictures/crayons', 'Total the Bills': 'home/bill5', 'Pay at Mata Mart': 'pictures/cart',
+check('home: every sheet tile on a group page of sheets shows its own picture from the art library (Alex 12/04; groups 12/11)', async () => {
+  const want = { 'Fill In the Grid': 'pictures/crayons', 'Total the Bills': 'home/bill5', 'Pay at Mata Mart': 'pictures/cart',
     "What's Going On Now?": 'home/clockface', "What's Next?": 'home/walk', 'When Does It End?': 'home/stop',
     'Shopping Story Problems': 'pictures/calculator', 'Where and When?': 'pictures/book',
     'Javan From Kenya: Words': 'pictures/hpp3-word-grasslands', 'Javan From Kenya: Sentences': 'pictures/hpp3-row-p1-dit-grasslands' };
   const t = await open('test=1&hover=0');
   const { page } = t;
   try {
-    await page.waitForSelector('#home:not([hidden]) #tiles .tile', { timeout: 15000 });
-    await page.waitForFunction(() => [...document.querySelectorAll('#tiles .tile .ticon img')].every(i => i.complete && i.naturalWidth > 0), null, { timeout: 15000 });
-    const got = await page.$$eval('#tiles .tile', ts => ts.map(t => {
-      const i = t.querySelector('.ticon img'), r = i && i.getBoundingClientRect();
-      return [t.querySelector('.ttitle').textContent, i ? (i.dataset.full || '').replace(/^assets\//, '').replace(/\.png$/, '') : null, r ? Math.round(r.height) : 0,
-        i ? i.getAttribute('src') : '', i ? getComputedStyle(i).filter : '', r && (r.bottom <= t.getBoundingClientRect().bottom + 1)];
-    }));
+    /* 12/11: the sheets sit inside the groups; the Morning Routine group opens its one sheet, so only the
+       Working on Goals and Unique Learning pages have sheet tiles */
+    const got = [];
+    for (const g of ['goals', 'unique']) {
+      await page.waitForSelector('#home:not([hidden]) #tiles .gbtn.g-' + g, { timeout: 15000 });
+      await page.waitForTimeout(600); await page.click('#tiles .gbtn.g-' + g);
+      await page.waitForSelector('#home:not([hidden]) #tiles .tile', { timeout: 15000 });
+      await page.waitForFunction(() => [...document.querySelectorAll('#tiles .tile .ticon img')].every(i => i.complete && i.naturalWidth > 0), null, { timeout: 15000 });
+      got.push(...await page.$$eval('#tiles .tile', ts => ts.map(t => {
+        const i = t.querySelector('.ticon img'), r = i && i.getBoundingClientRect();
+        return [t.querySelector('.ttitle').textContent, i ? (i.dataset.full || '').replace(/^assets\//, '').replace(/\.png$/, '') : null, r ? Math.round(r.height) : 0,
+          i ? i.getAttribute('src') : '', i ? getComputedStyle(i).filter : '', r && (r.bottom <= t.getBoundingClientRect().bottom + 1)];
+      })));
+      await page.waitForTimeout(600); await page.click('#groupback');
+    }
     eq(Object.fromEntries(got.map(g => [g[0], g[1]])), want, 'the picture of each tile');
     /* 12/07 (Alex: the pictures looked cut out, a gray line under each, and did not fit): each tile shows the
        library's trimmed tile copy of its picture, with no shadow, inside the tile */

@@ -328,3 +328,41 @@ body.nosound[data-screen]::after{content:"Tap or click once for sound";position:
 .penalty-film.bump{animation:filmbump .22s ease-out}
 @keyframes filmin{from{opacity:0}to{opacity:1}}
 @keyframes filmbump{0%{background:rgba(235,238,242,.38)}40%{background:rgba(205,210,218,.55)}100%{background:rgba(235,238,242,.38)}}
+
+/* HOME IN THREE GROUPS (Alex 12/11/2026): Morning Routine, Working on Goals, Unique Learning as three big
+   buttons, one big picture on a white disc each, the name in big letters (solid colors and plain white were both
+   turned down; the soft tint below was his pick at 20:38 UTC). Sizes from Astra's design check (12/11): the row is centred,
+   not stretched; picture, name and status sit together in the middle of the button. The adults' Scores button is
+   in the top bar, beside Teacher, away from his choices. (--u is 7.68 px on the iPad Pro 12.9 in landscape.) */
+.tiles.groups{grid-template-columns:repeat(3,minmax(0,calc(var(--u)*54)));grid-template-rows:minmax(0,calc(var(--u)*70));grid-auto-rows:auto;
+  justify-content:center;align-content:center;column-gap:calc(var(--u)*3.2);row-gap:calc(var(--u)*2.6);padding:calc(var(--u)*3) calc(var(--u)*5)}
+/* Alex 12/11 20:37: the white tiles were "way too bright", the colored ones too strong; keep the circle, find a middle
+   ground, more tactile and button-like. Model: Duolingo's pressable buttons (a solid tonal face on a thicker darker
+   "lip" that collapses when pressed) and Josh Comeau's 3D button (face + edge + soft shadow layers): a soft tint of
+   each group's color, a 2px border a step darker, a thick lip under it, a light top highlight, the white disc. */
+.gbtn{--c:#E3ECFB;--b:#B9CDEF;--e:#93AEDD;border-radius:calc(var(--u)*4);justify-content:center;gap:0;padding:calc(var(--u)*2.6) calc(var(--u)*3.1);min-height:0;text-align:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 38%),var(--c);border:calc(var(--u)*.3) solid var(--b);
+  box-shadow:0 calc(var(--u)*1.1) 0 var(--e),0 calc(var(--u)*1.9) calc(var(--u)*1.6) rgba(20,52,95,.14);transition:transform .09s ease-out,box-shadow .09s ease-out}
+.gbtn:active,.gbtn.pressed{transform:translateY(calc(var(--u)*.85));box-shadow:0 calc(var(--u)*.25) 0 var(--e),0 calc(var(--u)*.5) calc(var(--u)*.6) rgba(20,52,95,.14)}
+.gbtn:focus-visible{outline:calc(var(--u)*.5) solid #14345F;outline-offset:calc(var(--u)*.6)}
+.gbtn.g-morning{--c:#FCEFC4;--b:#F0D27A;--e:#D9B24A}
+.gbtn.g-goals{--c:#E1EAFB;--b:#B5C9F0;--e:#8DA8DB}
+.gbtn.g-unique{--c:#DDF2E5;--b:#A9D9BB;--e:#7DBB95}
+.gbadge{flex:0 0 auto;width:calc(var(--u)*31);height:calc(var(--u)*31);max-width:100%;border-radius:50%;background:#fff;display:grid;place-items:center;
+  box-shadow:inset 0 calc(var(--u)*-.6) 0 rgba(20,52,95,.07),0 calc(var(--u)*.4) calc(var(--u)*.6) rgba(20,52,95,.10)}
+.gbadge img{width:74%;height:74%;object-fit:contain;mix-blend-mode:multiply}
+.gbtn .ttitle{margin-top:calc(var(--u)*4.2);font-size:clamp(22px,calc(var(--u)*4.4),60px);line-height:1.18}
+.gstat{margin-top:calc(var(--u)*2.1);display:flex;align-items:center;gap:.35em;font-family:var(--body);color:#2E4C78;font-size:clamp(14px,calc(var(--u)*2.8),36px);pointer-events:none}
+.gstat img.ai{width:1.25em;height:1.25em}
+.tool.adult{font-size:clamp(12px,calc(var(--u)*2.1),26px);background:#F4F8FD;border:1px solid #9FB3CC;box-shadow:none;color:#14345F;
+  min-height:48px;display:inline-flex;align-items:center;gap:.4em;margin-right:calc(var(--u)*2)}
+.tool.adult img{width:1.9em;height:1.9em;object-fit:contain;mix-blend-mode:multiply}
+@media (max-aspect-ratio:1/1){
+  .tiles.groups{grid-template-columns:minmax(0,calc(var(--u)*112));grid-template-rows:repeat(3,calc(var(--u)*39));row-gap:calc(var(--u)*2.6)}
+  .gbtn{flex-direction:row;justify-content:flex-start;padding:0 calc(var(--u)*3.1);text-align:left}
+  .gbadge{width:calc(var(--u)*28);height:calc(var(--u)*28)}
+  .gtext{display:flex;flex-direction:column;align-items:flex-start;margin-left:calc(var(--u)*4.2)}
+  .gbtn .ttitle{margin-top:0}
+}
+.gtext{display:contents}
+@media (max-aspect-ratio:1/1){.gtext{display:flex}}

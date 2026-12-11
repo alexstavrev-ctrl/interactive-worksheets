@@ -29,7 +29,7 @@ import { unlock, resumeAudio, voicePrimed, applySoundSetting, awake, Snd } from 
 import { loadVoice, onCaption, setQuick, say } from './speech.js';
 import * as UI from './ui.js';
 import { runSheet, stopRun, running } from './runner.js';
-import { showHome } from './screens/home.js';
+import { showHome, initHome } from './screens/home.js';
 import { showResult } from './screens/result.js';
 import { initMenu } from './screens/menu.js';
 import { showScores } from './screens/scores.js';
@@ -76,7 +76,7 @@ async function loadPacket(id) {
 
 export function goHome() {
   stopRun();
-  showHome(app, startSheet);
+  showHome(app, startSheet, openScores);
 }
 
 export function startSheet(id, o = {}) {
@@ -130,6 +130,7 @@ async function boot() {
   initAccess();
   onCaption((text, kind) => UI.coach(text, kind));
   initMenu(app, { goHome, openScores, startSheet });
+  initHome(app, startSheet, openScores);
 
   await loadTypes();
   const who = profile();

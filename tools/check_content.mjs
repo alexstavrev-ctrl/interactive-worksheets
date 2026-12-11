@@ -331,6 +331,10 @@ for (const [id, s] of Object.entries(sheets)) {
   else if (!lock[f]) bad.push(id + ': icon ' + f + ' is not in assets.lock.json (run assets.py lock)');
   if (s.icon.startsWith('pictures/')) pictures.add(s.icon.slice(9)); else homePics.add(s.icon.slice(5));
 }
+/* the home page's group buttons (js/engine/screens/home.js GROUPS) and the adults' button (index.html) use
+   assets/home pictures too (Alex 12/11/2026) */
+for (const m of fs.readFileSync(path.join(root, 'js/engine/screens/home.js'), 'utf8').matchAll(/pic: 'home\/([a-z0-9-]+)'/g)) homePics.add(m[1]);
+for (const m of fs.readFileSync(path.join(root, 'index.html'), 'utf8').matchAll(/src="assets\/home\/([a-z0-9-]+)\.png"/g)) homePics.add(m[1]);
 for (const f of fs.readdirSync(path.join(root, 'assets', 'home')).filter(f => f.endsWith('.png'))) {
   if (!homePics.has(f.replace('.png', ''))) bad.push('assets/home/' + f + ' is not on any tile');
 }

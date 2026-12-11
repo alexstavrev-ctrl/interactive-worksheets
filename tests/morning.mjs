@@ -339,10 +339,10 @@ for (const [day, date] of [['Mon', 7], ['Tue', 8], ['Wed', 7], ['Thu', 8], ['Fri
   const ctx = await browser.newContext({ viewport: { width: 1180, height: 740 }, hasTouch: true }), p = await ctx.newPage();
   await p.goto(base + '/index.html?test=1&hover=0&seed=7&day=' + day + '#n=Testname');
   await p.waitForSelector('#startbtn[data-armed]'); await p.click('#startbtn');
-  await p.waitForSelector('#home:not([hidden]) #tiles .tile[data-armed]', { timeout: 15000 });
-  const tiles = await p.$$eval('#tiles .tile .ttitle', ns => ns.map(n => n.textContent).filter(t => t === 'Morning Routine').length);
+  await p.waitForSelector('#home:not([hidden]) #tiles .choice[data-armed]', { timeout: 15000 });
+  const tiles = await p.$$eval('#tiles .choice .ttitle', ns => ns.map(n => n.textContent).filter(t => t === 'Morning Routine').length);
   await p.waitForTimeout(DEAF);
-  await p.click('#tiles .tile:has(.ttitle:text-is("Morning Routine"))');
+  await p.click('#tiles .choice:has(.ttitle:text-is("Morning Routine"))');
   const q = await p.waitForSelector('#play .mr-q.on .mr-ask', { timeout: 15000 }).then(n => n.textContent()).catch(() => '(the sheet did not open)');
   check(tiles === 1 && new RegExp('^Today is December ' + date + '\\.').test(q), `on a ${day} the page of sheets has one Morning Routine tile, and it opens form ${date === 7 ? 'A' : 'B'} (${tiles} tile${tiles === 1 ? '' : 's'}; "${q}")`);
   await ctx.close();

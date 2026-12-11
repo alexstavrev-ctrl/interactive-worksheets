@@ -3,7 +3,7 @@
  "game": "interactive-worksheets",
  "library": {
   "repo": "alexstavrev-ctrl/classroom-assets",
-  "commit": "e748bf230991ad00d743bf3d0731917ae4efdd6f"
+  "commit": "e4ce44ddd6cb7b6fd2a9f465a73e5202750498f0"
  },
  "approved_baseline": {},
  "note": "Every picture, sound and font in this game must be listed here and come from classroom-assets. Run assets.py check before every publish. The one exception is voice/clips/: the spoken lines are recorded by this game's own tool (tools/voice_build.py) from voice/lines.json, named by the hash of their words and checked by tools/voice_lines.mjs --check, so they are not library art.",
@@ -29,6 +29,18 @@
    "ref": "assets/fonts/nunito/Nunito-latin-variable.woff2",
    "screens": "all screens"
   },
+  "assets/home/adult-data.png": {
+   "asset": "adult-data",
+   "version": 1,
+   "lib": "images/pictures/adult-data.png",
+   "sha256": "21ea4f7ce4ade489e591e2186b5616f901c143967e84214bac1eadad44e99947",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "assets/home/adult-data.png",
+   "screens": ""
+  },
   "assets/home/bill5.png": {
    "asset": "money.bill5",
    "version": 1,
@@ -52,6 +64,30 @@
    ],
    "ref": "'clockface'",
    "screens": "home page tile picture of \"What's Going On Now?\" (Alex approved the mock-up 12/04/2026)"
+  },
+  "assets/home/group-goals.png": {
+   "asset": "group-goals",
+   "version": 1,
+   "lib": "images/pictures/group-goals.png",
+   "sha256": "ecbdf083ef7bc0e6ce0334670193d99ab67e44bef1c8b5ee2ef83993d82119e4",
+   "px": [
+    512,
+    512
+   ],
+   "ref": null,
+   "screens": ""
+  },
+  "assets/home/group-unique.png": {
+   "asset": "group-unique",
+   "version": 1,
+   "lib": "images/pictures/group-unique.png",
+   "sha256": "f97c75e4d45bb062e21d8aea9d8252d86708113fb27f456c6eddf7439407bd16",
+   "px": [
+    512,
+    512
+   ],
+   "ref": null,
+   "screens": ""
   },
   "assets/home/stop.png": {
    "asset": "stop.stop-front",
