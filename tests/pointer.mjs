@@ -282,7 +282,8 @@ check('home: every sheet tile on a group page of sheets shows its own picture fr
   /* the goal pages of 12/14 are their own packet (2026-12-14-a): its page of sheets is checked the same way */
   const want2 = { 'Shopping Story Problems': 'pictures/calculator', 'Times With the Calculator': 'pictures/calculator',
     'Divide With the Calculator': 'pictures/calculator', 'What Do You Say at Mata Mart?': 'pictures/store' };
-  for (const [query, wantHere] of [['test=1&hover=0', want], ['test=1&hover=0&packet=2026-12-14-a', want2]]) {
+  /* every sheet of 2026-12-14-a is a goal sheet (M, E): that packet's home has the Working on Goals group only */
+  for (const [query, wantHere, groups] of [['test=1&hover=0', want, ['goals', 'unique']], ['test=1&hover=0&packet=2026-12-14-a', want2, ['goals']]]) {
   const want = wantHere;
   const t = await open(query);
   const { page } = t;
@@ -290,7 +291,7 @@ check('home: every sheet tile on a group page of sheets shows its own picture fr
     /* 12/11: the sheets sit inside the groups; the Morning Routine group opens its one sheet, so only the
        Working on Goals and Unique Learning pages have sheet tiles */
     const got = [];
-    for (const g of ['goals', 'unique']) {
+    for (const g of groups) {
       await page.waitForSelector('#home:not([hidden]) #tiles .gbtn.g-' + g, { timeout: 15000 });
       await page.waitForTimeout(600); await page.click('#tiles .gbtn.g-' + g);
       await page.waitForSelector('#home:not([hidden]) #tiles .tile', { timeout: 15000 });
