@@ -141,16 +141,11 @@ export default {
     q.appendChild(frame);
     blank.dataset.fill = fill;
     const inn = blank.querySelector('.wb-in');
-    /* TAP THE SENTENCE FIRST (the teacher, 12/11/2026): the line pulses; his tap or hold on it reads it aloud and
-       opens the Word Bank. Nothing is read by itself and nothing waits on a timer. A later tap reads it again. */
-    let read = false;
-    frame.classList.add('wb-tapme');
-    const readIt = () => {
-      if (!read) ctx.hear(frame, [spokenLine(item.frame)]);    // from now on the line is heard like any writing: tap it again to hear it again
-      read = true; frame.classList.remove('wb-tapme');
-      targets.forEach(t => t.el.classList.remove('wb-wait'));
-      ctx.say((item.ask ? item.ask + ' ' : '') + spokenLine(item.frame), { role: 'asked' }).catch(() => {});   // the Words sheet: "What is this? This is the blank."
-    };
+    /* ANSWERS OPEN AT ONCE (the teacher, 12/11/2026 21:40 UTC): the line is read once by itself as the question
+       opens, the Word Bank is open right away, and a tap on the line reads it again. Nothing waits on a timer. */
+    const lineSaid = (item.ask ? item.ask + ' ' : '') + spokenLine(item.frame);   // the Words sheet: "What is this? This is the blank."
+    ctx.hear(frame, [lineSaid]);
+    ctx.say(lineSaid, { role: 'problem' }).catch(() => {});
 
     const box = page.appendChild(el('div', 'wb-bankbox'));
     box.appendChild(el('span', 'wb-banklabel', 'Word Bank'));
@@ -166,11 +161,8 @@ export default {
       }
       b.appendChild(el('span', '', esc(w)));
       b.setAttribute('aria-label', w);
-      b.classList.add('wb-wait');
-      b.addEventListener('pointerdown', () => { if (!read) { frame.classList.remove('bump'); void frame.offsetWidth; frame.classList.add('bump'); } });
-      return { el: b, correct: w === item.answer, label: w, point: at, state: () => read ? 'open' : 'wait' };
+      return { el: b, correct: w === item.answer, label: w, point: at };
     });
-    const lineTarget = { el: frame, label: 'the sentence', step: () => readIt(), state: () => read ? 'wait' : 'open', point: frame, mark: () => read ? '' : 'ok' };
 
     /* one letter size for every line of the sheet: hidden lines hold the sheet's frames, and the letters shrink just
        enough for the widest to fit the card on one line (where it cannot, it wraps the same way in every state) */
@@ -203,7 +195,7 @@ export default {
     };
     try {
       await ctx.ask({
-        targets: [lineTarget, ...targets],
+        targets,
         snappy: true,
         onPage: true,
         model: async ({ guided } = {}) => {

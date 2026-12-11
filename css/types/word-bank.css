@@ -77,10 +77,3 @@
   .wb-card img{height:calc(var(--w)*20)}
 }
 @media (prefers-reduced-motion:reduce){.wb-pic,.wb-blank,.wb-card{transition:none!important;animation:none!important}}
-/* tap the sentence first (the teacher, 12/11/2026): until he taps it, the line breathes with a soft light */
-.wb-q .wb-frame.wb-tapme.tgt,.wb-q .wb-frame.wb-tapme{border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*.8) calc(var(--u)*1.2);margin:calc(var(--u)*-.8) calc(var(--u)*-1.2);animation:wbtap 1.3s ease-in-out infinite;cursor:pointer}
-.wb-q .wb-frame.wb-tapme.tgt.bump,.wb-q .wb-frame.wb-tapme.bump{animation:wbbump .35s ease-out,wbtap 1.3s ease-in-out .35s infinite}
-@keyframes wbtap{0%,100%{box-shadow:0 0 0 calc(var(--u)*.3) rgba(255,196,0,.35),0 0 calc(var(--u)*1.2) 0 rgba(255,196,0,.2);background:rgba(255,246,205,.25)}
-  50%{box-shadow:0 0 0 calc(var(--u)*.6) rgba(255,196,0,.8),0 0 calc(var(--u)*4) calc(var(--u)*1.2) rgba(255,196,0,.55);background:rgba(255,236,160,.55)}}
-@keyframes wbbump{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.wb-frame.wb-tapme{animation:none;box-shadow:0 0 0 calc(var(--u)*.5) rgba(255,196,0,.7)}}
