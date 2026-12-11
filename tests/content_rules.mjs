@@ -126,12 +126,13 @@ for (const [rule, what, brk, form, day] of BREAKS) {
     [19, 'problem 4\'s third card is "The chips are $2 a bag." (both wrong cards were right answers before)', s => { ssItem(s, '4').choices[2] = { text: 'The chips are $2 a bag.', for: 'price', thing: 'chips', price: 2 }; }],
     [20, 'the wrong item "chips" on the slip replaced by "juice" (the thing of no problem)', s => { const f = ssField(s, 'item'); f.choices[f.choices.findIndex(c => c.thing === 'chips')] = { text: 'juice', thing: 'juice' }; }]
   ];
-  /* a scratch copy of the site: the tools and content copied, the rest linked; the sheet's file is the broken one */
+  /* a scratch copy of the site: the tools and content copied, the rest linked (js, assets, index.html); the sheet's file is the broken one */
   const ssRun = sheet => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'iw-ss-rules-'));
     try {
       for (const d of ['js', 'assets']) fs.symlinkSync(path.join(root, d), path.join(dir, d));
       fs.copyFileSync(path.join(root, 'assets.lock.json'), path.join(dir, 'assets.lock.json'));
+      fs.symlinkSync(path.join(root, 'index.html'), path.join(dir, 'index.html'));   // check_content reads the home page's pictures from it too
       fs.cpSync(path.join(root, 'tools'), path.join(dir, 'tools'), { recursive: true });
       fs.cpSync(path.join(root, 'content'), path.join(dir, 'content'), { recursive: true });
       fs.writeFileSync(path.join(dir, 'content', 'sheets', SS + '.json'), JSON.stringify(sheet, null, 1));
