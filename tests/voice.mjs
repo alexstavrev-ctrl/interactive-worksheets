@@ -76,6 +76,14 @@ const HOLD = 950;                        // how long the robot holds: well past 
 const CUE = "problem: Let's do it together first.";   // said right after the directions when the first problem is "Do it together" (Alex, 12/04/2026)
 const AWAY = 400;                        // how long the pointer stays away to have LEFT a target: well past a slip (engine/access.js GRACE, 220 ms)
 const sheetData = id => JSON.parse(fs.readFileSync(path.join(root, 'content', 'sheets', id + '.json'), 'utf8'));
+/* '&packet=<id>' for a sheet that is not in the app's first packet (the app loads the sheets of one packet) */
+const packetOf = id => {
+  for (const f of fs.readdirSync(path.join(root, 'content', 'packets')).filter(f => f.endsWith('.json')).sort()) {
+    const p = JSON.parse(fs.readFileSync(path.join(root, 'content', 'packets', f), 'utf8'));
+    if ((p.sheets || []).includes(id)) return p.id === '2026-11-30-a' ? '' : '&packet=' + p.id;
+  }
+  return '';
+};
 
 /* ---------- small helpers ---------- */
 const eq = (got, want, what) => { if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(what + '\n         expected ' + JSON.stringify(want) + '\n         got      ' + JSON.stringify(got)); };
@@ -213,7 +221,7 @@ const check = (name, fn) => { if (!only || name.includes(only)) checks.push({ na
 }
 
 /* 2. the sheets whose way has no count */
-for (const id of ['M0147-A', 'M0133-D', 'M0134-D', 'M0146-B', 'E0063-D']) {
+for (const id of ['M0147-A', 'M0133-D', 'M0134-D', 'M0146-B', 'M0146-F', 'E0063-D']) {
   check('no count, nothing said: ' + id + ', every answer had to be shown', async () => {
     const run = await robot(id, 'click', 'wrong2'); sound(run);
     const s = sheetData(id), other = run.spoken.filter(l => !l.startsWith('problem: '));
@@ -360,8 +368,8 @@ check('hear: a still hold reads once; resting, passing and following the words r
 });
 
 check('hear: plain writing is no wider than its words (the empty space beside a line reads nothing)', async () => {
-  for (const [id, item] of [['M0121-G', 1], ['M0132-D', 1], ['M0147-A', 1], ['M0133-D', 1], ['M0134-D', 1], ['M0146-B', 1], ['E0063-D', 1]]) {
-    const t = await open('sheet=' + id + '&seed=7&test=1&hover=0&item=' + item);
+  for (const [id, item] of [['M0121-G', 1], ['M0132-D', 1], ['M0147-A', 1], ['M0133-D', 1], ['M0134-D', 1], ['M0146-B', 1], ['M0146-F', 1], ['E0063-D', 1]]) {
+    const t = await open('sheet=' + id + packetOf(id) + '&seed=7&test=1&hover=0&item=' + item);
     try {
       await answersOpen(t.page);
       const wide = await t.page.evaluate(() => [...document.querySelectorAll('.hear')].filter(e => !e.matches('.bp-tag, .gf-grid')).map(e => {

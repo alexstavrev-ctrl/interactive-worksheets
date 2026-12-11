@@ -1218,6 +1218,56 @@
    "say": "ten dollars. six plus four is ten."
   },
   {
+   "id": "53daa74d",
+   "text": "How much for a book at $7 and crayons at $2?",
+   "say": "How much for a book at seven dollars and crayons at two dollars?"
+  },
+  {
+   "id": "518fc3f5",
+   "text": "$9. 7 plus 2 is 9.",
+   "say": "nine dollars. seven plus two is nine."
+  },
+  {
+   "id": "be248829",
+   "text": "2",
+   "say": "two"
+  },
+  {
+   "id": "5a2b1d80",
+   "text": "How much for a basketball at $7 and a water bottle at $3?",
+   "say": "How much for a basketball at seven dollars and a water bottle at three dollars?"
+  },
+  {
+   "id": "5d6376d9",
+   "text": "$10. 7 plus 3 is 10.",
+   "say": "ten dollars. seven plus three is ten."
+  },
+  {
+   "id": "19a07c72",
+   "text": "How much for a board game at $7 and a flashlight at $5?",
+   "say": "How much for a board game at seven dollars and a flashlight at five dollars?"
+  },
+  {
+   "id": "afffc7b8",
+   "text": "It is $12.",
+   "say": "It is twelve dollars."
+  },
+  {
+   "id": "479ab977",
+   "text": "$12. 7 plus 5 is 12.",
+   "say": "twelve dollars. seven plus five is twelve."
+  },
+  {
+   "id": "ba5bce8a",
+   "text": "How much for a belt at $6 and headphones at $5?",
+   "say": "How much for a belt at six dollars and headphones at five dollars?"
+  },
+  {
+   "id": "17afb1c4",
+   "text": "$11. 6 plus 5 is 11.",
+   "say": "eleven dollars. six plus five is eleven."
+  },
+  {
    "id": "b9667a92",
    "text": "Look at the time now. Pick the activity that is going on now.",
    "say": "Look at the time now. Pick the activity that is going on now."
@@ -1301,6 +1351,191 @@
    "id": "d1b24691",
    "text": "Mata Mart started at 10:00. It is going on now.",
    "say": "Mata Mart started at ten o'clock. It is going on now."
+  },
+  {
+   "id": "48538157",
+   "text": "How much for 4 sodas at $3 each?",
+   "say": "How much for four sodas at three dollars each?"
+  },
+  {
+   "id": "d4ed70cc",
+   "text": "$12. 4 times 3 is 12.",
+   "say": "twelve dollars. four times three is twelve."
+  },
+  {
+   "id": "5d68eeb5",
+   "text": "times",
+   "say": "times"
+  },
+  {
+   "id": "d68f8fec",
+   "text": "Press times.",
+   "say": "Press times."
+  },
+  {
+   "id": "7707fac5",
+   "text": "How much for 6 sandwiches at $8 each?",
+   "say": "How much for six sandwiches at eight dollars each?"
+  },
+  {
+   "id": "87684581",
+   "text": "It is $48.",
+   "say": "It is forty-eight dollars."
+  },
+  {
+   "id": "b0332e1d",
+   "text": "$48. 6 times 8 is 48.",
+   "say": "forty-eight dollars. six times eight is forty-eight."
+  },
+  {
+   "id": "d4fa8470",
+   "text": "8",
+   "say": "eight"
+  },
+  {
+   "id": "f02c75e3",
+   "text": "Press 8.",
+   "say": "Press eight."
+  },
+  {
+   "id": "2fdf6f0e",
+   "text": "How much for 7 towels at $9 each?",
+   "say": "How much for seven towels at nine dollars each?"
+  },
+  {
+   "id": "c0d01585",
+   "text": "It is $63.",
+   "say": "It is sixty-three dollars."
+  },
+  {
+   "id": "35d42805",
+   "text": "$63. 7 times 9 is 63.",
+   "say": "sixty-three dollars. seven times nine is sixty-three."
+  },
+  {
+   "id": "16266f55",
+   "text": "9",
+   "say": "nine"
+  },
+  {
+   "id": "dbb057ce",
+   "text": "Press 9.",
+   "say": "Press nine."
+  },
+  {
+   "id": "77963300",
+   "text": "How much for 5 T-shirts at $12 each?",
+   "say": "How much for five T-shirts at twelve dollars each?"
+  },
+  {
+   "id": "84a9f086",
+   "text": "It is $60.",
+   "say": "It is sixty dollars."
+  },
+  {
+   "id": "06d1f2f7",
+   "text": "$60. 5 times 12 is 60.",
+   "say": "sixty dollars. five times twelve is sixty."
+  },
+  {
+   "id": "ba2719ef",
+   "text": "1",
+   "say": "one"
+  },
+  {
+   "id": "e1806557",
+   "text": "How much for 12 juice boxes at $2 each?",
+   "say": "How much for twelve juice boxes at two dollars each?"
+  },
+  {
+   "id": "1f767acf",
+   "text": "It is $24.",
+   "say": "It is twenty-four dollars."
+  },
+  {
+   "id": "57faf415",
+   "text": "$24. 12 times 2 is 24.",
+   "say": "twenty-four dollars. twelve times two is twenty-four."
+  },
+  {
+   "id": "ea45b496",
+   "text": "How much does each friend get when $12 is shared by 3 friends?",
+   "say": "How much does each friend get when twelve dollars is shared by three friends?"
+  },
+  {
+   "id": "b7048b6f",
+   "text": "It is $4.",
+   "say": "It is four dollars."
+  },
+  {
+   "id": "8aaaa267",
+   "text": "$4. 12 divided by 3 is 4.",
+   "say": "four dollars. twelve divided by three is four."
+  },
+  {
+   "id": "61526270",
+   "text": "divide",
+   "say": "divide"
+  },
+  {
+   "id": "18fea021",
+   "text": "Press divide.",
+   "say": "Press divide."
+  },
+  {
+   "id": "dbbc3427",
+   "text": "How much does each friend get when $42 is shared by 7 friends?",
+   "say": "How much does each friend get when forty-two dollars is shared by seven friends?"
+  },
+  {
+   "id": "87a7918b",
+   "text": "It is $6.",
+   "say": "It is six dollars."
+  },
+  {
+   "id": "8ad1f758",
+   "text": "$6. 42 divided by 7 is 6.",
+   "say": "six dollars. forty-two divided by seven is six."
+  },
+  {
+   "id": "230ff947",
+   "text": "How much does each friend get when $72 is shared by 8 friends?",
+   "say": "How much does each friend get when seventy-two dollars is shared by eight friends?"
+  },
+  {
+   "id": "a3af42ce",
+   "text": "$9. 72 divided by 8 is 9.",
+   "say": "nine dollars. seventy-two divided by eight is nine."
+  },
+  {
+   "id": "d7893001",
+   "text": "How much does each friend get when $96 is shared by 3 friends?",
+   "say": "How much does each friend get when ninety-six dollars is shared by three friends?"
+  },
+  {
+   "id": "0c3306de",
+   "text": "It is $32.",
+   "say": "It is thirty-two dollars."
+  },
+  {
+   "id": "c3291826",
+   "text": "$32. 96 divided by 3 is 32.",
+   "say": "thirty-two dollars. ninety-six divided by three is thirty-two."
+  },
+  {
+   "id": "666f2ff2",
+   "text": "How much does each friend get when $84 is shared by 6 friends?",
+   "say": "How much does each friend get when eighty-four dollars is shared by six friends?"
+  },
+  {
+   "id": "d0000fbb",
+   "text": "It is $14.",
+   "say": "It is fourteen dollars."
+  },
+  {
+   "id": "bf34f237",
+   "text": "$14. 84 divided by 6 is 14.",
+   "say": "fourteen dollars. eighty-four divided by six is fourteen."
   },
   {
    "id": "275af0be",
