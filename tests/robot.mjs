@@ -140,7 +140,7 @@ const spoken = await page.evaluate(() => (window.__spoken || []).slice()).catch(
 if (arg('spoken', '')) fs.writeFileSync(arg('spoken', ''), JSON.stringify(spoken));
 /* what the voice said by itself, by role. In a robot run nothing is picked to hear, so every line must be the
    problem or a count: anything else ("stray") breaks the voice rule (runner.js, THE VOICE). The one exception is
-   'asked': a sheet that opens its answers only after he taps the line (word-bank) reads that line on his tap. */
+   'asked': explicit reading supports in find-sentence and bills-total use this role. */
 const roles = {}, stray = [];
 for (const line of spoken) {
   const role = line.slice(0, Math.max(0, line.indexOf(': ')));

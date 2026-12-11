@@ -4,7 +4,7 @@
 
      node tools/n2y_to_wordbank.mjs --frames <chapter>/frames-config.json --prefix hpp3 \
           --strand "Holiday Pen Pals 3" --unit "Holiday Pen Pals" --chapter 3 --codes N0001,N0002 --form PP3 \
-          --created 2026-12-11 --interactive 2026-12-11 --study hear \
+          --created 2026-12-11 --interactive 2026-12-11 --together none --study off \
           --vocab-order "air show,pilot,parade,flag,grasslands,sailing,ocean,donut,cricket" \
           --pics <folder of the row drawings> --syms <folder of the small symbols> --vocab <folder of the word pictures> \
           [--override words.json] [--cue look] [--packet 2026-11-30-a] [--out content/sheets] [--no-files] [--dry]
@@ -26,17 +26,18 @@
      "This is the ___." is right only for a noun; every Words item is listed in the report for a person to confirm.
 
    THE RULES (every chapter comes out the same way)
-   - A page of the config is a part. Its first item is Do it together; the others are scored, in printed order.
+   - A page of the config is a part. By default --together none scores every item in printed order.
+     --together first makes the first item Do it together. Defaults: study off, snappy true, goalPct 80.
    - frame = text with its run of underscores as "___". Exactly one blank, anywhere in the line.
    - syms keys: lower case, the end marks . , ? ! taken off, the apostrophe kept and made straight ("Javan's" ->
      javan's). Picture names: lower case, apostrophes dropped, every run of other characters that is not a letter or a
      digit made "-" (air_show.png -> air-show): <prefix>-word-<word>, <prefix>-row-<file>, <prefix>-sym-<file>.
-   - Words sheet: the same parts and banks; inside a part the order of --vocab-order; its Do it together is the
+   - Words sheet: the same parts and banks; inside a part the order of --vocab-order; with --together first, its Do it together is the
      first word in that order that is not the Sentences sheet's Do it together word of the part (so every word is
      scored on at least one of the two sheets); question "What is this?", frame "This is " + the small word right
      before the blank in that word's printed frame ("the", "a", "an" or none) + "___.".
    - study: "hear" (Look first cards read their word when he taps or holds one), "silent" (shown, never read) or
-     "off" (no Look first screens).
+     "off" (the default: no Look first screens).
    - Two words of one bank with the same first letter: the first letter does not tell them apart, so the items
      whose answer is one of them get "cue": "look" ("Look at the picture. Read each word."). --cue look gives every
      item that cue.

@@ -4,7 +4,7 @@
      node tests/word-bank.mjs                    everything
      node tests/word-bank.mjs --only fit         only the checks whose name has "fit" in it
 
-   What must be true (the flow of 12/11/2026: no example, tap the sentence first, right is instant, a wrong pick
+   What must be true (the flow of 12/11/2026: no example, answers open at once, right is instant, a wrong pick
    pauses the page under a gray film):
    1. THE CONVERTER, run on the chapter's frames config (tests/fixtures/n2y-hpp3-frames.json) with its defaults (no
       Do it together, no Look first), gives exactly the two committed sheet files: 9 scored problems each, goal 80%
@@ -13,10 +13,9 @@
       middle, a two-word answer, an apostrophe, banks of 3, 4 and 5 words, two words of one bank with the same first
       letter (the cue of those items is "look"), and it refuses what it cannot make.
    2. BOTH SHEETS play to the end, by click and by hover, right, wrong once, wrong twice, help and mash; the voice
-      says nothing by itself, and what it says when he taps the sentence is that problem's own line, once.
-   3. TAP THE SENTENCE FIRST: the line pulses; the bank cards look like cards but wait (not armed, a tap on one is no
-      pick); nothing is said. His tap on the line reads it once and opens the cards at once (no timed lockout). A
-      later tap on the line reads it again, as a line he picked to hear.
+      says each scored problem's own line once as "problem", with no bank words or other speech.
+   3. ANSWERS OPEN AT ONCE: every bank card is armed when the question shows, without a sentence tap. The line
+      reads once by itself; a tap or hold reads it again as "picked", without making an answer pick.
    4. RIGHT IS INSTANT: the card turns green and the blank fills at once, the line at the bottom does not hold the
       page, and the next question is on the screen within a second.
    5. A WRONG PICK: the gray film over the page for 1.1 s (taps on it bump it and do nothing else), then it is gone;
@@ -171,7 +170,7 @@ check('converter: a vocabulary list alone gives the Words sheet in parts of at m
    of the clicks, the gray film, the blank filling and each new question */
 const WATCH = () => {
   window.__lines = []; window.__log = []; window.__ev = [];
-  let last = '', film = false, q = null, fill = null;
+  let last = '', film = false, q = null, fill = null, armed = null, green = null;
   const ev = (k, v) => window.__ev.push({ k, v, t: performance.now() });
   addEventListener('click', e => { const w = e.target.closest && e.target.closest('.wb-word, .wb-frame, .penalty-film'); if (w) ev('click', w.textContent.trim()); }, true);
   new MutationObserver(() => {
@@ -181,6 +180,9 @@ const WATCH = () => {
     if (f !== film) { film = f; ev(f ? 'film' : 'filmgone', ''); }
     const fr = document.querySelector('#stage .wb-q > .wb-frame');
     if (fr && fr !== q) { q = fr; ev('question', fr.textContent); }
+    if (fr && fr !== armed && document.querySelector('#stage .wb-word[data-armed]')) { armed = fr; ev('armed', ''); }
+    const yes = document.querySelector('#stage .wb-word.yes');
+    if (yes && yes !== green) { green = yes; ev('green', yes.textContent.trim()); }
     const b = document.querySelector('#stage .wb-q > .wb-frame .wb-blank');
     const fl = b && b.classList.contains('wb-fill') ? b : null;
     if (fl !== fill) { fill = fl; if (fl) ev('filled', fl.querySelector('.wb-in').textContent); }
@@ -189,9 +191,8 @@ const WATCH = () => {
       const prev = window.__log[window.__log.length - 1];
       if (!prev || JSON.stringify(prev) !== JSON.stringify(st)) window.__log.push(st);
     }
-  }).observe(document, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class'] });
+  }).observe(document, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'data-armed'] });
 };
-const lines = page => page.evaluate(() => (window.__lines || []).slice());
 const spoken = page => page.evaluate(() => (window.__spoken || []).slice());
 const heard = page => page.evaluate(() => (window.__heard || []).slice());
 const events = page => page.evaluate(() => (window.__ev || []).slice());
@@ -210,6 +211,13 @@ async function open(id, query, size, sheets) {
   await page.addInitScript(WATCH);
   await page.goto(base + '/index.html?sheet=' + id + '&seed=7&' + (/(^|&)marks=1/.test(query) ? '' : 'test=1&') + query);
   await page.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('iw1.sessions')) localStorage.removeItem(k); });
+  await page.evaluate(async () => {
+    const { Snd } = await import('./js/engine/audio.js');
+    for (const name of ['right', 'thud']) {
+      const original = Snd[name];
+      Snd[name] = (...args) => { window.__ev.push({ k: 'sound', v: name, t: performance.now() }); return original(...args); };
+    }
+  });
   await page.waitForSelector('#startbtn[data-armed]', { timeout: 15000 });
   await page.click('#startbtn');
   await page.waitForSelector('#open', { state: 'hidden', timeout: 5000 }).catch(() => {});
@@ -221,16 +229,12 @@ const REAL = 'marks=1&' + CLICK;                    // real speed (test=1 cuts e
 const CARD = '#stage .wb-bank .wb-word';
 const LINE = '#stage .wb-q > .wb-frame';                // the line (not the hidden lines that set the letter size)
 const IN = LINE + ' .wb-in';
-const lineWaits = page => page.waitForSelector(LINE + '.wb-tapme[data-armed]', { timeout: 20000 });
 const cardsOpen = page => page.waitForSelector(CARD + '[data-armed]', { timeout: 20000 });
-/* tap the line (it opens the bank), then wait for the cards */
-const tapLine = async page => { await lineWaits(page); await page.waitForTimeout(PAUSE); await page.locator(LINE).click({ force: true }); await cardsOpen(page); };
 const cardOf = (page, word) => page.locator(CARD, { hasText: new RegExp('^\\s*' + word + '\\s*$') }).first();
 const clickCard = async (page, word) => { await page.waitForTimeout(PAUSE); await cardOf(page, word).click({ force: true }); };
 const triesAbove = (page, n) => page.waitForFunction(n => +(document.getElementById('stage').dataset.tries || 0) > n, n, { timeout: 6000 });
 const index = (s, id) => s.items.findIndex(i => i.id === id);
-const done = page => page.waitForFunction(() => JSON.parse(localStorage.getItem('iw1.sessions') || '[]').some(s => s.done), null, { timeout: 20000 });
-const askedLine = it => (it.ask ? it.ask + ' ' : '') + it.frame.replace('___', 'blank');
+const problemLine = it => (it.ask ? it.ask + ' ' : '') + it.frame.replace('___', 'blank');
 const bankWords = s => new Set(s.parts.flatMap(p => p.bank).map(w => w.toLowerCase()));
 const holdOn = async (page, loc, ms) => {
   const b = await loc.boundingBox();
@@ -261,18 +265,11 @@ for (const id of [WORDS, SENT]) {
       ok(r, 'the robot crashed');
       ok(r.finished, 'the sheet did not finish: ' + JSON.stringify(r));
       eq(r.errors, [], 'page errors');
-      /* the robot's own "stray" list counts every line that is not "problem" or "count"; here the line he taps is
-         said as "asked": that is allowed when it is a problem's own line. Anything else is stray. */
-      const own = new Set(s.items.map(askedLine));
-      eq(said.filter(l => !/^(problem|count): /.test(l) && !(l.startsWith('asked: ') && own.has(l.slice(7)))), [], 'lines the voice said that are neither a tapped line, the problem nor a count');
+      eq(said.filter(l => !l.startsWith('problem: ')), [], 'speech other than the problem');
       const words = bankWords(s);
       eq(said.filter(l => words.has(l.replace(/^[^:]*: /, '').toLowerCase().replace(/\.$/, ''))), [], 'a bank word was said');
-      /* each problem's line once, when he taps it; a problem of the practice round at the end is a new screen: its line once more */
-      const asked = said.filter(l => l.startsWith('asked: '));
-      if (plan !== 'mash') {
-        eq(asked.slice(0, 9).sort(), s.items.map(i => 'asked: ' + askedLine(i)).sort(), 'the tapped lines: each problem\'s line once');
-        eq(asked.length, 9 + (r.practiced || 0), 'tapped lines (9 problems and ' + (r.practiced || 0) + ' practice problems)');
-      }
+      /* Practice uses the runner's existing voice rule: no automatic problem speech in practice. */
+      eq(said, s.items.map(i => 'problem: ' + problemLine(i)), 'each scored question read once, in order');
       if (plan === 'right') eq([r.score, r.pct], ['9/9', 100], 'the score');
       if (plan === 'wrong1') eq([r.score, r.fixed], ['0/9', 9], 'every problem fixed');
       if (plan === 'wrong2') eq([r.score, r.shown], ['0/9', 9], 'every answer shown');
@@ -281,67 +278,59 @@ for (const id of [WORDS, SENT]) {
   }
 }
 
-/* ---------- 3. TAP THE SENTENCE FIRST ---------- */
-for (const [id, itemId] of [[SENT, 'A1'], [WORDS, 'A1']]) {
-  check('tap first: ' + id + ' the cards wait until he taps the line; the tap reads it once and opens them at once; a later tap reads it again', async () => {
-    const s = readSheet(id), it = s.items.find(i => i.id === itemId);
-    const t = await open(id, CLICK + '&item=' + index(s, it.id));
-    const { page } = t;
-    try {
-      await lineWaits(page);
-      await page.waitForTimeout(600);
-      const n = s.parts[it.part || 0].bank.length;
-      eq([await page.locator(CARD).count(), await page.locator(CARD + '.wb-wait').count(), await page.locator(CARD + '[data-armed]').count()], [n, n, 0], 'the cards: shown, waiting, armed');
-      eq(await spoken(page), [], 'said by itself before the tap');
-      eq(await bottom(page), s.directions, 'the directions, written at the bottom');
-      /* a tap on a waiting card is no pick: the line bumps instead */
-      const other = s.parts[it.part || 0].bank.find(w => w !== it.answer);
-      await cardOf(page, other).click({ force: true });
-      await page.waitForTimeout(300);
-      ok(!(await page.evaluate(() => document.getElementById('stage').dataset.tries)), 'a tap on a waiting card was taken as a pick');
-      eq(await page.locator(CARD + '.no').count(), 0, 'a waiting card marked wrong');
-      ok(await page.locator(LINE + '.bump').count(), 'the line does not bump when a waiting card is tapped');
-      eq(await spoken(page), [], 'said after a tap on a waiting card');
-      /* the tap on the line */
-      const t0 = await page.evaluate(() => performance.now());
-      await page.locator(LINE).click({ force: true });
-      await page.waitForFunction(n => document.querySelectorAll('#stage .wb-bank .wb-word[data-armed]').length === n, n, { timeout: 3000 });
-      const opened = await page.evaluate(() => performance.now()) - t0;
-      ok(opened < 400, 'the cards opened ' + Math.round(opened) + ' ms after the tap (no timed lockout)');
-      eq([await page.locator(CARD + '.wb-wait').count(), await page.locator(LINE + '.wb-tapme').count()], [0, 0], 'cards waiting and the line pulsing after the tap');
-      eq(await spoken(page), ['asked: ' + askedLine(it)], 'what the tap read');
-      await page.waitForTimeout(1200);
-      eq((await spoken(page)).length, 1, 'lines said after the tap (once)');
-      /* a later tap reads it again: as a line he picked to hear */
-      await page.locator(LINE).click({ force: true });
-      await page.waitForTimeout(300);
-      eq(await heard(page), [it.frame.replace('___', 'blank')], 'a second tap on the line');
-      eq((await spoken(page)).filter(l => l.startsWith('asked: ')).length, 1, 'the line said as asked');
-      await clickCard(page, it.answer);
-      await page.waitForFunction(() => document.querySelector('#stage .wb-blank.wb-fill'), null, { timeout: 5000 });
-      /* the next question waits for its own tap: nothing more is said */
-      await lineWaits(page);
-      await page.waitForTimeout(600);
-      eq((await spoken(page)).filter(l => !l.startsWith('picked: ')), ['asked: ' + askedLine(it)], 'said up to the next question\'s tap');
-      eq(t.errors, [], 'page errors');
-    } finally { await t.close(); }
-  });
+/* ---------- 3. ANSWERS OPEN AT ONCE ---------- */
+for (const id of [SENT, WORDS]) {
+  for (const how of ['click', 'hold']) {
+    check('open at once: ' + id + ' cards armed without a tap; the problem read once; a ' + how + ' reads again without picking', async () => {
+      const s = readSheet(id), it = s.items[0];
+      const t = await open(id, (how === 'hold' ? HOVER : CLICK) + '&item=0');
+      const { page } = t;
+      try {
+        await cardsOpen(page);
+        const n = s.parts[it.part || 0].bank.length;
+        eq([await page.locator(CARD).count(), await page.locator(CARD + '[data-armed]').count()], [n, n], 'all cards armed without touching the sentence');
+        eq(await page.locator('.wb-wait, .wb-tapme').count(), 0, 'old tap-first states');
+        const ev = await events(page), q = ev.find(e => e.k === 'question'), armed = ev.find(e => e.k === 'armed');
+        ok(q && armed && armed.t - q.t < 150, 'cards were not armed when the question opened');
+        await page.waitForTimeout(600);
+        eq(await spoken(page), ['problem: ' + problemLine(it)], 'the question read once by itself');
+        if (how === 'hold') {
+          await holdOn(page, page.locator(LINE), 1200);
+          await page.mouse.move(4, 300, { steps: 3 });
+        } else await page.locator(LINE).click({ force: true });
+        await page.waitForTimeout(300);
+        eq(await heard(page), [problemLine(it)], 'the line picked to hear');
+        eq(await spoken(page), ['problem: ' + problemLine(it), 'picked: ' + problemLine(it)], 'only the problem and its requested repeat');
+        eq(+(await page.evaluate(() => document.getElementById('stage').dataset.tries || 0)), 0, 'reading is not an answer pick');
+        eq(await page.locator(CARD + '[data-armed]').count(), n, 'reading leaves the answers open');
+        await clickCard(page, it.answer);
+        await page.waitForFunction(() => window.__ev.filter(e => e.k === 'question').length === 2);
+        await cardsOpen(page);
+        await page.waitForTimeout(300);
+        eq(await spoken(page), ['problem: ' + problemLine(it), 'picked: ' + problemLine(it), 'problem: ' + problemLine(s.items[1])], 'the next question reads once without a tap');
+        eq(t.errors, [], 'page errors');
+      } finally { await t.close(); }
+    });
+  }
 }
 
 /* ---------- 4. RIGHT IS INSTANT ---------- */
 check('right: the card turns green and the blank fills at once; the next question is on the screen within a second', async () => {
-  const s = readSheet(SENT), it = s.items[0], next = s.items[1];
+  const s = readSheet(SENT), it = s.items[0];
   const t = await open(SENT, REAL + '&item=0');
   const { page } = t;
   try {
-    await tapLine(page);
+    await cardsOpen(page);
     await clickCard(page, it.answer);
-    await page.waitForFunction(fr => { const f = document.querySelector('#stage .wb-q > .wb-frame'); return f && f.classList.contains('wb-tapme') && f.textContent.includes(fr); }, next.frame.split('___')[0].trim().split(' ').pop(), { timeout: 3000 });
+    await page.waitForFunction(() => window.__ev.filter(e => e.k === 'question').length === 2, null, { timeout: 3000 });
     const ev = await events(page);
     const click = ev.filter(e => e.k === 'click' && e.v === it.answer).pop();
     ok(click, 'the click was not seen');
     const after = k => { const e = ev.find(x => x.k === k && x.t >= click.t); return e ? Math.round(e.t - click.t) : null; };
     const filled = after('filled'), q = ev.find(x => x.k === 'question' && x.t > click.t), praise = ev.find(x => x.k === 'line' && x.v === s.praise && x.t >= click.t);
+    const sound = ev.find(e => e.k === 'sound' && e.v === 'right' && e.t >= click.t);
+    ok(sound && sound.t - click.t < 150, 'the right sound did not start at once');
+    ok(after('green') !== null && after('green') < 150, 'the right card did not turn green at once');
     ok(filled !== null && filled < 150, 'the blank filled ' + filled + ' ms after the pick');
     ok(praise && praise.t - click.t < 150, 'the praise line came ' + (praise ? Math.round(praise.t - click.t) + ' ms' : 'never') + ' after the pick');
     ok(q && q.t - click.t < 1000, 'the next question came ' + (q ? Math.round(q.t - click.t) + ' ms' : 'never') + ' after the pick');
@@ -359,7 +348,7 @@ check('wrong: the gray film for 1.1 s, taps on it bump it and pick nothing; then
   const t = await open(SENT, REAL + '&item=' + index(s, it.id));
   const { page } = t;
   try {
-    await tapLine(page);
+    await cardsOpen(page);
     eq(await page.locator(IN).textContent(), '', 'the blank before a pick');
     await clickCard(page, 'flag');
     await page.waitForSelector('#stage > .penalty-film', { timeout: 1000 });
@@ -367,6 +356,7 @@ check('wrong: the gray film for 1.1 s, taps on it bump it and pick nothing; then
     eq(await page.locator(CARD + '[data-armed]').count(), 0, 'cards that can be picked under the film');
     await page.locator('#stage > .penalty-film').click({ force: true, position: { x: 40, y: 40 } });
     ok(await page.locator('#stage > .penalty-film.bump').count(), 'a tap on the film does not bump it');
+    eq((await events(page)).filter(e => e.k === 'sound' && e.v === 'thud').length, 1, 'one dull thud on the film tap');
     await page.waitForSelector('#stage > .penalty-film', { state: 'detached', timeout: 3000 });
     const ev = await events(page);
     const on = ev.find(e => e.k === 'film'), off = ev.find(e => e.k === 'filmgone' && e.t > on.t);
@@ -382,7 +372,7 @@ check('wrong: the gray film for 1.1 s, taps on it bump it and pick nothing; then
     await clickCard(page, 'air show');
     await page.waitForFunction(() => document.querySelector('#stage .wb-blank.wb-fill'), null, { timeout: 5000 });
     eq(await page.locator(IN).textContent(), 'air show', 'the filled blank');
-    await done(page).catch(() => {});
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem('iw1.sessions') || '[]').some(s => s.asks.length > 0));
     const sess = await lastSession(page);
     eq([sess.asks[0].out, sess.asks[0].picks], ['fixed', ['flag', 'air show']], 'the record');
     eq(t.errors, [], 'page errors');
@@ -396,10 +386,10 @@ check('capital: a blank that starts the line is filled with a capital, the bank 
 
 check('wrong then right: "A ___ flies the plane." shows "p" and is filled with "pilot"', async () => {
   const s = readSheet(SENT), it = s.items.find(i => i.id === 'B4');               // "A ___ flies the plane." pilot
-  const t = await open(SENT, CLICK + '&item=' + index(s, it.id));
+  const t = await open(SENT, REAL + '&item=' + index(s, it.id));
   const { page } = t;
   try {
-    await tapLine(page);
+    await cardsOpen(page);
     await clickCard(page, 'donut');
     await triesAbove(page, 0);
     await page.waitForFunction(() => document.querySelector('#stage .wb-bank .wb-word[data-armed]'), null, { timeout: 8000 });
@@ -413,19 +403,13 @@ check('wrong then right: "A ___ flies the plane." shows "p" and is filled with "
 });
 
 /* ---------- 6. BANK WORDS ARE NEVER SAID ---------- */
-check('never said: a hold on a waiting card does nothing; a hold and a click on a bank card are picks; no card is armed to hear it; nothing of the bank is said', async () => {
+check('never said: a hold and a click on an immediately open bank card are picks; no card is armed to hear it; nothing of the bank is said', async () => {
   const s = readSheet(WORDS), it = s.items.find(i => i.id === 'A1');
-  const t = await open(WORDS, HOVER + '&item=' + index(s, it.id));
+  const t = await open(WORDS, 'hover=1&dwell=1500&item=' + index(s, it.id));
   const { page } = t;
   try {
-    await lineWaits(page);
-    const wrong = s.parts[0].bank.find(w => w !== it.answer);
-    await holdOn(page, cardOf(page, wrong), 1200);
-    ok(!(await page.evaluate(() => document.getElementById('stage').dataset.tries)), 'a hold on a waiting card was taken as a pick');
-    await page.mouse.move(4, 300, { steps: 3 });
-    await holdOn(page, page.locator(LINE), 900);                                   // a hold on the line opens the bank
     await cardsOpen(page);
-    await page.mouse.move(4, 300, { steps: 3 });
+    const wrong = s.parts[0].bank.find(w => w !== it.answer);
     eq(await page.locator(CARD + '.hear').count(), 0, 'bank cards armed to hear');
     eq(await page.locator(CARD + ' .wb-spk').count(), 0, 'bank cards with a speaker sign');
     await holdOn(page, cardOf(page, wrong), 0);
@@ -433,7 +417,7 @@ check('never said: a hold on a waiting card does nothing; a hold and a click on 
     await page.mouse.move(4, 300, { steps: 3 });
     await page.waitForFunction(() => document.querySelector('#stage .wb-bank .wb-word[data-armed]'), null, { timeout: 8000 });
     await clickCard(page, it.answer);
-    await done(page).catch(() => {});
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem('iw1.sessions') || '[]').some(s => s.asks.length > 0));
     const words = bankWords(s);
     const all = (await spoken(page)).concat((await heard(page)).map(h => 'heard: ' + h));
     eq(all.filter(l => words.has(l.replace(/^[^:]*: /, '').toLowerCase())), [], 'bank words said');
@@ -496,7 +480,8 @@ async function play(id, wrongN) {
       const okT = page.locator('#play [data-t="ok"][data-armed]').first(), bad = page.locator('#play [data-t="x"][data-armed]');
       if (!(await okT.count())) { await page.waitForTimeout(30); continue; }
       const tries = +(await page.evaluate(() => document.getElementById('stage').dataset.tries || 0));
-      let target = okT;                                       // the line first (it is the one target while the cards wait), then a card
+      await page.waitForTimeout(PAUSE);                      // past the 450 ms after Start or a pick in which a click is ignored
+      let target = okT;                                       // answers are open without a sentence tap
       if (wrongs < wrongN && tries === 0 && await bad.count()) { target = bad.first(); wrongs++; }
       await target.click({ force: true, timeout: 1500 }).catch(() => {});
       await page.waitForTimeout(PAUSE);
@@ -566,12 +551,8 @@ for (const [w, h] of SIZES) {
         const t = await open(id, CLICK + '&item=' + k, { width: w, height: h });
         const { page } = t;
         try {
-          await lineWaits(page);
-          await page.waitForTimeout(400);
-          for (const x of await page.evaluate(MEASURE)) bad.push(it.id + ' before the tap: ' + x);
-          await page.locator(LINE).click({ force: true });
           await cardsOpen(page);
-          await page.waitForTimeout(300);
+          await page.waitForTimeout(400);
           for (const x of await page.evaluate(MEASURE)) bad.push(it.id + ' open: ' + x);
           const l = await page.evaluate(LINES);
           if (l.empty !== l.cue || l.empty !== l.filled) bad.push(it.id + ': the line has ' + l.empty + ' line(s) empty, ' + l.cue + ' with the cue, ' + l.filled + ' filled');

@@ -1,0 +1,93 @@
+{
+  "title": "A Day in Maple Town",
+  "date": "Created 2026-12-11",
+  "panel_w": 82,
+  "bank_sym": {
+    "bridge": "sym/bridge.png",
+    "river": "sym/river.png",
+    "garden": "sym/garden.png",
+    "market": "sym/market.png",
+    "train": "sym/train.png",
+    "boat": "sym/boat.png",
+    "castle": "sym/castle.png",
+    "forest": "sym/forest.png",
+    "hill": "sym/hill.png"
+  },
+  "pages": [
+    {
+      "bank": [
+        "bridge",
+        "river",
+        "garden",
+        "market",
+        "train"
+      ],
+      "items": [
+        {
+          "text": "We cross the ______.",
+          "ans": "bridge",
+          "pic": "pics/row-bridge.png",
+          "syms": {}
+        },
+        {
+          "text": "The ______ flows past town.",
+          "ans": "river",
+          "pic": "pics/row-river.png",
+          "syms": {}
+        },
+        {
+          "text": "Flowers grow in the ______.",
+          "ans": "garden",
+          "pic": "pics/row-garden.png",
+          "syms": {}
+        },
+        {
+          "text": "We shop at the ______.",
+          "ans": "market",
+          "pic": "pics/row-market.png",
+          "syms": {}
+        },
+        {
+          "text": "The ______ stops here.",
+          "ans": "train",
+          "pic": "pics/row-train.png",
+          "syms": {}
+        }
+      ]
+    },
+    {
+      "bank": [
+        "boat",
+        "castle",
+        "forest",
+        "hill"
+      ],
+      "items": [
+        {
+          "text": "We ride in a ______.",
+          "ans": "boat",
+          "pic": "pics/row-boat.png",
+          "syms": {}
+        },
+        {
+          "text": "We visit the ______.",
+          "ans": "castle",
+          "pic": "pics/row-castle.png",
+          "syms": {}
+        },
+        {
+          "text": "Trees grow in the ______.",
+          "ans": "forest",
+          "pic": "pics/row-forest.png",
+          "syms": {}
+        },
+        {
+          "text": "We walk up the ______.",
+          "ans": "hill",
+          "pic": "pics/row-hill.png",
+          "syms": {}
+        }
+      ]
+    }
+  ]
+}
