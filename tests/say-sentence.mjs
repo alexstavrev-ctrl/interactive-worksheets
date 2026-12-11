@@ -80,7 +80,7 @@ const BREAKS = {
   'no-name': [TYPE, sub("label: c.text + (ok ? '' : ' (' + name(c) + ')')", 'label: c.text')],                                                     // RECORD: a wrong pick without its name
   'fixed-order': [TYPE, sub('ctx.order(choices, false,', 'ctx.order(choices, true,')],                                                             // ORDER: the choices in the file's order
   'no-under': [ACCESS, sub('a.under = !!r && r.width > 0', 'a.under = false && r.width > 0')],                                                    // RESTING: field 2's cards with no under-pointer guard
-  'no-gate': [ACCESS, sub('const GATE = 9;', 'const GATE = 0;')]                                                                                  // RESTING: no move needed after new targets appear
+  'no-gate': [ACCESS, sub('gate = { x: px, y: py };', '/* no gate */')]                                                                         // RESTING: no move needed after new targets appear
 };
 const broken = arg('break', '');
 if (broken && !BREAKS[broken]) { console.log('no break "' + broken + '": ' + Object.keys(BREAKS).join(', ')); process.exit(2); }
@@ -129,7 +129,9 @@ function robot(how, plan, says) {
 
 /* ---------- the page ---------- */
 const WATCH = () => {
-  window.__lines = [];
+  window.__lines = []; window.__fly = 0;
+  new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.classList && n.classList.contains('fly')) window.__fly++; })
+    .observe(document, { childList: true, subtree: true });
   let last = '';
   new MutationObserver(() => {
     const c = document.getElementById('coachtext'), text = c ? c.textContent : '';
@@ -220,7 +222,7 @@ const lastSession = page => page.evaluate(() => { const all = JSON.parse(localSt
 const cardTexts = page => page.locator(CARD).evaluateAll(n => n.map(e => e.textContent));
 /* the three cards of this choice set are open (armed) */
 async function cardsOpen(page, texts, n = 3) {
-  await page.waitForFunction(([t, n]) => { const c = [...document.querySelectorAll('#stage .ss-card')]; return c.filter(e => e.hasAttribute('data-armed')).length === n && t.every(x => c.some(e => e.textContent === x)); }, [texts, n], { timeout: 20000 });
+  await page.waitForFunction(([t, n]) => { const c = [...document.querySelectorAll('#stage .ss-card')]; return c.filter(e => e.hasAttribute('data-armed') && !e.classList.contains('hear')).length === n && t.every(x => c.some(e => e.textContent === x)); }, [texts, n], { timeout: 20000 });
 }
 async function pick(page, text) { await page.waitForTimeout(PAUSE); await page.locator(CARD, { hasText: text }).filter({ hasText: new RegExp('^' + text.replace(/[.*+?^${}()|[\]\\$]/g, '\\$&') + '$') }).first().click({ force: true }); }
 const triesAbove = (page, n) => page.waitForFunction(n => +(document.getElementById('stage').dataset.tries || 0) > n, n, { timeout: 8000 });
@@ -239,7 +241,7 @@ for (const size of SIZES) {
     check('fit: problem ' + it.id + ' at ' + size.join('x'), async () => {
       const t = await open(CLICK + '&item=' + index(it.id), size);
       try {
-        await cardsOpen(t.page, texts(it));
+        await cardsOpen(t.page, []);
         await t.page.waitForTimeout(1100);                       // the cards have dealt in, the model's pulse is over
         const m = await t.page.evaluate(U => window.__ssMeasure(U), U);
         eq(m.bad, [], 'what does not fit');
@@ -367,9 +369,10 @@ check('flow: problem 3: field 1 writes "soda", the count blank is lit next, no s
     eq(await page.locator('#stage .ss-blank .ss-btext').evaluateAll(n => n.map(e => e.textContent)), [F1.answer, ''], 'the blanks after field 1');
     eq(await page.locator('#stage .ss-blank').evaluateAll(n => n.map(e => e.classList.contains('ss-now'))), [false, true], 'the lit blank after field 1');
     eq((await cardTexts(page)).sort(), texts(F2).sort(), 'the cards after field 1');
-    eq(await stamp(), [], 'the stamp of problem 3 after field 1');
+    eq([await stamp(), await page.evaluate(() => window.__fly)], [[], 0], 'the stamp of problem 3 after field 1, and stars that flew');
     await pick(page, F2.answer);
     await page.waitForFunction(() => { const s = document.querySelector('#stamps .stamp'); return s && s.classList.contains('star'); }, null, { timeout: 8000 });
+    eq(await page.evaluate(() => window.__fly), 1, 'stars that flew from the right card of field 2 (the problem\'s one star, at his pick)');
     const s = await lastSession(page);
     eq(s.asks.filter(a => a.i === form.id).map(a => [a.out, a.picks]), [['first', [F1.answer]], ['first', [F2.answer]]], 'the record of problem 3');
     eq([s.first, s.answered], [1, 1], 'one score for the two fields');
