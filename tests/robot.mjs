@@ -139,12 +139,13 @@ if (arg('said', '')) fs.writeFileSync(arg('said', ''), JSON.stringify(said));
 const spoken = await page.evaluate(() => (window.__spoken || []).slice()).catch(() => []);
 if (arg('spoken', '')) fs.writeFileSync(arg('spoken', ''), JSON.stringify(spoken));
 /* what the voice said by itself, by role. In a robot run nothing is picked to hear, so every line must be the
-   problem or a count: anything else ("stray") breaks the voice rule (runner.js, THE VOICE). */
+   problem or a count: anything else ("stray") breaks the voice rule (runner.js, THE VOICE). The one exception is
+   'asked': a sheet that opens its answers only after he taps the line (word-bank) reads that line on his tap. */
 const roles = {}, stray = [];
 for (const line of spoken) {
   const role = line.slice(0, Math.max(0, line.indexOf(': ')));
   roles[role] = (roles[role] || 0) + 1;
-  if (role !== 'problem' && role !== 'count') stray.push(line);
+  if (role !== 'problem' && role !== 'count' && role !== 'asked') stray.push(line);
 }
 const out = { sheet, how, plan, size: W + 'x' + H, finished, picks, ms: Date.now() - t0,
   score: s.first + '/' + s.scored, pct: s.pct, helped: s.helped, fixed: s.fixed, shown: s.shown, skipped: s.skipped, fast: s.fast, slowDowns: s.slowDowns,

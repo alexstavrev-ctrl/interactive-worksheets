@@ -110,7 +110,7 @@ export default {
       const words = sheet && sheet.study === 'hear' ? partOf(sheet, item).bank : [];
       return [(sheet && sheet.studyLine) || STUDY, ...words];
     }
-    return [...(item.ask ? [item.ask] : []), spokenLine(item.frame), cueLine(item, sheet), ...(sheet && sheet.praise ? [sheet.praise] : [])];
+    return [...(item.ask ? [item.ask, item.ask + ' ' + spokenLine(item.frame)] : []), spokenLine(item.frame), cueLine(item, sheet), ...(sheet && sheet.praise ? [sheet.praise] : [])];
   },
 
   async run(ctx, item) {

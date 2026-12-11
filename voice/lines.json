@@ -1313,6 +1313,11 @@
    "say": "What is this?"
   },
   {
+   "id": "c0a011ad",
+   "text": "What is this? This is the blank.",
+   "say": "What is this? This is the blank."
+  },
+  {
    "id": "be24b734",
    "text": "This is the blank.",
    "say": "This is the blank."
@@ -1331,6 +1336,11 @@
    "id": "c3850404",
    "text": "The word starts with g.",
    "say": "The word starts with g."
+  },
+  {
+   "id": "069fbac4",
+   "text": "What is this? This is blank.",
+   "say": "What is this? This is blank."
   },
   {
    "id": "2cf9c6fd",
@@ -1356,6 +1366,11 @@
    "id": "27d90cec",
    "text": "The answer starts with a.",
    "say": "The answer starts with a."
+  },
+  {
+   "id": "67277e05",
+   "text": "What is this? This is a blank.",
+   "say": "What is this? This is a blank."
   },
   {
    "id": "1d9bbba4",
