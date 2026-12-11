@@ -50,7 +50,16 @@ page.on('requestfailed', r => { if (!/voice\/clips\.json|assets\/pictures\//.tes
 page.on('response', r => { if (r.status() >= 400 && !/voice\/clips\.json|assets\/pictures\//.test(r.url())) errors.push(r.status() + ': ' + r.url()); });
 
 const says = arg('says', '');
-const url = base + '/index.html?sheet=' + sheet + '&seed=' + seed + (real ? '&marks=1' : '&test=1') + '&hover=' + (how === 'hover' ? 1 : 0) + '&dwell=' + dwell + (from ? '&item=' + from : '') + (says ? '&says=' + says : '') + (arg('day', '') ? '&day=' + arg('day', '') : '') +
+/* a sheet that is not in the app's first packet is opened with the packet it is in (the app loads one packet) */
+const packet = (() => {
+  const dir = new URL('../content/packets/', import.meta.url);
+  for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort()) {
+    const p = JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8'));
+    if ((p.sheets || []).includes(sheet)) return p.id === '2026-11-30-a' ? '' : p.id;
+  }
+  return '';
+})();
+const url = base + '/index.html?sheet=' + sheet + (packet ? '&packet=' + packet : '') + '&seed=' + seed + (real ? '&marks=1' : '&test=1') + '&hover=' + (how === 'hover' ? 1 : 0) + '&dwell=' + dwell + (from ? '&item=' + from : '') + (says ? '&says=' + says : '') + (arg('day', '') ? '&day=' + arg('day', '') : '') +
   (arg('class', '') ? '#n=Testname&c=' + arg('class', '') : '');      // --class Ana:g,Ben,...: a made-up class list, for the Morning Routine's attendance page
 await page.goto(url);
 await page.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('iw1.sessions')) localStorage.removeItem(k); });
