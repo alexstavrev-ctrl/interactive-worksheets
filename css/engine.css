@@ -365,4 +365,7 @@ body.nosound[data-screen]::after{content:"Tap or click once for sound";position:
   .gbtn .ttitle{margin-top:0}
 }
 .gtext{display:contents}
+/* a group of four sheets or fewer (Unique Learning has 2): one row of tiles at the size of a row of eight, centred,
+   not stretched to the whole page */
+.tiles.few{grid-template-columns:repeat(auto-fit,calc(var(--u)*40));grid-auto-rows:calc(var(--u)*52);align-content:center;justify-content:center}
 @media (max-aspect-ratio:1/1){.gtext{display:flex}}

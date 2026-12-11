@@ -91,7 +91,7 @@ export function showHome(app, startSheet, openScores) {
   $('homesub').textContent = g.title;
   back.hidden = false;
   $('adultbtn').hidden = true;
-  box.className = 'tiles';
+  box.className = 'tiles' + (order.length <= 4 ? ' few' : '');
   let doneToday = 0;
   order.forEach((id, k) => {
     const s = app.sheets[id], type = TYPES[s.type];
