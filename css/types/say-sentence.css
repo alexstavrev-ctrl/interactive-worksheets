@@ -1,0 +1,84 @@
+/* SHEET TYPE say-sentence (What Do You Say at Mata Mart?). Two columns: LEFT one white card with the moment (the
+   scene line, the chip "Customer" over the customer's speech bubble, the thing and its price tag); RIGHT his turn
+   (the question, his own speech bubble with the chip "You", or the order slip, and three cards in a column).
+   Sizes from the design of 12/11/2026 (FIX ROUND 2), in --u. Designed for the iPad Pro, landscape, in and out of
+   full screen (1366x1024 and 1366x940): nothing scrolls, nothing overlaps. */
+
+.ss-page{--ss-g:max(calc(var(--u)*4.6),30px);flex:1 1 auto;align-self:stretch;min-height:0;height:100%;display:flex;gap:calc(var(--u)*5);align-items:center;justify-content:center}
+
+/* ---------- LEFT: the moment ---------- */
+.ss-left{flex:0 0 calc(var(--u)*70);box-sizing:border-box;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*2);padding:calc(var(--u)*2.5);
+  background:var(--card);border-radius:calc(var(--u)*3);box-shadow:0 calc(var(--u)*.8) 0 rgba(18,48,92,.18)}
+.ss-scene{margin:0;align-self:flex-start;font:800 calc(var(--u)*4.2)/1.15 var(--body);color:#4A6A96;text-align:left;text-wrap:balance}
+.ss-row{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*2)}
+.ss-chip{flex:none;font:800 calc(var(--u)*3)/1.2 var(--body);color:#4A6A96;white-space:nowrap}
+/* the customer's words, in a speech bubble as wide as the card's inside; its tail on the top edge points up at the chip */
+.ss-says{position:relative;align-self:stretch;box-sizing:border-box;margin:0;min-height:calc(var(--u)*16);display:flex;align-items:center;
+  padding:calc(var(--u)*1.6) calc(var(--u)*2.6);background:#fff;border:calc(var(--u)*.45) solid var(--ink);border-radius:calc(var(--u)*3);
+  font:800 calc(var(--u)*5.6)/1.1 var(--display);color:var(--ink);text-wrap:balance}
+.ss-says::before{content:"";position:absolute;left:calc(var(--u)*6);top:calc(var(--u)*-1.45);width:calc(var(--u)*2.4);height:calc(var(--u)*2.4);box-sizing:border-box;
+  background:#fff;border-left:calc(var(--u)*.45) solid var(--ink);border-top:calc(var(--u)*.45) solid var(--ink);transform:rotate(45deg)}
+/* the thing the customer talks about, and on the price problem its tag */
+.ss-thing{position:relative;flex:none;align-self:center;width:calc(var(--u)*24);height:calc(var(--u)*24)}
+.ss-thing img.pic{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ss-tag{position:absolute;top:0;right:calc(var(--u)*-2.4);transform:rotate(6deg);background:var(--sun);color:var(--ink);border-radius:99px;white-space:nowrap;
+  padding:.16em .5em .1em;font-family:var(--display);font-weight:800;line-height:1;font-size:calc(var(--u)*6);box-shadow:0 calc(var(--u)*.5) 0 #C7960F}
+
+/* ---------- RIGHT: his turn ---------- */
+.ss-right{flex:1 1 0;min-width:0;align-self:stretch;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*3.2);padding-block:calc(var(--u)*1)}
+.ss-ask{flex:none;align-self:flex-start;text-align:left;font-size:calc(var(--u)*5.4)}
+/* his own speech bubble: dashed and empty until his right pick writes his words in; its tail at the lower right
+   points down at the chip "You" under its right end */
+.ss-minewrap{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:calc(var(--u)*1.6)}
+.ss-mine{--ss-line:var(--blue);position:relative;align-self:stretch;box-sizing:border-box;min-height:calc(var(--u)*11);display:flex;align-items:center;
+  padding:calc(var(--u)*1) calc(var(--u)*2.6);background:#fff;border:calc(var(--u)*.45) dashed var(--ss-line);border-radius:calc(var(--u)*3);
+  font:800 calc(var(--u)*4.8)/1.15 var(--body);color:var(--ink);transition:background-color .3s,border-color .3s}
+.ss-mine::after{content:"";position:absolute;right:calc(var(--u)*4.2);bottom:calc(var(--u)*-1.45);width:calc(var(--u)*2.4);height:calc(var(--u)*2.4);box-sizing:border-box;
+  background:inherit;border-right:calc(var(--u)*.45) solid var(--ss-line);border-bottom:calc(var(--u)*.45) solid var(--ss-line);transform:rotate(45deg)}
+.ss-mine.ss-typing{border-style:solid}
+.ss-mine.ss-filled{--ss-line:var(--go);border-style:solid;background:#E6F8EE}
+.ss-you{margin-right:calc(var(--u)*3)}
+.ss-caret{display:none;flex:0 0 auto;width:calc(var(--u)*.5);height:1.05em;margin-left:calc(var(--u)*.4);border-radius:99px;background:var(--blue)}
+.ss-typing .ss-caret{display:block;animation:ss-blink .5s steps(1) infinite}
+@keyframes ss-blink{50%{opacity:0}}
+
+/* the order slip (the form problem): a paper card, its title in a pale band, two rows: the printed label and its blank */
+.ss-slip{flex:none;box-sizing:border-box;background:#fff;border:calc(var(--u)*.3) solid var(--ink);border-radius:calc(var(--u)*1);overflow:hidden}
+.ss-sliphead{background:#E8EEF7;padding:calc(var(--u)*.7) calc(var(--u)*2);font:800 calc(var(--u)*3.4)/calc(var(--u)*4.1) var(--body);color:var(--ink);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.ss-fields{display:flex;flex-direction:column;gap:calc(var(--u)*1.4);padding:calc(var(--u)*1.4) calc(var(--u)*2)}
+.ss-field{display:flex;align-items:center;gap:calc(var(--u)*2);height:calc(var(--u)*7)}
+.ss-flabel{flex:0 0 calc(var(--u)*26);white-space:nowrap;font:800 calc(var(--u)*4.4)/1 var(--body);color:var(--ink)}
+/* a blank: waiting (grey line), NOW (the reading sheet's dashed blue line and a pale blue fill), filled (green line) */
+.ss-blank{flex:1 1 0;min-width:0;box-sizing:border-box;min-height:calc(var(--u)*7);display:flex;align-items:center;padding:0 calc(var(--u)*1.6);
+  font:800 calc(var(--u)*4.8)/1 var(--body);color:var(--ink);border-bottom:calc(var(--u)*.45) solid #9FB2CC;transition:background-color .3s}
+.ss-blank.ss-now,.ss-blank.ss-typing{border-bottom:calc(var(--u)*.6) dashed var(--blue);background:#EAF2FF}
+.ss-blank.ss-filled{border-bottom:calc(var(--u)*.6) solid var(--go);background:none}
+
+/* three cards in a column: they share the room there is, 12u to 15u high, all the same height. 2.5u kept free at
+   the right for the engine's check / X badge. A card picked wrong fades in place and keeps its space. */
+.ss-cards{flex:1 1 auto;display:flex;flex-direction:column;gap:var(--ss-g);padding-right:calc(var(--u)*2.5);
+  min-height:calc(var(--u)*36 + var(--ss-g)*2);max-height:calc(var(--u)*45 + var(--ss-g)*2)}
+.choice.ss-card{flex:1 1 calc(var(--u)*12);min-height:calc(var(--u)*12);max-height:calc(var(--u)*15);box-sizing:border-box;margin:0;width:100%;
+  flex-direction:row;align-items:center;justify-content:flex-start;gap:calc(var(--u)*2.4);padding:0 calc(var(--u)*3) 0 calc(var(--u)*2.4);
+  border-radius:calc(var(--u)*2.4);background:var(--card);box-shadow:0 calc(var(--u)*.6) 0 rgba(18,48,92,.14);text-align:left}
+.ss-ring{flex:0 0 calc(var(--u)*4.4);height:calc(var(--u)*4.4);box-sizing:border-box;border-radius:50%;border:calc(var(--u)*.75) solid var(--blue);background:#fff;transition:background-color .2s,border-color .2s}
+.ss-text{flex:1 1 0;min-width:0;font:800 calc(var(--u)*4.8)/1.15 var(--body);color:var(--ink);text-wrap:balance}
+.ss-card.yes .ss-ring{border-color:var(--go);background:var(--go)}
+.ss-card.no .ss-ring{border-color:var(--stop)}
+
+/* the model: what the customer said pulses once, then the place of the fact (the tag, the thing, the open blank) */
+.ss-pulse{animation:ss-pulse .9s ease-in-out 1}
+@keyframes ss-pulse{50%{transform:scale(1.04);box-shadow:0 0 0 calc(var(--u)*1.1) var(--sun)}}
+.ss-tag.ss-pulse{animation-name:ss-pulse-tag}
+@keyframes ss-pulse-tag{50%{transform:rotate(6deg) scale(1.18);box-shadow:0 calc(var(--u)*.5) 0 #C7960F,0 0 0 calc(var(--u)*1.1) var(--sun)}}
+
+/* tall or narrow screen (not an iPad case; it only has to hold together): the moment on top, his turn under it */
+@media (max-aspect-ratio:1/1){
+  .ss-page{flex-direction:column;align-items:stretch;gap:calc(var(--u)*3)}
+  .ss-left{flex:none;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .ss-scene{flex:1 1 100%}
+  .ss-row{flex:1 1 0;min-width:0}
+  .ss-right{flex:1 1 auto}
+}
+
+@media (prefers-reduced-motion:reduce){.ss-pulse,.ss-caret,.ss-mine,.ss-blank,.ss-ring{animation:none!important;transition:none!important}}

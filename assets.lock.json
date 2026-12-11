@@ -197,6 +197,18 @@
    "ref": "'chair-empty'",
    "screens": "R0001-A/R0001-B Morning Routine"
   },
+  "assets/pictures/chips.png": {
+   "asset": "picture.chips",
+   "version": 1,
+   "lib": "images/pictures/chips.png",
+   "sha256": "ef8137966bff0c85c2ac1c8375f43703882669a30ca058d59b78147dd1e9cb8a",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"chips\"",
+   "screens": "E0105-A What Do You Say at Mata Mart?"
+  },
   "assets/pictures/classmate-boy.png": {
    "asset": "morning.classmate-boy",
    "version": 1,
@@ -773,6 +785,18 @@
    "ref": "\"sandwich\"",
    "screens": "M0133-D What's Next?"
   },
+  "assets/pictures/shoppingbag.png": {
+   "asset": "picture.shoppingbag",
+   "version": 1,
+   "lib": "images/pictures/shoppingbag.png",
+   "sha256": "dd0e749d53f90a03fe27ffd317d89b75cd62eb5b0c0f405bfaf9ffe478d41c55",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"shoppingbag\"",
+   "screens": "E0105-A What Do You Say at Mata Mart?"
+  },
   "assets/pictures/soap.png": {
    "asset": "picture.soap",
    "version": 1,
@@ -808,6 +832,18 @@
    ],
    "ref": "\"speech\"",
    "screens": "R0001-A/R0001-B Morning Routine"
+  },
+  "assets/pictures/store.png": {
+   "asset": "picture.store",
+   "version": 1,
+   "lib": "images/pictures/store.png",
+   "sha256": "cdd77d663ef539e7d26be2433b17a7182ed2ccedc8b25c9b77cb041177a97b3e",
+   "px": [
+    512,
+    512
+   ],
+   "ref": "\"pictures/store\"",
+   "screens": "E0105-A What Do You Say at Mata Mart?"
   },
   "assets/pictures/towel.png": {
    "asset": "picture.towel",

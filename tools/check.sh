@@ -93,6 +93,11 @@ node tests/roster.mjs
 step "Morning Routine, the class sheet's marks: Fix a mark at any moment keeps help and misses, a new class list or student never takes old marks"
 node --experimental-vm-modules --no-warnings tests/roll-logic.mjs
 
+# ======== say-sentence (What Do You Say at Mata Mart?) ========
+step "What Do You Say at Mata Mart?: the fit on the iPad Pro, the voice, the order slip's two fields with one score, the record, the cards' places"
+node tests/say-sentence.mjs
+# ======== end say-sentence ========
+
 step "The robot plays every sheet"
 if [ "${FULL:-}" = 1 ]; then node tests/all.mjs; else node tests/all.mjs --quick; fi
 

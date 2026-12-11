@@ -75,5 +75,85 @@ for (const [rule, what, brk, form, day] of BREAKS) {
   console.log((got.length ? 'ok   found  ' : 'FAIL MISSED ') + rule.padEnd(15) + what + (got.length ? '\n              -> ' + got[0].slice(rule.length + 2) : ''));
   if (!got.length) fail++;
 }
+/* ======== BEGIN say-sentence (What Do You Say at Mata Mart?): content rules 1 to 20 of tools/check_content.mjs ========
+   Each break spoils a copy of E0105-A in one way; tools/check_content.mjs, run on a scratch copy of the site that holds
+   the broken sheet, must name it under that rule ("rule N: ..."). The sheet as it is must pass.
+   Rule 13's "the middle number" has no break: a form problem has as many item fields as count fields, so the count
+   fields are never more than half of the scored choice sets and that one rule can never get more than half. */
+{
+  const { execFileSync } = await import('node:child_process');
+  const os = await import('node:os');
+  const SS = 'E0105-A';
+  const ssItem = (s, id) => s.items.find(i => i.id === id);
+  const ssField = (s, id) => ssItem(s, '3').slip.fields.find(f => f.id === id);
+  const SS_BREAKS = [
+    [1, 'problem 2 practises "greeting"', s => { ssItem(s, '2').practises = 'greeting'; }],
+    [2, 'a scene line of 9 words', s => { ssItem(s, '1').scene = 'The customer looks all over the store for water.'; }],
+    [3, 'problem 1 has no picture', s => { delete ssItem(s, '1').picture; }],
+    [3, 'the slip has one field only (the count field taken off)', s => { ssItem(s, '3').slip.fields.pop(); }],
+    [3, 'the slip\'s fields in the order count, item', s => { ssItem(s, '3').slip.fields.reverse(); }],
+    [4, 'problem 2\'s customer line "Are the chips $2?"', s => { ssItem(s, '2').says = 'Are the chips $2?'; }],
+    [5, 'two cards with the same text', s => { const c = ssItem(s, '1').choices; c[1] = { ...c[0] }; }],
+    [5, 'the item field with "chips" twice', s => { const f = ssField(s, 'item'); f.choices[2] = { text: 'chips', thing: 'chips' }; }],
+    [5, 'problem 3 has a choices list and an answer of its own', s => { const i = ssItem(s, '3'); i.choices = ssItem(s, '1').choices; i.answer = 'Yes, we have water here.'; }],
+    [6, 'the "$5" card says "$3" (its price stays 5)', s => { ssItem(s, '2').choices.find(c => c.price === 5).text = 'The chips are $3 a bag.'; }],
+    [6, 'the slip choice "sodas" for the thing soda', s => { const f = ssField(s, 'item'); f.choices.find(c => c.thing === 'soda').text = 'sodas'; f.answer = 'sodas'; }],
+    [6, 'the slip choice "two" for the count 2', s => { const f = ssField(s, 'count'); f.choices.find(c => c.count === 2).text = 'two'; f.answer = 'two'; }],
+    [7, 'the answer is a wrong card\'s text', s => { ssItem(s, '1').answer = 'Yes, we have chips here.'; }],
+    [7, 'the item field\'s answer is "chips"', s => { ssField(s, 'item').answer = 'chips'; }],
+    [7, 'a count field with no 2 in it (3, 4, 1)', s => { const f = ssField(s, 'count'); f.choices = [{ text: '3', count: 3 }, { text: '4', count: 4 }, { text: '1', count: 1 }]; f.answer = '4'; }],
+    [8, 'a card with two wrong facts ("The soda is $5 a bag." on problem 2)', s => { const c = ssItem(s, '2').choices; c[c.findIndex(x => x.price === 5)] = { text: 'The soda is $5 a bag.', for: 'price', thing: 'soda', price: 5 }; }],
+    [9, 'problem 1 with two wrong-item cards and no card for another moment', s => { const c = ssItem(s, '1').choices; c[2] = { text: 'Yes, we have soda here.', for: 'have', thing: 'soda' }; }],
+    [9, 'the wrong number 5 in place of 3 (3 away)', s => { const f = ssField(s, 'count'); f.choices[0] = { text: '5', count: 5 }; }],
+    [9, 'the wrong number 0 in place of 1 (less than 1)', s => { const f = ssField(s, 'count'); f.choices[2] = { text: '0', count: 0 }; }],
+    [10, 'a card of 43 characters beside cards of 24', s => { ssItem(s, '1').choices[1].text = 'Yes, we have chips here, by the front door.'; }],
+    [10, 'the slip item "watermelon" (10 characters) beside "soda" (4)', s => { const f = ssField(s, 'item'); f.choices[0] = { text: 'watermelon', thing: 'watermelon' }; }],
+    [11, 'a picture that is not in the app', s => { ssItem(s, '1').picture = 'water-unicorn'; }],
+    [11, 'problem 2 with who: "classmate-girl"', s => { ssItem(s, '2').who = 'classmate-girl'; }],
+    [12, 'the sheet without problem 3 (no scored form)', s => { s.items = s.items.filter(i => i.id !== '3'); }],
+    [13, 'the right cards of 1, 2 and 4 made the one longest (3 of 5)', s => {
+      for (const [id, from, to] of [['1', 'Yes, we have water here.', 'Yes, we have water in here.'], ['2', 'The chips are $2 a bag.', 'The chips are $2 a bag now.'], ['4', 'You\'re welcome. Goodbye!', 'You\'re welcome. Goodbye now!']]) {
+        const i = ssItem(s, id); i.choices.find(c => c.text === from).text = to; i.answer = to;
+      } }],
+    [14, 'the goodbye card "You\'re welcome. Goodbye!" tagged for arrive', s => { ssItem(s, 't').choices.find(c => c.for === 'leave').for = 'arrive'; }],
+    [14, 'problem 1\'s card B is "2 chips, here you go." (starts with a digit: marks order)', s => { ssItem(s, '1').choices[1].text = '2 chips, here you go.'; }],
+    [15, 'the customer line "Thank you!" under the moment arrive', s => { ssItem(s, 't').says = 'Thank you!'; }],
+    [15, 'problem 3\'s customer line "I want sodas, please." (no number)', s => { ssItem(s, '3').says = 'I want sodas, please.'; }],
+    [16, 'problem 1 with the picture "chips"', s => { ssItem(s, '1').picture = 'chips'; }],
+    [17, 'fixedOrder: true', s => { s.fixedOrder = true; }],
+    [18, 'problem 4\'s third card is Do it together\'s third card (the same three)', s => { ssItem(s, '4').choices[2] = { ...ssItem(s, 't').choices[2] }; }],
+    [18, 'a copy of problem 3 added as a problem 5', s => { s.items.push({ ...JSON.parse(JSON.stringify(ssItem(s, '3'))), id: '5', label: '5' }); }],
+    [19, 'problem 4\'s third card is "The chips are $2 a bag." (both wrong cards were right answers before)', s => { ssItem(s, '4').choices[2] = { text: 'The chips are $2 a bag.', for: 'price', thing: 'chips', price: 2 }; }],
+    [20, 'the wrong item "chips" on the slip replaced by "juice" (the thing of no problem)', s => { const f = ssField(s, 'item'); f.choices[f.choices.findIndex(c => c.thing === 'chips')] = { text: 'juice', thing: 'juice' }; }]
+  ];
+  /* a scratch copy of the site: the tools and content copied, the rest linked; the sheet's file is the broken one */
+  const ssRun = sheet => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'iw-ss-rules-'));
+    try {
+      for (const d of ['js', 'assets']) fs.symlinkSync(path.join(root, d), path.join(dir, d));
+      fs.copyFileSync(path.join(root, 'assets.lock.json'), path.join(dir, 'assets.lock.json'));
+      fs.cpSync(path.join(root, 'tools'), path.join(dir, 'tools'), { recursive: true });
+      fs.cpSync(path.join(root, 'content'), path.join(dir, 'content'), { recursive: true });
+      fs.writeFileSync(path.join(dir, 'content', 'sheets', SS + '.json'), JSON.stringify(sheet, null, 1));
+      let out = '';
+      try { out = execFileSync(process.execPath, [path.join(dir, 'tools', 'check_content.mjs')], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); }
+      catch (e) { out = String(e.stdout || '') + String(e.stderr || ''); }
+      return out.split('\n').filter(l => l.startsWith(SS + '.json')).map(l => l.slice(SS.length + 7));
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  };
+  const got0 = ssRun(load(SS));
+  console.log((got0.length ? 'FAIL ' : 'ok   ') + SS + ' as it is: ' + (got0.length ? got0.join(' | ') : 'passes'));
+  if (got0.length) fail++;
+  for (const [n, what, brk] of SS_BREAKS) {
+    const s = load(SS);
+    try { brk(s); } catch (e) { console.log('FAIL the break could not be made (' + what + '): ' + e.message); fail++; continue; }
+    const got = ssRun(s).filter(x => x.includes('rule ' + n + ': '));
+    console.log((got.length ? 'ok   found  ' : 'FAIL MISSED ') + ('rule ' + n).padEnd(15) + what + (got.length ? '\n              -> ' + got[0] : ''));
+    if (!got.length) fail++;
+  }
+  BREAKS.push(...SS_BREAKS);
+}
+/* ======== END say-sentence ======== */
+
 console.log(fail ? `\nFAIL (${fail})` : `\nALL CONTENT RULES HOLD: ${BREAKS.length} breaks, each found; the sheets as they are pass on every one of their days`);
 process.exit(fail ? 1 : 0);

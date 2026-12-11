@@ -228,6 +228,179 @@ function wordBank(s, here) {
   });
   if (s.items.some(i => i.kind !== 'study' && !(i.part >= 0 && i.part < parts.length))) here('word-bank: a problem names a part that is not there');
 }
+/* ======== BEGIN say-sentence (What Do You Say at Mata Mart?): content rules 1 to 20 ========
+   From the design of 12/11/2026 (FIX ROUND 2, with the check's SHOULD FIX 1: a wrong number is 1 or 2 away, and "the
+   middle number" is one of rule 13's simple rules). Each message starts with its rule's number. Which choice fits and
+   the name of a wrong one come from js/types/say-sentence-facts.js, the module the sheet type uses.
+     RULES['say-sentence']       one problem: rules 1 to 11, 14, 15, 16
+     SET_RULES['say-sentence']   the scored problems together: rules 12, 13
+     SAY_SHEET(s, here)          the whole sheet, Do it together included: rules 17 to 20 (called in the sheet loop) */
+import { MOMENTS as SS_MOMENTS, fits as ssFits, mistake as ssMistake, fieldFits as ssFieldFits, fieldMistake as ssFieldMistake,
+  words as ssWords, cardMoments as ssCardMoments, lineMoments as ssLineMoments } from '../js/types/say-sentence-facts.js';
+const SS_KIND = { arrive: 'greeting', leave: 'greeting', have: 'question', price: 'question', order: 'form' };
+const SS_FACTS_OF = { arrive: [], leave: [], have: ['thing'], price: ['thing', 'price'], order: ['thing', 'count'] };
+const SS_ALL_FACTS = ['thing', 'price', 'count'];
+const ssPieces = t => String(t == null ? '' : t).trim().split(/\s+/).filter(Boolean);      // rule 2: a word = a piece between spaces
+const ssSame = (a, b) => a.length === b.length && a.every((x, k) => x === b[k]);
+/* the choice sets of a problem, in the order he meets them: a card problem has one, the form problem one per field */
+function ssSets(i) {
+  if (i.slip && Array.isArray(i.slip.fields)) return i.slip.fields.map(f => ({ i, field: f, choices: f.choices || [], answer: f.answer, name: i.id + ' ' + (f.what || f.id) }));
+  return [{ i, field: null, choices: i.choices || [], answer: i.answer, name: String(i.id) }];
+}
+RULES['say-sentence'] = (i, say, where) => {
+  const r = (n, m) => say('rule ' + n + ': ' + m);
+  const m = i.moment, isForm = m === 'order';
+  /* 1 */
+  if (!SS_MOMENTS.includes(m)) r(1, '"moment" must be one of ' + SS_MOMENTS.join(', ') + ' (not "' + m + '")');
+  else if (i.practises !== SS_KIND[m]) r(1, 'a problem of the moment ' + m + ' practises "' + SS_KIND[m] + '", not "' + i.practises + '"');
+  /* 2 */
+  if (!i.scene || !i.says) r(2, 'needs its "scene" line and the customer\'s words ("says")');
+  for (const k of ['scene', 'says']) if (i[k] && ssPieces(i[k]).length > 8) r(2, 'the ' + k + ' line has ' + ssPieces(i[k]).length + ' words (8 at the most): "' + i[k] + '"');
+  if (!isForm) for (const c of i.choices || []) if (ssPieces(c.text).length > 7) r(2, 'the card "' + c.text + '" has ' + ssPieces(c.text).length + ' words (7 at the most)');
+  if (i.slip && Array.isArray(i.slip.fields)) for (const f of i.slip.fields) for (const c of f.choices || []) if (ssPieces(c.text).length !== 1) r(2, 'the slip choice "' + c.text + '" is not one word');
+  /* 3 */
+  if (SS_FACTS_OF[m]) {
+    const want = SS_FACTS_OF[m], has = SS_ALL_FACTS.filter(f => i[f] != null);
+    if (!ssSame(has, want)) r(3, 'the facts of a ' + m + ' problem are ' + (want.join(' + ') || 'none') + ' (it has ' + (has.join(' + ') || 'none') + ')');
+    if (i.price != null && !(Number.isInteger(i.price) && i.price > 0)) r(3, 'the price is whole dollars');
+    if (i.count != null && !(Number.isInteger(i.count) && i.count > 0)) r(3, 'the count is a whole number, 1 or more');
+    if ((m === 'have' || m === 'price') && !i.picture) r(3, 'a ' + m + ' problem needs a "picture" of the thing');
+  }
+  if (isForm !== !!i.slip) r(3, isForm ? 'the order problem needs its "slip"' : 'only the order problem has a "slip"');
+  if (i.slip) {
+    const fs2 = i.slip.fields;
+    if (!i.slip.title) r(3, 'the slip has no "title"');
+    if (!Array.isArray(fs2) || fs2.length !== 2) r(3, 'the slip has exactly two fields (it has ' + (Array.isArray(fs2) ? fs2.length : 'none') + ')');
+    else {
+      if (fs2[0].id !== 'item' || fs2[0].fact !== 'thing' || fs2[1].id !== 'count' || fs2[1].fact !== 'count') r(3, 'the slip\'s fields are, in this order, "item" (fact thing) and "count" (fact count)');
+      for (const f of fs2) { if (!/:$/.test(f.label || '')) r(3, 'the field ' + f.id + ' needs a printed "label" that ends with ":"'); if (!f.what) r(3, 'the field ' + f.id + ' needs its "what" (the record\'s name)'); }
+      if (fs2[0].what && fs2[0].what === fs2[1].what) r(3, 'the two fields have the same "what"');
+    }
+  }
+  /* 4 */
+  if ((m === 'have' || m === 'price' || isForm) && i.thing && !String(i.says || '').toLowerCase().includes(String(i.thing).toLowerCase())) r(4, 'the customer\'s words do not hold the thing "' + i.thing + '"');
+  if (isForm && i.count != null && !ssWords(i.says).includes(String(i.count))) r(4, 'the customer\'s words do not hold the count ' + i.count + ' as a word');
+  if (String(i.says || '').includes('$')) r(4, 'the customer\'s words hold a "$" (the price is on the tag only)');
+  /* 5 */
+  const sets = ssSets(i);
+  for (const st of sets) {
+    const texts = st.choices.map(c => c.text);
+    if (st.choices.length !== 3 || new Set(texts).size !== 3) r(5, 'the choice set ' + st.name + ' needs exactly three choices with three different texts');
+  }
+  if (isForm) {
+    if (i.choices || i.answer != null) r(5, 'the form problem has no "choices" and no "answer" of its own (each slip field has them)');
+    if (i.slip && Array.isArray(i.slip.fields)) for (const f of i.slip.fields) for (const c of f.choices || []) {
+      const extra = Object.keys(c).filter(k => k !== 'text' && k !== f.fact);
+      if (!c.text || c[f.fact] == null || extra.length) r(5, 'the slip choice "' + c.text + '" carries its text and exactly its field\'s fact (' + f.fact + ')' + (extra.length ? '; it also has ' + extra.join(', ') : ''));
+    }
+  } else for (const c of i.choices || []) {
+    if (!c.text || !['arrive', 'leave', 'have', 'price'].includes(c.for)) { r(5, 'the card "' + c.text + '" needs its text and a "for" of arrive, leave, have or price'); continue; }
+    const has = SS_ALL_FACTS.filter(f => c[f] != null);
+    if (!ssSame(has, SS_FACTS_OF[c.for])) r(5, 'the card "' + c.text + '" (for ' + c.for + ') carries the facts ' + (SS_FACTS_OF[c.for].join(' + ') || 'none') + ' (it has ' + (has.join(' + ') || 'none') + ')');
+  }
+  /* 6 */
+  if (!isForm) for (const c of i.choices || []) {
+    const t = String(c.text || '');
+    if ((c.for === 'have' || c.for === 'price') && c.thing && !t.toLowerCase().includes(String(c.thing).toLowerCase())) r(6, 'the card "' + t + '" does not hold its thing "' + c.thing + '"');
+    if (c.for === 'price') { const d = t.split('$'), digits = d.length === 2 ? (d[1].match(/^[0-9]+/) || [''])[0] : ''; if (!digits || +digits !== c.price) r(6, 'the price card "' + t + '" holds one "$" and its price ' + c.price + ' right after it'); }
+    if ((c.for === 'arrive' || c.for === 'leave') && /[$0-9]/.test(t)) r(6, 'the card "' + t + '" for ' + c.for + ' holds a "$" or a digit');
+    if (!/[.!?]$/.test(t)) r(6, 'the card "' + t + '" does not end with . ! or ?');
+  }
+  if (i.slip && Array.isArray(i.slip.fields)) for (const f of i.slip.fields) for (const c of f.choices || []) {
+    const t = String(c.text);
+    if (f.fact === 'thing' && !(/^[a-z]+$/.test(t) && t === String(c.thing))) r(6, 'the slip choice "' + t + '" is exactly its thing\'s word in small letters ("' + c.thing + '")');
+    if (f.fact === 'count' && !(/^[0-9]+$/.test(t) && +t === c.count)) r(6, 'the slip choice "' + t + '" is exactly its count in digits (' + c.count + ')');
+  }
+  /* 7, 8 */
+  for (const st of sets) {
+    const ok = c => st.field ? ssFieldFits(i, st.field, c) : ssFits(i, c);
+    const right = st.choices.filter(ok);
+    if (right.length !== 1) r(7, 'the choice set ' + st.name + ' has ' + right.length + ' right choices (exactly one)');
+    else if (right[0].text !== st.answer) r(7, 'the answer of ' + st.name + ' is "' + st.answer + '", but the right choice is "' + right[0].text + '"');
+    for (const c of st.choices) if (!ok(c) && !(st.field ? ssFieldMistake(i, st.field, c) : ssMistake(i, c))) r(8, 'the wrong choice "' + c.text + '" of ' + st.name + ' has no one name (two wrong facts, or no difference)');
+  }
+  /* 9 */
+  if (m === 'have' || m === 'price') {
+    const names = (i.choices || []).filter(c => !ssFits(i, c)).map(c => ssMistake(i, c));
+    if (!names.some(n => n && n !== 'another moment')) r(9, 'a ' + m + ' problem needs a card with one wrong fact');
+    if (!names.includes('another moment')) r(9, 'a ' + m + ' problem needs a card for another moment');
+  }
+  if (isForm && i.slip && Array.isArray(i.slip.fields)) {
+    const f = i.slip.fields.find(x => x.fact === 'count');
+    const wrong = f ? (f.choices || []).filter(c => !ssFieldFits(i, f, c)).map(c => c.count) : [];
+    for (const n of wrong) if (!(Number.isInteger(n) && n >= 1 && Math.abs(n - i.count) >= 1 && Math.abs(n - i.count) <= 2)) r(9, 'the wrong number ' + n + ' is not 1 or 2 away from the order\'s ' + i.count + ' (and at least 1)');
+    if (new Set(wrong).size !== wrong.length) r(9, 'the two wrong numbers are the same');
+  }
+  /* 10 */
+  for (const st of sets) {
+    const ls = st.choices.map(c => String(c.text || '').length);
+    if (ls.length && Math.max(...ls) > 1.4 * Math.min(...ls) + 2) r(10, 'the choices of ' + st.name + ' are too far apart in length (' + ls.join(' / ') + ')');
+  }
+  /* 11 */
+  if (i.picture) { if (!fs.existsSync(path.join(root, 'assets', 'pictures', i.picture + '.png'))) r(11, 'the picture "' + i.picture + '" is not a picture of the app'); else picture(i.picture, where); }
+  if (i.who != null) r(11, 'a problem has no "who": the type draws no picture of the customer');
+  /* 14 */
+  if (!isForm) for (const c of i.choices || []) { const got = ssCardMoments(c.text); if (!ssSame(got, [c.for])) r(14, 'the card "' + c.text + '" is for ' + c.for + ', but its words mark ' + (got.join(' + ') || 'no moment')); }
+  /* 15 */
+  const lm = ssLineMoments(i.says);
+  if (!ssSame(lm, [m])) r(15, 'the customer\'s words "' + i.says + '" mark ' + (lm.join(' + ') || 'no moment') + ', not ' + m);
+  if (m === 'arrive' && String(i.says || '').includes('?')) r(15, 'a greeting line holds no "?"');
+  if ((m === 'have' || m === 'price') && !/\?$/.test(i.says || '')) r(15, 'a ' + m + ' line ends with "?"');
+  /* 16 */
+  if (i.thing && i.picture && !String(i.picture).toLowerCase().includes(String(i.thing).toLowerCase())) r(16, 'the picture "' + i.picture + '" does not belong to the thing "' + i.thing + '"');
+};
+SET_RULES['say-sentence'] = (scored, here) => {
+  const r = (n, m) => here('rule ' + n + ': ' + m);
+  /* 12 */
+  for (const k of ['greeting', 'question', 'form']) if (!scored.some(i => i.practises === k)) r(12, 'no scored problem of the kind ' + k);
+  /* 13: no simple wrong rule gets more than half of the scored choice sets */
+  const sets = scored.flatMap(ssSets);
+  const only = (list, val) => { const at = list.map((x, k) => x === val ? k : -1).filter(k => k >= 0); return at.length === 1 ? at[0] : -1; };
+  const simple = {
+    'the one longest': st => { const l = st.choices.map(c => String(c.text).length); return only(l, Math.max(...l)); },
+    'the one shortest': st => { const l = st.choices.map(c => String(c.text).length); return only(l, Math.min(...l)); },
+    'the one with most of the customer\'s words': st => {
+      const w = new Set(ssWords(st.i.says));
+      const n = st.choices.map(c => new Set(ssWords(c.text).filter(x => w.has(x))).size);
+      return only(n, Math.max(...n));
+    },
+    'the middle number': st => {
+      if (!st.field || st.field.fact !== 'count' || st.choices.length !== 3 || !st.choices.every(c => /^[0-9]+$/.test(String(c.text)))) return -1;
+      const n = st.choices.map(c => +c.text), sorted = n.slice().sort((a, b) => a - b);
+      return sorted[0] < sorted[1] && sorted[1] < sorted[2] ? n.indexOf(sorted[1]) : -1;
+    }
+  };
+  for (const [rule, pick] of Object.entries(simple)) {
+    const got = sets.filter(st => { const k = st.choices.length ? pick(st) : -1; return k >= 0 && st.choices[k].text === st.answer; }).map(st => st.name);
+    if (got.length * 2 > sets.length) r(13, 'the simple wrong rule "' + rule + '" gets ' + got.length + ' of the ' + sets.length + ' scored choice sets (' + got.join(', ') + ')');
+  }
+};
+function SAY_SHEET(s, here) {
+  const r = (n, m) => here('rule ' + n + ': ' + m);
+  /* 17 */
+  const kinds = Array.isArray(s.kinds) ? s.kinds : [];
+  if (!ssSame(kinds.map(k => k.id).sort(), ['form', 'greeting', 'question']) || kinds.some(k => !k.name)) r(17, '"kinds" are exactly greeting, question and form, each with a name');
+  if (s.fixedOrder) r(17, 'the sheet has no "fixedOrder" (the engine gives the choices a new order each session)');
+  /* 18, 19: every choice set of the sheet in order, Do it together included */
+  const sets = s.items.flatMap(i => ssSets(i).map(st => Object.assign(st, { scored: !i.guided })));
+  const key = st => st.choices.map(c => c.text).slice().sort().join('\n');
+  sets.forEach((st, k) => {
+    if (!st.scored) return;
+    const before = sets.slice(0, k);
+    const same = before.find(b => key(b) === key(st));
+    if (same) r(18, 'the choice set ' + st.name + ' shows the same three choices as ' + same.name);
+    const wrong = st.choices.filter(c => c.text !== st.answer), answers = new Set(before.map(b => b.answer));
+    if (wrong.length && wrong.every(c => answers.has(c.text))) r(19, 'in ' + st.name + ' every wrong choice was a right answer before: crossing them off gives the answer');
+  });
+  /* 20: a wrong item on the slip is the thing of another problem of the sheet */
+  for (const i of s.items) {
+    const f = i.slip && Array.isArray(i.slip.fields) ? i.slip.fields.find(x => x.fact === 'thing') : null;
+    if (!f) continue;
+    const others = new Set(s.items.filter(x => x !== i && x.thing).map(x => x.thing));
+    for (const c of f.choices || []) if (c.thing !== i.thing && !others.has(c.thing)) r(20, 'the wrong item "' + c.text + '" on the slip of ' + i.id + ' is the thing of no other problem of the sheet');
+  }
+}
+/* ======== END say-sentence ======== */
 
 const sheets = {};
 for (const f of fs.readdirSync(path.join(root, 'content', 'sheets')).filter(f => f.endsWith('.json')).sort()) {
@@ -309,6 +482,8 @@ for (const f of fs.readdirSync(path.join(root, 'content', 'sheets')).filter(f =>
   /* ---- calc-story: the sheet's rules see ALL its problems (one sign, the guided one too; no place three times running) ---- */
   if (s.type === 'calc-story') { try { calcSheet(s, here); } catch (e) { here('the calculator sheet could not be checked: ' + e.message); } }
   /* ---- end calc-story ---- */
+  /* ======== say-sentence: the whole sheet, rules 17 to 20 (the block above) ======== */
+  if (s.type === 'say-sentence') { try { SAY_SHEET(s, here); } catch (e) { here('the sheet could not be checked as a whole: ' + e.message); } }
   try { if (SET_RULES[s.type]) SET_RULES[s.type](s.items.filter(i => !i.guided), here); }
   catch (e) { here('the scored problems could not be checked together: ' + e.message); }
 }

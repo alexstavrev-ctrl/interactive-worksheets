@@ -35,6 +35,7 @@ js/engine/phrases.js    every line the engine itself says
 js/engine/words.js      numbers, money and clock times as spoken words
 js/engine/screens/      home, result, menu, scores
 js/types/index.js       the list of sheet types
+js/types/say-sentence-facts.js   which card fits a Mata Mart moment (the type say-sentence and the content check share it)
 js/parts/               bill.js, picture.js, clock.js, timeline.js
 content/                sheets and packets
 voice/lines.json        every line the app can say        voice/clips.json + voice/clips/   the recorded voice
@@ -46,7 +47,8 @@ tests/                  robot.mjs (plays one sheet), all.mjs (every sheet, every
                         pay.mjs (Pay at Mata Mart: a response in steps), total-type.mjs (Total the Bills Part A: the number pad), finish-sentence.mjs (Where and When?: the answer sentence), grid-stop.mjs (Fill In the Grid: the stop between the parts), together.mjs (the "Do it together" cue right after the directions), schedule.mjs (What's Going On Now?: no
                         cue before the first pick, the way, the fit), calc-story.mjs (the calculator sheets with times
                         and divide; M0146-B as before), calc_rules.mjs (each calculator content rule finds its break),
-                        packet.mjs (the packet a sheet is in: a test opens a sheet of another packet with its packet), screens.mjs (pictures of the pages),
+                        packet.mjs (the packet a sheet is in: a test opens a sheet of another packet with its packet), say-sentence.mjs (What Do You Say at Mata Mart?: the
+                        fit, the voice, the two-field order slip with one score, the record, the order of the cards), screens.mjs (pictures of the pages),
                         serve.mjs (the tests' own web server), privacy_scan.test.sh (the privacy step on made-up
                         names and words)
 docs/                   this file, CONTENT.md, DESIGN.md
@@ -402,9 +404,10 @@ node tests/finish-sentence.mjs        # Where and When?: the answer sentence aft
 node tests/grid-stop.mjs              # Fill In the Grid: the card between the 5s and the 10s (Stop here / Go on), a score for each part, robots, fit
 node tests/together.mjs               # "Do it together": the cue said once right after the directions, no reader's pause before the example
 node tests/schedule.mjs               # What's Going On Now?: no cue before the first pick, the cards in time order, the way (the flag, then the hops), the fit on seven screens
+node tests/say-sentence.mjs           # What Do You Say at Mata Mart?: the fit on the iPad Pro, the voice, the order slip's two fields (one score), the record, the cards' places
 node tests/morning.mjs                # Morning Routine: every screen of both forms on each of their days at six screen sizes, the page rules, one tile
 node tests/roster.mjs                 # the class sheet: the list only from after the #, names refused not cut, marks not scored, the count, Fix a mark
-node tests/content_rules.mjs          # every content rule of the Morning Routine finds its break
+node tests/content_rules.mjs          # every content rule of the Morning Routine and of What Do You Say at Mata Mart? finds its break
 bash tests/privacy_scan.test.sh       # the privacy step finds a made-up name or word among thousands of files, in a file's path too, and stops on any file it cannot read
 node tests/screens.mjs --out out/     # pictures of the home, menu, Scores and end pages
 ```

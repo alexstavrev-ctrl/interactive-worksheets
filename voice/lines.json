@@ -533,6 +533,136 @@
    "say": "When does Lucy buy the dress?"
   },
   {
+   "id": "059114d1",
+   "text": "Read what the customer says. Pick what you say.",
+   "say": "Read what the customer says. Pick what you say."
+  },
+  {
+   "id": "498176ed",
+   "text": "A customer walks in.",
+   "say": "A customer walks in."
+  },
+  {
+   "id": "cfd26861",
+   "text": "Hi!",
+   "say": "Hi!"
+  },
+  {
+   "id": "e402910d",
+   "text": "What do you say?",
+   "say": "What do you say?"
+  },
+  {
+   "id": "8e41bece",
+   "text": "The customer just came in. Say hello.",
+   "say": "The customer just came in. Say hello."
+  },
+  {
+   "id": "6cfba893",
+   "text": "You said hello to the customer.",
+   "say": "You said hello to the customer."
+  },
+  {
+   "id": "9f545536",
+   "text": "The customer looks for water.",
+   "say": "The customer looks for water."
+  },
+  {
+   "id": "397c4781",
+   "text": "Do you have water?",
+   "say": "Do you have water?"
+  },
+  {
+   "id": "08a80269",
+   "text": "Look for the water. Tell the customer.",
+   "say": "Look for the water. Tell the customer."
+  },
+  {
+   "id": "20e64b28",
+   "text": "You told the customer you have it.",
+   "say": "You told the customer you have it."
+  },
+  {
+   "id": "8a47e212",
+   "text": "The customer picks up chips.",
+   "say": "The customer picks up chips."
+  },
+  {
+   "id": "f8fb619d",
+   "text": "How much are the chips?",
+   "say": "How much are the chips?"
+  },
+  {
+   "id": "cc4c8712",
+   "text": "Look at the price tag. Say the price.",
+   "say": "Look at the price tag. Say the price."
+  },
+  {
+   "id": "bb2027d6",
+   "text": "You told the customer the price.",
+   "say": "You told the customer the price."
+  },
+  {
+   "id": "658a4fa6",
+   "text": "The customer orders. Fill in the slip.",
+   "say": "The customer orders. Fill in the slip."
+  },
+  {
+   "id": "d540893a",
+   "text": "I want 2 sodas, please.",
+   "say": "I want two sodas, please."
+  },
+  {
+   "id": "25052659",
+   "text": "What do you write?",
+   "say": "What do you write?"
+  },
+  {
+   "id": "d2340f9b",
+   "text": "Read the order. What does the customer want?",
+   "say": "Read the order. What does the customer want?"
+  },
+  {
+   "id": "e66e7966",
+   "text": "Read the order. How many?",
+   "say": "Read the order. How many?"
+  },
+  {
+   "id": "9e9f5b45",
+   "text": "Now write how many.",
+   "say": "Now write how many."
+  },
+  {
+   "id": "3e7fa1b1",
+   "text": "You wrote the item.",
+   "say": "You wrote the item."
+  },
+  {
+   "id": "8fd54b58",
+   "text": "You filled in the order slip.",
+   "say": "You filled in the order slip."
+  },
+  {
+   "id": "a9297b57",
+   "text": "The customer pays.",
+   "say": "The customer pays."
+  },
+  {
+   "id": "92b85d7b",
+   "text": "Thank you!",
+   "say": "Thank you!"
+  },
+  {
+   "id": "95e606c8",
+   "text": "The customer is leaving. Say goodbye.",
+   "say": "The customer is leaving. Say goodbye."
+  },
+  {
+   "id": "ee34089a",
+   "text": "You said goodbye to the customer.",
+   "say": "You said goodbye to the customer."
+  },
+  {
    "id": "292f3d92",
    "text": "Look at the sample grid. Say each number. Fill in the missing numbers.",
    "say": "Look at the sample grid. Say each number. Fill in the missing numbers."
