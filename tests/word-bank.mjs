@@ -4,24 +4,31 @@
      node tests/word-bank.mjs                    everything
      node tests/word-bank.mjs --only fit         only the checks whose name has "fit" in it
 
-   What must be true:
-   1. THE CONVERTER, run on the chapter's frames config (tests/fixtures/n2y-hpp3-frames.json), gives exactly the two
-      committed sheet files, and handles the cases a later chapter will bring: a blank at the start (a capital
-      letter) or in the middle, a two-word answer, an apostrophe, banks of 3, 4 and 5 words, two words of one bank
-      with the same first letter (the cue of those items is "look"), and it refuses what it cannot make.
+   What must be true (the flow of 12/11/2026: no example, tap the sentence first, right is instant, a wrong pick
+   pauses the page under a gray film):
+   1. THE CONVERTER, run on the chapter's frames config (tests/fixtures/n2y-hpp3-frames.json) with its defaults (no
+      Do it together, no Look first), gives exactly the two committed sheet files: 9 scored problems each, goal 80%
+      (8 of 9), snappy. It still makes Do it together (--together first) and Look first (--study hear / silent) when
+      asked, and handles the cases a later chapter will bring: a blank at the start (a capital letter) or in the
+      middle, a two-word answer, an apostrophe, banks of 3, 4 and 5 words, two words of one bank with the same first
+      letter (the cue of those items is "look"), and it refuses what it cannot make.
    2. BOTH SHEETS play to the end, by click and by hover, right, wrong once, wrong twice, help and mash; the voice
-      says nothing by itself but the problem (the robot's "stray" list is empty).
-   3. DO IT TOGETHER opens unsolved: the blank empty, no card blinking, the pointer off; the first letter and the
-      blinking card come only after the line was said; one cue line is written.
-   4. A WRONG PICK, THEN THE RIGHT ONE: the first letter of the answer stands in the blank ("a" with a line after
-      it, never the bare letter), the cue at the bottom names it, the second pick fills the blank: "fixed".
-   5. A WORD BANK WORD IS NEVER SAID on a question screen (the speech layer is watched): not by itself, not on a
-      hold, not on a pick. A bank card is never armed to hear it.
-   6. LOOK FIRST: nothing is said of the words until he taps or holds a card; then only that card's word.
-   7. SCORING: 7 scored problems; 6 first-try stars is the goal and the party, 5 is the calm ending.
-   8. THE FIT at 1180x820, 1024x768, 820x1180, 1180x720 and 768x924: nothing off the screen, nothing overlaps (the
-      top strip, the picture, the line, the bank, Help, the bottom line), every target at least 64 px high, every
-      word whole, and the line keeps its number of lines when the blank shows the cue and when it is filled.
+      says nothing by itself, and what it says when he taps the sentence is that problem's own line, once.
+   3. TAP THE SENTENCE FIRST: the line pulses; the bank cards look like cards but wait (not armed, a tap on one is no
+      pick); nothing is said. His tap on the line reads it once and opens the cards at once (no timed lockout). A
+      later tap on the line reads it again, as a line he picked to hear.
+   4. RIGHT IS INSTANT: the card turns green and the blank fills at once, the line at the bottom does not hold the
+      page, and the next question is on the screen within a second.
+   5. A WRONG PICK: the gray film over the page for 1.1 s (taps on it bump it and do nothing else), then it is gone;
+      the first letter of the answer stands in the blank ("a" with a line after it, never the bare letter), the cue
+      at the bottom names it, the second pick fills the blank: "fixed".
+   6. A WORD BANK WORD IS NEVER SAID on a question screen (the speech layer is watched): not by itself, not on a
+      hold, not on a pick. A bank card is never armed to hear it. Look first (an option) reads a card only on his
+      tap or hold.
+   7. SCORING: 9 scored problems; 8 first-try stars is the goal and the party, 7 is the calm ending.
+   8. THE FIT at 1180x820, 1024x768, 820x1180, 1180x720, 768x924 and 1366x1024: nothing off the screen, nothing
+      overlaps (the top strip, the picture, the line, the bank, Help, the bottom line), every target at least 64 px
+      high, every word whole, and the line keeps its number of lines when the blank shows the cue and when it is filled.
 
    It starts its own web server on a free port unless --base is given. Exit code 1 when a check fails. */
 
@@ -47,7 +54,8 @@ const WORDS = 'N0001-PP3', SENT = 'N0002-PP3';
 const readSheet = id => JSON.parse(fs.readFileSync(path.join(root, 'content', 'sheets', id + '.json'), 'utf8'));
 const eq = (got, want, what) => { if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(what + '\n         expected ' + JSON.stringify(want) + '\n         got      ' + JSON.stringify(got)); };
 const ok = (cond, what) => { if (!cond) throw new Error(what); };
-const PAUSE = 520;
+const PAUSE = 520;              // the page ignores clicks for 450 ms after a pick (engine/access.js, DEAF)
+const PENALTY_MS = 1100;        // runner.js: the gray film after a wrong pick on a snappy sheet
 
 const checks = [];
 const check = (name, fn) => { if (!only || name.includes(only)) checks.push({ name, fn }); };
@@ -55,12 +63,12 @@ const check = (name, fn) => { if (!only || name.includes(only)) checks.push({ na
 /* ---------- 1. THE CONVERTER ---------- */
 const FIXTURE = path.join(root, 'tests', 'fixtures', 'n2y-hpp3-frames.json');
 const CH3 = { prefix: 'hpp3', strand: 'Holiday Pen Pals 3', codes: ['N0001', 'N0002'], form: 'PP3', created: '2026-12-11', interactive: '2026-12-11',
-  unit: 'Holiday Pen Pals', chapter: 3, study: 'off', vocabOrder: ['air show', 'pilot', 'parade', 'flag', 'grasslands', 'sailing', 'ocean', 'donut', 'cricket'] };
+  unit: 'Holiday Pen Pals', chapter: 3, vocabOrder: ['air show', 'pilot', 'parade', 'flag', 'grasslands', 'sailing', 'ocean', 'donut', 'cricket'] };
 const conv = () => import('../tools/n2y_to_wordbank.mjs');
 const config = () => JSON.parse(fs.readFileSync(FIXTURE, 'utf8'));
 const throws = (fn, re, what) => { let e = null; try { fn(); } catch (x) { e = x; } ok(e, what + ': no refusal'); ok(re.test(e.message), what + ': the refusal says "' + e.message + '"'); };
 
-check('converter: the chapter 3 config gives exactly the two committed sheet files', async () => {
+check('converter: the chapter 3 config with the defaults gives exactly the two committed sheet files', async () => {
   const { convert } = await conv();
   const out = convert(config(), CH3);
   eq(out.sheets.map(s => s.id), [WORDS, SENT], 'the sheets');
@@ -70,10 +78,34 @@ check('converter: the chapter 3 config gives exactly the two committed sheet fil
   ok(out.report.some(l => /parade.*What is this\?.*This is the ___\./.test(l)), 'the report lists every Words item for a person to confirm');
 });
 
+check('converter: the defaults are no Do it together, no Look first, 9 scored problems, goal 80% (8 of 9), snappy', async () => {
+  const { goalOf } = await import('../js/engine/store.js');
+  for (const id of [WORDS, SENT]) {
+    const s = readSheet(id);
+    eq(s.items.filter(i => i.guided || i.kind === 'study' || i.scored === false).map(i => i.id), [], id + ': items that are not scored');
+    eq([s.items.length, s.goalPct, s.snappy, goalOf({ scored: s.items.length, goalPct: s.goalPct })], [9, 80, true, 8], id + ': problems, goal %, snappy, goal');
+    ok(!s.studyLine, id + ': a Look first line');
+  }
+  eq(readSheet(WORDS).study, 'off', 'the Words sheet\'s study');
+});
+
+check('converter: --together first and --study hear / silent still make Do it together and Look first', async () => {
+  const { convert } = await conv();
+  const out = convert(config(), Object.assign({}, CH3, { together: 'first', study: 'hear' }));
+  const [w, s] = out.sheets;
+  eq(s.items.filter(i => i.guided).map(i => [i.id, i.label]), [['At', 'Do it together'], ['Bt', 'Do it together']], 'Sentences: Do it together of each part');
+  eq(w.items.filter(i => i.kind === 'study').map(i => [i.id, i.part, i.scored]), [['Alook', 0, false], ['Blook', 1, false]], 'Words: Look first of each part');
+  eq(w.items.filter(i => i.guided).length, 2, 'Words: Do it together of each part');
+  eq([w.study, w.studyLine], ['hear', 'Look first. Read each word.'], 'Words: the study');
+  for (const p of [0, 1]) ok(w.items.find(i => i.guided && i.part === p).answer !== s.items.find(i => i.guided && i.part === p).answer, 'part ' + p + ': the two sheets\' Do it together have the same word');
+  eq(convert(config(), Object.assign({}, CH3, { study: 'silent' })).sheets[0].study, 'silent', 'study silent');
+  throws(() => convert(config(), Object.assign({}, CH3, { study: 'loud' })), /study/, 'a study that does not exist');
+});
+
 check('converter: the command line writes the same files', async () => {
   const dir = path.join(tmp, 'cli');
   const r = spawnSync(process.execPath, ['tools/n2y_to_wordbank.mjs', '--frames', FIXTURE, '--prefix', 'hpp3', '--strand', 'Holiday Pen Pals 3', '--codes', 'N0001,N0002',
-    '--form', 'PP3', '--created', '2026-12-11', '--interactive', '2026-12-11', '--unit', 'Holiday Pen Pals', '--chapter', '3', '--study', 'off',
+    '--form', 'PP3', '--created', '2026-12-11', '--interactive', '2026-12-11', '--unit', 'Holiday Pen Pals', '--chapter', '3',
     '--vocab-order', CH3.vocabOrder.join(','), '--out', dir, '--list', path.join(tmp, 'pictures.json'), '--no-files'], { cwd: root, encoding: 'utf8' });
   eq(r.status, 0, 'exit code (' + r.stderr + ')');
   for (const id of [WORDS, SENT]) eq(fs.readFileSync(path.join(dir, id + '.json'), 'utf8'), fs.readFileSync(path.join(root, 'content', 'sheets', id + '.json'), 'utf8'), id + '.json');
@@ -85,9 +117,10 @@ check('converter: a blank at the start gets no capital in the data, a blank in t
   const { convert } = await conv();
   const s = convert(config(), CH3).sheets[1];
   const it = id => s.items.find(i => i.id === id);
-  eq([it('B3').frame, it('A2').frame, it('B1').frame], ['A ___ flies the plane.', 'Javan likes ___ on the water.', "Javan's family eats a ___."], 'the frames');
-  eq(it('B1').syms["javan's"], 'hpp3-sym-javan', 'the apostrophe word keeps its symbol');
-  eq(it('B2').answer, 'air show', 'a two-word answer');
+  eq([it('B4').frame, it('A3').frame, it('B2').frame], ['A ___ flies the plane.', 'Javan likes ___ on the water.', "Javan's family eats a ___."], 'the frames');
+  eq(it('B4').answer, 'pilot', 'the answer of the line that starts with the blank\'s article');
+  eq(it('B2').syms["javan's"], 'hpp3-sym-javan', 'the apostrophe word keeps its symbol');
+  eq(it('B3').answer, 'air show', 'a two-word answer');
   eq(s.words['air show'].picture, 'hpp3-word-air-show', 'the file name of a two-word answer');
 });
 
@@ -134,17 +167,25 @@ check('converter: a vocabulary list alone gives the Words sheet in parts of at m
 });
 
 /* ---------- the browser ---------- */
+/* in the page, from its first moment: the lines written at the bottom, the states of the blank, and the moments (ms)
+   of the clicks, the gray film, the blank filling and each new question */
 const WATCH = () => {
-  window.__lines = []; window.__log = [];
-  let last = '';
+  window.__lines = []; window.__log = []; window.__ev = [];
+  let last = '', film = false, q = null, fill = null;
+  const ev = (k, v) => window.__ev.push({ k, v, t: performance.now() });
+  addEventListener('click', e => { const w = e.target.closest && e.target.closest('.wb-word, .wb-frame, .penalty-film'); if (w) ev('click', w.textContent.trim()); }, true);
   new MutationObserver(() => {
     const c = document.getElementById('coachtext'), text = c ? c.textContent : '';
-    if (text !== last) { last = text; if (text) window.__lines.push(text); }
+    if (text !== last) { last = text; if (text) { window.__lines.push(text); ev('line', text); } }
+    const f = !!document.querySelector('#stage > .penalty-film');
+    if (f !== film) { film = f; ev(f ? 'film' : 'filmgone', ''); }
+    const fr = document.querySelector('#stage .wb-q > .wb-frame');
+    if (fr && fr !== q) { q = fr; ev('question', fr.textContent); }
     const b = document.querySelector('#stage .wb-q > .wb-frame .wb-blank');
+    const fl = b && b.classList.contains('wb-fill') ? b : null;
+    if (fl !== fill) { fill = fl; if (fl) ev('filled', fl.querySelector('.wb-in').textContent); }
     if (b) {
-      const st = { inBlank: (b.querySelector('.wb-in') || {}).textContent || '', guide: document.querySelectorAll('#stage .wb-word.guide').length,
-        ghost: !!(document.getElementById('ghost') || { classList: { contains: () => false } }).classList.contains('on'), said: (window.__spoken || []).length,
-        look: !!document.querySelector('#stage .wb-pic.wb-look') };
+      const st = { inBlank: (b.querySelector('.wb-in') || {}).textContent || '', said: (window.__spoken || []).length, look: !!document.querySelector('#stage .wb-pic.wb-look') };
       const prev = window.__log[window.__log.length - 1];
       if (!prev || JSON.stringify(prev) !== JSON.stringify(st)) window.__log.push(st);
     }
@@ -153,18 +194,21 @@ const WATCH = () => {
 const lines = page => page.evaluate(() => (window.__lines || []).slice());
 const spoken = page => page.evaluate(() => (window.__spoken || []).slice());
 const heard = page => page.evaluate(() => (window.__heard || []).slice());
+const events = page => page.evaluate(() => (window.__ev || []).slice());
 const bottom = page => page.evaluate(() => (document.getElementById('coachtext') || {}).textContent || '');
 const lastSession = page => page.evaluate(() => { const all = JSON.parse(localStorage.getItem('iw1.sessions') || '[]'); return all[all.length - 1] || null; });
 
 const browser = await chromium.launch();
-async function open(id, query, size) {
+/* sheets: {id: sheet} served in place of the committed files (a converter option the committed sheets do not use) */
+async function open(id, query, size, sheets) {
   const context = await browser.newContext({ viewport: size || { width: 1180, height: 820 }, deviceScaleFactor: 1 });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+  for (const [sid, s] of Object.entries(sheets || {})) await page.route('**/content/sheets/' + sid + '.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(s) }));
   await page.addInitScript(WATCH);
-  await page.goto(base + '/index.html?sheet=' + id + '&seed=7&test=1&' + query);
+  await page.goto(base + '/index.html?sheet=' + id + '&seed=7&' + (/(^|&)marks=1/.test(query) ? '' : 'test=1&') + query);
   await page.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('iw1.sessions')) localStorage.removeItem(k); });
   await page.waitForSelector('#startbtn[data-armed]', { timeout: 15000 });
   await page.click('#startbtn');
@@ -173,13 +217,26 @@ async function open(id, query, size) {
   return { page, errors, close: () => context.close() };
 }
 const CLICK = 'hover=0&dwell=350', HOVER = 'hover=1&dwell=350';
+const REAL = 'marks=1&' + CLICK;                    // real speed (test=1 cuts every wait to 20 ms): for the checks that time the page
 const CARD = '#stage .wb-bank .wb-word';
-const IN = '#stage .wb-q > .wb-frame .wb-in';          // the blank of the line (not of the hidden lines that set the letter size)
+const LINE = '#stage .wb-q > .wb-frame';                // the line (not the hidden lines that set the letter size)
+const IN = LINE + ' .wb-in';
+const lineWaits = page => page.waitForSelector(LINE + '.wb-tapme[data-armed]', { timeout: 20000 });
 const cardsOpen = page => page.waitForSelector(CARD + '[data-armed]', { timeout: 20000 });
-const clickCard = async (page, word) => { await page.waitForTimeout(PAUSE); await page.locator(CARD, { hasText: new RegExp('^\\s*' + word + '\\s*$') }).first().click({ force: true }); };
+/* tap the line (it opens the bank), then wait for the cards */
+const tapLine = async page => { await lineWaits(page); await page.waitForTimeout(PAUSE); await page.locator(LINE).click({ force: true }); await cardsOpen(page); };
+const cardOf = (page, word) => page.locator(CARD, { hasText: new RegExp('^\\s*' + word + '\\s*$') }).first();
+const clickCard = async (page, word) => { await page.waitForTimeout(PAUSE); await cardOf(page, word).click({ force: true }); };
 const triesAbove = (page, n) => page.waitForFunction(n => +(document.getElementById('stage').dataset.tries || 0) > n, n, { timeout: 6000 });
 const index = (s, id) => s.items.findIndex(i => i.id === id);
 const done = page => page.waitForFunction(() => JSON.parse(localStorage.getItem('iw1.sessions') || '[]').some(s => s.done), null, { timeout: 20000 });
+const askedLine = it => (it.ask ? it.ask + ' ' : '') + it.frame.replace('___', 'blank');
+const bankWords = s => new Set(s.parts.flatMap(p => p.bank).map(w => w.toLowerCase()));
+const holdOn = async (page, loc, ms) => {
+  const b = await loc.boundingBox();
+  await page.mouse.move(b.x + b.width / 2 - 24, b.y + b.height / 2); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 4 });
+  await page.waitForTimeout(ms);
+};
 
 /* ---------- 2. BOTH SHEETS PLAY TO THE END ---------- */
 function robot(id, how, plan, extra = []) {
@@ -196,69 +253,128 @@ function robot(id, how, plan, extra = []) {
     });
   });
 }
-const bankWords = s => new Set(s.parts.flatMap(p => p.bank).map(w => w.toLowerCase()));
 for (const id of [WORDS, SENT]) {
   for (const [how, plan] of [['click', 'right'], ['hover', 'right'], ['click', 'wrong1'], ['hover', 'wrong1'], ['click', 'wrong2'], ['click', 'help'], ['click', 'mash']]) {
-    check('robot: ' + id + ' ' + how + ' ' + plan + ' plays to the end; no bank word is ever said', async () => {
+    check('robot: ' + id + ' ' + how + ' ' + plan + ' plays to the end; no bank word is ever said; the voice says only the line he tapped', async () => {
       const s = readSheet(id);
       const { r, said } = await robot(id, how, plan);
       ok(r, 'the robot crashed');
       ok(r.finished, 'the sheet did not finish: ' + JSON.stringify(r));
       eq(r.errors, [], 'page errors');
-      eq(r.stray, [], 'lines the voice said by itself that are neither the problem nor a count');
+      /* the robot's own "stray" list counts every line that is not "problem" or "count"; here the line he taps is
+         said as "asked": that is allowed when it is a problem's own line. Anything else is stray. */
+      const own = new Set(s.items.map(askedLine));
+      eq(said.filter(l => !/^(problem|count): /.test(l) && !(l.startsWith('asked: ') && own.has(l.slice(7)))), [], 'lines the voice said that are neither a tapped line, the problem nor a count');
       const words = bankWords(s);
       eq(said.filter(l => words.has(l.replace(/^[^:]*: /, '').toLowerCase().replace(/\.$/, ''))), [], 'a bank word was said');
-      if (plan === 'right') eq([r.score, r.pct], ['7/7', 100], 'the score');
-      if (plan === 'wrong1') eq([r.score, r.fixed], ['0/7', 7], 'every problem fixed');
-      if (plan === 'wrong2') eq([r.score, r.shown], ['0/7', 7], 'every answer shown');
-      if (plan === 'help') eq([r.score, r.helped], ['0/7', 7], 'every problem with help');
+      /* each problem's line once, when he taps it; a problem of the practice round at the end is a new screen: its line once more */
+      const asked = said.filter(l => l.startsWith('asked: '));
+      if (plan !== 'mash') {
+        eq(asked.slice(0, 9).sort(), s.items.map(i => 'asked: ' + askedLine(i)).sort(), 'the tapped lines: each problem\'s line once');
+        eq(asked.length, 9 + (r.practiced || 0), 'tapped lines (9 problems and ' + (r.practiced || 0) + ' practice problems)');
+      }
+      if (plan === 'right') eq([r.score, r.pct], ['9/9', 100], 'the score');
+      if (plan === 'wrong1') eq([r.score, r.fixed], ['0/9', 9], 'every problem fixed');
+      if (plan === 'wrong2') eq([r.score, r.shown], ['0/9', 9], 'every answer shown');
+      if (plan === 'help') eq([r.score, r.helped], ['0/9', 9], 'every problem with help');
     });
   }
 }
 
-/* ---------- 3. DO IT TOGETHER ---------- */
-for (const id of [SENT, WORDS]) {
-  check('together: ' + id + ' Do it together opens unsolved; the letter and the blinking card come after the line; one cue line', async () => {
-    const s = readSheet(id), it = s.items.find(i => i.guided);
+/* ---------- 3. TAP THE SENTENCE FIRST ---------- */
+for (const [id, itemId] of [[SENT, 'A1'], [WORDS, 'A1']]) {
+  check('tap first: ' + id + ' the cards wait until he taps the line; the tap reads it once and opens them at once; a later tap reads it again', async () => {
+    const s = readSheet(id), it = s.items.find(i => i.id === itemId);
     const t = await open(id, CLICK + '&item=' + index(s, it.id));
     const { page } = t;
     try {
-      await cardsOpen(page);
-      await page.waitForTimeout(200);
-      const log = await page.evaluate(() => window.__log.slice());
-      eq([log[0].inBlank, log[0].guide, log[0].ghost, log[0].look], ['', 0, false, false], 'the screen as it opens');
-      const firstCue = log.findIndex(x => x.inBlank !== '');
-      ok(firstCue > 0, 'the first letter never showed');
-      const said = await spoken(page);
-      const line = it.ask || it.frame.replace('___', 'blank');
-      const at = said.findIndex(l => l === 'problem: ' + line);
-      ok(at >= 0, 'the problem\'s line was not said: ' + JSON.stringify(said));
-      ok(log[firstCue].said > at, 'the first letter showed before the line was said');
-      ok(log.findIndex(x => x.guide > 0) >= firstCue, 'a card blinked before the first letter showed');
-      eq(await page.locator(CARD + '.guide').count(), 1, 'cards that blink');
-      eq((await page.locator(CARD + '.guide').textContent()).trim(), it.answer, 'the card that blinks');
-      ok(await page.evaluate(() => document.getElementById('ghost').classList.contains('on')), 'the pointer is not showing');
-      const cue = await bottom(page);
-      ok(/^The (word|answer) starts with [a-z]\.$|^Look at the picture\. Read each word\.$/.test(cue), 'the cue line: ' + cue);
-      eq((await lines(page)).filter(l => /starts with|Look at the picture/.test(l)).length, 1, 'cue lines written');
+      await lineWaits(page);
+      await page.waitForTimeout(600);
+      const n = s.parts[it.part || 0].bank.length;
+      eq([await page.locator(CARD).count(), await page.locator(CARD + '.wb-wait').count(), await page.locator(CARD + '[data-armed]').count()], [n, n, 0], 'the cards: shown, waiting, armed');
+      eq(await spoken(page), [], 'said by itself before the tap');
+      eq(await bottom(page), s.directions, 'the directions, written at the bottom');
+      /* a tap on a waiting card is no pick: the line bumps instead */
+      const other = s.parts[it.part || 0].bank.find(w => w !== it.answer);
+      await cardOf(page, other).click({ force: true });
+      await page.waitForTimeout(300);
+      ok(!(await page.evaluate(() => document.getElementById('stage').dataset.tries)), 'a tap on a waiting card was taken as a pick');
+      eq(await page.locator(CARD + '.no').count(), 0, 'a waiting card marked wrong');
+      ok(await page.locator(LINE + '.bump').count(), 'the line does not bump when a waiting card is tapped');
+      eq(await spoken(page), [], 'said after a tap on a waiting card');
+      /* the tap on the line */
+      const t0 = await page.evaluate(() => performance.now());
+      await page.locator(LINE).click({ force: true });
+      await page.waitForFunction(n => document.querySelectorAll('#stage .wb-bank .wb-word[data-armed]').length === n, n, { timeout: 3000 });
+      const opened = await page.evaluate(() => performance.now()) - t0;
+      ok(opened < 400, 'the cards opened ' + Math.round(opened) + ' ms after the tap (no timed lockout)');
+      eq([await page.locator(CARD + '.wb-wait').count(), await page.locator(LINE + '.wb-tapme').count()], [0, 0], 'cards waiting and the line pulsing after the tap');
+      eq(await spoken(page), ['asked: ' + askedLine(it)], 'what the tap read');
+      await page.waitForTimeout(1200);
+      eq((await spoken(page)).length, 1, 'lines said after the tap (once)');
+      /* a later tap reads it again: as a line he picked to hear */
+      await page.locator(LINE).click({ force: true });
+      await page.waitForTimeout(300);
+      eq(await heard(page), [it.frame.replace('___', 'blank')], 'a second tap on the line');
+      eq((await spoken(page)).filter(l => l.startsWith('asked: ')).length, 1, 'the line said as asked');
       await clickCard(page, it.answer);
       await page.waitForFunction(() => document.querySelector('#stage .wb-blank.wb-fill'), null, { timeout: 5000 });
+      /* the next question waits for its own tap: nothing more is said */
+      await lineWaits(page);
+      await page.waitForTimeout(600);
+      eq((await spoken(page)).filter(l => !l.startsWith('picked: ')), ['asked: ' + askedLine(it)], 'said up to the next question\'s tap');
       eq(t.errors, [], 'page errors');
     } finally { await t.close(); }
   });
 }
 
-/* ---------- 4. A WRONG PICK, THEN THE RIGHT ONE ---------- */
-check('wrong then right: the first letter with a line after it, the cue names it, the right pick fills the blank: fixed', async () => {
-  const s = readSheet(SENT), it = s.items.find(i => i.id === 'B2');               // "Javan goes to the ___." air show: two words, "a"
-  const t = await open(SENT, CLICK + '&item=' + index(s, it.id));
+/* ---------- 4. RIGHT IS INSTANT ---------- */
+check('right: the card turns green and the blank fills at once; the next question is on the screen within a second', async () => {
+  const s = readSheet(SENT), it = s.items[0], next = s.items[1];
+  const t = await open(SENT, REAL + '&item=0');
   const { page } = t;
   try {
-    await cardsOpen(page);
+    await tapLine(page);
+    await clickCard(page, it.answer);
+    await page.waitForFunction(fr => { const f = document.querySelector('#stage .wb-q > .wb-frame'); return f && f.classList.contains('wb-tapme') && f.textContent.includes(fr); }, next.frame.split('___')[0].trim().split(' ').pop(), { timeout: 3000 });
+    const ev = await events(page);
+    const click = ev.filter(e => e.k === 'click' && e.v === it.answer).pop();
+    ok(click, 'the click was not seen');
+    const after = k => { const e = ev.find(x => x.k === k && x.t >= click.t); return e ? Math.round(e.t - click.t) : null; };
+    const filled = after('filled'), q = ev.find(x => x.k === 'question' && x.t > click.t), praise = ev.find(x => x.k === 'line' && x.v === s.praise && x.t >= click.t);
+    ok(filled !== null && filled < 150, 'the blank filled ' + filled + ' ms after the pick');
+    ok(praise && praise.t - click.t < 150, 'the praise line came ' + (praise ? Math.round(praise.t - click.t) + ' ms' : 'never') + ' after the pick');
+    ok(q && q.t - click.t < 1000, 'the next question came ' + (q ? Math.round(q.t - click.t) + ' ms' : 'never') + ' after the pick');
+    ok(q.t - click.t >= 550, 'the finished sentence showed only ' + Math.round(q.t - click.t) + ' ms');
+    eq(ev.filter(e => e.k === 'film').length, 0, 'a gray film after a right pick');
+    const sess = await lastSession(page);
+    eq([sess.asks[0].out, sess.asks[0].picks], ['first', [it.answer]], 'the record');
+    eq(t.errors, [], 'page errors');
+  } finally { await t.close(); }
+});
+
+/* ---------- 5. A WRONG PICK ---------- */
+check('wrong: the gray film for 1.1 s, taps on it bump it and pick nothing; then the first letter with a line after it, the cue names it, the right pick fills the blank: fixed', async () => {
+  const s = readSheet(SENT), it = s.items.find(i => i.id === 'B3');               // "Javan goes to the ___." air show: two words, "a"
+  const t = await open(SENT, REAL + '&item=' + index(s, it.id));
+  const { page } = t;
+  try {
+    await tapLine(page);
     eq(await page.locator(IN).textContent(), '', 'the blank before a pick');
     await clickCard(page, 'flag');
-    await triesAbove(page, 0);
-    await page.waitForFunction(() => document.querySelector('#stage .wb-bank .wb-word[data-armed]'), null, { timeout: 8000 });
+    await page.waitForSelector('#stage > .penalty-film', { timeout: 1000 });
+    ok(await page.evaluate(() => document.getElementById('stage').classList.contains('penalty')), 'the page is not gray under the film');
+    eq(await page.locator(CARD + '[data-armed]').count(), 0, 'cards that can be picked under the film');
+    await page.locator('#stage > .penalty-film').click({ force: true, position: { x: 40, y: 40 } });
+    ok(await page.locator('#stage > .penalty-film.bump').count(), 'a tap on the film does not bump it');
+    await page.waitForSelector('#stage > .penalty-film', { state: 'detached', timeout: 3000 });
+    const ev = await events(page);
+    const on = ev.find(e => e.k === 'film'), off = ev.find(e => e.k === 'filmgone' && e.t > on.t);
+    const ms = Math.round(off.t - on.t);
+    ok(ms >= PENALTY_MS - 50 && ms <= PENALTY_MS + 300, 'the film stayed ' + ms + ' ms');
+    ok(!(await page.evaluate(() => document.getElementById('stage').classList.contains('penalty'))), 'the page is still gray after the film');
+    await page.waitForFunction(() => document.querySelector('#stage .wb-bank .wb-word[data-armed]'), null, { timeout: 3000 });
+    eq(+(await page.evaluate(() => document.getElementById('stage').dataset.tries)), 1, 'tries (the tap on the film picked nothing)');
     eq(await bottom(page), 'The answer starts with a.', 'the cue of a two-word answer');
     eq(await page.locator(IN + ' .wb-letter').textContent(), 'a', 'the letter in the blank');
     eq(await page.locator(IN + ' .wb-rule').count(), 1, 'the line after the letter');
@@ -279,11 +395,11 @@ check('capital: a blank that starts the line is filled with a capital, the bank 
 });
 
 check('wrong then right: "A ___ flies the plane." shows "p" and is filled with "pilot"', async () => {
-  const s = readSheet(SENT), it = s.items.find(i => i.id === 'B3');               // "A ___ flies the plane." pilot
+  const s = readSheet(SENT), it = s.items.find(i => i.id === 'B4');               // "A ___ flies the plane." pilot
   const t = await open(SENT, CLICK + '&item=' + index(s, it.id));
   const { page } = t;
   try {
-    await cardsOpen(page);
+    await tapLine(page);
     await clickCard(page, 'donut');
     await triesAbove(page, 0);
     await page.waitForFunction(() => document.querySelector('#stage .wb-bank .wb-word[data-armed]'), null, { timeout: 8000 });
@@ -296,18 +412,23 @@ check('wrong then right: "A ___ flies the plane." shows "p" and is filled with "
   } finally { await t.close(); }
 });
 
-/* ---------- 5. BANK WORDS ARE NEVER SAID ---------- */
-check('never said: a hold and a click on a bank card are picks; no card is armed to hear it; nothing of the bank is said', async () => {
+/* ---------- 6. BANK WORDS ARE NEVER SAID ---------- */
+check('never said: a hold on a waiting card does nothing; a hold and a click on a bank card are picks; no card is armed to hear it; nothing of the bank is said', async () => {
   const s = readSheet(WORDS), it = s.items.find(i => i.id === 'A1');
   const t = await open(WORDS, HOVER + '&item=' + index(s, it.id));
   const { page } = t;
   try {
+    await lineWaits(page);
+    const wrong = s.parts[0].bank.find(w => w !== it.answer);
+    await holdOn(page, cardOf(page, wrong), 1200);
+    ok(!(await page.evaluate(() => document.getElementById('stage').dataset.tries)), 'a hold on a waiting card was taken as a pick');
+    await page.mouse.move(4, 300, { steps: 3 });
+    await holdOn(page, page.locator(LINE), 900);                                   // a hold on the line opens the bank
     await cardsOpen(page);
+    await page.mouse.move(4, 300, { steps: 3 });
     eq(await page.locator(CARD + '.hear').count(), 0, 'bank cards armed to hear');
     eq(await page.locator(CARD + ' .wb-spk').count(), 0, 'bank cards with a speaker sign');
-    const wrong = s.parts[0].bank.find(w => w !== it.answer);
-    const box = await page.locator(CARD, { hasText: wrong }).first().boundingBox();
-    await page.mouse.move(box.x + box.width / 2 - 20, box.y + box.height / 2); await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 4 });
+    await holdOn(page, cardOf(page, wrong), 0);
     await triesAbove(page, 0);
     await page.mouse.move(4, 300, { steps: 3 });
     await page.waitForFunction(() => document.querySelector('#stage .wb-bank .wb-word[data-armed]'), null, { timeout: 8000 });
@@ -320,11 +441,12 @@ check('never said: a hold and a click on a bank card are picks; no card is armed
   } finally { await t.close(); }
 });
 
-/* ---------- 6. LOOK FIRST ---------- */
-check('look first: nothing of the words is said by itself; a card is read only when he taps or holds it', async () => {
-  const s = readSheet(WORDS);
+/* LOOK FIRST is an option now (--study hear): the converted sheet is served in place of the committed one */
+check('look first (option): nothing of the words is said by itself; a card is read only when he taps or holds it', async () => {
+  const { convert } = await conv();
+  const s = convert(config(), Object.assign({}, CH3, { study: 'hear' })).sheets[0];
   ok(s.items[0].kind === 'study' && s.study === 'hear', 'the Words sheet opens on Look first, with hearing on');
-  const t = await open(WORDS, HOVER + '&item=0');
+  const t = await open(WORDS, HOVER + '&item=0', null, { [WORDS]: s });
   const { page } = t;
   try {
     await page.waitForSelector('#stage .wb-go[data-armed]', { timeout: 20000 });
@@ -332,7 +454,6 @@ check('look first: nothing of the words is said by itself; a card is read only w
     const words = bankWords(s);
     const said0 = await spoken(page);
     eq(said0.filter(l => words.has(l.replace(/^[^:]*: /, '').toLowerCase())), [], 'words said by themselves');
-    eq(said0.filter(l => /^problem: /.test(l)), ['problem: ' + s.directions, 'problem: ' + s.studyLine], 'what the voice said by itself');
     eq(await page.locator('#stage .wb-card').count(), s.parts[0].bank.length, 'study cards');
     eq(await page.locator('#stage .wb-card .wb-spk').count(), s.parts[0].bank.length, 'speaker signs');
     eq(await heard(page), [], 'read before any tap');
@@ -342,27 +463,25 @@ check('look first: nothing of the words is said by itself; a card is read only w
     await page.waitForTimeout(150);
     eq(await heard(page), [w0], 'a click reads that card');
     const w1 = (await cards.nth(1).locator('.wb-cw').textContent()).trim();
-    const b = await cards.nth(1).boundingBox();
-    await page.mouse.move(b.x + b.width / 2 - 30, b.y + b.height / 2); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 4 });
-    await page.waitForTimeout(1200);
+    await holdOn(page, cards.nth(1), 1200);
     eq(await heard(page), [w0, w1], 'a hold reads that card');
     await page.mouse.move(4, 300, { steps: 3 });
     eq((await spoken(page)).filter(l => /^picked: /.test(l)), ['picked: ' + w0, 'picked: ' + w1], 'everything said of the words was picked');
     await page.waitForTimeout(PAUSE);
     await page.locator('#stage .wb-go').click({ force: true });
     await page.waitForSelector(CARD, { timeout: 10000 });
-    eq(await page.evaluate(() => document.getElementById('helpbtn').hidden), true, 'Help on Look first');
     eq(t.errors, [], 'page errors');
   } finally { await t.close(); }
 });
 
-check('look first: with study "silent" the cards are shown and never read; the type reads no card it is not handed', async () => {
+check('look first (option): with study "silent" the cards are never read; the type reads no card it is not handed', async () => {
   const { default: T } = await import('../js/types/word-bank.js');
-  const s = readSheet(WORDS);
+  const { convert } = await conv();
+  const s = convert(config(), Object.assign({}, CH3, { study: 'hear' })).sheets[0];
   const st = s.items.find(i => i.kind === 'study');
   ok(T.lines(st, s).includes(s.parts[0].bank[0]), 'with "hear" the words are lines of the study screen');
   ok(!T.lines(st, Object.assign({}, s, { study: 'silent' })).some(l => s.parts[0].bank.includes(l)), 'with "silent" no word is a line');
-  for (const it of s.items.filter(i => i.kind !== 'study')) ok(!T.lines(it, s).some(l => bankWords(s).has(l.toLowerCase())), 'problem ' + it.id + ' lists a bank word as a line');
+  for (const sh of [s, readSheet(WORDS), readSheet(SENT)]) for (const it of sh.items.filter(i => i.kind !== 'study')) ok(!T.lines(it, sh).some(l => bankWords(sh).has(l.toLowerCase())), sh.id + ' problem ' + it.id + ' lists a bank word as a line');
 });
 
 /* ---------- 7. SCORING ---------- */
@@ -377,12 +496,10 @@ async function play(id, wrongN) {
       const okT = page.locator('#play [data-t="ok"][data-armed]').first(), bad = page.locator('#play [data-t="x"][data-armed]');
       if (!(await okT.count())) { await page.waitForTimeout(30); continue; }
       const tries = +(await page.evaluate(() => document.getElementById('stage').dataset.tries || 0));
-      const scored = await page.evaluate(() => !document.getElementById('together') || document.getElementById('together').hidden);
-      const isStudy = await page.locator('#stage .wb-go').count();
-      let target = okT;
-      if (scored && !isStudy && wrongs < wrongN && tries === 0 && await bad.count()) { target = bad.first(); wrongs++; }
+      let target = okT;                                       // the line first (it is the one target while the cards wait), then a card
+      if (wrongs < wrongN && tries === 0 && await bad.count()) { target = bad.first(); wrongs++; }
       await target.click({ force: true, timeout: 1500 }).catch(() => {});
-      await page.waitForTimeout(480);
+      await page.waitForTimeout(PAUSE);
     }
     await page.waitForSelector('#result:not([hidden])', { timeout: 5000 });
     await page.waitForTimeout(300);
@@ -391,19 +508,19 @@ async function play(id, wrongN) {
   } finally { await t.close(); }
 }
 for (const id of [WORDS, SENT]) {
-  check('scoring: ' + id + ' 6 of 7 is the goal and the party; 5 of 7 is the calm ending; Look first and Do it together have no score', async () => {
-    const six = await play(id, 1), five = await play(id, 2);
-    eq([six.s.scored, six.s.first, six.s.done], [7, 6, true], 'one miss');
-    ok(/\bmet\b/.test(six.cls), 'the end page at 6 of 7 is not the goal page: ' + six.cls);
-    eq([five.s.scored, five.s.first], [7, 5], 'two misses');
-    ok(!/\bmet\b/.test(five.cls), 'the end page at 5 of 7 is the goal page: ' + five.cls);
-    eq(six.s.asks.length >= 7 && six.s.asks.every(a => !/look|t$/i.test(a.i)), true, 'only scored problems are in the record');
-    eq([...six.errors, ...five.errors], [], 'page errors');
+  check('scoring: ' + id + ' 8 of 9 is the goal and the party; 7 of 9 is the calm ending', async () => {
+    const eight = await play(id, 1), seven = await play(id, 2);
+    eq([eight.s.scored, eight.s.first, eight.s.done], [9, 8, true], 'one miss');
+    ok(/\bmet\b/.test(eight.cls), 'the end page at 8 of 9 is not the goal page: ' + eight.cls);
+    eq([seven.s.scored, seven.s.first, seven.s.done], [9, 7, true], 'two misses');
+    ok(!/\bmet\b/.test(seven.cls), 'the end page at 7 of 9 is the goal page: ' + seven.cls);
+    eq(eight.s.asks.length, 9, 'problems in the record');
+    eq([...eight.errors, ...seven.errors], [], 'page errors');
   });
 }
 
 /* ---------- 8. THE FIT ---------- */
-const SIZES = [[1180, 820], [1024, 768], [820, 1180], [1180, 720], [768, 924]];
+const SIZES = [[1180, 820], [1024, 768], [820, 1180], [1180, 720], [768, 924], [1366, 1024]];
 const MEASURE = () => {
   const out = [], W = innerWidth, H = innerHeight;
   const vis = e => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && !e.closest('[hidden]') ? r : null; };
@@ -449,20 +566,21 @@ for (const [w, h] of SIZES) {
         const t = await open(id, CLICK + '&item=' + k, { width: w, height: h });
         const { page } = t;
         try {
-          if (it.kind === 'study') await page.waitForSelector('#stage .wb-go[data-armed]', { timeout: 20000 });
-          else await cardsOpen(page);
-          await page.waitForTimeout(500);
+          await lineWaits(page);
+          await page.waitForTimeout(400);
+          for (const x of await page.evaluate(MEASURE)) bad.push(it.id + ' before the tap: ' + x);
+          await page.locator(LINE).click({ force: true });
+          await cardsOpen(page);
+          await page.waitForTimeout(300);
           for (const x of await page.evaluate(MEASURE)) bad.push(it.id + ' open: ' + x);
-          if (it.kind !== 'study') {
-            const l = await page.evaluate(LINES);
-            if (l.empty !== l.cue || l.empty !== l.filled) bad.push(it.id + ': the line has ' + l.empty + ' line(s) empty, ' + l.cue + ' with the cue, ' + l.filled + ' filled');
-            if (!it.guided && k === s.items.findIndex(i => !i.guided && i.kind !== 'study')) {       // the busiest screen: after a miss, with the cue and Help
-              const wrong = s.parts[it.part || 0].bank.find(x => x !== it.answer);
-              await clickCard(page, wrong); await triesAbove(page, 0);
-              await page.waitForFunction(() => document.querySelector('#stage .wb-bank .wb-word[data-armed]'), null, { timeout: 8000 });
-              await page.waitForTimeout(300);
-              for (const x of await page.evaluate(MEASURE)) bad.push(it.id + ' after a miss: ' + x);
-            }
+          const l = await page.evaluate(LINES);
+          if (l.empty !== l.cue || l.empty !== l.filled) bad.push(it.id + ': the line has ' + l.empty + ' line(s) empty, ' + l.cue + ' with the cue, ' + l.filled + ' filled');
+          if (k === 0 || it.part !== s.items[k - 1].part) {          // the busiest screen of each part: after a miss, with the cue and Help
+            const wrong = s.parts[it.part || 0].bank.find(x => x !== it.answer);
+            await clickCard(page, wrong); await triesAbove(page, 0);
+            await page.waitForFunction(() => document.querySelector('#stage .wb-bank .wb-word[data-armed]'), null, { timeout: 8000 });
+            await page.waitForTimeout(300);
+            for (const x of await page.evaluate(MEASURE)) bad.push(it.id + ' after a miss: ' + x);
           }
           for (const e of t.errors) bad.push(it.id + ': ' + e);
         } finally { await t.close(); }
