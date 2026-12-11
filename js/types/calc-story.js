@@ -7,6 +7,25 @@
            choices: [2, 8, 15], answer: 8 }
    The wrong choices are named mistakes (the wrong sign: 5 - 3, 5 x 3) and come from the sheet's data.
 
+   TIMES AND DIVIDE (designs 02 and 03 of 12/11/2026; one option for both signs, chosen by the keys). The card of a
+   thing is chosen by the fields it has:
+     price + picture           today's card: the picture, the name, the price tag on the corner (the + sheets)
+     count + price (+ picture) the TIMES CARD: one picture, "6 sandwiches" under it (the 6 blue), the tag "$8 each"
+     price alone               the AMOUNT CARD: "$42" on a yellow pill, "to share" under it, no picture, no tag
+     count alone               the COUNT CARD: "7" on a pale blue pill, "friends" (plural) under it, no picture, no tag
+     count + picture           the count card with its picture: the picture, "7 friends" under it, no tag
+   item (times):  { story: 'How much for 6 sandwiches at $8 each?', keys: ['6', '×', '8', '='],
+                    things: [{ name: 'sandwich', plural: 'sandwiches', count: 6, price: 8, picture: 'sandwich' }],
+                    choices: [84, 68, 48], answer: 48, mistakes: { 84: 'backwards', 68: 'together' } }
+   item (divide): { story: 'How much does each friend get when $42 is shared by 7 friends?', keys: ['4', '2', '÷', '7', '='],
+                    things: [{ name: 'to share', price: 42 }, { name: 'friend', plural: 'friends', count: 7 }],
+                    choices: [35, 6, 7], answer: 6, mistakes: { 35: 'minus', 7: 'one' } }
+   `mistakes` names each wrong choice for the content check (tools/check_content.mjs); the type never reads it.
+   A two-digit number is two keys, so two caps, set close together (cs-join); a box of more than four caps has
+   narrower caps (cs-long), so it stays on one line. In the story the first whole number that is a thing's count is
+   blue like the amounts. The ÷ key is called "divide" when he is told to press it ("Press divide.", and the key's
+   own label); the sentence of the answer keeps "divided by" ("$6. 42 divided by 7 is 6.").
+
    EVERY KEY PRESS IS A RESPONSE, and so is the last pick: a problem with four keys has five responses, and each
    one is written in the teacher's record. THE PROBLEM HAS ONE SCORE, as on the printed sheet: it is right on the
    first try only when every key and the last pick were right on the first try. (Scored key by key, a student
@@ -39,15 +58,19 @@ const SIGNS = { '-': '−', '*': '×', 'x': '×', 'X': '×', '/': '÷', 'c': 'C'
 /* what the voice calls a key that is not a number */
 const NAMES = { '+': 'plus', '−': 'minus', '×': 'times', '÷': 'divided by', '=': 'equals', 'C': 'clear' };
 
-const sign = k => SIGNS[k] || String(k);
+/* what he is told to press, where it is not the key's name: "Press divide." (the sentence keeps "divided by") */
+const PRESS = { '÷': 'divide' };
+
+export const sign = k => SIGNS[k] || String(k);
 const keyName = k => NAMES[sign(k)] || String(k);
+const pressName = k => PRESS[sign(k)] || keyName(k);
 const isDigit = k => /^\d$/.test(k);
 const kind = k => isDigit(k) ? 'cs-digit' : k === '=' ? 'cs-eq' : k === 'C' ? 'cs-clr' : 'cs-op';
 /* the keys of a problem that the pad has (all of them, unless the sheet's data is wrong) */
 const padKeys = item => item.keys.map(sign).filter(k => PAD.includes(k));
 
 /* keys -> numbers and signs: ['1','2','+','5'] -> ['12', '+', '5'] */
-function tokens(keys) {
+export function tokens(keys) {
   const out = [];
   for (const k of keys) {
     if (isDigit(k) && out.length && /^\d+$/.test(out[out.length - 1])) out[out.length - 1] += k;
@@ -80,7 +103,7 @@ function screen(keys) {
 /* "5 plus 3" for the voice */
 const sentence = keys => tokens(keys.filter(k => k !== '=')).map(keyName).join(' ');
 
-const pressLine = k => 'Press ' + keyName(k) + '.';
+const pressLine = k => 'Press ' + pressName(k) + '.';
 const totalLine = (keys, total) => '$' + total + '. ' + sentence(keys) + ' is ' + total + '.';
 
 /* The aide skipped the problem while the keys were being typed. The engine has counted that one response as
@@ -109,7 +132,7 @@ export default {
   lines(item) {
     const keys = padKeys(item), total = item.answer;
     const out = [item.story, 'How much?', 'Look at the calculator.', 'It is $' + total + '.', totalLine(keys, total)];
-    for (const k of keys) out.push(keyName(k), pressLine(k));
+    for (const k of keys) out.push(pressName(k), pressLine(k));
     return [...new Set(out)];
   },
 
@@ -120,22 +143,46 @@ export default {
     /* ---------- the page: story, things and the box on the left, the calculator on the right ---------- */
     const page = el('div', 'cs-page'), left = el('div', 'cs-left'), right = el('div', 'cs-right'), calc = el('div', 'cs-calc');
 
-    const story = el('p', 'cs-story', esc(item.story).replace(/\$\d+(?:\.\d+)?/g, m => '<b>' + m + '</b>'));
+    /* the amounts are blue, and the first whole number that is a thing's count (not an amount) */
+    const counts = (item.things || []).filter(t => t.count != null).map(t => String(t.count));
+    let counted = false;
+    const story = el('p', 'cs-story', esc(item.story).replace(/\$\d+(?:\.\d+)?|(?<![\d.])\d+(?![\d.])/g, m => {
+      if (m[0] === '$') return '<b>' + m + '</b>';
+      if (counted || !counts.includes(m)) return m;
+      counted = true; return '<b>' + m + '</b>';
+    }));
 
     const things = el('div', 'cs-things');
     for (const t of item.things || []) {
-      const card = el('div', 'cs-thing');
-      const pic = el('div', 'cs-picbox');
-      pic.appendChild(picture(t.picture));
-      card.append(pic, el('span', 'cs-tname', esc(t.name)), el('span', 'cs-price', '$' + esc(t.price)));
+      const has = k => t[k] != null && t[k] !== '';
+      let card;
+      if (!has('count') && (has('picture') || !has('price'))) {          // today's card (the + sheets), byte for byte
+        card = el('div', 'cs-thing');
+        const pic = el('div', 'cs-picbox');
+        pic.appendChild(picture(t.picture));
+        card.append(pic, el('span', 'cs-tname', esc(t.name)), el('span', 'cs-price', '$' + esc(t.price)));
+      } else if (!has('count')) {                                         // the amount card: price alone
+        card = el('div', 'cs-thing cs-amount');
+        card.append(el('div', 'cs-picbox', '<span class="cs-sum">$' + esc(t.price) + '</span>'), el('span', 'cs-tname', esc(t.name)));
+      } else if (!has('price') && !has('picture')) {                      // the count card: count alone
+        card = el('div', 'cs-thing cs-amount cs-howmany');
+        card.append(el('div', 'cs-picbox', '<span class="cs-cnt">' + esc(t.count) + '</span>'), el('span', 'cs-tname', esc(t.plural || t.name)));
+      } else {                                                            // the times card, or the count card with its picture
+        card = el('div', 'cs-thing');
+        const pic = el('div', 'cs-picbox');
+        pic.appendChild(picture(t.picture));
+        card.append(pic, el('span', 'cs-tname cs-many', '<b class="cs-count">' + esc(t.count) + '</b> ' + esc(t.plural || t.name)));
+        if (has('price')) card.append(el('span', 'cs-price', '$' + esc(t.price) + '<small class="cs-each">each</small>'));
+      }
       things.appendChild(card);
     }
 
-    const box = el('div', 'cs-box');
+    const box = el('div', keys.length > 4 ? 'cs-box cs-long' : 'cs-box');
     box.setAttribute('role', 'img');
     box.setAttribute('aria-label', 'Type this: ' + keys.map(keyName).join(' '));
     box.appendChild(el('span', 'cs-type', 'Type this:'));          // the printed box's own label
-    const caps = keys.map(k => box.appendChild(el('span', 'cs-cap ' + kind(k), esc(k))));
+    /* a digit after a digit is the same number: its cap sits close to the one before (cs-join) */
+    const caps = keys.map((k, j) => box.appendChild(el('span', 'cs-cap ' + kind(k) + (j && isDigit(k) && isDigit(keys[j - 1]) ? ' cs-join' : ''), esc(k))));
 
     const answer = el('div', 'cs-answer cs-off');
     const row = el('div', 'cs-choices');
@@ -155,7 +202,7 @@ export default {
     const pad = el('div', 'cs-pad cs-wait');
     const pads = PAD.map(k => {
       const b = pad.appendChild(el('button', 'cs-key ' + kind(k), k));
-      b.setAttribute('aria-label', keyName(k));
+      b.setAttribute('aria-label', pressName(k));
       return { el: b, sign: k };
     });
     calc.append(display, pad);
@@ -199,7 +246,7 @@ export default {
         model: cue,
         /* after a second wrong key only the right key works: the other keys go dim */
         reveal: async () => { pad.classList.add('cs-only'); await cue(); },
-        praise: keyName(k),
+        praise: pressName(k),
         onRight: () => {
           uncue(); pad.classList.remove('cs-only');
           caps[n].classList.remove('cs-next'); caps[n].classList.add('cs-ok');

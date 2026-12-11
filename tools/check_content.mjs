@@ -10,6 +10,9 @@ import { NAMES, loadTypes } from '../js/types/index.js';
 import { minutes } from '../js/engine/words.js';
 import { givesAway } from '../js/types/morning.js';
 import { check as morningDay, checkRaw as morningRaw, STANDINS } from './morning_rules.mjs';
+/* ---- calc-story (+, × and ÷; designs 02 and 03 of 12/11/2026) ---- */
+import { itemRules as calcItem, sheetRules as calcSheet } from './calc_rules.mjs';
+/* ---- end calc-story ---- */
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = f => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
@@ -99,15 +102,9 @@ const RULES = {
     if (!uniq(i.choices) || i.choices.length < 3) say('needs different choices');
     if (i.timeline && !(i.timeline.includes(i.start) && i.timeline.includes(i.answer))) say('the start or the end time is not on the timeline');
   },
-  'calc-story'(i, say, where) {
-    const k = i.keys || [];
-    if (k.length !== 4 || k[1] !== '+' || k[3] !== '=') return say('keys must be: number, +, number, =');
-    if (+k[0] + +k[2] !== i.answer) say('the answer is not ' + k[0] + ' + ' + k[2]);
-    if (!i.choices.includes(i.answer)) say('the answer is not among the choices');
-    if (!uniq(i.choices) || i.choices.length < 3) say('needs three different choices');
-    if (!i.things || i.things.length !== 2 || i.things[0].price !== +k[0] || i.things[1].price !== +k[2]) say('the two things and their prices do not match the keys');
-    (i.things || []).forEach(t => { picture(t.picture, where); if (!i.story.includes('$' + t.price)) say('the story does not show $' + t.price); });
-  },
+  /* ---- calc-story: the rules are in tools/calc_rules.mjs (+ as before, × and ÷); tests/calc_rules.mjs breaks them ---- */
+  'calc-story'(i, say, where) { calcItem(i, say, name => picture(name, where)); },
+  /* ---- end calc-story ---- */
   /* the morning routine: every question has its answer among its picks, and a line for the way. A mark has no
      right answer and no way (his own row is the one that is modelled); a count takes answer and picks from his marks */
   morning(i, say) {
@@ -309,6 +306,9 @@ for (const f of fs.readdirSync(path.join(root, 'content', 'sheets')).filter(f =>
     }
   }
   if (s.type === 'word-bank') { try { wordBank(s, here); } catch (e) { here('could not be checked: ' + e.message); } }
+  /* ---- calc-story: the sheet's rules see ALL its problems (one sign, the guided one too; no place three times running) ---- */
+  if (s.type === 'calc-story') { try { calcSheet(s, here); } catch (e) { here('the calculator sheet could not be checked: ' + e.message); } }
+  /* ---- end calc-story ---- */
   try { if (SET_RULES[s.type]) SET_RULES[s.type](s.items.filter(i => !i.guided), here); }
   catch (e) { here('the scored problems could not be checked together: ' + e.message); }
 }

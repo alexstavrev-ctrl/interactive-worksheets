@@ -1,0 +1,212 @@
+{
+ "id": "M0191-A",
+ "code": "M0191",
+ "form": "A",
+ "type": "calc-story",
+ "title": "Divide With the Calculator",
+ "icon": "pictures/calculator",
+ "strand": "Calculator",
+ "directions": "Type what the box shows. Press =. Pick how much.",
+ "printDirections": "Type what the box shows. Press =. Circle how much.",
+ "goalLine": "Divide with the calculator: one-step sharing stories, an amount shared equally, dividends to 100",
+ "goalPct": 90,
+ "source": {
+  "packet": "2026-12-14",
+  "status": "DRAFT",
+  "created": "2026-12-11",
+  "printTitle": "Divide With the Calculator"
+ },
+ "parts": [
+  {
+   "label": "Part A",
+   "name": "Divide: an amount shared equally"
+  }
+ ],
+ "fixedOrder": true,
+ "adultHelp": {
+  "marks": [
+   {
+    "id": "said",
+    "counts": true,
+    "atMost": 1
+   },
+   {
+    "id": "showed",
+    "counts": false
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "t",
+   "label": "Do it together",
+   "part": 0,
+   "story": "How much does each friend get when $12 is shared by 3 friends?",
+   "keys": [
+    "1",
+    "2",
+    "÷",
+    "3",
+    "="
+   ],
+   "things": [
+    {
+     "name": "to share",
+     "price": 12
+    },
+    {
+     "name": "friend",
+     "plural": "friends",
+     "count": 3
+    }
+   ],
+   "choices": [
+    36,
+    9,
+    4
+   ],
+   "answer": 4,
+   "mistakes": {
+    "36": "times",
+    "9": "minus"
+   },
+   "guided": true
+  },
+  {
+   "id": "1",
+   "label": "1",
+   "part": 0,
+   "story": "How much does each friend get when $42 is shared by 7 friends?",
+   "keys": [
+    "4",
+    "2",
+    "÷",
+    "7",
+    "="
+   ],
+   "things": [
+    {
+     "name": "to share",
+     "price": 42
+    },
+    {
+     "name": "friend",
+     "plural": "friends",
+     "count": 7
+    }
+   ],
+   "choices": [
+    35,
+    6,
+    7
+   ],
+   "answer": 6,
+   "mistakes": {
+    "35": "minus",
+    "7": "one"
+   }
+  },
+  {
+   "id": "2",
+   "label": "2",
+   "part": 0,
+   "story": "How much does each friend get when $72 is shared by 8 friends?",
+   "keys": [
+    "7",
+    "2",
+    "÷",
+    "8",
+    "="
+   ],
+   "things": [
+    {
+     "name": "to share",
+     "price": 72
+    },
+    {
+     "name": "friend",
+     "plural": "friends",
+     "count": 8
+    }
+   ],
+   "choices": [
+    8,
+    80,
+    9
+   ],
+   "answer": 9,
+   "mistakes": {
+    "8": "one",
+    "80": "plus"
+   }
+  },
+  {
+   "id": "3",
+   "label": "3",
+   "part": 0,
+   "story": "How much does each friend get when $96 is shared by 3 friends?",
+   "keys": [
+    "9",
+    "6",
+    "÷",
+    "3",
+    "="
+   ],
+   "things": [
+    {
+     "name": "to share",
+     "price": 96
+    },
+    {
+     "name": "friend",
+     "plural": "friends",
+     "count": 3
+    }
+   ],
+   "choices": [
+    32,
+    2,
+    23
+   ],
+   "answer": 32,
+   "mistakes": {
+    "2": "digit",
+    "23": "backwards"
+   }
+  },
+  {
+   "id": "4",
+   "label": "4",
+   "part": 0,
+   "story": "How much does each friend get when $84 is shared by 6 friends?",
+   "keys": [
+    "8",
+    "4",
+    "÷",
+    "6",
+    "="
+   ],
+   "things": [
+    {
+     "name": "to share",
+     "price": 84
+    },
+    {
+     "name": "friend",
+     "plural": "friends",
+     "count": 6
+    }
+   ],
+   "choices": [
+    41,
+    14,
+    84
+   ],
+   "answer": 14,
+   "mistakes": {
+    "41": "backwards",
+    "84": "whole"
+   }
+  }
+ ]
+}
