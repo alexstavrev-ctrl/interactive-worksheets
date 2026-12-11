@@ -20,6 +20,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { serve } from './serve.mjs';
+import { packetParam } from './packet.mjs';      // a sheet of another packet is opened with its packet
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -43,7 +44,7 @@ async function open(query) {
   const errors = [];
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
-  await page.goto(base + '/index.html?' + query);
+  await page.goto(base + '/index.html?' + query + packetParam((/(?:^|&)sheet=([^&]+)/.exec(query) || [])[1] || ''));
   await page.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('iw1.sessions')) localStorage.removeItem(k); });
   await page.waitForSelector('#startbtn[data-armed]', { timeout: 15000 });
   await page.click('#startbtn');
