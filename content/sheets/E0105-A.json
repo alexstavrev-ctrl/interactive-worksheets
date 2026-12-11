@@ -1,0 +1,229 @@
+{
+ "id": "E0105-A",
+ "code": "E0105",
+ "form": "A",
+ "type": "say-sentence",
+ "title": "What Do You Say at Mata Mart?",
+ "icon": "pictures/store",
+ "strand": "Mata Mart Words",
+ "directions": "Read what the customer says. Pick what you say.",
+ "printDirections": "Read what the customer says. Circle what you say.",
+ "goalLine": "Pick the sentence for a Mata Mart moment: greet a customer, answer a question, fill in an order slip.",
+ "goalPct": 80,
+ "source": {
+  "packet": "2026-12-14",
+  "status": "DRAFT",
+  "created": "2026-12-11"
+ },
+ "parts": [
+  {
+   "label": "Part A",
+   "name": "Pick the sentence"
+  }
+ ],
+ "kinds": [
+  {
+   "id": "greeting",
+   "name": "Greeting and goodbye"
+  },
+  {
+   "id": "question",
+   "name": "Answering a question"
+  },
+  {
+   "id": "form",
+   "name": "Order slip"
+  }
+ ],
+ "adultHelp": {
+  "marks": [
+   {
+    "id": "read",
+    "counts": true
+   },
+   {
+    "id": "said",
+    "counts": false
+   },
+   {
+    "id": "showed",
+    "counts": false
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "t",
+   "label": "Do it together",
+   "part": 0,
+   "guided": true,
+   "practises": "greeting",
+   "moment": "arrive",
+   "scene": "A customer walks in.",
+   "says": "Hi!",
+   "choices": [
+    {
+     "text": "You're welcome. Goodbye!",
+     "for": "leave"
+    },
+    {
+     "text": "Hi! Welcome to Mata Mart.",
+     "for": "arrive"
+    },
+    {
+     "text": "The juice is $1 a box.",
+     "for": "price",
+     "thing": "juice",
+     "price": 1
+    }
+   ],
+   "answer": "Hi! Welcome to Mata Mart."
+  },
+  {
+   "id": "1",
+   "label": "1",
+   "part": 0,
+   "practises": "question",
+   "moment": "have",
+   "scene": "The customer looks for water.",
+   "says": "Do you have water?",
+   "picture": "waterbottle",
+   "thing": "water",
+   "choices": [
+    {
+     "text": "Yes, we have water here.",
+     "for": "have",
+     "thing": "water"
+    },
+    {
+     "text": "Yes, we have chips here.",
+     "for": "have",
+     "thing": "chips"
+    },
+    {
+     "text": "Hi! Welcome to Mata Mart.",
+     "for": "arrive"
+    }
+   ],
+   "answer": "Yes, we have water here."
+  },
+  {
+   "id": "2",
+   "label": "2",
+   "part": 0,
+   "practises": "question",
+   "moment": "price",
+   "scene": "The customer picks up chips.",
+   "says": "How much are the chips?",
+   "picture": "chips",
+   "thing": "chips",
+   "price": 2,
+   "choices": [
+    {
+     "text": "Yes, we have chips here.",
+     "for": "have",
+     "thing": "chips"
+    },
+    {
+     "text": "The chips are $5 a bag.",
+     "for": "price",
+     "thing": "chips",
+     "price": 5
+    },
+    {
+     "text": "The chips are $2 a bag.",
+     "for": "price",
+     "thing": "chips",
+     "price": 2
+    }
+   ],
+   "answer": "The chips are $2 a bag."
+  },
+  {
+   "id": "3",
+   "label": "3",
+   "part": 0,
+   "practises": "form",
+   "moment": "order",
+   "scene": "The customer orders. Fill in the slip.",
+   "says": "I want 2 sodas, please.",
+   "picture": "soda",
+   "thing": "soda",
+   "count": 2,
+   "slip": {
+    "title": "Mata Mart order slip",
+    "fields": [
+     {
+      "id": "item",
+      "label": "Item:",
+      "fact": "thing",
+      "what": "item",
+      "choices": [
+       {
+        "text": "chips",
+        "thing": "chips"
+       },
+       {
+        "text": "soda",
+        "thing": "soda"
+       },
+       {
+        "text": "water",
+        "thing": "water"
+       }
+      ],
+      "answer": "soda"
+     },
+     {
+      "id": "count",
+      "label": "How many:",
+      "fact": "count",
+      "what": "how many",
+      "choices": [
+       {
+        "text": "3",
+        "count": 3
+       },
+       {
+        "text": "2",
+        "count": 2
+       },
+       {
+        "text": "1",
+        "count": 1
+       }
+      ],
+      "answer": "2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "4",
+   "label": "4",
+   "part": 0,
+   "practises": "greeting",
+   "moment": "leave",
+   "scene": "The customer pays.",
+   "says": "Thank you!",
+   "picture": "shoppingbag",
+   "choices": [
+    {
+     "text": "You're welcome. Goodbye!",
+     "for": "leave"
+    },
+    {
+     "text": "Hi! Welcome to Mata Mart.",
+     "for": "arrive"
+    },
+    {
+     "text": "The soda is $3 a cup.",
+     "for": "price",
+     "thing": "soda",
+     "price": 3
+    }
+   ],
+   "answer": "You're welcome. Goodbye!"
+  }
+ ]
+}
