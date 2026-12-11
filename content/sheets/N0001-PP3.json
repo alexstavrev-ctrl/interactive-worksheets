@@ -10,6 +10,7 @@
  "printDirections": "",
  "goalLine": "Answer what questions with a word from the Word Bank.",
  "goalPct": 80,
+ "snappy": true,
  "use": "practice: what questions with a word bank",
  "source": {
   "packet": "2026-12-11",
@@ -23,8 +24,7 @@
   "maker": "tools/n2y_to_wordbank.mjs"
  },
  "praise": "You found the word.",
- "studyLine": "Look first. Read each word.",
- "study": "hear",
+ "study": "off",
  "parts": [
   {
    "label": "Part A",
@@ -81,17 +81,9 @@
  },
  "items": [
   {
-   "id": "Alook",
-   "kind": "study",
-   "label": "Look first",
+   "id": "A1",
+   "label": "A1",
    "part": 0,
-   "scored": false
-  },
-  {
-   "id": "At",
-   "label": "Do it together",
-   "part": 0,
-   "guided": true,
    "picture": "hpp3-word-parade",
    "ask": "What is this?",
    "frame": "This is the ___.",
@@ -99,8 +91,8 @@
    "wh": "what"
   },
   {
-   "id": "A1",
-   "label": "A1",
+   "id": "A2",
+   "label": "A2",
    "part": 0,
    "picture": "hpp3-word-grasslands",
    "ask": "What is this?",
@@ -109,8 +101,8 @@
    "wh": "what"
   },
   {
-   "id": "A2",
-   "label": "A2",
+   "id": "A3",
+   "label": "A3",
    "part": 0,
    "picture": "hpp3-word-sailing",
    "ask": "What is this?",
@@ -119,8 +111,8 @@
    "wh": "what"
   },
   {
-   "id": "A3",
-   "label": "A3",
+   "id": "A4",
+   "label": "A4",
    "part": 0,
    "picture": "hpp3-word-ocean",
    "ask": "What is this?",
@@ -129,8 +121,8 @@
    "wh": "what"
   },
   {
-   "id": "A4",
-   "label": "A4",
+   "id": "A5",
+   "label": "A5",
    "part": 0,
    "picture": "hpp3-word-cricket",
    "ask": "What is this?",
@@ -139,17 +131,9 @@
    "wh": "what"
   },
   {
-   "id": "Blook",
-   "kind": "study",
-   "label": "Look first",
+   "id": "B1",
+   "label": "B1",
    "part": 1,
-   "scored": false
-  },
-  {
-   "id": "Bt",
-   "label": "Do it together",
-   "part": 1,
-   "guided": true,
    "picture": "hpp3-word-air-show",
    "ask": "What is this?",
    "frame": "This is the ___.",
@@ -157,8 +141,8 @@
    "wh": "what"
   },
   {
-   "id": "B1",
-   "label": "B1",
+   "id": "B2",
+   "label": "B2",
    "part": 1,
    "picture": "hpp3-word-pilot",
    "ask": "What is this?",
@@ -167,8 +151,8 @@
    "wh": "what"
   },
   {
-   "id": "B2",
-   "label": "B2",
+   "id": "B3",
+   "label": "B3",
    "part": 1,
    "picture": "hpp3-word-flag",
    "ask": "What is this?",
@@ -177,8 +161,8 @@
    "wh": "what"
   },
   {
-   "id": "B3",
-   "label": "B3",
+   "id": "B4",
+   "label": "B4",
    "part": 1,
    "picture": "hpp3-word-donut",
    "ask": "What is this?",

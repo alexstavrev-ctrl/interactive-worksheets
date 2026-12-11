@@ -1308,36 +1308,6 @@
    "say": "Look at each picture. Pick the word that tells what it is."
   },
   {
-   "id": "d7111c29",
-   "text": "Look first. Read each word.",
-   "say": "Look first. Read each word."
-  },
-  {
-   "id": "d4705991",
-   "text": "ocean",
-   "say": "ocean"
-  },
-  {
-   "id": "43756428",
-   "text": "parade",
-   "say": "parade"
-  },
-  {
-   "id": "b2d53965",
-   "text": "grasslands",
-   "say": "grasslands"
-  },
-  {
-   "id": "92a71424",
-   "text": "sailing",
-   "say": "sailing"
-  },
-  {
-   "id": "3f93a590",
-   "text": "cricket",
-   "say": "cricket"
-  },
-  {
    "id": "82742da8",
    "text": "What is this?",
    "say": "What is this?"
@@ -1381,26 +1351,6 @@
    "id": "e37aa908",
    "text": "The word starts with c.",
    "say": "The word starts with c."
-  },
-  {
-   "id": "10066ae1",
-   "text": "pilot",
-   "say": "pilot"
-  },
-  {
-   "id": "bdeaa8d7",
-   "text": "flag",
-   "say": "flag"
-  },
-  {
-   "id": "b54b5e8c",
-   "text": "air show",
-   "say": "air show"
-  },
-  {
-   "id": "567b2a4f",
-   "text": "donut",
-   "say": "donut"
   },
   {
    "id": "27d90cec",

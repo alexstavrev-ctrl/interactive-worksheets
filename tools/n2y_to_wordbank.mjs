@@ -92,7 +92,7 @@ function head(o, code, kind) {
     directions: isWords ? 'Look at each picture. Pick the word that tells what it is.' : 'Read each sentence. Pick a word from the Word Bank.',
     printDirections: isWords ? '' : 'Read each sentence. Pick a word from the Word Bank. Write it in the box.',
     goalLine: isWords ? 'Answer what questions with a word from the Word Bank.' : 'Finish each sentence with a word from the Word Bank.',
-    goalPct: 80,
+    goalPct: 80, snappy: true,
     use: isWords ? 'practice: what questions with a word bank' : 'sentence frames with a word bank',
     source: { packet: o.created, status: 'OFFICIAL', created: o.created, interactive: o.interactive || o.created, unit: o.unit || '', chapter: o.chapter == null ? '' : o.chapter,
       printTitle: o.title, printPacket: isWords ? 'VOCAB' : 'SENTENCE FRAMES WITH WORD BANK', maker: 'tools/n2y_to_wordbank.mjs' },
@@ -103,7 +103,7 @@ function head(o, code, kind) {
 /* the Words sheet, from parts [{bank, guided (the Sentences sheet's Do it together word, if any), frames: {word: printed text}}] */
 function wordsSheet(o, parts, wordsPics, copies, report) {
   const s = head(o, o.codes[0], 'words');
-  const study = o.study || 'hear';
+  const study = o.study || 'off';                         // default: no Look first page (the teacher, 12/11/2026)
   if (!['hear', 'silent', 'off'].includes(study)) stop('--study must be hear, silent or off');
   if (study !== 'off') s.studyLine = 'Look first. Read each word.';
   s.study = study;
@@ -127,8 +127,9 @@ function wordsSheet(o, parts, wordsPics, copies, report) {
       const frame = ov.frame || ('This is ' + (printed ? (article(printed) ? article(printed) + ' ' : '') : '') + '___.');
       const ask = ov.ask || 'What is this?';
       if (!printed && !ov.frame) report.push('WARNING: "' + w + '" is in no printed frame: its Words frame is "This is ___." (check the small word)');
-      const it = { id: n ? L + n : L + 't', label: n ? L + n : 'Do it together', part: k };
-      if (!n) it.guided = true;
+      const tog = o.together === 'first';                    // default: no Do it together (the teacher, 12/11/2026: "no need to start with an example")
+      const it = tog ? { id: n ? L + n : L + 't', label: n ? L + n : 'Do it together', part: k } : { id: L + (n + 1), label: L + (n + 1), part: k };
+      if (tog && !n) it.guided = true;
       Object.assign(it, { picture: wordsPics[w].picture, ask, frame, answer: w, wh: 'what' });
       if (shared.has(w) && s.cue !== LOOK) it.cue = LOOK;
       s.items.push(it);
@@ -176,15 +177,15 @@ export function convert(cfg, o) {
     for (const w of bank) s.words[w] = wordsPics[w];
     const used = new Set(), frames = {};
     (pg.items || []).forEach((src, n) => {
-      const id = n ? L + n : L + 't';
+      const id = o.together === 'first' ? (n ? L + n : L + 't') : L + (n + 1);
       const blanks = (String(src.text || '').match(BLANK) || []).length;
       if (blanks !== 1) stop(where + ' item ' + (n + 1) + ': "' + src.text + '" must have exactly one blank, not ' + blanks);
       if (!bank.includes(src.ans)) stop(where + ' item ' + (n + 1) + ': the answer "' + src.ans + '" is not in the bank');
       if (used.has(src.ans)) stop(where + ': "' + src.ans + '" is the answer of two items');
       used.add(src.ans);
       frames[src.ans] = src.text;
-      const it = { id, label: n ? id : 'Do it together', part: k };
-      if (!n) it.guided = true;
+      const it = { id, label: o.together === 'first' && !n ? 'Do it together' : id, part: k };
+      if (o.together === 'first' && !n) it.guided = true;
       it.picture = copy(o.prefix + '-row-' + stem(src.pic), src.pic, 'row');
       it.frame = src.text.replace(BLANK, '___').replace(/\s+/g, ' ').trim();
       const syms = {};
@@ -230,7 +231,7 @@ if (isMain) {
   const o = {
     prefix: arg('prefix'), strand: arg('strand', ''), unit: arg('unit', ''), chapter: arg('chapter') == null ? '' : +arg('chapter'),
     codes: String(arg('codes', '')).split(',').filter(Boolean), form: arg('form'), created: arg('created'), interactive: arg('interactive'),
-    study: arg('study', 'hear'), cue: arg('cue', ''),
+    study: arg('study', 'off'), together: arg('together', 'none'), cue: arg('cue', ''),
     vocabOrder: arg('vocab-order') ? String(arg('vocab-order')).split(',').map(s => s.trim()) : null,
     override: arg('override') ? JSON.parse(fs.readFileSync(arg('override'), 'utf8')) : {}
   };

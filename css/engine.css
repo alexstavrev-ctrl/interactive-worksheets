@@ -320,3 +320,11 @@ body.nosound[data-screen]::after{content:"Tap or click once for sound";position:
 /* the scores page: a session added up by what its problems practise (the morning routine) */
 .skinds{margin:8px 0 0;font-size:16px;color:#24406B}
 .skinds.routine{margin-top:2px;color:#4A6A96}
+/* the penalty of a wrong pick on a snappy sheet (the teacher, 12/11/2026, like Count the Bugs): the page goes gray
+   under a film of glass for a moment; a tap on it only bumps the film */
+.stage.penalty>*:not(.penalty-film){filter:saturate(.2) brightness(.97);transition:filter .2s}
+.penalty-film{position:absolute;inset:0;z-index:20;border-radius:calc(var(--u)*2);background:rgba(235,238,242,.38);
+  backdrop-filter:blur(1.2px);-webkit-backdrop-filter:blur(1.2px);cursor:not-allowed;animation:filmin .18s ease-out}
+.penalty-film.bump{animation:filmbump .22s ease-out}
+@keyframes filmin{from{opacity:0}to{opacity:1}}
+@keyframes filmbump{0%{background:rgba(235,238,242,.38)}40%{background:rgba(205,210,218,.55)}100%{background:rgba(235,238,242,.38)}}

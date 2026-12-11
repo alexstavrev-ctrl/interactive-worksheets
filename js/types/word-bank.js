@@ -40,7 +40,7 @@ import { el, esc } from '../engine/util.js';
 
 const STUDY = 'Look first. Read each word.';
 const LOOK = 'Look at the picture. Read each word.';
-const SEE_MS = 1600;           // the finished sentence stays this long, in green, before the page goes on
+const SEE_MS = 600;            // the finished sentence shows this long, in green, before the next question (the teacher, 12/11: right must feel instant)
 const STEP_MS = 900;           // the pointer's taps in Do it together
 const SPEAKER = '<svg class="wb-spk" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19h8.500l10.500-8.500v27L14.500 29H6z" fill="currentColor"/>' +
   '<path d="M31 17.500c3.200 3.600 3.200 9.400 0 13M36.500 12c6 6.800 6 17.200 0 24" fill="none" stroke="currentColor" stroke-width="3.800" stroke-linecap="round"/></svg>';
@@ -141,7 +141,16 @@ export default {
     q.appendChild(frame);
     blank.dataset.fill = fill;
     const inn = blank.querySelector('.wb-in');
-    ctx.hear(frame, [spokenLine(item.frame)]);
+    /* TAP THE SENTENCE FIRST (the teacher, 12/11/2026): the line pulses; his tap or hold on it reads it aloud and
+       opens the Word Bank. Nothing is read by itself and nothing waits on a timer. A later tap reads it again. */
+    let read = false;
+    frame.classList.add('wb-tapme');
+    const readIt = () => {
+      if (!read) ctx.hear(frame, [spokenLine(item.frame)]);    // from now on the line is heard like any writing: tap it again to hear it again
+      read = true; frame.classList.remove('wb-tapme');
+      targets.forEach(t => t.el.classList.remove('wb-wait'));
+      ctx.say((item.ask ? item.ask + ' ' : '') + spokenLine(item.frame), { role: 'asked' }).catch(() => {});   // the Words sheet: "What is this? This is the blank."
+    };
 
     const box = page.appendChild(el('div', 'wb-bankbox'));
     box.appendChild(el('span', 'wb-banklabel', 'Word Bank'));
@@ -157,8 +166,11 @@ export default {
       }
       b.appendChild(el('span', '', esc(w)));
       b.setAttribute('aria-label', w);
-      return { el: b, correct: w === item.answer, label: w, point: at };
+      b.classList.add('wb-wait');
+      b.addEventListener('pointerdown', () => { if (!read) { frame.classList.remove('bump'); void frame.offsetWidth; frame.classList.add('bump'); } });
+      return { el: b, correct: w === item.answer, label: w, point: at, state: () => read ? 'open' : 'wait' };
     });
+    const lineTarget = { el: frame, label: 'the sentence', step: () => readIt(), state: () => read ? 'wait' : 'open', point: frame, mark: () => read ? '' : 'ok' };
 
     /* one letter size for every line of the sheet: hidden lines hold the sheet's frames, and the letters shrink just
        enough for the widest to fit the card on one line (where it cannot, it wraps the same way in every state) */
@@ -191,9 +203,8 @@ export default {
     };
     try {
       await ctx.ask({
-        targets,
-        say: item.ask || spokenLine(item.frame),
-        sayAlways: true,
+        targets: [lineTarget, ...targets],
+        snappy: true,
         onPage: true,
         model: async ({ guided } = {}) => {
           if (guided) {
@@ -201,7 +212,7 @@ export default {
             ctx.point(pic); await ctx.wait(STEP_MS);
             ctx.point(blank); showCue(); await ctx.wait(STEP_MS);
           } else showCue();
-          await ctx.say(cue);                                   // written only; it stays at the bottom while he picks
+          ctx.coach(cue);                                       // written only; it stays at the bottom while he picks
         },
         reveal: async () => { await ctx.say(ctx.phrases.reveal); },
         praise: item.guided ? undefined : sheet.praise,

@@ -10,6 +10,7 @@
  "printDirections": "Read each sentence. Pick a word from the Word Bank. Write it in the box.",
  "goalLine": "Finish each sentence with a word from the Word Bank.",
  "goalPct": 80,
+ "snappy": true,
  "use": "sentence frames with a word bank",
  "source": {
   "packet": "2026-12-11",
@@ -79,10 +80,9 @@
  },
  "items": [
   {
-   "id": "At",
-   "label": "Do it together",
+   "id": "A1",
+   "label": "A1",
    "part": 0,
-   "guided": true,
    "picture": "hpp3-row-p1-dit-grasslands",
    "frame": "Javan lives in the ___.",
    "syms": {
@@ -92,8 +92,8 @@
    "answer": "grasslands"
   },
   {
-   "id": "A1",
-   "label": "A1",
+   "id": "A2",
+   "label": "A2",
    "part": 0,
    "picture": "hpp3-row-p1-1-cricket",
    "frame": "Javan plays the game ___.",
@@ -105,8 +105,8 @@
    "answer": "cricket"
   },
   {
-   "id": "A2",
-   "label": "A2",
+   "id": "A3",
+   "label": "A3",
    "part": 0,
    "picture": "hpp3-row-p1-2-sailing",
    "frame": "Javan likes ___ on the water.",
@@ -117,8 +117,8 @@
    "answer": "sailing"
   },
   {
-   "id": "A3",
-   "label": "A3",
+   "id": "A4",
+   "label": "A4",
    "part": 0,
    "picture": "hpp3-row-p1-3-ocean",
    "frame": "Kenya is next to the ___.",
@@ -129,8 +129,8 @@
    "answer": "ocean"
   },
   {
-   "id": "A4",
-   "label": "A4",
+   "id": "A5",
+   "label": "A5",
    "part": 0,
    "picture": "hpp3-row-p1-4-parade",
    "frame": "His family marches in the ___.",
@@ -140,10 +140,9 @@
    "answer": "parade"
   },
   {
-   "id": "Bt",
-   "label": "Do it together",
+   "id": "B1",
+   "label": "B1",
    "part": 1,
-   "guided": true,
    "picture": "hpp3-row-p2-dit-flag",
    "frame": "People wave a ___.",
    "syms": {
@@ -152,8 +151,8 @@
    "answer": "flag"
   },
   {
-   "id": "B1",
-   "label": "B1",
+   "id": "B2",
+   "label": "B2",
    "part": 1,
    "picture": "hpp3-row-p2-1-donut",
    "frame": "Javan's family eats a ___.",
@@ -165,8 +164,8 @@
    "answer": "donut"
   },
   {
-   "id": "B2",
-   "label": "B2",
+   "id": "B3",
+   "label": "B3",
    "part": 1,
    "picture": "hpp3-row-p2-2-air-show",
    "frame": "Javan goes to the ___.",
@@ -177,8 +176,8 @@
    "answer": "air show"
   },
   {
-   "id": "B3",
-   "label": "B3",
+   "id": "B4",
+   "label": "B4",
    "part": 1,
    "picture": "hpp3-row-p2-3-pilot",
    "frame": "A ___ flies the plane.",

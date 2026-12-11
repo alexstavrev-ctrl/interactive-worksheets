@@ -55,7 +55,7 @@ const check = (name, fn) => { if (!only || name.includes(only)) checks.push({ na
 /* ---------- 1. THE CONVERTER ---------- */
 const FIXTURE = path.join(root, 'tests', 'fixtures', 'n2y-hpp3-frames.json');
 const CH3 = { prefix: 'hpp3', strand: 'Holiday Pen Pals 3', codes: ['N0001', 'N0002'], form: 'PP3', created: '2026-12-11', interactive: '2026-12-11',
-  unit: 'Holiday Pen Pals', chapter: 3, study: 'hear', vocabOrder: ['air show', 'pilot', 'parade', 'flag', 'grasslands', 'sailing', 'ocean', 'donut', 'cricket'] };
+  unit: 'Holiday Pen Pals', chapter: 3, study: 'off', vocabOrder: ['air show', 'pilot', 'parade', 'flag', 'grasslands', 'sailing', 'ocean', 'donut', 'cricket'] };
 const conv = () => import('../tools/n2y_to_wordbank.mjs');
 const config = () => JSON.parse(fs.readFileSync(FIXTURE, 'utf8'));
 const throws = (fn, re, what) => { let e = null; try { fn(); } catch (x) { e = x; } ok(e, what + ': no refusal'); ok(re.test(e.message), what + ': the refusal says "' + e.message + '"'); };
@@ -73,7 +73,7 @@ check('converter: the chapter 3 config gives exactly the two committed sheet fil
 check('converter: the command line writes the same files', async () => {
   const dir = path.join(tmp, 'cli');
   const r = spawnSync(process.execPath, ['tools/n2y_to_wordbank.mjs', '--frames', FIXTURE, '--prefix', 'hpp3', '--strand', 'Holiday Pen Pals 3', '--codes', 'N0001,N0002',
-    '--form', 'PP3', '--created', '2026-12-11', '--interactive', '2026-12-11', '--unit', 'Holiday Pen Pals', '--chapter', '3', '--study', 'hear',
+    '--form', 'PP3', '--created', '2026-12-11', '--interactive', '2026-12-11', '--unit', 'Holiday Pen Pals', '--chapter', '3', '--study', 'off',
     '--vocab-order', CH3.vocabOrder.join(','), '--out', dir, '--list', path.join(tmp, 'pictures.json'), '--no-files'], { cwd: root, encoding: 'utf8' });
   eq(r.status, 0, 'exit code (' + r.stderr + ')');
   for (const id of [WORDS, SENT]) eq(fs.readFileSync(path.join(dir, id + '.json'), 'utf8'), fs.readFileSync(path.join(root, 'content', 'sheets', id + '.json'), 'utf8'), id + '.json');

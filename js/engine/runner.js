@@ -84,6 +84,7 @@ const $ = id => document.getElementById(id);
 const TOUCH_MS = 260;      // a "touch" in a look step: a short hold, not an answer
 const LOOK = { short: 250, normal: 600, long: 1400 };
 const PRACTICE_MAX = 4;
+const PENALTY_MS = 1100;   // a wrong pick on a snappy sheet: how long the page stays gray (Count the Bugs: at least 1 s)
 
 let run = null;
 const shows = new Set();   // what the end page still has to do (the party sounds, its spoken line)
@@ -513,6 +514,7 @@ export async function runSheet(sheet, o = {}) {
       alive();
       const item = ctx.item, guided = !!(item.guided || ctx.practice), scored = !guided && spec.scored !== false && item.scored !== false;
       const neutral = !!spec.neutral, resume = spec.resume || null;
+      const snappy = !!(spec.snappy || sheet.snappy);
       const k = scoredItems.indexOf(item);
       const all = spec.targets || [];
       all.forEach(t => { t.el.classList.add('tgt', 'locked'); t.el.classList.remove('yes', 'no', 'soft', 'show', 'rest', 'live'); });
@@ -535,6 +537,12 @@ export async function runSheet(sheet, o = {}) {
            time at the bottom. The voice reads it once all the same. The line at the bottom is emptied for it. */
         if (spec.onPage) own.caption = false;
         let said = false;
+        if (snappy) {
+          /* SNAPPY (the teacher, 12/11/2026, word bank sheets): nothing waits at the start of a question. The
+             directions are written at the bottom, and the problem is read when he taps it (the sheet type gates
+             the answers on that tap). No timed look. */
+          if (!r.saidDirections) { UI.coach(sheet.directions); r.saidDirections = true; }
+        } else {
         if (!r.saidDirections) { said = true; await ctx.say(sheet.directions, { role: 'problem' }); r.saidDirections = !r.skipping; }
         const ownLine = async () => {
           if (spec.before) await ctx.say(spec.before, { role: 'problem' });
@@ -557,6 +565,7 @@ export async function runSheet(sheet, o = {}) {
           if (spec.look && !r.skipping) await spec.look();
         }
         await ctx.wait(spec.light ? 120 : LOOK[st.look] || LOOK.normal);
+        }
       }
 
       let tries = resume ? resume.tries || 0 : 0, helped = !!((resume && resume.helped) || (!guided && spec.helped && spec.helped())),
@@ -686,6 +695,14 @@ export async function runSheet(sheet, o = {}) {
               : out === 'shown' ? PHRASES.shownDone : out === 'help' ? PHRASES.helped : phrase('fixed');
           const kind = out === 'first' || out === 'guided' ? 'good' : '';
           const star = scored && !spec.more ? finishProblem(k, t.el) : null;
+          if (snappy) {
+            /* right is instant: the line is written at the same moment and never holds the page */
+            UI.coach(words, kind);
+            if (rowUp && (r.streak === 3 || r.streak === 5 || r.streak === 8)) Snd.streak(r.streak);
+            if (star) star.catch(() => {});                         // the star flies on its own; the next question does not wait for it
+            await fx;
+            break;
+          }
           await Promise.all([ctx.say(words, { kind }), fx, star]);
           if (rowUp && !spec.light && (r.streak === 3 || r.streak === 5 || r.streak === 8)) {
             Snd.streak(r.streak); await ctx.say(PHRASES['streak' + r.streak], { kind: 'good' });
@@ -705,7 +722,8 @@ export async function runSheet(sheet, o = {}) {
         t.el.classList.add('no'); Snd.wrong();
         if (scored && tries === 1) { r.streak = 0; r.hot = 0; UI.streakSet(0); }
         const line = phrase('wrong');
-        await Promise.all([ctx.say(line, { kind: 'bad' }), ctx.wait(700)]);
+        if (snappy) await penalty(line);
+        else await Promise.all([ctx.say(line, { kind: 'bad' }), ctx.wait(700)]);
         t.el.classList.add('soft');
         if (!t.again) live = live.filter(x => x !== t);                         // a wrong answer leaves, unless it is the one card that has to be picked again (Pay)
         if (r.skipping) continue;
@@ -757,6 +775,19 @@ export async function runSheet(sheet, o = {}) {
     return base ? rt < Math.max(floor, base * .4) : rt < floor;
   }
 
+  /* THE PENALTY OF A WRONG PICK (the teacher, 12/11/2026, like the Count the Bugs game): only a wrong pick pauses the
+     page. The page goes gray under a film, the soft "uh-oh", the line in gray; for PENALTY_MS nothing can be picked,
+     and a tap on the film gets a dull thud, so he feels he cannot get in. Then the colour comes back. */
+  async function penalty(line) {
+    const film = el('div', 'penalty-film');
+    const thud = e => { e.preventDefault(); e.stopPropagation(); Snd.thud(); film.classList.remove('bump'); void film.offsetWidth; film.classList.add('bump'); };
+    film.addEventListener('pointerdown', thud);
+    stage.classList.add('penalty'); stage.appendChild(film);
+    UI.coach(line, 'bad');
+    try { await ctx.wait(PENALTY_MS); }
+    finally { film.remove(); stage.classList.remove('penalty'); }
+  }
+
   async function slowDown() {
     session.slowDowns++;
     const box = $('slow'); box.hidden = false; Snd.slow();
@@ -792,7 +823,7 @@ export async function runSheet(sheet, o = {}) {
     alive();
     if (sk >= 0 && !ctx.practice) settle(sk);
     r.open = false; r.skipping = false;
-    await ctx.wait(450);
+    await ctx.wait(sheet.snappy ? 120 : 450);
   }
 
   /* the card between two parts: resolves true for "Go on", false for "Stop here". Nothing is said (the voice rule):

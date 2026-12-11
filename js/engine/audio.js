@@ -87,6 +87,8 @@ export const Snd = {
   shown: ok(() => { note(440, 0, .12, { vol: .09 }); }),
   /* wrong: soft and low, no buzzer */
   wrong: ok(() => { note(233, 0, .16, { type: 'triangle', vol: .16, to: 208 }); note(175, .15, .26, { type: 'triangle', vol: .14, to: 156 }); }),
+  /* a tap during the gray pause after a wrong pick: a dull thud, it does not get in */
+  thud: ok(() => { note(110, 0, .09, { type: 'triangle', vol: .16, to: 70 }); }),
   /* the answer is shown */
   reveal: ok(() => { note(523, 0, .2, { vol: .11 }); note(659, .16, .3, { vol: .11 }); }),
   /* slow down, look first */

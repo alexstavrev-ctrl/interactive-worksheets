@@ -207,7 +207,7 @@ function wordBank(s, here) {
       if (!s.studyLine || !s.study || s.study === 'off') here(where + 'a Look first screen needs "studyLine" and "study" hear or silent');
     }
     if (!qs.length) here(where + 'no questions');
-    else if (!qs[0].guided) here(where + 'the first question must be "Do it together"');
+    else if (!s.snappy && !qs[0].guided) here(where + 'the first question must be "Do it together"');   // a snappy sheet starts straight away (the teacher, 12/11/2026)
     if (qs.slice(1).some(i => i.guided)) here(where + 'only the first question is "Do it together"');
     const used = new Set();
     const firsts = {};
