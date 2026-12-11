@@ -3,7 +3,7 @@
  "game": "interactive-worksheets",
  "library": {
   "repo": "alexstavrev-ctrl/classroom-assets",
-  "commit": "d7ebb6cd67a1add6c4880d7848f17f4d4d820ceb"
+  "commit": "e748bf230991ad00d743bf3d0731917ae4efdd6f"
  },
  "approved_baseline": {},
  "note": "Every picture, sound and font in this game must be listed here and come from classroom-assets. Run assets.py check before every publish. The one exception is voice/clips/: the spoken lines are recorded by this game's own tool (tools/voice_build.py) from voice/lines.json, named by the hash of their words and checked by tools/voice_lines.mjs --check, so they are not library art.",
@@ -183,7 +183,7 @@
     512
    ],
    "ref": "\"cbi\"",
-   "screens": ""
+   "screens": "R0001-A/R0001-B Morning Routine"
   },
   "assets/pictures/chair-empty.png": {
    "asset": "morning.chair-empty",
@@ -195,7 +195,7 @@
     512
    ],
    "ref": "'chair-empty'",
-   "screens": ""
+   "screens": "R0001-A/R0001-B Morning Routine"
   },
   "assets/pictures/classmate-boy.png": {
    "asset": "morning.classmate-boy",
@@ -207,7 +207,7 @@
     512
    ],
    "ref": "'classmate-boy'",
-   "screens": ""
+   "screens": "R0001-A/R0001-B Morning Routine"
   },
   "assets/pictures/classmate-girl.png": {
    "asset": "morning.classmate-girl",
@@ -219,7 +219,7 @@
     512
    ],
    "ref": "'classmate-girl'",
-   "screens": ""
+   "screens": "R0001-A/R0001-B Morning Routine"
   },
   "assets/pictures/coat.png": {
    "asset": "clothes.coat",
@@ -255,7 +255,7 @@
     512
    ],
    "ref": "\"cooking\"",
-   "screens": ""
+   "screens": "R0001-A/R0001-B Morning Routine"
   },
   "assets/pictures/crayons.png": {
    "asset": "picture.crayons",
@@ -303,7 +303,7 @@
     512
    ],
    "ref": "\"guitar\"",
-   "screens": ""
+   "screens": "R0001-A/R0001-B Morning Routine"
   },
   "assets/pictures/hairbrush.png": {
    "asset": "picture.hairbrush",
@@ -340,6 +340,378 @@
    ],
    "ref": "\"headphones\"",
    "screens": "M0133-D What's Next?"
+  },
+  "assets/pictures/hpp3-row-p1-1-cricket.png": {
+   "asset": "n2y.hpp3.row-p1-1-cricket",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/rows/hpp3-row-p1-1-cricket.png",
+   "sha256": "985b2c6b454634450990a0c554ff1cdd3a9ea4ff858cdd6dd2264e73e616416d",
+   "px": [
+    800,
+    800
+   ],
+   "ref": "\"hpp3-row-p1-1-cricket\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-row-p1-2-sailing.png": {
+   "asset": "n2y.hpp3.row-p1-2-sailing",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/rows/hpp3-row-p1-2-sailing.png",
+   "sha256": "9640115166fa8027d020c951d81c3708e349739c86e6f8cf743629a3dca07dc3",
+   "px": [
+    800,
+    800
+   ],
+   "ref": "\"hpp3-row-p1-2-sailing\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-row-p1-3-ocean.png": {
+   "asset": "n2y.hpp3.row-p1-3-ocean",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/rows/hpp3-row-p1-3-ocean.png",
+   "sha256": "db583da68fc657dd1379f1df828de040ff141316f605b536d580c61f2529f296",
+   "px": [
+    800,
+    800
+   ],
+   "ref": "\"hpp3-row-p1-3-ocean\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-row-p1-4-parade.png": {
+   "asset": "n2y.hpp3.row-p1-4-parade",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/rows/hpp3-row-p1-4-parade.png",
+   "sha256": "5a4ef17ed9c086f3bed8a1841fee3fea55a001d14366af0520386d9f9689dd32",
+   "px": [
+    800,
+    800
+   ],
+   "ref": "\"hpp3-row-p1-4-parade\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-row-p1-dit-grasslands.png": {
+   "asset": "n2y.hpp3.row-p1-dit-grasslands",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/rows/hpp3-row-p1-dit-grasslands.png",
+   "sha256": "8c678f8d0577b2391cc3e3ed7515da561ec8304f22de03aed4f5049baa31a46b",
+   "px": [
+    800,
+    800
+   ],
+   "ref": "\"hpp3-row-p1-dit-grasslands\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-row-p2-1-donut.png": {
+   "asset": "n2y.hpp3.row-p2-1-donut",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/rows/hpp3-row-p2-1-donut.png",
+   "sha256": "7ccf87544437cde0c06451326eaaf43e1341fcabd7e8cd5f5f776c9ee0604ab0",
+   "px": [
+    800,
+    800
+   ],
+   "ref": "\"hpp3-row-p2-1-donut\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-row-p2-2-air-show.png": {
+   "asset": "n2y.hpp3.row-p2-2-air-show",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/rows/hpp3-row-p2-2-air-show.png",
+   "sha256": "a6e29e4a3e4d7dd36d55a2746568e800a58054ac9b14294620010aa97ea3ab0b",
+   "px": [
+    800,
+    800
+   ],
+   "ref": "\"hpp3-row-p2-2-air-show\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-row-p2-3-pilot.png": {
+   "asset": "n2y.hpp3.row-p2-3-pilot",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/rows/hpp3-row-p2-3-pilot.png",
+   "sha256": "0f372c0919cfd33c1f92fff8c34d8140da97d71114fa71c0c238a314f6a1e86b",
+   "px": [
+    800,
+    800
+   ],
+   "ref": "\"hpp3-row-p2-3-pilot\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-row-p2-dit-flag.png": {
+   "asset": "n2y.hpp3.row-p2-dit-flag",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/rows/hpp3-row-p2-dit-flag.png",
+   "sha256": "0c267e0a7a18166a6eba8611c581d53b253296e3db4944b4f230b7a0309fcade",
+   "px": [
+    800,
+    800
+   ],
+   "ref": "\"hpp3-row-p2-dit-flag\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-sym-eats.png": {
+   "asset": "n2y.hpp3.sym-eats",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/syms/hpp3-sym-eats.png",
+   "sha256": "6aa484d504216aa72ce620f455e8e43bec068a2b01321a565c150bc4e0227ad7",
+   "px": [
+    320,
+    274
+   ],
+   "ref": "\"hpp3-sym-eats\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-sym-family.png": {
+   "asset": "n2y.hpp3.sym-family",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/syms/hpp3-sym-family.png",
+   "sha256": "552f553a110c1583ce3bed64abc441511b607a9c563c34fb05ae1e0df384c974",
+   "px": [
+    320,
+    275
+   ],
+   "ref": "\"hpp3-sym-family\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-sym-flies.png": {
+   "asset": "n2y.hpp3.sym-flies",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/syms/hpp3-sym-flies.png",
+   "sha256": "03e4650e55b49dcad5e77a0116296fd3a55dcf75ea9362f88b2915f93f9d598f",
+   "px": [
+    320,
+    274
+   ],
+   "ref": "\"hpp3-sym-flies\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-sym-game.png": {
+   "asset": "n2y.hpp3.sym-game",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/syms/hpp3-sym-game.png",
+   "sha256": "ac678ef1fafbec164e4701b69c9dfae685d641491eddf708378dca836b20dcf3",
+   "px": [
+    320,
+    275
+   ],
+   "ref": "\"hpp3-sym-game\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-sym-go.png": {
+   "asset": "n2y.hpp3.sym-go",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/syms/hpp3-sym-go.png",
+   "sha256": "e31a35fc7e779c6b07d5d63d957944c27b2d29adeda6fc69e01e129f75965daf",
+   "px": [
+    320,
+    274
+   ],
+   "ref": "\"hpp3-sym-go\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-sym-javan.png": {
+   "asset": "n2y.hpp3.sym-javan",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/syms/hpp3-sym-javan.png",
+   "sha256": "8d1ae92acc9c4be9b2daf2c3e7cf3ee7254ce349c0d5eaafd77264dae4866c0d",
+   "px": [
+    320,
+    275
+   ],
+   "ref": "'hpp3-sym-javan'",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-sym-kenya.png": {
+   "asset": "n2y.hpp3.sym-kenya",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/syms/hpp3-sym-kenya.png",
+   "sha256": "e579d57fd831c0d03208e16765ce5f0f62c141a2342faa9103b89b2d9a72f475",
+   "px": [
+    320,
+    275
+   ],
+   "ref": "\"hpp3-sym-kenya\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-sym-likes.png": {
+   "asset": "n2y.hpp3.sym-likes",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/syms/hpp3-sym-likes.png",
+   "sha256": "9b97793c85e52b3e96cf4434ce8d07f11dc07160bbdee1417069461d8d137038",
+   "px": [
+    320,
+    275
+   ],
+   "ref": "\"hpp3-sym-likes\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-sym-lives.png": {
+   "asset": "n2y.hpp3.sym-lives",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/syms/hpp3-sym-lives.png",
+   "sha256": "5ed2267c8f140d23bc718ac2bd014444342ec7c55866b439bd5aafdaa3c3f1d9",
+   "px": [
+    320,
+    274
+   ],
+   "ref": "\"hpp3-sym-lives\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-sym-next.png": {
+   "asset": "n2y.hpp3.sym-next",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/syms/hpp3-sym-next.png",
+   "sha256": "1756fa2cfb8e7ddd6ca1957589413afd2dd3fba0bf093ad290db7321e4e2414d",
+   "px": [
+    320,
+    275
+   ],
+   "ref": "\"hpp3-sym-next\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-sym-people.png": {
+   "asset": "n2y.hpp3.sym-people",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/syms/hpp3-sym-people.png",
+   "sha256": "2cc4ed9f9bc4fab9d10e4e01b6d43cac108f93711d80806b98c30574cfad5ab8",
+   "px": [
+    320,
+    274
+   ],
+   "ref": "\"hpp3-sym-people\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-sym-plane.png": {
+   "asset": "n2y.hpp3.sym-plane",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/syms/hpp3-sym-plane.png",
+   "sha256": "1fe70f0b75eacd3a1df69de5effb7a42c2ae10feb15bf214d1acb8310bd086d9",
+   "px": [
+    320,
+    275
+   ],
+   "ref": "\"hpp3-sym-plane\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-sym-plays.png": {
+   "asset": "n2y.hpp3.sym-plays",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/syms/hpp3-sym-plays.png",
+   "sha256": "0afe92b83c66f7a7453f2d7d9f41e0ad778ffe9ad6c764eb0350f11feb986e5a",
+   "px": [
+    320,
+    275
+   ],
+   "ref": "\"hpp3-sym-plays\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-word-air-show.png": {
+   "asset": "n2y.hpp3.word-air-show",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/words/hpp3-word-air-show.png",
+   "sha256": "2e7fcefb6e65b85b281bf59e23421b9049aefab709ac15726d34f7b5905387c3",
+   "px": [
+    394,
+    338
+   ],
+   "ref": "'hpp3-word-air-show'",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-word-cricket.png": {
+   "asset": "n2y.hpp3.word-cricket",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/words/hpp3-word-cricket.png",
+   "sha256": "1d41b74db466ab341c2e9e0812a7efc47cf750be383add2f33bf99e70f234888",
+   "px": [
+    394,
+    338
+   ],
+   "ref": "\"hpp3-word-cricket\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-word-donut.png": {
+   "asset": "n2y.hpp3.word-donut",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/words/hpp3-word-donut.png",
+   "sha256": "8061643ab7f365ad04dce5019db999646aebd344738b0dda13e5d738384ee660",
+   "px": [
+    476,
+    408
+   ],
+   "ref": "\"hpp3-word-donut\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-word-flag.png": {
+   "asset": "n2y.hpp3.word-flag",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/words/hpp3-word-flag.png",
+   "sha256": "d8a7ba110ddf12fe921655ca0981e7727d4d470614dae64fda611887b570d7a5",
+   "px": [
+    624,
+    536
+   ],
+   "ref": "\"hpp3-word-flag\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-word-grasslands.png": {
+   "asset": "n2y.hpp3.word-grasslands",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/words/hpp3-word-grasslands.png",
+   "sha256": "bf82b9553148dcfe0a44b474245d0d39e0ec5080128d8e525bd7f178bc7795ae",
+   "px": [
+    394,
+    338
+   ],
+   "ref": "\"hpp3-word-grasslands\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-word-ocean.png": {
+   "asset": "n2y.hpp3.word-ocean",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/words/hpp3-word-ocean.png",
+   "sha256": "3ce6d8ece34462eef54b7f79ca6993fb16618e2752bdfbea717a85704f004e0b",
+   "px": [
+    394,
+    338
+   ],
+   "ref": "\"hpp3-word-ocean\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-word-parade.png": {
+   "asset": "n2y.hpp3.word-parade",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/words/hpp3-word-parade.png",
+   "sha256": "1acdccce837cf1169bce28305463480eb99ab279152532c1f94bf935b9b30cf4",
+   "px": [
+    394,
+    338
+   ],
+   "ref": "\"hpp3-word-parade\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-word-pilot.png": {
+   "asset": "n2y.hpp3.word-pilot",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/words/hpp3-word-pilot.png",
+   "sha256": "4b51386803ec6e6ede9a724ead74871d613ac8ac94d4181b99369019c83b5b97",
+   "px": [
+    640,
+    548
+   ],
+   "ref": "\"hpp3-word-pilot\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/pictures/hpp3-word-sailing.png": {
+   "asset": "n2y.hpp3.word-sailing",
+   "version": 1,
+   "lib": "images/pictures/n2y/holiday-pen-pals-ch3/words/hpp3-word-sailing.png",
+   "sha256": "b82c039ca0ef0903d81d60c0ecdbeaf8d5865f1dc993dcad517b19ea871e7844",
+   "px": [
+    394,
+    338
+   ],
+   "ref": "\"hpp3-word-sailing\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
   },
   "assets/pictures/juicebox.png": {
    "asset": "picture.juicebox",
@@ -435,7 +807,7 @@
     512
    ],
    "ref": "\"speech\"",
-   "screens": ""
+   "screens": "R0001-A/R0001-B Morning Routine"
   },
   "assets/pictures/towel.png": {
    "asset": "picture.towel",
@@ -471,7 +843,7 @@
     600
    ],
    "ref": "'tv-reporter'",
-   "screens": ""
+   "screens": "R0001-A/R0001-B Morning Routine"
   },
   "assets/pictures/waterbottle.png": {
    "asset": "picture.waterbottle",
@@ -616,6 +988,30 @@
    ],
    "ref": "\"crayons\"",
    "screens": "M0133-D What's Next?; home page tile picture of \"Fill In the Grid\" (Alex approved the mock-up 12/04/2026)"
+  },
+  "assets/tiles/hpp3-row-p1-dit-grasslands.png": {
+   "asset": "n2y.hpp3.row-p1-dit-grasslands",
+   "version": 1,
+   "lib": "images/tiles/hpp3-row-p1-dit-grasslands.png",
+   "sha256": "0edf38024dc61bc5bbcea6623ec5e765acd745ea226c6cef4553bd0352ddfda5",
+   "px": [
+    320,
+    296
+   ],
+   "ref": "\"hpp3-row-p1-dit-grasslands\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
+  },
+  "assets/tiles/hpp3-word-grasslands.png": {
+   "asset": "n2y.hpp3.word-grasslands",
+   "version": 1,
+   "lib": "images/tiles/hpp3-word-grasslands.png",
+   "sha256": "2061987c8d77a58b502a9df886560d975136885ac4705bb5136dbe5d4fd98185",
+   "px": [
+    320,
+    275
+   ],
+   "ref": "\"hpp3-word-grasslands\"",
+   "screens": "N0001-PP3 / N0002-PP3 Javan From Kenya (word bank)"
   },
   "assets/tiles/stop.png": {
    "asset": "stop.stop-front",

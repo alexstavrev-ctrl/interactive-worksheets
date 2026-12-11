@@ -1,0 +1,120 @@
+{
+  "title": "Javan From Kenya",
+  "date": "Created 2026-12-11",
+  "panel_w": 82,
+  "bank_sym": {
+    "grasslands": "sym/grasslands.png",
+    "ocean": "sym/ocean.png",
+    "cricket": "sym/cricket.png",
+    "sailing": "sym/sailing.png",
+    "parade": "sym/parade.png",
+    "flag": "sym/flag.png",
+    "donut": "sym/donut.png",
+    "air show": "sym/air_show.png",
+    "pilot": "sym/pilot.png"
+  },
+  "pages": [
+    {
+      "bank": [
+        "ocean",
+        "parade",
+        "grasslands",
+        "sailing",
+        "cricket"
+      ],
+      "items": [
+        {
+          "text": "Javan lives in the ______.",
+          "ans": "grasslands",
+          "pic": "pics/p1-dit-grasslands.png",
+          "syms": {
+            "javan": "sym/javan.png",
+            "lives": "sym/lives.png"
+          }
+        },
+        {
+          "text": "Javan plays the game ______.",
+          "ans": "cricket",
+          "pic": "pics/p1-1-cricket.png",
+          "syms": {
+            "javan": "sym/javan.png",
+            "plays": "sym/plays.png",
+            "game": "sym/game.png"
+          }
+        },
+        {
+          "text": "Javan likes ______ on the water.",
+          "ans": "sailing",
+          "pic": "pics/p1-2-sailing.png",
+          "syms": {
+            "javan": "sym/javan.png",
+            "likes": "sym/likes.png"
+          }
+        },
+        {
+          "text": "Kenya is next to the ______.",
+          "ans": "ocean",
+          "pic": "pics/p1-3-ocean.png",
+          "syms": {
+            "kenya": "sym/kenya.png",
+            "next": "sym/next.png"
+          }
+        },
+        {
+          "text": "His family marches in the ______.",
+          "ans": "parade",
+          "pic": "pics/p1-4-parade.png",
+          "syms": {
+            "family": "sym/family.png"
+          }
+        }
+      ]
+    },
+    {
+      "bank": [
+        "pilot",
+        "flag",
+        "air show",
+        "donut"
+      ],
+      "items": [
+        {
+          "text": "People wave a ______.",
+          "ans": "flag",
+          "pic": "pics/p2-dit-flag.png",
+          "syms": {
+            "people": "sym/people.png"
+          }
+        },
+        {
+          "text": "Javan's family eats a ______.",
+          "ans": "donut",
+          "pic": "pics/p2-1-donut.png",
+          "syms": {
+            "javan's": "sym/javan.png",
+            "family": "sym/family.png",
+            "eats": "sym/eats.png"
+          }
+        },
+        {
+          "text": "Javan goes to the ______.",
+          "ans": "air show",
+          "pic": "pics/p2-2-air-show.png",
+          "syms": {
+            "javan": "sym/javan.png",
+            "goes": "sym/go.png"
+          }
+        },
+        {
+          "text": "A ______ flies the plane.",
+          "ans": "pilot",
+          "pic": "pics/p2-3-pilot.png",
+          "syms": {
+            "flies": "sym/flies.png",
+            "plane": "sym/plane.png"
+          }
+        }
+      ]
+    }
+  ]
+}

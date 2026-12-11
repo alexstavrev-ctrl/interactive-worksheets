@@ -276,7 +276,8 @@ check('pointer: Morning Routine: the first card of every page is shown by the po
 check('home: every sheet tile on the page of sheets shows its own picture from the art library (Alex 12/04)', async () => {
   const want = { 'Morning Routine': 'pictures/weather-sunny', 'Fill In the Grid': 'pictures/crayons', 'Total the Bills': 'home/bill5', 'Pay at Mata Mart': 'pictures/cart',
     "What's Going On Now?": 'home/clockface', "What's Next?": 'home/walk', 'When Does It End?': 'home/stop',
-    'Shopping Story Problems': 'pictures/calculator', 'Where and When?': 'pictures/book' };
+    'Shopping Story Problems': 'pictures/calculator', 'Where and When?': 'pictures/book',
+    'Javan From Kenya: Words': 'pictures/hpp3-word-grasslands', 'Javan From Kenya: Sentences': 'pictures/hpp3-row-p1-dit-grasslands' };
   const t = await open('test=1&hover=0');
   const { page } = t;
   try {

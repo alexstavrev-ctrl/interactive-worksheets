@@ -174,6 +174,64 @@ const SET_RULES = {
   }
 };
 
+/* WORD BANK (js/types/word-bank.js; the sheets that tools/n2y_to_wordbank.mjs makes from an N2Y / Unique chapter).
+   One problem: a picture, a line with one blank, the part's bank. The whole sheet is checked here, because what is
+   right depends on the parts: every answer is a word of its part's bank, each word the answer of at most one problem
+   of the part, the first question of every part (after its Look first screen) is Do it together and no other one is,
+   and the first letter of an answer tells it apart from the other words of its bank, or the item says cue "look". */
+const symKeyOf = w => String(w).toLowerCase().replace(/’/g, "'").replace(/[.,?!]+$/g, '');
+RULES['word-bank'] = () => {};
+function wordBank(s, here) {
+  const parts = Array.isArray(s.parts) ? s.parts : [];
+  if (!parts.length) return here('word-bank: no parts');
+  if (!s.praise) here('word-bank: "praise" (the written line for a first-try right answer) is missing');
+  if (!['hear', 'silent', 'off'].includes(s.study || 'off')) here('word-bank: "study" must be hear, silent or off');
+  if (s.cue != null && s.cue !== 'look') here('word-bank: "cue" is "look" or left out');
+  for (const w of Object.keys(s.words || {})) picture((s.words[w] || {}).picture, 'word ' + w);
+  parts.forEach((p, k) => {
+    const where = (p.label || 'part ' + (k + 1)) + ': ';
+    const bank = Array.isArray(p.bank) ? p.bank : [];
+    if (bank.length < 3 || bank.length > 5) here(where + 'a bank of ' + bank.length + ' words (3 to 5 are drawn and measured)');
+    if (!uniq(bank)) here(where + 'a word is twice in the bank');
+    if (!['word', 'picture+word'].includes(p.bankShows)) here(where + '"bankShows" is word or picture+word');
+    for (const w of bank) {
+      if (!(s.words || {})[w]) here(where + 'the bank word "' + w + '" has no entry in "words" (its picture)');
+      if (w.trim().split(/\s+/).length > 2 || w.replace(/\s/g, '').length > 12) here(where + '"' + w + '" is longer than two words or 12 letters');
+    }
+    const mine = s.items.filter(i => (i.part || 0) === k);
+    const studies = mine.filter(i => i.kind === 'study'), qs = mine.filter(i => i.kind !== 'study');
+    if (studies.length > 1) here(where + 'more than one Look first screen');
+    for (const st of studies) {
+      if (st.scored !== false) here(where + 'Look first must have "scored": false');
+      if (mine.indexOf(st) !== 0) here(where + 'Look first must come first in its part');
+      if (!s.studyLine || !s.study || s.study === 'off') here(where + 'a Look first screen needs "studyLine" and "study" hear or silent');
+    }
+    if (!qs.length) here(where + 'no questions');
+    else if (!qs[0].guided) here(where + 'the first question must be "Do it together"');
+    if (qs.slice(1).some(i => i.guided)) here(where + 'only the first question is "Do it together"');
+    const used = new Set();
+    const firsts = {};
+    for (const w of bank) firsts[w[0].toLowerCase()] = (firsts[w[0].toLowerCase()] || 0) + 1;
+    for (const i of qs) {
+      const at = where + 'problem ' + i.id + ': ';
+      if (((i.frame || '').match(/___/g) || []).length !== 1) here(at + 'the line must have exactly one blank (___)');
+      if (!bank.includes(i.answer)) here(at + 'the answer "' + i.answer + '" is not in the bank');
+      if (used.has(i.answer)) here(at + '"' + i.answer + '" is the answer of two problems of the part');
+      used.add(i.answer);
+      if (i.cue != null && i.cue !== 'look') here(at + '"cue" is "look" or left out');
+      if (i.answer && firsts[i.answer[0].toLowerCase()] > 1 && i.cue !== 'look' && s.cue !== 'look') here(at + 'another word of the bank starts with "' + i.answer[0] + '": the first letter does not tell them apart (set "cue": "look")');
+      if (i.ask && !/\?$/.test(i.ask)) here(at + 'the question must end with a question mark');
+      picture(i.picture, s.id + ' problem ' + i.id);
+      const words = (i.frame || '').split(/\s+/).map(symKeyOf);
+      for (const [w, pic] of Object.entries(i.syms || {})) {
+        if (!words.includes(w)) here(at + 'the small picture of "' + w + '" belongs to no word of the line');
+        picture(pic, s.id + ' problem ' + i.id + ' symbol ' + w);
+      }
+    }
+  });
+  if (s.items.some(i => i.kind !== 'study' && !(i.part >= 0 && i.part < parts.length))) here('word-bank: a problem names a part that is not there');
+}
+
 const sheets = {};
 for (const f of fs.readdirSync(path.join(root, 'content', 'sheets')).filter(f => f.endsWith('.json')).sort()) {
   let s; try { s = read('content/sheets/' + f); } catch (e) { bad.push(f + ': not valid JSON (' + e.message + ')'); continue; }
@@ -195,13 +253,13 @@ for (const f of fs.readdirSync(path.join(root, 'content', 'sheets')).filter(f =>
   if (!Array.isArray(s.items) || !s.items.length) { here('no problems'); continue; }
   if (!uniq(s.items.map(i => i.id))) here('two problems share an id');
   if (!s.items.some(i => !i.guided)) here('every problem is "Do it together": nothing is scored');
-  if (s.type !== 'morning' && s.items.findIndex(i => i.guided) > 0) here('"Do it together" must be the first problem');   // morning: the first of EVERY page (tools/morning_rules.mjs)
+  if (s.type !== 'morning' && s.type !== 'word-bank' && s.items.findIndex(i => i.guided) > 0) here('"Do it together" must be the first problem');   // morning: the first of EVERY page (tools/morning_rules.mjs); word-bank: the first question of every part (WORD_BANK below)
   for (const item of s.items) {
     const where = f + ' problem ' + item.id;
     const say = m => bad.push(where + ': ' + m);
     try {
       RULES[s.type] ? RULES[s.type](item, say, where) : say('no content rules for type ' + s.type + ' (add them to tools/check_content.mjs)');
-      const lines = TYPES[s.type].lines(item);
+      const lines = TYPES[s.type].lines(item, s);
       if (!Array.isArray(lines) || !lines.length || lines.some(l => typeof l !== 'string' || !l.trim())) say('lines(item) must give the lines the voice says');
       const n = TYPES[s.type].count ? TYPES[s.type].count(item) : 1;
       if (!(n >= 1)) say('count(item) must be at least 1');
@@ -250,6 +308,7 @@ for (const f of fs.readdirSync(path.join(root, 'content', 'sheets')).filter(f =>
       } catch (e) { here('on ' + day + ': could not be checked: ' + e.message); }
     }
   }
+  if (s.type === 'word-bank') { try { wordBank(s, here); } catch (e) { here('could not be checked: ' + e.message); } }
   try { if (SET_RULES[s.type]) SET_RULES[s.type](s.items.filter(i => !i.guided), here); }
   catch (e) { here('the scored problems could not be checked together: ' + e.message); }
 }

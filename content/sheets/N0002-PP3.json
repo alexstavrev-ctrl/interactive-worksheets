@@ -1,0 +1,192 @@
+{
+ "id": "N0002-PP3",
+ "code": "N0002",
+ "form": "PP3",
+ "type": "word-bank",
+ "title": "Javan From Kenya: Sentences",
+ "icon": "pictures/hpp3-row-p1-dit-grasslands",
+ "strand": "Holiday Pen Pals 3",
+ "directions": "Read each sentence. Pick a word from the Word Bank.",
+ "printDirections": "Read each sentence. Pick a word from the Word Bank. Write it in the box.",
+ "goalLine": "Finish each sentence with a word from the Word Bank.",
+ "goalPct": 80,
+ "use": "sentence frames with a word bank",
+ "source": {
+  "packet": "2026-12-11",
+  "status": "OFFICIAL",
+  "created": "2026-12-11",
+  "interactive": "2026-12-11",
+  "unit": "Holiday Pen Pals",
+  "chapter": 3,
+  "printTitle": "Javan From Kenya",
+  "printPacket": "SENTENCE FRAMES WITH WORD BANK",
+  "maker": "tools/n2y_to_wordbank.mjs"
+ },
+ "praise": "You finished the sentence.",
+ "parts": [
+  {
+   "label": "Part A",
+   "name": "Sentence Frames",
+   "bank": [
+    "ocean",
+    "parade",
+    "grasslands",
+    "sailing",
+    "cricket"
+   ],
+   "bankShows": "picture+word"
+  },
+  {
+   "label": "Part B",
+   "name": "Sentence Frames",
+   "bank": [
+    "pilot",
+    "flag",
+    "air show",
+    "donut"
+   ],
+   "bankShows": "picture+word"
+  }
+ ],
+ "words": {
+  "ocean": {
+   "picture": "hpp3-word-ocean"
+  },
+  "parade": {
+   "picture": "hpp3-word-parade"
+  },
+  "grasslands": {
+   "picture": "hpp3-word-grasslands"
+  },
+  "sailing": {
+   "picture": "hpp3-word-sailing"
+  },
+  "cricket": {
+   "picture": "hpp3-word-cricket"
+  },
+  "pilot": {
+   "picture": "hpp3-word-pilot"
+  },
+  "flag": {
+   "picture": "hpp3-word-flag"
+  },
+  "air show": {
+   "picture": "hpp3-word-air-show"
+  },
+  "donut": {
+   "picture": "hpp3-word-donut"
+  }
+ },
+ "items": [
+  {
+   "id": "At",
+   "label": "Do it together",
+   "part": 0,
+   "guided": true,
+   "picture": "hpp3-row-p1-dit-grasslands",
+   "frame": "Javan lives in the ___.",
+   "syms": {
+    "javan": "hpp3-sym-javan",
+    "lives": "hpp3-sym-lives"
+   },
+   "answer": "grasslands"
+  },
+  {
+   "id": "A1",
+   "label": "A1",
+   "part": 0,
+   "picture": "hpp3-row-p1-1-cricket",
+   "frame": "Javan plays the game ___.",
+   "syms": {
+    "javan": "hpp3-sym-javan",
+    "plays": "hpp3-sym-plays",
+    "game": "hpp3-sym-game"
+   },
+   "answer": "cricket"
+  },
+  {
+   "id": "A2",
+   "label": "A2",
+   "part": 0,
+   "picture": "hpp3-row-p1-2-sailing",
+   "frame": "Javan likes ___ on the water.",
+   "syms": {
+    "javan": "hpp3-sym-javan",
+    "likes": "hpp3-sym-likes"
+   },
+   "answer": "sailing"
+  },
+  {
+   "id": "A3",
+   "label": "A3",
+   "part": 0,
+   "picture": "hpp3-row-p1-3-ocean",
+   "frame": "Kenya is next to the ___.",
+   "syms": {
+    "kenya": "hpp3-sym-kenya",
+    "next": "hpp3-sym-next"
+   },
+   "answer": "ocean"
+  },
+  {
+   "id": "A4",
+   "label": "A4",
+   "part": 0,
+   "picture": "hpp3-row-p1-4-parade",
+   "frame": "His family marches in the ___.",
+   "syms": {
+    "family": "hpp3-sym-family"
+   },
+   "answer": "parade"
+  },
+  {
+   "id": "Bt",
+   "label": "Do it together",
+   "part": 1,
+   "guided": true,
+   "picture": "hpp3-row-p2-dit-flag",
+   "frame": "People wave a ___.",
+   "syms": {
+    "people": "hpp3-sym-people"
+   },
+   "answer": "flag"
+  },
+  {
+   "id": "B1",
+   "label": "B1",
+   "part": 1,
+   "picture": "hpp3-row-p2-1-donut",
+   "frame": "Javan's family eats a ___.",
+   "syms": {
+    "javan's": "hpp3-sym-javan",
+    "family": "hpp3-sym-family",
+    "eats": "hpp3-sym-eats"
+   },
+   "answer": "donut"
+  },
+  {
+   "id": "B2",
+   "label": "B2",
+   "part": 1,
+   "picture": "hpp3-row-p2-2-air-show",
+   "frame": "Javan goes to the ___.",
+   "syms": {
+    "javan": "hpp3-sym-javan",
+    "goes": "hpp3-sym-go"
+   },
+   "answer": "air show"
+  },
+  {
+   "id": "B3",
+   "label": "B3",
+   "part": 1,
+   "picture": "hpp3-row-p2-3-pilot",
+   "frame": "A ___ flies the plane.",
+   "syms": {
+    "flies": "hpp3-sym-flies",
+    "plane": "hpp3-sym-plane"
+   },
+   "answer": "pilot"
+  }
+ ]
+}

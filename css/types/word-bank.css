@@ -1,0 +1,79 @@
+/* Sheet type "word-bank" (js/types/word-bank.js): a picture, a line with one blank, and the part's Word Bank; and the
+   Look first page of the Words sheet. Prefix wb-. Sizes in --w: the engine's --u, made larger on an upright screen,
+   where --u is small (it follows the width). Every target is at least 64 px high at every size. */
+.wb-page{--w:var(--u);--wb-k:1;flex:1 1 0;align-self:stretch;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--w)*2.2)}
+.wb-top{flex:1 1 auto;min-height:0;max-height:calc(var(--w)*60);width:min(100%,calc(var(--w)*168));display:flex;align-items:stretch;gap:calc(var(--w)*2.4)}
+/* (flex-basis 0: the page asks the stage for no height of its own, so the top strip above is never squeezed when
+   it takes three rows on a narrow screen; the page then fills the stage) */
+/* the picture: square, as high as the line's card, but never more than 30% of the row (so the line keeps its room) */
+.wb-pic{flex:0 1 auto;height:100%;max-width:30%;aspect-ratio:1;box-sizing:border-box;background:var(--card);border-radius:calc(var(--w)*3);box-shadow:0 calc(var(--w)*.8) 0 rgba(18,48,92,.18);
+  padding:calc(var(--w)*1.6);display:grid;place-items:center;overflow:hidden;transition:box-shadow .25s}
+.wb-pic img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.wb-pic.wb-look{box-shadow:0 0 0 calc(var(--w)*.8) #FFC93C,0 0 calc(var(--w)*3) calc(var(--w)*1) rgba(255,201,60,.6)}
+.wb-q{position:relative;flex:1 1 0;min-width:0;box-sizing:border-box;background:var(--card);border-radius:calc(var(--w)*3);box-shadow:0 calc(var(--w)*.8) 0 rgba(18,48,92,.18);
+  padding:calc(var(--w)*5) calc(var(--w)*3) calc(var(--w)*3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--w)*3);overflow:hidden}
+.wb-part{position:absolute;left:calc(var(--w)*2.4);top:calc(var(--w)*1.6);font:800 clamp(12px,calc(var(--w)*2.3),30px)/1 var(--body);color:#4A6A96}
+.wb-ask{font-size:clamp(22px,calc(var(--w)*6.4),88px)}
+.wb-ask b{color:var(--blue)}
+/* the line with the blank: each word may carry its small picture under it, as on the printed sheet */
+.wb-frame{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;column-gap:.3em;row-gap:calc(var(--w)*1.4);
+  font:800 clamp(20px,calc(var(--w)*6.2*var(--wb-k)),84px)/1.2 var(--body);color:var(--ink);text-align:center;max-width:100%}
+.wb-w{display:inline-flex;flex-direction:column;align-items:center;gap:calc(var(--w)*.5);white-space:nowrap}
+/* the blank and the mark after it stay together: a full stop never stands alone on a line */
+.wb-w.wb-b{flex-direction:row;align-items:center;gap:0}
+.wb-w img{display:block;height:calc(var(--w)*8.4*var(--wb-k));width:auto;mix-blend-mode:multiply}
+/* the blank: as wide as the widest word of the sheet (its hidden sizer), whatever it shows */
+.wb-blank{display:inline-grid;align-items:center;justify-items:center;box-sizing:border-box;min-width:4.6em;height:1.3em;padding:0 .3em;border:calc(var(--w)*.5) dashed var(--blue);
+  border-radius:calc(var(--w)*1.6);background:#F4F9FF;white-space:nowrap;transition:background .2s,border-color .2s}
+.wb-blank>*{grid-area:1/1}
+.wb-sizer{display:grid;visibility:hidden;height:0;overflow:hidden}
+.wb-sizer>span{grid-area:1/1;line-height:0}
+.wb-in{line-height:1.2}
+.wb-blank.wb-cue{justify-items:start;color:var(--blue)}
+.wb-blank.wb-cue .wb-in{display:inline-flex;align-items:baseline;gap:.08em}
+.wb-rule{display:inline-block;width:2.2em;height:0;border-bottom:.08em solid #9DB8DE;transform:translateY(-.12em)}
+.wb-blank.wb-fill{border-style:solid;border-color:var(--go);background:#E6F8EE;color:#127A42}
+/* the hidden lines that set the letter size of the sheet */
+.wb-probe{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;height:0;overflow:hidden}
+.wb-probe .wb-frame{flex-wrap:nowrap;width:max-content;max-width:none}
+/* the Word Bank: one row on a wide screen */
+.wb-bankbox{flex:0 0 auto;width:min(100%,calc(var(--w)*168));box-sizing:border-box;background:var(--card);border-radius:calc(var(--w)*3);box-shadow:0 calc(var(--w)*.8) 0 rgba(18,48,92,.18);
+  padding:calc(var(--w)*1.4) calc(var(--w)*2.4) calc(var(--w)*2.6);display:flex;flex-direction:column;gap:calc(var(--w)*1.2)}
+.wb-banklabel{font:800 clamp(13px,calc(var(--w)*2.8),36px)/1 var(--display);color:var(--ink)}
+.wb-bank{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:max(12px,calc(var(--w)*2.6))}
+.wb-bank .choice.wb-word{min-width:0;min-height:max(64px,calc(var(--w)*12.5));padding:calc(var(--w)*1) calc(var(--w)*.8);gap:calc(var(--w)*.4);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:clamp(18px,calc(var(--w)*4.6),64px);line-height:1.05;white-space:nowrap;box-shadow:0 calc(var(--w)*.9) 0 rgba(18,48,92,.32),0 0 0 calc(var(--w)*.35) #C9DCF5}
+.wb-bank .choice.wb-word:not(.yes):not(.no):not(.pick){background:#EEF5FF}
+.wb-word img{display:block;height:calc(var(--w)*11);width:auto;max-width:92%;object-fit:contain;mix-blend-mode:multiply}
+.wb-bank.wb-pics .choice.wb-word{font-size:clamp(17px,calc(var(--w)*3.9),54px)}
+/* where the pointer of "Do it together" rests (the target's point): beside the word, so the word stays readable */
+.wb-at{position:absolute;right:4%;bottom:6%;width:2px;height:2px;pointer-events:none}
+.wb-pics .wb-at{bottom:auto;top:30%;right:7%}
+/* LOOK FIRST (the printed study cards): the part's words with their pictures. Not answers: with study "hear" a card
+   reads its word when he taps it or holds the pointer still on it (the engine frames it while it reads) */
+.wb-studypage{gap:calc(var(--w)*3)}
+.wb-studyhead{font:800 clamp(22px,calc(var(--w)*5.6),80px)/1.05 var(--display);margin:0;color:var(--ink);text-align:center}
+.wb-study{width:min(100%,calc(var(--w)*168));display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:max(12px,calc(var(--w)*2.4))}
+.wb-card{position:relative;box-sizing:border-box;background:var(--card);border-radius:calc(var(--w)*3);box-shadow:0 calc(var(--w)*.8) 0 rgba(18,48,92,.18);padding:calc(var(--w)*1.6) calc(var(--w)*1.2) calc(var(--w)*6.4);
+  display:flex;flex-direction:column;align-items:center;gap:calc(var(--w)*1.2);font:800 clamp(18px,calc(var(--w)*4.6),64px)/1.05 var(--display);color:var(--ink);min-height:max(64px,calc(var(--w)*30));min-width:0}
+.wb-cw{white-space:nowrap}
+.wb-card img{display:block;width:100%;height:calc(var(--w)*22);object-fit:contain;mix-blend-mode:multiply}
+.wb-card .wb-spk{position:absolute;left:50%;margin-left:calc(var(--w)*-2.1);bottom:calc(var(--w)*1.1);width:calc(var(--w)*4.2);height:calc(var(--w)*4.2);color:var(--blue);opacity:.8}
+.wb-card.saying{background:#FFF1BF;box-shadow:0 calc(var(--w)*.8) 0 #E0B73A}
+.wb-go.nav{font-size:clamp(20px,calc(var(--w)*4.6),64px);padding:.3em 1.8em;min-height:max(96px,calc(var(--w)*12));margin-top:max(24px,calc(var(--w)*1.5))}
+/* Help is a target too: on these sheets it is at least 64 px high, like every card (the engine's button, made taller
+   only while a word bank sheet is open) */
+#play:has(#stage.t-word-bank) #helpbtn{min-height:64px}
+/* an upright screen: the picture over the line, the Word Bank in rows of three (five words) or two (four words) */
+@media (max-aspect-ratio:1/1){
+  .wb-page{--w:calc(var(--u)*1.62);gap:calc(var(--w)*2.4)}
+  .wb-top{flex-direction:column;align-items:center;max-height:none;flex:0 1 auto;min-height:0}
+  .wb-pic{height:calc(var(--w)*52);max-width:none;width:auto;flex:0 1 auto;min-height:150px;aspect-ratio:1}
+  .wb-q{flex:0 0 auto;align-self:stretch;padding-top:calc(var(--w)*6)}
+  .wb-frame{font-size:clamp(20px,calc(var(--w)*5.6*var(--wb-k)),84px)}
+  .wb-bank{grid-template-columns:repeat(var(--np,3),minmax(0,1fr))}
+  .wb-bank .choice.wb-word{min-height:max(64px,calc(var(--w)*14))}
+  .wb-study{grid-template-columns:repeat(var(--np,3),minmax(0,1fr));width:min(100%,calc(var(--w)*100))}
+  .wb-card img{height:calc(var(--w)*20)}
+}
+@media (prefers-reduced-motion:reduce){.wb-pic,.wb-blank,.wb-card{transition:none!important;animation:none!important}}

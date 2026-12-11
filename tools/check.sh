@@ -62,6 +62,9 @@ node tests/total-type.mjs
 step "Where and When?: after the right line he finishes the answer sentence from four choices"
 node tests/finish-sentence.mjs
 
+step "Word bank sheets (N2Y packets): the converter, Do it together unsolved, the first-letter cue, bank words never said, Look first only on a tap, 6 of 7, the fit"
+node tests/word-bank.mjs
+
 step "Fill In the Grid: a stop between the 5s and the 10s, a score for each part"
 node tests/grid-stop.mjs
 

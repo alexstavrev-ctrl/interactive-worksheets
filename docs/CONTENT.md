@@ -104,6 +104,7 @@ the problems, numbers, pictures and printed reminders stay the printed sheet's.
 | `time-add` Start time plus minutes | `{"start":"11:30", "add":30, "choices":["12:30","12:00","11:00","1:00"], "answer":"12:00", "timeline":[...]}` |
 | `calc-story` Story problem with a calculator | `{"story":"How much for a hamburger at $5 and a soda at $3?", "keys":["5","+","3","="], "things":[{"name":"hamburger","price":5,"picture":"hamburger"}, ...], "choices":[2,8,15], "answer":8}` |
 | `find-sentence` Find the sentence that answers | `{"who":"Owen", "sentences":[six sentences], "question":"Where does Owen work?", "wh":"where", "answer":3}` (`answer` = the number of the sentence). The story is never read to him by itself: he reads it, and can have any line read (its speaker button, or a click on its words). Every line of the story is an answer, and an answer is never read aloud by itself (the teacher's rule of 2026-12-02 for every game and worksheet), so there is no setting that reads the story to him. Optional `"finish": {"starter":"Lena runs ___.", "choices":[four], "answer":"at the track"}`: after the right line he finishes the answer sentence from the four choices (one score for the problem; Alex's card 12/04/2026). The choices are never read aloud. |
+| `word-bank` Pick a word from the Word Bank (N2Y / Unique vocabulary and sentence frames) | `{"picture":"hpp3-row-p1-1-cricket", "frame":"Javan plays the game ___.", "syms":{"javan":"hpp3-sym-javan"}, "answer":"cricket"}`, optional `"ask":"What is this?"` (shown over the line and read as the problem) and `"cue":"look"`. The sheet holds `parts` (`{label, name, bank: [3 to 5 words], bankShows: "word" or "picture+word"}`), `words` (`{word: {picture}}`), `praise`, and for a Words sheet `study` (`"hear"`, `"silent"` or `"off"`) with `studyLine`: each part then opens with a Look first item `{"kind":"study", "part":0, "scored":false}`. Every word of the part's bank is a choice on every problem of the part (a used word stays); the first question of every part is Do it together. The way is the answer's first letter in the blank and "The word starts with g." (`cue: "look"`: "Look at the picture. Read each word.", for words of one bank that share a first letter). A bank word is never read aloud; a Look first card reads its word only when he taps or holds it (`study: "hear"`). Made by `tools/n2y_to_wordbank.mjs` (below), not by hand. |
 | `morning` Morning routine | Several kinds, by `kind`: `cards` (`choices: [{text, picture?}]`, `answer`), `panel` (the answer is a thing in the picture: a date, a day, a schedule card, a thermometer), `order` (`slot`, `answer` = the high that place takes), `mark` (an attendance mark), and a `cards` problem with `count: "present" | "absent"` (answer and choices are made from his marks). Each has `ask`, `way`, `part`, and `practises` (`routine`, `questions`, `skip-count` or `schedule`). See below. |
 
 **Morning Routine** (`R0001-A`, `R0001-B`; the design of 12/08/2026). One file per form; the home page shows one
@@ -138,6 +139,38 @@ python3 ../classroom-assets/tools/assets.py lock --site . --game interactive-wor
 ```
 
 A picture no sheet uses must be removed from `assets/pictures/` (the content check says which).
+
+## N2Y packets (word bank sheets)
+
+The N2Y / Unique chapter packets VOCAB and SENTENCE FRAMES WITH WORD BANK become two sheets of type `word-bank`, a
+Words sheet and a Sentences sheet, made by a converter from the print job's own `frames-config.json` (the frames,
+the banks, the row drawings, the small symbols; `bank_sym` in VOCAB page 1 order). A new chapter needs no code:
+
+```
+node tools/n2y_to_wordbank.mjs --frames <chapter>/frames-config.json --prefix hpp3 --strand "Holiday Pen Pals 3" \
+     --unit "Holiday Pen Pals" --chapter 3 --codes N0001,N0002 --form PP3 --created 2026-12-11 --interactive 2026-12-11 \
+     --study hear --vocab-order "<the words in VOCAB page 2 order>" \
+     --pics <row drawings folder> --syms <symbols folder> --vocab <word pictures folder> --packet <packet id>
+python3 tools/n2y_pictures.py --list /tmp/n2y-pictures-hpp3.json --out /tmp/hpp3 --tiles <the two icon pictures>
+```
+
+- Codes: `N` and a number, one per sheet (Words, then Sentences); the form is a short id of the lesson (`PP3`).
+- The converter writes the two sheet files, adds them to the end of the packet, and prints a report: every Words
+  item (word, question, frame) for a person to confirm ("This is the ___." fits a noun; give a verb or a describing
+  word its own question and frame with `--override words.json`), and every bank whose words share a first letter
+  (those items get the "look" cue). It stops, and writes nothing, on a frame with no blank or two, an answer not in
+  its bank, a bank of fewer than 3 or more than 5 words, a word of more than two words or 12 letters, a missing
+  picture. `--vocab-only words.json` makes a Words sheet from a word list alone. Never write these sheets by hand:
+  `tests/word-bank.mjs` checks that the converter gives exactly the committed files.
+- `--study`: `hear` (Look first cards read their word when he taps or holds one), `silent` (shown, never read),
+  `off` (no Look first screens).
+- Pictures are the printed packets' own, never new: the color word pictures and small symbols (N2Y / SymbolStix)
+  and the row drawings (Astra image generation, kept black and white as printed). `tools/n2y_pictures.py` makes
+  web copies (word pictures at most 640 px, symbols 320 px, row drawings grey 800 px) and the home tile copies.
+  They go into the art library first (`assets.py add`, under `images/pictures/n2y/<unit>-ch<n>/`, tiles under
+  `images/tiles/`), then into `assets/pictures/` and `assets/tiles/`, then `assets.py lock` (see "Pictures").
+  The picture list the converter writes holds the source folders' paths: it is written outside the site.
+- Then `node tools/voice_lines.mjs` and `tools/check.sh`.
 
 ## The voice
 

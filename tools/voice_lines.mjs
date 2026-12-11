@@ -43,7 +43,7 @@ export async function collect() {
     if (!type) { problems.push(f + ': no sheet type "' + sheet.type + '"'); continue; }
     add(sheet.directions, f);
     if (typeof type.lines !== 'function') { problems.push('sheet type ' + sheet.type + ' has no lines(item)'); continue; }
-    for (const item of sheet.items) for (const t of type.lines(item) || []) add(t, f + ' problem ' + item.id);
+    for (const item of sheet.items) for (const t of type.lines(item, sheet) || []) add(t, f + ' problem ' + item.id);
   }
   return { lines: [...byId.values()], problems };
 }

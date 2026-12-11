@@ -1,0 +1,190 @@
+{
+ "id": "N0001-PP3",
+ "code": "N0001",
+ "form": "PP3",
+ "type": "word-bank",
+ "title": "Javan From Kenya: Words",
+ "icon": "pictures/hpp3-word-grasslands",
+ "strand": "Holiday Pen Pals 3",
+ "directions": "Look at each picture. Pick the word that tells what it is.",
+ "printDirections": "",
+ "goalLine": "Answer what questions with a word from the Word Bank.",
+ "goalPct": 80,
+ "use": "practice: what questions with a word bank",
+ "source": {
+  "packet": "2026-12-11",
+  "status": "OFFICIAL",
+  "created": "2026-12-11",
+  "interactive": "2026-12-11",
+  "unit": "Holiday Pen Pals",
+  "chapter": 3,
+  "printTitle": "Javan From Kenya",
+  "printPacket": "VOCAB",
+  "maker": "tools/n2y_to_wordbank.mjs"
+ },
+ "praise": "You found the word.",
+ "studyLine": "Look first. Read each word.",
+ "study": "hear",
+ "parts": [
+  {
+   "label": "Part A",
+   "name": "Words",
+   "bank": [
+    "ocean",
+    "parade",
+    "grasslands",
+    "sailing",
+    "cricket"
+   ],
+   "bankShows": "word"
+  },
+  {
+   "label": "Part B",
+   "name": "Words",
+   "bank": [
+    "pilot",
+    "flag",
+    "air show",
+    "donut"
+   ],
+   "bankShows": "word"
+  }
+ ],
+ "words": {
+  "grasslands": {
+   "picture": "hpp3-word-grasslands"
+  },
+  "ocean": {
+   "picture": "hpp3-word-ocean"
+  },
+  "cricket": {
+   "picture": "hpp3-word-cricket"
+  },
+  "sailing": {
+   "picture": "hpp3-word-sailing"
+  },
+  "parade": {
+   "picture": "hpp3-word-parade"
+  },
+  "flag": {
+   "picture": "hpp3-word-flag"
+  },
+  "donut": {
+   "picture": "hpp3-word-donut"
+  },
+  "air show": {
+   "picture": "hpp3-word-air-show"
+  },
+  "pilot": {
+   "picture": "hpp3-word-pilot"
+  }
+ },
+ "items": [
+  {
+   "id": "Alook",
+   "kind": "study",
+   "label": "Look first",
+   "part": 0,
+   "scored": false
+  },
+  {
+   "id": "At",
+   "label": "Do it together",
+   "part": 0,
+   "guided": true,
+   "picture": "hpp3-word-parade",
+   "ask": "What is this?",
+   "frame": "This is the ___.",
+   "answer": "parade",
+   "wh": "what"
+  },
+  {
+   "id": "A1",
+   "label": "A1",
+   "part": 0,
+   "picture": "hpp3-word-grasslands",
+   "ask": "What is this?",
+   "frame": "This is the ___.",
+   "answer": "grasslands",
+   "wh": "what"
+  },
+  {
+   "id": "A2",
+   "label": "A2",
+   "part": 0,
+   "picture": "hpp3-word-sailing",
+   "ask": "What is this?",
+   "frame": "This is ___.",
+   "answer": "sailing",
+   "wh": "what"
+  },
+  {
+   "id": "A3",
+   "label": "A3",
+   "part": 0,
+   "picture": "hpp3-word-ocean",
+   "ask": "What is this?",
+   "frame": "This is the ___.",
+   "answer": "ocean",
+   "wh": "what"
+  },
+  {
+   "id": "A4",
+   "label": "A4",
+   "part": 0,
+   "picture": "hpp3-word-cricket",
+   "ask": "What is this?",
+   "frame": "This is ___.",
+   "answer": "cricket",
+   "wh": "what"
+  },
+  {
+   "id": "Blook",
+   "kind": "study",
+   "label": "Look first",
+   "part": 1,
+   "scored": false
+  },
+  {
+   "id": "Bt",
+   "label": "Do it together",
+   "part": 1,
+   "guided": true,
+   "picture": "hpp3-word-air-show",
+   "ask": "What is this?",
+   "frame": "This is the ___.",
+   "answer": "air show",
+   "wh": "what"
+  },
+  {
+   "id": "B1",
+   "label": "B1",
+   "part": 1,
+   "picture": "hpp3-word-pilot",
+   "ask": "What is this?",
+   "frame": "This is a ___.",
+   "answer": "pilot",
+   "wh": "what"
+  },
+  {
+   "id": "B2",
+   "label": "B2",
+   "part": 1,
+   "picture": "hpp3-word-flag",
+   "ask": "What is this?",
+   "frame": "This is a ___.",
+   "answer": "flag",
+   "wh": "what"
+  },
+  {
+   "id": "B3",
+   "label": "B3",
+   "part": 1,
+   "picture": "hpp3-word-donut",
+   "ask": "What is this?",
+   "frame": "This is a ___.",
+   "answer": "donut",
+   "wh": "what"
+  }
+ ]
+}
