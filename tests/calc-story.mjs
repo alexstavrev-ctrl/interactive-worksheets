@@ -449,13 +449,19 @@ for (const s of [T, V]) {
       ok(!run.s.asks.some(a => a.i === 't'), 'the Do it together is in the record');
     });
   }
-  check('voice: ' + s.id + ': only the story and "How much?" can be picked to hear; no answer card', async () => {
+  check('voice: ' + s.id + ': only the story and "How much?" can be picked to hear; no answer card, also after a wrong pick and after the right one', async () => {
     const t = await open(s.id, CLICK + '&item=1');
     const { page } = t;
+    const hearing = () => page.evaluate(() => ({ stage: [...document.querySelectorAll('#stage .hear')].map(e => e.textContent), cards: document.querySelectorAll('#stage .cs-ans.hear, #stage .cs-box.hear, #stage .cs-thing.hear, #stage .cs-thing .hear').length }));
     try {
       await typeAll(page);
-      const h = await page.evaluate(() => ({ stage: [...document.querySelectorAll('#stage .hear')].map(e => e.textContent), cards: document.querySelectorAll('#stage .cs-ans.hear, #stage .cs-box.hear, #stage .cs-thing.hear, #stage .cs-thing .hear').length }));
-      eq(h, { stage: [s.items[1].story, 'How much?'], cards: 0 }, 'what can be picked to hear');
+      eq(await hearing(), { stage: [s.items[1].story, 'How much?'], cards: 0 }, 'what can be picked to hear, the answers open');
+      await pick(page, false);
+      await page.waitForFunction(() => document.querySelectorAll('#stage .cs-ans.no, #stage .cs-ans.soft').length > 0, null, { timeout: 4000 });
+      await cardsOpen(page); await page.waitForTimeout(300);
+      eq(await hearing(), { stage: [s.items[1].story, 'How much?'], cards: 0 }, 'what can be picked to hear after a wrong pick');
+      await pick(page, true); await doneThere(page); await page.waitForTimeout(300);
+      eq((await hearing()).cards, 0, 'answer cards that can be picked to hear after the right pick');
       eq(t.errors, [], 'page errors');
     } finally { await t.close(); }
   });

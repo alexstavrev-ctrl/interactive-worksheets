@@ -41,6 +41,13 @@ node tools/check_content.mjs
 step "Morning Routine: every content rule finds its break (no sign-in, Do it together on every page, marks with no right answer, no name in the content, no ties)"
 node tests/content_rules.mjs
 
+# ---- calc-story: times and divide (designs 02 and 03 of 12/11/2026) ----
+step "Calculator sheets: every content rule finds its break (+ as before, × and ÷: the answer, the things, the story, the named mistakes, the sheet)"
+node tests/calc_rules.mjs
+step "Calculator sheets, times and divide: the cards, the box, the display, wrong keys, the voice, the record, the fit at 1366x1024 and 1366x940; M0146-B looks as before"
+node tests/calc-story.mjs
+# ---- end calc-story ----
+
 step "The voice list is current"
 node tools/voice_lines.mjs --check
 
