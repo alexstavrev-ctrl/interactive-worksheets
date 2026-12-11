@@ -23,6 +23,16 @@
 .cs-tname{flex:0 0 auto;font-family:var(--display);font-weight:800;line-height:1;white-space:nowrap;font-size:clamp(13px,calc(var(--u)*3.4),46px)}
 .cs-price{position:absolute;top:calc(var(--u)*-1.6);right:calc(var(--u)*-2.4);transform:rotate(6deg);background:var(--sun);color:var(--ink);border-radius:99px;
   padding:.16em .5em .1em;font-family:var(--display);font-weight:800;line-height:1;font-size:clamp(17px,calc(var(--u)*4.8),66px);box-shadow:0 calc(var(--u)*.5) 0 #C7960F}
+/* times and divide (designs 02 and 03 of 12/11/2026). The times card: "6 sandwiches" under the one picture (the 6
+   blue), the tag "$8 each". The amount card: "$42" on a yellow pill (the tag's yellow: money), "to share" under it.
+   The count card: "7" on a pale blue pill (blue: not money), "friends" under it; with a picture it is "7 friends" under
+   the picture. (Not cs-num: that is the calculator display's number.) */
+.cs-tname.cs-many{display:flex;align-items:baseline;gap:.3em}
+.cs-count{color:var(--blue);font-size:clamp(17px,calc(var(--u)*4.8),66px);line-height:.8}
+.cs-each{font-size:.6em;margin-left:.3em}
+.cs-thing.cs-amount .cs-picbox{display:grid;place-items:center}
+.cs-sum{background:var(--sun);color:var(--ink);border-radius:99px;padding:.14em .42em .08em;font-family:var(--display);font-weight:800;line-height:1;font-size:clamp(24px,calc(var(--u)*8),110px);box-shadow:0 calc(var(--u)*.5) 0 #C7960F}
+.cs-cnt{background:var(--sky);color:var(--blue);border-radius:99px;padding:.14em .42em .08em;font-family:var(--display);font-weight:800;line-height:1;font-size:clamp(24px,calc(var(--u)*8),110px);box-shadow:0 calc(var(--u)*.5) 0 #B5D3F0}
 
 /* the box: the keys to type, in order. The key to press now has a blue ring and an arrow under it; a typed key turns green with a tick. */
 .cs-box{flex:0 0 auto;align-self:flex-start;display:flex;align-items:center;gap:calc(var(--u)*2);padding:calc(var(--u)*1.7) calc(var(--u)*2.4) calc(var(--u)*3.3);
@@ -33,6 +43,10 @@
 .cs-cap{position:relative;min-width:calc(var(--u)*10);height:calc(var(--u)*9.2);padding:0 calc(var(--u)*1);box-sizing:border-box;border-radius:calc(var(--u)*2);background:#fff;color:var(--ink);
   display:grid;place-items:center;font-family:var(--display);font-weight:800;line-height:1;font-size:calc(var(--u)*6.4);box-shadow:0 calc(var(--u)*.7) 0 rgba(18,48,92,.3)}
 .cs-cap.cs-op{background:#CFE2FA}
+/* five caps (a two-digit number) are narrower, so the box stays on one line; the second digit of a number sits close
+   to the first (0.7u where the other caps are 2u apart): one number, two presses */
+.cs-box.cs-long .cs-cap{min-width:calc(var(--u)*10)}
+.cs-cap.cs-join{margin-left:calc(var(--u)*-1.3)}
 .cs-cap.cs-eq{background:var(--sun)}
 .cs-cap.cs-next{box-shadow:0 0 0 calc(var(--u)*.7) var(--blue),0 calc(var(--u)*.7) 0 calc(var(--u)*.7) rgba(18,48,92,.3)}
 .cs-cap.cs-next::after{content:"";position:absolute;left:50%;top:calc(100% + var(--u)*1.3);width:0;height:0;margin-left:calc(var(--u)*-1.3);
@@ -92,6 +106,7 @@
 /* ---------- a screen like the iPad (4:3) has height to spare: the box, the answers and the display get bigger ---------- */
 @media (min-aspect-ratio:1/1) and (max-aspect-ratio:3/2){
   .cs-cap{min-width:calc(var(--u)*12);height:calc(var(--u)*11);font-size:calc(var(--u)*7.6)}
+  .cs-box.cs-long .cs-cap{min-width:calc(var(--u)*10)}
   .cs-choices .choice.cs-ans{min-width:calc(var(--u)*26);min-height:calc(var(--u)*18);font-size:clamp(26px,calc(var(--u)*9.4),130px)}
   .cs-calc{flex-basis:calc(var(--u)*100)}
   .cs-display{flex-basis:calc(var(--u)*16)}

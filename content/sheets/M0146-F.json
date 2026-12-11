@@ -1,0 +1,163 @@
+{
+ "id": "M0146-F",
+ "code": "M0146",
+ "form": "F",
+ "type": "calc-story",
+ "title": "Shopping Story Problems",
+ "icon": "pictures/calculator",
+ "strand": "Calculator",
+ "directions": "Type what the box shows. Press =. Pick how much.",
+ "printDirections": "Type what the box shows. Press =. Circle how much.",
+ "goalLine": "2.MD.C.8 money story problems - add two prices with the calculator",
+ "goalPct": 80,
+ "source": {
+  "packet": "2026-12-14",
+  "status": "DRAFT",
+  "created": "2026-12-11",
+  "printTitle": "Shopping Story Problems",
+  "interactive": "2026-12-11"
+ },
+ "parts": [
+  {
+   "label": "Part A",
+   "name": "Add two prices"
+  }
+ ],
+ "fixedOrder": true,
+ "adultHelp": {
+  "marks": [
+   {
+    "id": "said",
+    "counts": true,
+    "atMost": 1
+   },
+   {
+    "id": "showed",
+    "counts": false
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "t",
+   "label": "Do it together",
+   "part": 0,
+   "story": "How much for a book at $7 and crayons at $2?",
+   "keys": [
+    "7",
+    "+",
+    "2",
+    "="
+   ],
+   "things": [
+    {
+     "name": "book",
+     "price": 7,
+     "picture": "book"
+    },
+    {
+     "name": "crayons",
+     "price": 2,
+     "picture": "crayons"
+    }
+   ],
+   "choices": [
+    5,
+    9,
+    14
+   ],
+   "answer": 9,
+   "guided": true
+  },
+  {
+   "id": "1",
+   "label": "1",
+   "part": 0,
+   "story": "How much for a basketball at $7 and a water bottle at $3?",
+   "keys": [
+    "7",
+    "+",
+    "3",
+    "="
+   ],
+   "things": [
+    {
+     "name": "basketball",
+     "price": 7,
+     "picture": "basketball"
+    },
+    {
+     "name": "water bottle",
+     "price": 3,
+     "picture": "waterbottle"
+    }
+   ],
+   "choices": [
+    4,
+    7,
+    10
+   ],
+   "answer": 10
+  },
+  {
+   "id": "2",
+   "label": "2",
+   "part": 0,
+   "story": "How much for a board game at $7 and a flashlight at $5?",
+   "keys": [
+    "7",
+    "+",
+    "5",
+    "="
+   ],
+   "things": [
+    {
+     "name": "board game",
+     "price": 7,
+     "picture": "boardgame"
+    },
+    {
+     "name": "flashlight",
+     "price": 5,
+     "picture": "flashlight"
+    }
+   ],
+   "choices": [
+    12,
+    35,
+    75
+   ],
+   "answer": 12
+  },
+  {
+   "id": "3",
+   "label": "3",
+   "part": 0,
+   "story": "How much for a belt at $6 and headphones at $5?",
+   "keys": [
+    "6",
+    "+",
+    "5",
+    "="
+   ],
+   "things": [
+    {
+     "name": "belt",
+     "price": 6,
+     "picture": "belt"
+    },
+    {
+     "name": "headphones",
+     "price": 5,
+     "picture": "headphones"
+    }
+   ],
+   "choices": [
+    1,
+    11,
+    65
+   ],
+   "answer": 11
+  }
+ ]
+}

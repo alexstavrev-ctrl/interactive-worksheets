@@ -1,0 +1,199 @@
+{
+ "id": "M0190-A",
+ "code": "M0190",
+ "form": "A",
+ "type": "calc-story",
+ "title": "Times With the Calculator",
+ "icon": "pictures/calculator",
+ "strand": "Calculator",
+ "directions": "Type what the box shows. Press =. Pick how much.",
+ "printDirections": "Type what the box shows. Press =. Circle how much.",
+ "goalLine": "Multiply with the calculator: one-step price stories, how many times the price of one, totals to $100",
+ "goalPct": 90,
+ "source": {
+  "packet": "2026-12-14",
+  "status": "DRAFT",
+  "created": "2026-12-11",
+  "printTitle": "Times With the Calculator"
+ },
+ "parts": [
+  {
+   "label": "Part A",
+   "name": "Times: how many at one price"
+  }
+ ],
+ "fixedOrder": true,
+ "adultHelp": {
+  "marks": [
+   {
+    "id": "said",
+    "counts": true,
+    "atMost": 1
+   },
+   {
+    "id": "showed",
+    "counts": false
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "t",
+   "label": "Do it together",
+   "part": 0,
+   "story": "How much for 4 sodas at $3 each?",
+   "keys": [
+    "4",
+    "×",
+    "3",
+    "="
+   ],
+   "things": [
+    {
+     "name": "soda",
+     "plural": "sodas",
+     "count": 4,
+     "price": 3,
+     "picture": "soda"
+    }
+   ],
+   "choices": [
+    7,
+    12,
+    43
+   ],
+   "answer": 12,
+   "mistakes": {
+    "7": "plus",
+    "43": "together"
+   },
+   "guided": true
+  },
+  {
+   "id": "1",
+   "label": "1",
+   "part": 0,
+   "story": "How much for 6 sandwiches at $8 each?",
+   "keys": [
+    "6",
+    "×",
+    "8",
+    "="
+   ],
+   "things": [
+    {
+     "name": "sandwich",
+     "plural": "sandwiches",
+     "count": 6,
+     "price": 8,
+     "picture": "sandwich"
+    }
+   ],
+   "choices": [
+    84,
+    68,
+    48
+   ],
+   "answer": 48,
+   "mistakes": {
+    "84": "backwards",
+    "68": "together"
+   }
+  },
+  {
+   "id": "2",
+   "label": "2",
+   "part": 0,
+   "story": "How much for 7 towels at $9 each?",
+   "keys": [
+    "7",
+    "×",
+    "9",
+    "="
+   ],
+   "things": [
+    {
+     "name": "towel",
+     "plural": "towels",
+     "count": 7,
+     "price": 9,
+     "picture": "towel"
+    }
+   ],
+   "choices": [
+    63,
+    16,
+    9
+   ],
+   "answer": 63,
+   "mistakes": {
+    "16": "plus",
+    "9": "one"
+   }
+  },
+  {
+   "id": "3",
+   "label": "3",
+   "part": 0,
+   "story": "How much for 5 T-shirts at $12 each?",
+   "keys": [
+    "5",
+    "×",
+    "1",
+    "2",
+    "="
+   ],
+   "things": [
+    {
+     "name": "T-shirt",
+     "plural": "T-shirts",
+     "count": 5,
+     "price": 12,
+     "picture": "tshirt"
+    }
+   ],
+   "choices": [
+    17,
+    60,
+    10
+   ],
+   "answer": 60,
+   "mistakes": {
+    "17": "plus",
+    "10": "digit"
+   }
+  },
+  {
+   "id": "4",
+   "label": "4",
+   "part": 0,
+   "story": "How much for 12 juice boxes at $2 each?",
+   "keys": [
+    "1",
+    "2",
+    "×",
+    "2",
+    "="
+   ],
+   "things": [
+    {
+     "name": "juice box",
+     "plural": "juice boxes",
+     "count": 12,
+     "price": 2,
+     "picture": "juicebox"
+    }
+   ],
+   "choices": [
+    14,
+    42,
+    24
+   ],
+   "answer": 24,
+   "mistakes": {
+    "14": "plus",
+    "42": "backwards"
+   }
+  }
+ ]
+}
