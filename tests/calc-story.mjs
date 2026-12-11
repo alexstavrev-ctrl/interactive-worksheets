@@ -38,6 +38,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { serve } from './serve.mjs';
+import { packetParam } from './packet.mjs';
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -54,14 +55,6 @@ const REF = path.join(root, 'tests', 'ref', 'calc-story');
 const PAUSE = 520;                                   // the page ignores clicks for a moment after a pick
 const SIZES = [[1366, 1024], [1366, 940]];           // iPad Pro landscape: full screen, and with Safari's bars
 const sheetData = id => JSON.parse(fs.readFileSync(path.join(root, 'content', 'sheets', id + '.json'), 'utf8'));
-/* the packet a sheet is in (the app loads the sheets of one packet) */
-const packetOf = id => {
-  for (const f of fs.readdirSync(path.join(root, 'content', 'packets')).sort()) {
-    const p = JSON.parse(fs.readFileSync(path.join(root, 'content', 'packets', f), 'utf8'));
-    if ((p.sheets || []).includes(id)) return p.id;
-  }
-  return '';
-};
 
 const eq = (got, want, what) => { if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(what + '\n         expected ' + JSON.stringify(want) + '\n         got      ' + JSON.stringify(got)); };
 const ok = (cond, what) => { if (!cond) throw new Error(what); };
@@ -87,8 +80,7 @@ async function open(id, query, size, patch) {
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
   await page.addInitScript(WATCH);
-  const p = packetOf(id);
-  await page.goto(base + '/index.html?sheet=' + id + (p ? '&packet=' + p : '') + '&seed=7&test=1&' + query);
+  await page.goto(base + '/index.html?sheet=' + id + packetParam(id) + '&seed=7&test=1&' + query);
   await page.waitForSelector('#startbtn[data-armed]', { timeout: 15000 });
   await page.click('#startbtn');
   await page.mouse.move(1360, 500);

@@ -45,7 +45,8 @@ tools/                  check.sh (run before every publish), privacy_scan.sh (it
 tests/                  robot.mjs (plays one sheet), all.mjs (every sheet, every way), voice.mjs (the voice rule),
                         pay.mjs (Pay at Mata Mart: a response in steps), total-type.mjs (Total the Bills Part A: the number pad), finish-sentence.mjs (Where and When?: the answer sentence), grid-stop.mjs (Fill In the Grid: the stop between the parts), together.mjs (the "Do it together" cue right after the directions), schedule.mjs (What's Going On Now?: no
                         cue before the first pick, the way, the fit), calc-story.mjs (the calculator sheets with times
-                        and divide; M0146-B as before), calc_rules.mjs (each calculator content rule finds its break), screens.mjs (pictures of the pages),
+                        and divide; M0146-B as before), calc_rules.mjs (each calculator content rule finds its break),
+                        packet.mjs (the packet a sheet is in: a test opens a sheet of another packet with its packet), screens.mjs (pictures of the pages),
                         serve.mjs (the tests' own web server), privacy_scan.test.sh (the privacy step on made-up
                         names and words)
 docs/                   this file, CONTENT.md, DESIGN.md

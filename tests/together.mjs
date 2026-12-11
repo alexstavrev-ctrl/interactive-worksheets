@@ -20,6 +20,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { serve } from './serve.mjs';
+import { packetParam } from './packet.mjs';      // a sheet of another packet is opened with its packet
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -51,7 +52,7 @@ async function open(id, query) {
   const errors = [];
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   await page.addInitScript(WATCH);
-  await page.goto(base + '/index.html?sheet=' + id + '&seed=7&' + query);
+  await page.goto(base + '/index.html?sheet=' + id + packetParam(id) + '&seed=7&' + query);
   await page.waitForSelector('#startbtn[data-armed]', { timeout: 15000 });
   await page.click('#startbtn');
   await page.mouse.move(4, 300, { steps: 2 });
