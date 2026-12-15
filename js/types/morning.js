@@ -43,6 +43,9 @@
    read aloud, and neither is the Next card. A question with a classmate's name in it (voice: 'device') has no
    recorded clip: the device's own voice reads it once, and again only when he taps the words. */
 
+import { schoolDate, weekdays } from '../engine/morning-date.js';
+import { loadWeather } from '../engine/morning-weather.js';
+import { todayData } from './morning-today.js';
 import { el, esc } from '../engine/util.js';
 import { picture } from '../parts/picture.js';
 import { profile, roster, settings, rollRead, rollWrite, rollClear, rollIdentity } from '../engine/store.js';
@@ -367,13 +370,15 @@ function orderRow(g, m, done) {
    o.day: 'Mon' ... 'Fri' (default: this device's weekday). o.roster: [{name, girl}] (default: this device's list).
    o.fresh: the sheet is being started now (the Teacher menu's "start fresh" then clears the kept marks). */
 function prepare(sheet, o = {}) {
+  sheet = todayData(sheet, o, orderPlan);
   const m = sheet.morning || {}, out = Object.assign({}, sheet, { morning: Object.assign({}, m) });
   const drop = new Set();
+  if (!sheet.morning.forecast.length) drop.add(sheet.parts.findIndex(p => p.screen === 'report'));
   let items = sheet.items.slice();
   const at = screen => sheet.parts.findIndex(p => p.screen === screen);
   const sp = at('schedule');
   if (sp >= 0 && m.schedules) {
-    const day = o.day || WEEK[new Date().getDay()], days = Object.keys(m.schedules);
+    const day = o.day || weekdays[schoolDate(o.date).getDay()].slice(0, 3), days = Object.keys(m.schedules);
     const use = m.schedules[day] ? day : (m.scheduleNone || []).includes(day) ? null : days[0];
     if (use) { out.morning.schedule = m.schedules[use]; items = items.filter(i => (i.part || 0) !== sp || i.day === use); }
     else drop.add(sp);
@@ -447,6 +452,7 @@ export default {
   name: 'Morning routine: attendance, calendar, weather, temperature, schedule',
   practice: true,
   prepare,
+  load: (_sheet, options) => loadWeather(options),
   /* the days this form is for: the days it has a schedule for, and the days it is used without one */
   today: (sheet, day) => Object.keys((sheet.morning || {}).schedules || {}).concat((sheet.morning || {}).scheduleNone || []).includes(day),
   /* what the Teacher menu offers on this sheet right now: on the class sheet, "Fix a mark" */
@@ -458,7 +464,7 @@ export default {
   /* every line this problem can say or show at the bottom. A question with a name in it ("Is {who} here today?")
      is never in the list: there is no recording of a name. The count's way depends on his marks: every one it can be */
   lines(item) {
-    const out = [item.voice === 'device' || /\{who\}/.test(item.ask || '') ? '' : item.ask, item.way, item.praise, item.rollSay];
+    const out = [item.voice === 'device' || /\{who\}/.test(item.ask || '') ? '' : item.ask, item.wayVoice === 'device' ? '' : item.way, item.praise, item.rollSay];
     if (item.kind === 'mark' && !item.guided) out.push(HELP_MARK);
     if (item.count) for (let n = 0; n <= 8; n++) out.push(countWay(item.count, n));
     return out.filter(Boolean);
@@ -642,7 +648,7 @@ export default {
           if (it.count) panel.sync(st.marks, null, it.count);
           const p = it.kind === 'order' ? (targets.find(t => t.correct) || {}).el : find(it.point);
           if (p) { p.classList.remove('mr-pulse'); void p.offsetWidth; p.classList.add('mr-pulse'); ctx.point(p.querySelector('.mr-spic') || p); }
-          if (view.way) await ctx.say(view.way);
+          if (view.way) await ctx.say(view.way, { device: it.wayVoice === 'device' });
         },
         onRight: t => {
           if (mark) {

@@ -7,12 +7,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { check, checkRaw, STANDINS } from '../tools/morning_rules.mjs';
+import { todayData } from '../js/types/morning-today.js';
+import { orderPlan } from '../js/types/morning.js';
+import { fixture } from './morning-fixture.mjs';
 import TYPE from '../js/types/morning.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const load = id => JSON.parse(fs.readFileSync(path.join(root, 'content/sheets', id + '.json'), 'utf8'));
+const load = id => { const s = todayData(JSON.parse(fs.readFileSync(path.join(root, 'content/sheets', id + '.json'), 'utf8')), fixture(), orderPlan);
+  // Mutate resolved questions so preparation cannot repair the intentionally broken answers.
+  s.items.forEach(i => { i.resolvedDynamic = i.dynamic; delete i.dynamic; }); return s; };
 const list = STANDINS.map((name, k) => ({ name, girl: k % 3 === 0 }));
-const found = (raw, day) => checkRaw(raw).concat(check(TYPE.prepare(raw, { day, roster: list })));
+const found = (raw, day) => { const run = TYPE.prepare(raw, { ...fixture(), day, roster: list }); run.items.forEach(i => { i.dynamic = i.resolvedDynamic; delete i.resolvedDynamic; }); return checkRaw(raw).concat(check(run)); };
 const by = (s, re) => s.items.find(i => re.test(i.ask));
 const sched = (s, day) => s.items.filter(i => i.day === day);
 const WHICH = { kind: 'panel', ask: 'Which day will be 73°?', answer: 'Tue', hint: 'Pick the day in the weather report.', way: 'Read the number on each day. Find 73.', preview: 'Find a day by its temperature.', choices: undefined, point: undefined };
@@ -28,7 +33,7 @@ const BREAKS = [
   ['VOICE', 'a question that is not a mark has the device voice', s => { by(s, /^What is the weather today/).voice = 'device'; }, 'A', 'Mon'],
   ['CHOICES', 'number choices out of counting order', s => { by(s, /up to the star/).choices.reverse(); }, 'A', 'Mon'],
   ['TIE', '"Which day will be 76°?" in a week with two days at 76', s => { Object.assign(by(s, /^How warm will it be on Friday/), WHICH, { ask: 'Which day will be 76°?', answer: 'Wed' }); }, 'B', 'Tue'],
-  ['TODAY', '"Which day will be 73°?" on the Tuesday itself', s => { Object.assign(by(s, /^How warm will it be on Friday/), WHICH); }, 'B', 'Tue'],
+  ['TODAY', '"Which day will be 73°?" on the Tuesday itself', s => { Object.assign(by(s, /^How warm will it be on Friday/), WHICH, { ask: 'How warm will it be on Monday?', answer: '71°' }); }, 'B', 'Tue'],
   ['TODAY', '"How warm will it be on Monday?" asked on a Tuesday', s => { Object.assign(by(s, /^How warm will it be on Friday/), { ask: 'How warm will it be on Monday?', answer: '71°' }); }, 'B', 'Tue'],
   ['TIE', 'the pretend week has two windy days', s => { s.morning.pretend[1].weather = 'windy'; }, 'B', 'Tue'],
   ['TIE', 'two thermometers show 70', s => { s.morning.thermo3[0].value = 70; }, 'B', 'Tue'],

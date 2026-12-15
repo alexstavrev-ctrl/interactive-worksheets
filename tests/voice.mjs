@@ -1,3 +1,4 @@
+import { mockWeather } from './morning-fixture.mjs';
 /* THE VOICE RULE, checked in a real browser (Playwright + Chromium).
 
      node tests/voice.mjs                 everything
@@ -107,6 +108,7 @@ async function open(query, saved, init) {
   const context = await browser.newContext({ viewport: { width: 1366, height: 1024 }, deviceScaleFactor: 1 });
   const page = await context.newPage();
   const errors = [];
+  if (/sheet=R0001/.test(query)) await mockWeather(page, new URLSearchParams(query).get('date') || '2026-12-07');
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
   if (saved) await page.addInitScript(v => { try { if (!localStorage.getItem('iw1.settings')) localStorage.setItem('iw1.settings', JSON.stringify(v)); } catch (e) { /* no storage */ } }, saved);
@@ -866,6 +868,23 @@ check('hear: a speaker button of the reading sheet reads its line once for one v
     await rest(page); await page.waitForTimeout(PAUSE);
     await page.mouse.click(c.x, c.y); await page.waitForTimeout(200);
     eq((await asked()).length, 3, 'a click on the button');
+    eq(t.errors, [], 'page errors');
+  } finally { await t.close(); }
+});
+
+/* Dynamic questions take the same once-and-tap path as the roll; answer cards stay silent. */
+check('morning: date question uses device voice once and only a tap repeats it', async () => {
+  const t = await open('sheet=R0001-A&date=2026-12-31&test=1&hover=0');
+  try {
+    await answersOpen(t.page);
+    const ask = 'Today is December 31. What day of the week is it?';
+    const count = () => t.page.evaluate(text => (window.__device || []).filter(x => x === text).length, ask);
+    eq(await count(), 1, 'date question read once');
+    await t.page.waitForTimeout(HOLD);
+    eq(await count(), 1, 'waiting does not repeat it');
+    await t.page.locator('.mr-q.on .mr-ask').click(); await t.page.waitForTimeout(200);
+    eq(await count(), 2, 'tap reads it again');
+    eq(await t.page.locator('.mr-card.hear').count(), 0, 'answer choices have no hear binding');
     eq(t.errors, [], 'page errors');
   } finally { await t.close(); }
 });

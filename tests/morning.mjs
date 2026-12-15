@@ -1,3 +1,4 @@
+import { fixture, mockWeather } from './morning-fixture.mjs';
 /* MORNING ROUTINE (sheet type morning, R0001 forms A and B, design v3.1), checked in a real browser (Playwright +
    Chromium). The class list of the test is made up (stand-in names), given after the # of the link like a teacher
    would; no real name is in this file.
@@ -60,7 +61,7 @@ const LINK = '#n=Testname&c=' + MATES.map(x => x.name + (x.girl ? ':g' : '')).jo
 const RAW = {};
 for (const id of ['R0001-A', 'R0001-B']) RAW[id] = await (await fetch(base + '/content/sheets/' + id + '.json')).json();     // the sheets that are served (also with --base)
 /* the sheet as it is run on that weekday with this class list (the type's own prepare) */
-const sheetOn = (id, day) => TYPE.prepare(RAW[id], { day, roster: MATES });
+const sheetOn = (id, day) => TYPE.prepare(RAW[id], { ...fixture(), day, roster: MATES });
 let ID = 'R0001-A', DAY = 'Mon', sheet = sheetOn(ID, DAY);
 const use = (id, day) => { ID = id; DAY = day; sheet = sheetOn(id, day); };
 const names = ['Testname', ...MATES.map(x => x.name)];
@@ -72,9 +73,10 @@ const browser = await chromium.launch();
 async function open(item, size) {
   const ctx = await browser.newContext({ viewport: size || { width: 1366, height: 1024 }, hasTouch: true });
   const p = await ctx.newPage();
+  await mockWeather(p);
   const errors = [];
   p.on('pageerror', e => errors.push(e.message));
-  await p.goto(base + '/index.html?sheet=' + ID + '&day=' + DAY + '&seed=7&test=1&hover=0&item=' + item + LINK);
+  await p.goto(base + '/index.html?sheet=' + ID + '&date=2026-12-07&day=' + DAY + '&seed=7&test=1&hover=0&item=' + item + LINK);
   await p.waitForSelector('#startbtn[data-armed]'); await p.click('#startbtn');
   await p.waitForSelector('#open', { state: 'hidden' });
   await p.waitForSelector('#play [data-t="ok"][data-armed]', { timeout: 15000 });
@@ -335,16 +337,18 @@ use('R0001-A', 'Mon');
 }
 
 /* 8: one tile on the page of sheets, the form of the day */
-for (const [day, date] of [['Mon', 7], ['Tue', 8], ['Wed', 7], ['Thu', 8], ['Fri', 7], ['Sat', 7]]) {
+for (const [day, date] of [['Mon', 7], ['Tue', 8], ['Wed', 9], ['Thu', 10], ['Fri', 11], ['Sat', 14]]) {
   const ctx = await browser.newContext({ viewport: { width: 1180, height: 740 }, hasTouch: true }), p = await ctx.newPage();
-  await p.goto(base + '/index.html?test=1&hover=0&seed=7&day=' + day + '#n=Testname');
+  const requested = day === 'Sat' ? 12 : date;
+  await mockWeather(p, '2026-12-' + String(requested).padStart(2, '0'));
+  await p.goto(base + '/index.html?test=1&hover=0&seed=7&date=2026-12-' + String(requested).padStart(2, '0') + '#n=Testname');
   await p.waitForSelector('#startbtn[data-armed]'); await p.click('#startbtn');
   await p.waitForSelector('#home:not([hidden]) #tiles .choice[data-armed]', { timeout: 15000 });
   const tiles = await p.$$eval('#tiles .choice .ttitle', ns => ns.map(n => n.textContent).filter(t => t === 'Morning Routine').length);
   await p.waitForTimeout(DEAF);
   await p.click('#tiles .choice:has(.ttitle:text-is("Morning Routine"))');
   const q = await p.waitForSelector('#play .mr-q.on .mr-ask', { timeout: 15000 }).then(n => n.textContent()).catch(() => '(the sheet did not open)');
-  check(tiles === 1 && new RegExp('^Today is December ' + date + '\\.').test(q), `on a ${day} the page of sheets has one Morning Routine tile, and it opens form ${date === 7 ? 'A' : 'B'} (${tiles} tile${tiles === 1 ? '' : 's'}; "${q}")`);
+  check(tiles === 1 && new RegExp('^Today is December ' + date + '\\.').test(q), `on a ${day} the page of sheets has one Morning Routine tile, and it opens form ${['Tue','Thu'].includes(day) ? 'B' : 'A'} (${tiles} tile${tiles === 1 ? '' : 's'}; "${q}")`);
   await ctx.close();
 }
 

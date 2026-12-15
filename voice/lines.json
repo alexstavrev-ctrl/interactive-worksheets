@@ -1523,64 +1523,9 @@
    "say": "Count the Present marks: one, two, three, four, five, six, seven, eight."
   },
   {
-   "id": "7efc33a6",
-   "text": "Today is December 7. What day of the week is it?",
-   "say": "Today is December seven. What day of the week is it?"
-  },
-  {
-   "id": "354e7d36",
-   "text": "Find the 7 on the calendar. Look up to the top of its column.",
-   "say": "Find the seven on the calendar. Look up to the top of its column."
-  },
-  {
-   "id": "9ccab6e3",
-   "text": "What is tomorrow's date? Find it on the calendar.",
-   "say": "What is tomorrow's date? Find it on the calendar."
-  },
-  {
-   "id": "e91aa4ae",
-   "text": "Today is the 7th. Tomorrow is the next box.",
-   "say": "Today is the 7th. Tomorrow is the next box."
-  },
-  {
-   "id": "2d298c27",
-   "text": "What is the date 3 days after today?",
-   "say": "What is the date three days after today?"
-  },
-  {
-   "id": "86099f39",
-   "text": "Start at 7. Count 3 days: 8, 9, 10.",
-   "say": "Start at seven. Count three days: eight, nine, ten."
-  },
-  {
    "id": "d7515f1c",
    "text": "What is the weather today?",
    "say": "What is the weather today?"
-  },
-  {
-   "id": "82cb2a0a",
-   "text": "Today is Monday. Look at Monday.",
-   "say": "Today is Monday. Look at Monday."
-  },
-  {
-   "id": "d321ab26",
-   "text": "How warm will it be on Wednesday?",
-   "say": "How warm will it be on Wednesday?"
-  },
-  {
-   "id": "c5f5b9ef",
-   "text": "Find Wednesday. Read its number.",
-   "say": "Find Wednesday. Read its number."
-  },
-  {
-   "id": "62bf9730",
-   "text": "Which day will be 73°?",
-   "say": "Which day will be seventy-three degrees?"
-  },
-  {
-   "id": "506b462d",
-   "text": "Read the number on each day. Find 73.",
-   "say": "Read the number on each day. Find seventy-three."
   },
   {
    "id": "0cb00d4f",
@@ -1588,24 +1533,9 @@
    "say": "Which is the coldest day left?"
   },
   {
-   "id": "71293244",
-   "text": "Find the smallest number left. It is 71.",
-   "say": "Find the smallest number left. It is seventy-one."
-  },
-  {
    "id": "6c6eb9e6",
    "text": "The days are in order.",
    "say": "The days are in order."
-  },
-  {
-   "id": "6dbe12d0",
-   "text": "It is sunny and warm today. What do you wear?",
-   "say": "It is sunny and warm today. What do you wear?"
-  },
-  {
-   "id": "9565f5bf",
-   "text": "It is warm. There is no rain today.",
-   "say": "It is warm. There is no rain today."
   },
   {
    "id": "bd32bf07",
@@ -1741,46 +1671,6 @@
    "id": "d5d487f8",
    "text": "Count the Absent marks: 1, 2, 3, 4, 5, 6, 7, 8.",
    "say": "Count the Absent marks: one, two, three, four, five, six, seven, eight."
-  },
-  {
-   "id": "22c80ccc",
-   "text": "Today is December 8. What day of the week is it?",
-   "say": "Today is December eight. What day of the week is it?"
-  },
-  {
-   "id": "29fb2044",
-   "text": "Find the 8 on the calendar. Look up to the top of its column.",
-   "say": "Find the eight on the calendar. Look up to the top of its column."
-  },
-  {
-   "id": "9dbabb8d",
-   "text": "Today is the 8th. Tomorrow is the next box.",
-   "say": "Today is the 8th. Tomorrow is the next box."
-  },
-  {
-   "id": "4f2aff62",
-   "text": "What is the date 1 week after today?",
-   "say": "What is the date one week after today?"
-  },
-  {
-   "id": "ede4af8f",
-   "text": "One week is 7 days. Go down one row: under 8 is 15.",
-   "say": "One week is seven days. Go down one row: under eight is fifteen."
-  },
-  {
-   "id": "15242198",
-   "text": "Today is Tuesday. Look at Tuesday.",
-   "say": "Today is Tuesday. Look at Tuesday."
-  },
-  {
-   "id": "32aa05b5",
-   "text": "How warm will it be on Friday?",
-   "say": "How warm will it be on Friday?"
-  },
-  {
-   "id": "c3868544",
-   "text": "Find Friday. Read its number.",
-   "say": "Find Friday. Read its number."
   },
   {
    "id": "ff88701e",

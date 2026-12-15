@@ -1,3 +1,4 @@
+import { fixture } from '../tests/morning-fixture.mjs';
 /* Checks the worksheet data before a publish: every packet and sheet is whole, every answer is really the right
    answer, every picture a sheet names is in the app and in the art lock file.
 
@@ -113,6 +114,18 @@ const RULES = {
   morning(i, say) {
     if (!i.ask) say('no question (ask)');
     if (!['routine', 'questions', 'skip-count', 'schedule'].includes(i.practises)) say('"practises" says what the problem practises: routine, questions, skip-count or schedule');
+    if (i.dynamic) {
+      const modes = ['weekday','neighbor','offset','weather','high','unique-high','order','clothes'];
+      const kinds = { weekday:'cards', neighbor:'panel', offset:'cards', weather:'cards', high:'cards', 'unique-high':'panel', order:'order', clothes:'cards' };
+      if (i.kind !== kinds[i.dynamic]) say('date/weather marker has the wrong question kind');
+      if (!modes.includes(i.dynamic)) say('unknown date/weather marker');
+      if (i.wayVoice !== 'device' || i.way !== '{' + i.dynamic + '-way}') say('dynamic way must use its marker and device voice');
+      if (!['weather','order'].includes(i.dynamic) && (i.voice !== 'device' || i.ask !== '{' + i.dynamic + '}')) say('dynamic question must use its marker and device voice');
+      if (i.dynamic === 'high' && ![2,4].includes(i.forecastIndex)) say('high must select a future school day');
+      if ((i.dynamic === 'clothes' ? ['answer','point','slot'] : ['answer','choices','point','slot']).some(k => k in i)) say('dynamic template must not hold fixed answers or coordinates');
+      for (const c of i.choices || []) if (c.picture) picture(c.picture, 'dynamic card ' + c.text);
+      return;
+    }
     if (i.kind === 'mark') {
       if (i.who !== 'me' && (i.way || i.answer != null)) say('a classmate\'s mark has no right answer and no way');
       if (i.who === 'me' && !i.way) say('his own row needs its way (it is modelled)');
@@ -260,7 +273,7 @@ for (const f of fs.readdirSync(path.join(root, 'content', 'sheets')).filter(f =>
     try {
       RULES[s.type] ? RULES[s.type](item, say, where) : say('no content rules for type ' + s.type + ' (add them to tools/check_content.mjs)');
       const lines = TYPES[s.type].lines(item, s);
-      if (!Array.isArray(lines) || !lines.length || lines.some(l => typeof l !== 'string' || !l.trim())) say('lines(item) must give the lines the voice says');
+      if (!Array.isArray(lines) || (!lines.length && !(s.type === 'morning' && item.dynamic && item.voice === 'device' && item.wayVoice === 'device')) || lines.some(l => typeof l !== 'string' || !l.trim())) say('lines(item) must give the lines the voice says');
       const n = TYPES[s.type].count ? TYPES[s.type].count(item) : 1;
       if (!(n >= 1)) say('count(item) must be at least 1');
     } catch (e) { say('could not be checked: ' + e.message); }
@@ -286,11 +299,12 @@ for (const f of fs.readdirSync(path.join(root, 'content', 'sheets')).filter(f =>
     const days = Object.keys(m.schedules || {}).concat(m.scheduleNone || []);
     for (const day of days.length ? days : ['Mon']) {
       try {
-        const run = TYPES.morning.prepare(s, { day, roster: list });
+        const run = TYPES.morning.prepare(s, { ...fixture(), day, roster: list });
+        for (const item of run.items) RULES.morning({ ...item, dynamic: undefined }, here);
         for (const x of morningDay(run)) here('on ' + day + ': ' + x);
         const has = run.parts.some(p => p.screen === 'schedule');
         if ((m.scheduleNone || []).includes(day) ? has : !has && s.parts.some(p => p.screen === 'schedule')) here('on ' + day + ': ' + (has ? 'a schedule page on a day that has none' : 'no schedule page'));
-        const bare = TYPES.morning.prepare(s, { day, roster: [] });
+        const bare = TYPES.morning.prepare(s, { ...fixture(), day, roster: [] });
         if (bare.parts.some(p => p.screen === 'attendance') || bare.items.some(i => i.kind === 'mark' || i.count)) here('on ' + day + ': with no class list on the device the attendance page is left out');
         if (bare.items.some((i, k) => (k === 0 || bare.items[k - 1].part !== i.part) !== !!i.guided)) here('on ' + day + ', with no class list: the first question of every page (and only that one) is guided');
         /* the Next card under a question never gives that question's answer away */

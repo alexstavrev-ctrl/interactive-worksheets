@@ -17,6 +17,9 @@ step "JavaScript has no syntax errors"
 for f in js/engine/*.js js/engine/screens/*.js js/types/*.js js/parts/*.js tools/*.mjs tests/*.mjs; do node --check "$f"; done
 echo "ok"
 
+step "Morning Routine: local dates and real weather"
+node tests/morning-dates.mjs
+
 step "The Fun Friday engine is an exact copy"
 FF=""
 for p in "${FUN_FRIDAY:-}" ../fun-friday-game/index.html ../alexstavrev-ctrl/fun-friday-game/index.html; do

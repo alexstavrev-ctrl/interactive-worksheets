@@ -39,9 +39,9 @@ export function check(sheet) {
   const cardsOf = mine => mine.filter((x, k) => !(x.kind === 'mark' && x.group === 'roll' && k && mine[k - 1].group === 'roll')).length;
   parts.forEach((p, k) => {
     const mine = items.filter(i => i.part === k), probs = mine.filter(isProblem), n = cardsOf(mine), att = p.screen === 'attendance';
-    if (n < CARDS_A_PAGE[0] || n > CARDS_A_PAGE[1]) bad('PAGE', p.name + ' has ' + n + ' cards (3 to 5)');
+    if (n < (p.screen === 'report' ? 2 : CARDS_A_PAGE[0]) || n > CARDS_A_PAGE[1]) bad('PAGE', p.name + ' has ' + n + ' cards (3 to 5)');
     if (probs.length > MAX_PROBLEMS_A_PAGE) bad('PAGE', p.name + ' has ' + probs.length + ' scored problems (5 at the most)');
-    if (probs.length < (att ? 1 : 2)) bad('PAGE', p.name + ' has ' + probs.length + ' scored problems (' + (att ? '1' : '2') + ' or more)');
+    if (probs.length < (att || p.screen === 'report' ? 1 : 2)) bad('PAGE', p.name + ' has ' + probs.length + ' scored problems (' + (att ? '1' : '2') + ' or more)');
   });
   items.forEach((it, k) => {
     if (it.count && (it.choices || it.answer != null)) bad('COUNT', q(it) + ' has a fixed answer or fixed choices: both are made from his own marks');
@@ -85,7 +85,7 @@ export function check(sheet) {
     if (marks.length && mine.findIndex(i => i.count) < mine.lastIndexOf(marks[marks.length - 1])) bad('COUNT', 'the count comes after the last mark');
     if (!counts.length) bad('COUNT', 'the page has a count problem that is answered from his own marks');
     counts.forEach(c => { if (!['present', 'absent'].includes(c.count) || c.kind !== 'cards' || !isProblem(c)) bad('COUNT', q(c) + ' counts the Present or the Absent marks, as a scored pick of three'); });
-    items.forEach(it => { if (it.voice === 'device' && !(it.kind === 'mark' && it.group === 'roll')) bad('VOICE', q(it) + ': only the roll is read by the iPad\'s own voice; everything else is a recorded line'); });
+    items.forEach(it => { if (it.voice === 'device' && !(it.kind === 'mark' && it.group === 'roll') && !['weekday','neighbor','offset','high','unique-high','clothes'].includes(it.dynamic)) bad('VOICE', q(it) + ': only dynamic questions and the roll are read by the iPad\'s own voice; everything else is a recorded line'); });
     /* no name is fixed in anything this page says or shows */
     mine.forEach(it => { const texts = [it.ask, it.groupAsk, it.way, it.preview, it.praise, it.rollSay, it.hint].filter(Boolean).join(' | ');
       STANDINS.forEach(n => { if (word(texts, n)) bad('ROSTER', q(it) + ' holds the name ' + n + ': every name on this page comes from the roster'); }); });
@@ -107,9 +107,11 @@ export function check(sheet) {
         if (sheet.day && sheet.day !== wd) bad('CALENDAR', 'the sheet says ' + sheet.day + ', the calendar says ' + wd);
       } else if (/^What is tomorrow's date\?/.test(it.ask)) {
         if (it.answer !== String(mo.today + 1) || mo.today + 1 > mo.days) bad('CALENDAR', q(it) + ' is ' + (mo.today + 1) + ', inside this month');
-      } else if ((r = /^What is the date (\d+) (days?|weeks?) after today\?$/.exec(it.ask))) {
-        const d = mo.today + r[1] * (r[2].startsWith('week') ? 7 : 1);
-        if (d > mo.days || it.answer !== monthName + ' ' + d) bad('CALENDAR', q(it) + ' is ' + monthName + ' ' + d + ', inside this month');
+      } else if (/^What was yesterday's date\?/.test(it.ask)) {
+        if (mo.today !== mo.days || it.answer !== String(mo.today - 1)) bad('CALENDAR', 'yesterday is used only at month end');
+      } else if ((r = /^What is the date (\d+) (days?|weeks?) (after|before) today\?$/.exec(it.ask))) {
+        const d = mo.today + (r[3] === 'before' ? -1 : 1) * r[1] * (r[2].startsWith('week') ? 7 : 1);
+        if (d < 1 || d > mo.days || it.answer !== monthName + ' ' + d) bad('CALENDAR', q(it) + ' is ' + monthName + ' ' + d + ', inside this month');
       } else bad('CALENDAR', 'a question this check does not know: ' + q(it));
     });
   }
@@ -118,7 +120,7 @@ export function check(sheet) {
   const F = m.forecast;
   if (F && on('report').length) {
     const mine = on('report'), order = mine.filter(i => i.kind === 'order'), plan = orderPlan(F);
-    const fair = plan.map((p, k) => p.asked ? k : -1).filter(k => k >= 0), want = fair.length >= 2 ? fair.slice(0, MAX_ORDER_PICKS) : [];
+    const fair = plan.map((p, k) => p.asked ? k : -1).filter(k => k >= 0), want = fair.slice(0, MAX_ORDER_PICKS);
     /* a question about one day of the week: never today's own tile (it is marked TODAY and stands out); "will be"
        for a day after today, "was" for a day before it */
     const when = (it, day, future) => { const d = F.findIndex(x => x.day === day), t = F.findIndex(x => x.day === m.today);

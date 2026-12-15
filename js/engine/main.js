@@ -18,10 +18,12 @@
                       real voice (test mode marks them too). For this visit only. Nothing on the screen changes.
      ?says=count|problem|none   what the voice says by itself (the Menu's "Voice by itself"), for this visit only
      ?screen=scores   straight to the Scores page
+     ?date=YYYY-MM-DD  local calendar date (weekends use the coming Monday)
      ?day=Mon|Tue|Wed|Thu|Fri   the weekday a sheet that follows the week takes (the Morning Routine's schedule
                       page), for this visit only                                                     */
 
 import { settings, visitSettings, profile, saveProfile, cleanName, readShare, mergeSessions, takeLinkRoster } from './store.js';
+import { schoolDate, weekdays } from './morning-date.js';
 import { hash as shortId } from './util.js';
 import { TYPES } from '../types/index.js';
 import { initAccess, arm, disarmAll } from './access.js';
@@ -58,11 +60,19 @@ async function loadPacket(id) {
   app.packet = await getJSON('content/packets/' + id + '.json');
   app.order = app.packet.sheets.slice();
   const list = await Promise.all(app.order.map(s => getJSON('content/sheets/' + s + '.json')));
-  list.forEach(s => { app.sheets[s.id] = s; });
+  list.forEach(s => {
+    // Home shows the strand before prepare runs; never expose its template marker on a tile.
+    if (s.type === 'morning') {
+      const date = schoolDate(app.q.get('date'));
+      s.strand = date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      s.day = weekdays[date.getDay()];
+    }
+    app.sheets[s.id] = s;
+  });
   /* a sheet with several forms (the same "code": Morning Routine A and B) has ONE tile: the form of today. A sheet
      type says which days a form is for (type.today); with no form for today (a weekend) the first one stands in.
      Every form stays loaded: ?sheet=<id> opens any of them, and the scores page lists them all. */
-  const day = app.q.get('day') || ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date().getDay()];
+  const day = app.q.get('day') || weekdays[schoolDate(app.q.get('date')).getDay()].slice(0, 3);
   const byCode = {};
   list.forEach(s => { if (s.code) (byCode[s.code] = byCode[s.code] || []).push(s); });
   const hide = new Set();
@@ -75,17 +85,26 @@ async function loadPacket(id) {
 }
 
 export function goHome() {
+  startRequest++;
   stopRun();
   showHome(app, startSheet, openScores);
 }
 
-export function startSheet(id, o = {}) {
+let startRequest = 0;
+export async function startSheet(id, o = {}) {
+  const request = ++startRequest;
   const raw = app.sheets[id];
   if (!raw) return goHome();
   /* a sheet type may make today's sheet from the sheet's data (type.prepare: the Morning Routine takes the
      weekday's schedule page, and leaves the class sheet out while this device has no class list) */
   const type = TYPES[raw.type], day = app.q.get('day');
-  const sheet = type && type.prepare ? type.prepare(raw, { day: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(day) ? day : undefined, fresh: true }) : raw;
+  const options = { date: app.q.get('date'), day: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(day) ? day : undefined, fresh: true };
+  if (type && type.load) {
+    stopRun();
+    Object.assign(options, await type.load(raw, options));
+    if (request !== startRequest) return;
+  }
+  const sheet = type && type.prepare ? type.prepare(raw, options) : raw;
   disarmAll();
   runSheet(sheet, Object.assign({
     onDone: (session, info) => showResult(app, sheet, session, info, { startSheet, goHome })

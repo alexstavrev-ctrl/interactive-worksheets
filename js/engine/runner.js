@@ -253,7 +253,11 @@ export async function runSheet(sheet, o = {}) {
     if (!canHear()) return () => {};
     const offs = [];
     const line = $('coachtext');
-    if (line) offs.push(hearable(line, () => recorded(line.textContent), { onHeard: heard }));
+    if (line) {
+      // A generated way has no clip, even when its numbers happen to match an older recording.
+      const deviceWay = () => r.item && r.item.wayVoice === 'device' && line.textContent === r.item.way;
+      offs.push(hearable(line, () => deviceWay() ? [line.textContent] : recorded(line.textContent), { onHeard: heard, hover: !deviceWay(), get device() { return deviceWay(); } }));
+    }
     for (const h of r.hears) {
       if (!h.node.isConnected || h.node.hasAttribute('data-armed')) continue;
       /* writing that gives the way to the answer when it is read (h.help names that support): the response that

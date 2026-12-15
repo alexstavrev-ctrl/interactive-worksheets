@@ -5,8 +5,8 @@
  "type": "morning",
  "title": "Morning Routine",
  "icon": "pictures/weather-sunny",
- "strand": "December 2026",
- "day": "Monday",
+ "strand": "{monthYear}",
+ "day": "{weekday}",
  "directions": "Good morning! Answer the questions one at a time.",
  "goalLine": "Morning routine (teacher-set): attendance, calendar, weather, temperature by 10s, the day's schedule.",
  "goalPct": 80,
@@ -26,50 +26,16 @@
  },
  "morning": {
   "month": {
-   "name": "December 2026",
-   "start": 2,
-   "days": 31,
-   "today": 7
+   "source": "local-date"
   },
   "attendance": {
    "title": "My class today",
    "roster": "device",
    "me": "{name}"
   },
-  "week": "This week: December 7 – 11",
-  "today": "Mon",
-  "forecast": [
-   {
-    "day": "Mon",
-    "temp": 71,
-    "weather": "sunny",
-    "picture": "weather-sunny"
-   },
-   {
-    "day": "Tue",
-    "temp": 73,
-    "weather": "sunny",
-    "picture": "weather-sunny"
-   },
-   {
-    "day": "Wed",
-    "temp": 76,
-    "weather": "sunny",
-    "picture": "weather-sunny"
-   },
-   {
-    "day": "Thu",
-    "temp": 76,
-    "weather": "sunny",
-    "picture": "weather-sunny"
-   },
-   {
-    "day": "Fri",
-    "temp": 71,
-    "weather": "sunny",
-    "picture": "weather-sunny"
-   }
-  ],
+  "week": "{schoolWeek}",
+  "today": "{weekdayShort}",
+  "forecast": [],
   "thermo": {
    "value": 70,
    "star": 40
@@ -171,7 +137,7 @@
     ]
    }
   },
-  "forecastSource": "weather.gov, read 12/06/2026",
+  "forecastSource": "weather.gov",
   "scheduleNone": [
    "Wed"
   ]
@@ -347,138 +313,107 @@
   },
   {
    "kind": "cards",
-   "ask": "Today is December 7. What day of the week is it?",
-   "choices": [
-    {
-     "text": "Sunday"
-    },
-    {
-     "text": "Monday"
-    },
-    {
-     "text": "Tuesday"
-    }
-   ],
-   "answer": "Monday",
-   "way": "Find the 7 on the calendar. Look up to the top of its column.",
-   "point": "date:7",
+   "ask": "{weekday}",
+   "way": "{weekday-way}",
    "part": 1,
    "guided": true,
    "practises": "routine",
    "id": "10",
-   "label": "10"
+   "label": "10",
+   "dynamic": "weekday",
+   "wayVoice": "device",
+   "voice": "device"
   },
   {
    "kind": "panel",
-   "ask": "What is tomorrow's date? Find it on the calendar.",
-   "answer": "8",
-   "way": "Today is the 7th. Tomorrow is the next box.",
-   "point": "date:7",
+   "ask": "{neighbor}",
+   "way": "{neighbor-way}",
    "part": 1,
    "practises": "routine",
    "id": "11",
-   "label": "11"
+   "label": "11",
+   "dynamic": "neighbor",
+   "wayVoice": "device",
+   "voice": "device"
   },
   {
    "kind": "cards",
-   "ask": "What is the date 3 days after today?",
-   "choices": [
-    {
-     "text": "December 9"
-    },
-    {
-     "text": "December 10"
-    },
-    {
-     "text": "December 11"
-    }
-   ],
-   "answer": "December 10",
-   "way": "Start at 7. Count 3 days: 8, 9, 10.",
-   "point": "date:7",
+   "ask": "{offset}",
+   "way": "{offset-way}",
    "part": 1,
    "practises": "routine",
    "id": "12",
-   "label": "12"
+   "label": "12",
+   "dynamic": "offset",
+   "wayVoice": "device",
+   "voice": "device"
   },
   {
    "kind": "cards",
    "ask": "What is the weather today?",
-   "choices": [
-    {
-     "text": "cloudy",
-     "picture": "weather-cloudy"
-    },
-    {
-     "text": "rainy",
-     "picture": "weather-rainy"
-    },
-    {
-     "text": "sunny",
-     "picture": "weather-sunny"
-    }
-   ],
-   "answer": "sunny",
-   "way": "Today is Monday. Look at Monday.",
-   "point": "day:Mon",
+   "way": "{weather-way}",
    "part": 2,
    "guided": true,
    "practises": "questions",
    "id": "13",
-   "label": "13"
+   "label": "13",
+   "dynamic": "weather",
+   "wayVoice": "device"
   },
   {
    "kind": "cards",
-   "ask": "How warm will it be on Wednesday?",
-   "choices": [
-    {
-     "text": "71°"
-    },
-    {
-     "text": "73°"
-    },
-    {
-     "text": "76°"
-    }
-   ],
-   "answer": "76°",
-   "way": "Find Wednesday. Read its number.",
-   "point": "day:Wed",
+   "ask": "{high}",
+   "way": "{high-way}",
    "part": 2,
    "practises": "questions",
    "id": "14",
-   "label": "14"
+   "label": "14",
+   "dynamic": "high",
+   "wayVoice": "device",
+   "voice": "device",
+   "forecastIndex": 2
   },
   {
    "kind": "panel",
-   "ask": "Which day will be 73°?",
-   "answer": "Tue",
+   "ask": "{unique-high}",
    "hint": "Pick the day in the weather report.",
-   "way": "Read the number on each day. Find 73.",
+   "way": "{unique-high-way}",
    "preview": "Find a day by its temperature.",
    "part": 2,
    "practises": "questions",
    "id": "15",
-   "label": "15"
+   "label": "15",
+   "dynamic": "unique-high",
+   "wayVoice": "device",
+   "voice": "device"
   },
   {
    "kind": "order",
    "group": "order",
    "groupAsk": "Put the days in order by the high: coldest to warmest.",
    "ask": "Which is the coldest day left?",
-   "slot": 1,
-   "answer": 71,
    "hint": "Pick the day in the weather report.",
-   "way": "Find the smallest number left. It is 71.",
+   "way": "{order-way}",
    "part": 2,
    "praise": "The days are in order.",
    "practises": "routine",
    "id": "16",
-   "label": "16"
+   "label": "16",
+   "dynamic": "order",
+   "wayVoice": "device"
   },
   {
    "kind": "cards",
-   "ask": "It is sunny and warm today. What do you wear?",
+   "ask": "{clothes}",
+   "way": "{clothes-way}",
+   "part": 3,
+   "guided": true,
+   "practises": "routine",
+   "id": "17",
+   "label": "17",
+   "dynamic": "clothes",
+   "wayVoice": "device",
+   "voice": "device",
    "choices": [
     {
      "text": "coat",
@@ -492,30 +427,23 @@
      "text": "rain boots",
      "picture": "rain-boots"
     }
-   ],
-   "answer": "T-shirt",
-   "way": "It is warm. There is no rain today.",
-   "part": 3,
-   "guided": true,
-   "practises": "routine",
-   "id": "17",
-   "label": "17"
+   ]
   },
   {
    "kind": "cards",
    "ask": "Count by 10s up to the top of the line. What is the temperature?",
    "choices": [
     {
-     "text": "60°"
+     "text": "60\u00b0"
     },
     {
-     "text": "70°"
+     "text": "70\u00b0"
     },
     {
-     "text": "80°"
+     "text": "80\u00b0"
     }
    ],
-   "answer": "70°",
+   "answer": "70\u00b0",
    "way": "Count by 10s: 10, 20, 30, 40, 50, 60, 70. The line stops at 70.",
    "point": "tick:70",
    "preview": "Count by 10s on the thermometer.",
@@ -529,16 +457,16 @@
    "ask": "Count by 10s up to the star. What number is the star on?",
    "choices": [
     {
-     "text": "30°"
+     "text": "30\u00b0"
     },
     {
-     "text": "40°"
+     "text": "40\u00b0"
     },
     {
-     "text": "50°"
+     "text": "50\u00b0"
     }
    ],
-   "answer": "40°",
+   "answer": "40\u00b0",
    "way": "Count by 10s: 10, 20, 30, 40. The star is on 40.",
    "point": "tick:40",
    "preview": "Count by 10s to another line.",
