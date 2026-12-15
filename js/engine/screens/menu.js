@@ -83,6 +83,7 @@ function draw() {
   act(inSheet ? 'Back to the sheet' : 'Close', 'next', () => close());
 
   const body = box.appendChild(el('div', 'mbody'));
+  if (now && now.sheet.teacherNote) body.appendChild(row('Sheet note', now.sheet.teacherNote));
   body.appendChild(row('Picking an answer', 'Hover: hold the pointer still on an answer. A click or tap always works too.',
     chip('Hover and click', st.hover, set({ hover: true })),
     chip('Click only', !st.hover, set({ hover: false }), true)));

@@ -1,0 +1,164 @@
+{
+  "id": "E0106-A",
+  "code": "E0106",
+  "form": "A",
+  "type": "find-sentence",
+  "title": "Who, What, When, Why, How?",
+  "icon": "pictures/book",
+  "strand": "Reading",
+  "directions": "Read. Find the answer. Pick one sentence.",
+  "goalPct": 80,
+  "source": {
+    "packet": "2026-11-30-a",
+    "status": "DRAFT",
+    "created": "2026-12-15",
+    "interactive": "2026-12-15"
+  },
+  "parts": [
+    {
+      "label": "Part A",
+      "name": "Read and answer"
+    }
+  ],
+  "items": [
+    {
+      "id": "t",
+      "label": "Do it together",
+      "part": 0,
+      "who": "The helper",
+      "sentences": [
+        "The crew gets ready for a show.",
+        "A singer checks the lights at noon.",
+        "The drummer helps the dancer.",
+        "They move a chair onto the stage.",
+        "The dancer thanks him for his help.",
+        "Then the crew takes a short break."
+      ],
+      "question": "Who helps the dancer?",
+      "wh": "who",
+      "answer": 3,
+      "finish": {
+        "starter": "The ___ helps the dancer.",
+        "choices": [
+          "singer",
+          "drummer",
+          "crew",
+          "dancer"
+        ],
+        "answer": "drummer"
+      },
+      "guided": true
+    },
+    {
+      "id": "1",
+      "label": "1",
+      "part": 0,
+      "who": "The helper",
+      "sentences": [
+        "The club meets after school on Tuesday.",
+        "They plan a sale to raise money.",
+        "A helper puts cups on a table.",
+        "The club sells fruit to the guests.",
+        "The guests sit and talk with friends.",
+        "They leave when the sale is over."
+      ],
+      "question": "What does the club sell?",
+      "wh": "what",
+      "answer": 4,
+      "finish": {
+        "starter": "The club sells ___.",
+        "choices": [
+          "cups",
+          "fruit",
+          "after school",
+          "a table"
+        ],
+        "answer": "fruit"
+      }
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "part": 0,
+      "who": "The helper",
+      "sentences": [
+        "A worker has a busy day ahead.",
+        "At nine she opens the shop door.",
+        "She sorts books on the front shelf.",
+        "She eats her lunch at noon.",
+        "At two she calls her friend.",
+        "Then she packs her bag for home."
+      ],
+      "question": "When does the worker eat lunch?",
+      "wh": "when",
+      "answer": 4,
+      "finish": {
+        "starter": "The worker eats lunch ___.",
+        "choices": [
+          "at nine",
+          "at two",
+          "on the front shelf",
+          "at noon"
+        ],
+        "answer": "at noon"
+      }
+    },
+    {
+      "id": "3",
+      "label": "3",
+      "part": 0,
+      "who": "The helper",
+      "sentences": [
+        "The team plans a game after lunch.",
+        "The coach checks the field at ten.",
+        "He sees rain falling on the grass.",
+        "They play inside because the field is wet.",
+        "The players bring the ball with them.",
+        "Everyone helps put the chairs away."
+      ],
+      "question": "Why does the team play inside?",
+      "wh": "why",
+      "answer": 4,
+      "finish": {
+        "starter": "They play inside ___.",
+        "choices": [
+          "after lunch",
+          "because the field is wet",
+          "at ten",
+          "with the ball"
+        ],
+        "answer": "because the field is wet"
+      }
+    },
+    {
+      "id": "4",
+      "label": "4",
+      "part": 0,
+      "who": "The helper",
+      "sentences": [
+        "A teen helps clean the school hall.",
+        "First she puts books on a shelf.",
+        "She wipes the table with a cloth.",
+        "Then she takes cups to the kitchen.",
+        "Her friend sweeps the floor after lunch.",
+        "They finish the job at two."
+      ],
+      "question": "How does the teen wipe the table?",
+      "wh": "how",
+      "answer": 3,
+      "finish": {
+        "starter": "She wipes the table ___.",
+        "choices": [
+          "after lunch",
+          "on a shelf",
+          "with a cloth",
+          "at two"
+        ],
+        "answer": "with a cloth"
+      }
+    }
+  ],
+  "snappy": true,
+  "tapToOpen": true,
+  "teacherNote": "An adult may read a choice if asked. Story speakers are learner-selected only. Record support and both response steps; four scored questions are one session, not mastery. Who is guided and unscored."
+}

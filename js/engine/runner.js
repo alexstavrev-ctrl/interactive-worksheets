@@ -431,6 +431,20 @@ export async function runSheet(sheet, o = {}) {
     /* LOOK STEP: every one of these things must be touched once before the lesson goes on (hover: a short hold on
        each; a click counts too). Click-only students are not asked for the extra clicks: the step is skipped.
        Resolves with true when every one was touched. */
+    async openQuestion(node, line) {
+      alive();
+      node.classList.add('touchme');
+      node.setAttribute('role', 'button'); node.tabIndex = 0;
+      let off = () => {}, done = false;
+      const opened = new Promise(resolve => {
+        off = arm(node, () => { done = true; off(); resolve(); }, { dwellMs: st.dwellMs || 1500, tone: false, gate: false });
+      });
+      try {
+        while (!done && !r.skipping) await until(Promise.race([opened, gate.p]));
+        if (!r.skipping) ctx.say(line, { role: 'problem', caption: false }).catch(() => {});
+      } finally { off(); node.classList.remove('touchme'); node.removeAttribute('role'); node.removeAttribute('tabindex'); }
+    },
+
     async touchAll(nodes, opt = {}) {
       alive();
       if (!st.hover || !st.touchFirst || ctx.item.guided || ctx.practice) return false;
@@ -541,7 +555,8 @@ export async function runSheet(sheet, o = {}) {
            time at the bottom. The voice reads it once all the same. The line at the bottom is emptied for it. */
         if (spec.onPage) own.caption = false;
         let said = false;
-        if (snappy) {
+        /* a snappy sheet that opens with a "Do it together" still says its directions and the cue once (Alex 12/04) */
+        if (snappy && !(guided && item.guided && !ctx.practice && !spec.again && !r.saidDirections)) {
           /* SNAPPY (the teacher, 12/11/2026, word bank sheets): nothing waits at the start of a question. The
              directions are written at the bottom, and the problem is read when he taps it (the sheet type gates
              the answers on that tap). No timed look. */

@@ -168,8 +168,10 @@ check('pointer: a resting real pointer still picks by hover, and the robot plays
     try {
       await page.waitForSelector('#stage .guide[data-armed]', { timeout: 30000 });
       const b = await page.locator('#stage .guide').boundingBox();
+      /* a snappy sheet moves the blink straight on to its next step (12/15/2026), so "picked" = this target lost it */
+      await page.locator('#stage .guide').first().evaluate(n => { window.__g0 = n; });
       await page.mouse.move(b.x + b.width / 2 - 20, b.y + b.height / 2 - 8); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 4 });
-      await page.waitForFunction(() => { const g = document.querySelector('#stage .guide'); return !g || !g.hasAttribute('data-armed') || +(document.getElementById('stage').dataset.steps || 0) > 0; }, null, { timeout: 8000 })
+      await page.waitForFunction(() => { const g = document.querySelector('#stage .guide'); return !g || g !== window.__g0 || !g.hasAttribute('data-armed') || +(document.getElementById('stage').dataset.steps || 0) > 0; }, null, { timeout: 8000 })
         .catch(() => { throw new Error(s.id + ': a hold on the blinking target did not pick it'); });
       eq(t.errors, [], 'page errors');
     } finally { await t.close(); }
@@ -274,9 +276,8 @@ check('pointer: Morning Routine: the first card of every page is shown by the po
 });
 
 check('home: every sheet tile on a group page of sheets shows its own picture from the art library (Alex 12/04; groups 12/11)', async () => {
-  const want = { 'Fill In the Grid': 'pictures/crayons', 'Total the Bills': 'home/bill5', 'Pay at Mata Mart': 'pictures/cart',
-    "What's Going On Now?": 'home/clockface', "What's Next?": 'home/walk', 'When Does It End?': 'home/stop',
-    'Shopping Story Problems': 'pictures/calculator', 'Where and When?': 'pictures/book',
+  /* 12/15/2026: the 11/30 goal sheets are hidden (packet.hidden, goals not in force); his two goal sheets show */
+  const want = { 'Add Two Prices': 'pictures/calculator', 'Who, What, When, Why, How?': 'pictures/book',
     'Javan From Kenya: Words': 'pictures/hpp3-word-grasslands', 'Javan From Kenya: Sentences': 'pictures/hpp3-row-p1-dit-grasslands' };
   const t = await open('test=1&hover=0');
   const { page } = t;

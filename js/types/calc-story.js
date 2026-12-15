@@ -174,6 +174,7 @@ export default {
     const mark = () => { const m = el('i', 'cs-step'); m.hidden = true; ctx.stage.append(m); };
     const whatKey = n => 'key ' + (n + 1);
 
+    if (ctx.sheet.tapToOpen && !item.guided) { await ctx.openQuestion(story, item.story); wake(); }
     /* ---------- the keys, one response each ---------- */
     for (let n = 0; n < keys.length; n++) {
       const k = keys[n], want = pads.find(p => p.sign === k);

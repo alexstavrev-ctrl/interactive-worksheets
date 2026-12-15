@@ -58,6 +58,8 @@ function readHash() {
 
 async function loadPacket(id) {
   app.packet = await getJSON('content/packets/' + id + '.json');
+  /* packet.hidden: sheets kept loaded (?sheet= and the tests open them) but left off Home */
+  const hidden = new Set(app.packet.hidden || []);
   app.order = app.packet.sheets.slice();
   const list = await Promise.all(app.order.map(s => getJSON('content/sheets/' + s + '.json')));
   list.forEach(s => {
@@ -81,7 +83,7 @@ async function loadPacket(id) {
     const on = forms.find(s => TYPES[s.type] && TYPES[s.type].today && TYPES[s.type].today(s, day)) || forms[0];
     forms.forEach(s => { if (s !== on) hide.add(s.id); });
   }
-  app.order = app.order.filter(id => !hide.has(id));
+  app.order = app.order.filter(id => !hide.has(id) && !hidden.has(id));
 }
 
 export function goHome() {

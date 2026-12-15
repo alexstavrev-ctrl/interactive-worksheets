@@ -18,7 +18,7 @@ const $ = id => document.getElementById(id);
 
 export const GROUPS = [
   { key: 'morning', title: 'Morning Routine', pic: 'pictures/weather-sunny' },
-  { key: 'goals', title: 'Working on Goals', pic: 'home/group-goals' },
+  { key: 'goals', title: 'Current Goals', pic: 'home/group-goals' },
   { key: 'unique', title: 'Unique Learning', pic: 'home/group-unique' }
 ];
 export function groupOf(s) {

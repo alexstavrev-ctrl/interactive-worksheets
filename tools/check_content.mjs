@@ -149,7 +149,7 @@ const RULES = {
     if (!Array.isArray(i.sentences) || i.sentences.length < 3) return say('needs a story of at least three sentences');
     if (!(i.answer >= 1 && i.answer <= i.sentences.length)) say('the answer must be the number of a sentence');
     if (!/\?$/.test(i.question || '')) say('the question must end with a question mark');
-    if (!['where', 'when'].includes(i.wh)) say('"wh" must be where or when');
+    if (!['where', 'when', 'who', 'what', 'why', 'how'].includes(i.wh)) say('"wh" must be where, when, who, what, why or how');
     else if (!new RegExp('^' + i.wh + '\\b', 'i').test(i.question)) say('the question does not start with ' + i.wh);
     if (!uniq(i.sentences)) say('the same sentence twice');
     if (i.finish) {                                        // the answer sentence he finishes after the line (Alex's card 12/04/2026)
@@ -360,3 +360,6 @@ for (const f of fs.readdirSync(path.join(root, 'assets', 'pictures')).filter(f =
 
 if (bad.length) { console.error(bad.join('\n')); console.error('FAIL: ' + bad.length + ' problem' + (bad.length === 1 ? '' : 's') + ' in the content'); process.exit(1); }
 console.log('PASS: ' + Object.keys(sheets).length + ' sheets, ' + Object.values(sheets).reduce((n, s) => n + s.items.length, 0) + ' problems, ' + pictures.size + ' pictures');
+
+// Export pure item rules for focused content regression checks.
+export { RULES };

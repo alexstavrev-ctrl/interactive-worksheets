@@ -1,9 +1,11 @@
 {
  "voice": "af_bella",
  "speed": 0.9,
- "lines": 350,
- "with_clip": 350,
- "no_clip": [],
+ "lines": 410,
+ "with_clip": 409,
+ "no_clip": [
+  "They finish the job at two."
+ ],
  "listen_to_these": [],
  "clips": {
   "004294e6": {
@@ -38,6 +40,14 @@
    "checked": true,
    "result": "ok"
   },
+  "03e40994": {
+   "say": "At two she calls her friend.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "044b7ea3": {
    "say": "It is twenty-five dollars.",
    "voice": "af_bella",
@@ -48,6 +58,22 @@
   },
   "04e955d8": {
    "say": "Jon wins two games.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "069fbac4": {
+   "say": "What is this? This is blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "07243d56": {
+   "say": "How much for a hamburger at five dollars and a kite at seven dollars?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -110,6 +136,14 @@
    "checked": true,
    "result": "ok"
   },
+  "0cb0c248": {
+   "say": "Her friend sweeps the floor after lunch.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "0d370a66": {
    "say": "Touch each bill until you reach the price. Then pick Pay.",
    "voice": "af_bella",
@@ -128,6 +162,14 @@
   },
   "0fdf3401": {
    "say": "Find Guitar. Read the time under it.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "102b1baf": {
+   "say": "The guests sit and talk with friends.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -166,6 +208,14 @@
    "checked": true,
    "result": "ok"
   },
+  "13beaf78": {
+   "say": "It is seven dollars.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "13bf929b": {
    "say": "Find Lunch. Look at the card before it.",
    "voice": "af_bella",
@@ -198,14 +248,6 @@
    "checked": true,
    "result": "ok"
   },
-  "15242198": {
-   "say": "Today is Tuesday. Look at Tuesday.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
   "15422736": {
    "say": "You got it with help.",
    "voice": "af_bella",
@@ -214,8 +256,32 @@
    "checked": true,
    "result": "ok"
   },
+  "16884189": {
+   "say": "Why does the team play inside?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "17a952d5": {
+   "say": "What tells a thing or action.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "17d05e7f": {
    "say": "Count by tens on each thermometer. The smallest number is the coldest day.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "184f3f38": {
+   "say": "People wave a blank.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -286,8 +352,32 @@
    "checked": true,
    "result": "ok"
   },
+  "1bd93700": {
+   "say": "Why tells a reason.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "1bf3c60d": {
    "say": "Read. Find the answer. Pick one sentence.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "1d9bbba4": {
+   "say": "This is a blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "20bbe7b4": {
+   "say": "The coach checks the field at ten.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -312,14 +402,6 @@
   },
   "21ca3828": {
    "say": "thirty-five",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "22c80ccc": {
-   "say": "Today is December eight. What day of the week is it?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -390,8 +472,24 @@
    "checked": true,
    "result": "ok"
   },
+  "275af0be": {
+   "say": "Look at each picture. Pick the word that tells what it is.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "2778b8e9": {
    "say": "They eat nachos at seven o'clock.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "27d90cec": {
+   "say": "The answer starts with a.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -408,14 +506,6 @@
   },
   "292f3d92": {
    "say": "Look at the sample grid. Say each number. Fill in the missing numbers.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "29fb2044": {
-   "say": "Find the eight on the calendar. Look up to the top of its column.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -446,6 +536,14 @@
    "checked": true,
    "result": "ok"
   },
+  "2ace7a3b": {
+   "say": "Then she packs her bag for home.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "2b32ccb4": {
    "say": "How much for a hairbrush at six dollars and a comb at three dollars?",
    "voice": "af_bella",
@@ -470,8 +568,8 @@
    "checked": true,
    "result": "ok"
   },
-  "2d298c27": {
-   "say": "What is the date three days after today?",
+  "2cf9c6fd": {
+   "say": "This is blank.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -606,14 +704,6 @@
    "checked": true,
    "result": "ok"
   },
-  "32aa05b5": {
-   "say": "How warm will it be on Friday?",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
   "32adbeb7": {
    "say": "How much for a hamburger at five dollars and a soda at three dollars?",
    "voice": "af_bella",
@@ -624,14 +714,6 @@
   },
   "32be676c": {
    "say": "Count the Absent marks: one, two, three.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "354e7d36": {
-   "say": "Find the seven on the calendar. Look up to the top of its column.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -750,6 +832,14 @@
    "checked": true,
    "result": "ok"
   },
+  "418ac040": {
+   "say": "They play inside because the field is wet.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "4272a436": {
    "say": "You met your goal. Great work.",
    "voice": "af_bella",
@@ -774,8 +864,24 @@
    "checked": true,
    "result": "ok"
   },
+  "44dc5609": {
+   "say": "He sees rain falling on the grass.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "451cced5": {
    "say": "Press seven.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "4581ff13": {
+   "say": "The word starts with d.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -838,6 +944,14 @@
    "checked": true,
    "result": "ok"
   },
+  "4caf7de1": {
+   "say": "First she puts books on a shelf.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "4cb7dfd2": {
    "say": "English is going on now.",
    "voice": "af_bella",
@@ -878,6 +992,14 @@
    "checked": true,
    "result": "ok"
   },
+  "4e2f3be3": {
+   "say": "A helper puts cups on a table.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "4ec1f36f": {
    "say": "Count the Present marks: one, two, three, four, five, six, seven.",
    "voice": "af_bella",
@@ -894,14 +1016,6 @@
    "checked": true,
    "result": "ok"
   },
-  "4f2aff62": {
-   "say": "What is the date one week after today?",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
   "4f5dda2b": {
    "say": "eighty",
    "voice": "af_bella",
@@ -910,16 +1024,16 @@
    "checked": true,
    "result": "ok"
   },
-  "506b462d": {
-   "say": "Read the number on each day. Find seventy-three.",
+  "513c8d94": {
+   "say": "equals",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
    "checked": true,
    "result": "ok"
   },
-  "513c8d94": {
-   "say": "equals",
+  "514d3af8": {
+   "say": "Kenya is next to the blank.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -944,6 +1058,14 @@
   },
   "5395716d": {
    "say": "fifteen dollars",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "53c071dd": {
+   "say": "They plan a sale to raise money.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1006,6 +1128,14 @@
    "checked": true,
    "result": "ok"
   },
+  "57df745f": {
+   "say": "nine dollars. two plus seven is nine.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "57f4b693": {
    "say": "Her dad takes her out for pizza.",
    "voice": "af_bella",
@@ -1048,6 +1178,30 @@
   },
   "5aef7868": {
    "say": "She needs a new dress.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "5b310f22": {
+   "say": "You found the way.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "5c66ceab": {
+   "say": "She sorts books on the front shelf.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "5c771df0": {
+   "say": "The crew gets ready for a show.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1118,6 +1272,14 @@
    "checked": true,
    "result": "ok"
   },
+  "6032b2a0": {
+   "say": "The drummer helps the dancer.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "60ce2c91": {
    "say": "Sound is on.",
    "voice": "af_bella",
@@ -1142,14 +1304,6 @@
    "checked": true,
    "result": "ok"
   },
-  "62bf9730": {
-   "say": "Which day will be seventy-three degrees?",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
   "63bee0b2": {
    "say": "Touch each bill and count.",
    "voice": "af_bella",
@@ -1160,6 +1314,22 @@
   },
   "648ae254": {
    "say": "Find two o'clock on the line. Look at the card over it.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "655094a7": {
+   "say": "The word starts with p.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "6605d8ce": {
+   "say": "The club meets after school on Tuesday.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1184,6 +1354,14 @@
   },
   "6719b11b": {
    "say": "It is ninety.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "67277e05": {
+   "say": "What is this? This is a blank.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1262,6 +1440,14 @@
    "checked": true,
    "result": "ok"
   },
+  "6c4d7965": {
+   "say": "You found the word.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "6c6eb9e6": {
    "say": "The days are in order.",
    "voice": "af_bella",
@@ -1272,14 +1458,6 @@
   },
   "6caec2db": {
    "say": "It is ten.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "6dbe12d0": {
-   "say": "It is sunny and warm today. What do you wear?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1310,8 +1488,16 @@
    "checked": true,
    "result": "ok"
   },
-  "71293244": {
-   "say": "Find the smallest number left. It is seventy-one.",
+  "72e2b0cc": {
+   "say": "Everyone helps put the chairs away.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "7448c7e6": {
+   "say": "You found the person.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1374,6 +1560,22 @@
    "checked": true,
    "result": "ok"
   },
+  "7aec2e30": {
+   "say": "The team plans a game after lunch.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "7b3ac2af": {
+   "say": "twelve dollars. five plus seven is twelve.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "7d11d2a7": {
    "say": "Start at eleven thirty.",
    "voice": "af_bella",
@@ -1392,14 +1594,6 @@
   },
   "7eea0e1f": {
    "say": "On Monday she buys a blue dress.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "7efc33a6": {
-   "say": "Today is December seven. What day of the week is it?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1454,6 +1648,14 @@
    "checked": true,
    "result": "ok"
   },
+  "82742da8": {
+   "say": "What is this?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "82a19a1a": {
    "say": "Yes.",
    "voice": "af_bella",
@@ -1462,16 +1664,16 @@
    "checked": true,
    "result": "ok"
   },
-  "82cb2a0a": {
-   "say": "Today is Monday. Look at Monday.",
+  "841cc258": {
+   "say": "Good morning! Answer the questions one at a time.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
    "checked": true,
    "result": "ok"
   },
-  "841cc258": {
-   "say": "Good morning! Answer the questions one at a time.",
+  "842d4f0e": {
+   "say": "How does the teen wipe the table?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1504,14 +1706,6 @@
   },
   "8583378f": {
    "say": "forty",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "86099f39": {
-   "say": "Start at seven. Count three days: eight, nine, ten.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1654,8 +1848,24 @@
    "checked": true,
    "result": "ok"
   },
+  "91b229f6": {
+   "say": "eight dollars. four plus four is eight.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "93f922b5": {
    "say": "Hop thirty minutes.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "94524cf0": {
+   "say": "seven dollars. three plus four is seven.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1670,16 +1880,36 @@
    "checked": true,
    "result": "ok"
   },
-  "9565f5bf": {
-   "say": "It is warm. There is no rain today.",
+  "95f55345": {
+   "say": "Good. Now you try the next ones.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
    "checked": true,
    "result": "ok"
   },
-  "95f55345": {
-   "say": "Good. Now you try the next ones.",
+  "96d91af5": {
+   "say": "They finish the job at two.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "no clip",
+   "heard": {
+    "parakeet": "They finished the job at two.",
+    "whisper": "They finished the job at two."
+   }
+  },
+  "977dfaad": {
+   "say": "A worker has a busy day ahead.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "97e7046b": {
+   "say": "Javan plays the game blank.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1736,22 +1966,6 @@
   },
   "9c8a5ba2": {
    "say": "Jon is in the chess club.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "9ccab6e3": {
-   "say": "What is tomorrow's date? Find it on the calendar.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "9dbabb8d": {
-   "say": "Today is the 8th. Tomorrow is the next box.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1870,6 +2084,14 @@
    "checked": true,
    "result": "ok"
   },
+  "a5d27ba6": {
+   "say": "They leave when the sale is over.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "a63175fa": {
    "say": "forty dollars. You counted by tens.",
    "voice": "af_bella",
@@ -1926,6 +2148,14 @@
    "checked": true,
    "result": "ok"
   },
+  "a9f0ddf8": {
+   "say": "She eats her lunch at noon.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "aa61254b": {
    "say": "Count by tens: ten, twenty, thirty, forty, fifty, sixty, seventy. The line stops at seventy.",
    "voice": "af_bella",
@@ -1950,8 +2180,24 @@
    "checked": true,
    "result": "ok"
   },
+  "aae32b01": {
+   "say": "She wipes the table with a cloth.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "ac887202": {
    "say": "She dances with her cousins.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "acd95d31": {
+   "say": "A teen helps clean the school hall.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1998,8 +2244,32 @@
    "checked": true,
    "result": "ok"
   },
+  "afffc7b8": {
+   "say": "It is twelve dollars.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "b1512321": {
    "say": "Stop at twenty-five dollars.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "b18d0242": {
+   "say": "At nine she opens the shop door.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "b1b41f30": {
+   "say": "When does the worker eat lunch?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2046,6 +2316,30 @@
    "checked": true,
    "result": "ok"
   },
+  "b68384a9": {
+   "say": "How tells the way.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "b6aa02f2": {
+   "say": "The players bring the ball with them.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "b72bf5d4": {
+   "say": "A singer checks the lights at noon.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "b7661c31": {
    "say": "His grandma teaches him new recipes.",
    "voice": "af_bella",
@@ -2056,6 +2350,14 @@
   },
   "b784e78b": {
    "say": "It is forty dollars.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "b7aeac5c": {
+   "say": "You found the thing or action.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2096,6 +2398,22 @@
   },
   "bb12ad28": {
    "say": "Bo likes to run in the yard.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "bb26ade1": {
+   "say": "Who tells a person.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "bbb8aa91": {
+   "say": "Javan's family eats a blank.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2150,6 +2468,22 @@
    "checked": true,
    "result": "ok"
   },
+  "bd35da22": {
+   "say": "How much for a comb at three dollars and a cup at four dollars?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "bd7a8730": {
+   "say": "What does the club sell?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "bd8523fc": {
    "say": "Count the Absent marks: one, two, three, four, five.",
    "voice": "af_bella",
@@ -2160,6 +2494,22 @@
   },
   "bd93ede1": {
    "say": "fifty",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "be248829": {
+   "say": "two",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.93,
+   "checked": true,
+   "result": "ok"
+  },
+  "be24b734": {
+   "say": "This is the blank.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2190,8 +2540,24 @@
    "checked": true,
    "result": "ok"
   },
+  "c0a011ad": {
+   "say": "What is this? This is the blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "c0a2a7d4": {
    "say": "Owen works at the grocery store.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "c0eb9da8": {
+   "say": "Read each sentence. Pick a word from the Word Bank.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2222,8 +2588,16 @@
    "checked": true,
    "result": "ok"
   },
-  "c3868544": {
-   "say": "Find Friday. Read its number.",
+  "c3536738": {
+   "say": "The word starts with s.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "c3850404": {
+   "say": "The word starts with g.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2232,6 +2606,14 @@
   },
   "c45146cb": {
    "say": "It is one hundred ten.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "c4891926": {
+   "say": "His family marches in the blank.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2248,14 +2630,6 @@
   },
   "c59908cb": {
    "say": "ten dollars",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "c5f5b9ef": {
-   "say": "Find Wednesday. Read its number.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2280,6 +2654,14 @@
   },
   "c7a08eef": {
    "say": "twenty-five dollars. You stopped at the price.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "c7b36d69": {
+   "say": "Then she takes cups to the kitchen.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2318,6 +2700,22 @@
    "checked": true,
    "result": "ok"
   },
+  "cdef32f1": {
+   "say": "You found the reason.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "ce8aa334": {
+   "say": "How much for a soda at two dollars and a book at seven dollars?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "cfe8fb3a": {
    "say": "Troy needs new glasses.",
    "voice": "af_bella",
@@ -2350,8 +2748,16 @@
    "checked": true,
    "result": "ok"
   },
-  "d321ab26": {
-   "say": "How warm will it be on Wednesday?",
+  "d263e648": {
+   "say": "Who helps the dancer?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "d3d667f0": {
+   "say": "You finished the sentence.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2424,6 +2830,14 @@
   },
   "d5d487f8": {
    "say": "Count the Absent marks: one, two, three, four, five, six, seven, eight.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "d631f29f": {
+   "say": "They move a chair onto the stage.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2534,6 +2948,38 @@
    "checked": true,
    "result": "ok"
   },
+  "e37aa908": {
+   "say": "The word starts with c.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "e398be1c": {
+   "say": "The word starts with o.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "e3a5d0e7": {
+   "say": "Javan goes to the blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "e44c7cfe": {
+   "say": "How much for a cup at four dollars and a comb at four dollars?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "e562f7c8": {
    "say": "twelve o'clock comes next.",
    "voice": "af_bella",
@@ -2542,8 +2988,24 @@
    "checked": true,
    "result": "ok"
   },
+  "e5877821": {
+   "say": "The word starts with f.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "e5b15949": {
    "say": "Find two thirty-five on the line. Look at the card over it.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "e627e002": {
+   "say": "Then the crew takes a short break.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2574,16 +3036,24 @@
    "checked": true,
    "result": "ok"
   },
-  "e91aa4ae": {
-   "say": "Today is the 7th. Tomorrow is the next box.",
+  "e96711b1": {
+   "say": "They park next to the movie theater.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
    "checked": true,
    "result": "ok"
   },
-  "e96711b1": {
-   "say": "They park next to the movie theater.",
+  "ea07f9a0": {
+   "say": "A blank flies the plane.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "eaf6ef56": {
+   "say": "Javan likes blank on the water.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2595,6 +3065,14 @@
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "ec61120e": {
+   "say": "Javan lives in the blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.87,
    "checked": true,
    "result": "ok"
   },
@@ -2624,14 +3102,6 @@
   },
   "edd3f931": {
    "say": "Find Friday on the TV. Look at its picture.",
-   "voice": "af_bella",
-   "recipe": 2,
-   "speed": 0.9,
-   "checked": true,
-   "result": "ok"
-  },
-  "ede4af8f": {
-   "say": "One week is seven days. Go down one row: under eight is fifteen.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2694,6 +3164,14 @@
    "checked": true,
    "result": "ok"
   },
+  "f5f59fe2": {
+   "say": "The club sells fruit to the guests.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "f6b59dec": {
    "say": "Where does Owen work?",
    "voice": "af_bella",
@@ -2704,6 +3182,14 @@
   },
   "f6f6e599": {
    "say": "Where does Tess put her lunch?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "f74aa5e2": {
+   "say": "The dancer thanks him for his help.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,

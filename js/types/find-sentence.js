@@ -49,8 +49,8 @@ import { el, esc } from '../engine/util.js';
 import { arm } from '../engine/access.js';
 
 /* what each question word asks for, and the praise that names what he found */
-const CUE = { where: 'Where tells a place.', when: 'When tells a time.', who: 'Who tells a person.', other: 'Find the line that answers the question.' };
-const PRAISE = { where: 'You found the place.', when: 'You found the time.', who: 'You found the person.', other: 'You found the answer.' };
+const CUE = { where: 'Where tells a place.', when: 'When tells a time.', who: 'Who tells a person.', what: 'What tells a thing or action.', why: 'Why tells a reason.', how: 'How tells the way.', other: 'Find the line that answers the question.' };
+const PRAISE = { where: 'You found the place.', when: 'You found the time.', who: 'You found the person.', what: 'You found the thing or action.', why: 'You found the reason.', how: 'You found the way.', other: 'You found the answer.' };
 
 const HEAR_PART = .6;      // the hold on a speaker button, as a part of the hold on an answer (the hold time in the Menu)
 const HEAR_MIN = 500;      // and never shorter than this (ms)
@@ -199,9 +199,10 @@ export default {
       }
       box.classList.remove('fs-typing'); box.classList.add('fs-typed');
       box.setAttribute('aria-label', 'Answer: ' + answer);
-      await ctx.wait(SEE_MS);
+      if (!ctx.sheet.snappy) await ctx.wait(SEE_MS);
     };
 
+    if (ctx.sheet.tapToOpen && !item.guided) await ctx.openQuestion(ask, item.question);
     const fin = item.finish && Array.isArray(item.finish.choices) ? item.finish : null;
     try {
       const res = await ctx.ask({
@@ -241,7 +242,7 @@ export default {
             box.classList.remove('fs-start'); box.classList.add('fs-typed');
             box.setAttribute('aria-label', 'Answer: ' + fin.starter.replace('___', fin.answer));
             ctx.snd.type();
-            await ctx.wait(SEE_MS);
+            if (!ctx.sheet.snappy) await ctx.wait(SEE_MS);
           }
         });
       }

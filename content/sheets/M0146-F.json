@@ -1,0 +1,152 @@
+{
+  "id": "M0146-F",
+  "code": "M0146",
+  "form": "F",
+  "type": "calc-story",
+  "title": "Add Two Prices",
+  "icon": "pictures/calculator",
+  "strand": "Calculator",
+  "directions": "Type what the box shows. Press =. Pick how much.",
+  "printDirections": "Type what the box shows. Press =. Circle how much.",
+  "goalLine": "2.MD.C.8 money story problems - add two prices with the calculator",
+  "goalPct": 80,
+  "source": {
+    "packet": "2026-11-30-a",
+    "status": "DRAFT",
+    "created": "2026-12-15",
+    "interactive": "2026-12-15"
+  },
+  "parts": [
+    {
+      "label": "Part A",
+      "name": "Add two prices"
+    }
+  ],
+  "fixedOrder": true,
+  "items": [
+    {
+      "id": "t",
+      "label": "Do it together",
+      "part": 0,
+      "story": "How much for a cup at $4 and a comb at $4?",
+      "keys": [
+        "4",
+        "+",
+        "4",
+        "="
+      ],
+      "things": [
+        {
+          "name": "cup",
+          "price": 4,
+          "picture": "cup"
+        },
+        {
+          "name": "comb",
+          "price": 4,
+          "picture": "comb"
+        }
+      ],
+      "choices": [
+        0,
+        8,
+        16
+      ],
+      "answer": 8,
+      "guided": true
+    },
+    {
+      "id": "1",
+      "label": "1",
+      "part": 0,
+      "story": "How much for a soda at $2 and a book at $7?",
+      "keys": [
+        "2",
+        "+",
+        "7",
+        "="
+      ],
+      "things": [
+        {
+          "name": "soda",
+          "price": 2,
+          "picture": "soda"
+        },
+        {
+          "name": "book",
+          "price": 7,
+          "picture": "book"
+        }
+      ],
+      "choices": [
+        9,
+        14,
+        27
+      ],
+      "answer": 9
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "part": 0,
+      "story": "How much for a hamburger at $5 and a kite at $7?",
+      "keys": [
+        "5",
+        "+",
+        "7",
+        "="
+      ],
+      "things": [
+        {
+          "name": "hamburger",
+          "price": 5,
+          "picture": "hamburger"
+        },
+        {
+          "name": "kite",
+          "price": 7,
+          "picture": "kite"
+        }
+      ],
+      "choices": [
+        2,
+        12,
+        35
+      ],
+      "answer": 12
+    },
+    {
+      "id": "3",
+      "label": "3",
+      "part": 0,
+      "story": "How much for a comb at $3 and a cup at $4?",
+      "keys": [
+        "3",
+        "+",
+        "4",
+        "="
+      ],
+      "things": [
+        {
+          "name": "comb",
+          "price": 3,
+          "picture": "comb"
+        },
+        {
+          "name": "cup",
+          "price": 4,
+          "picture": "cup"
+        }
+      ],
+      "choices": [
+        1,
+        12,
+        7
+      ],
+      "answer": 7
+    }
+  ],
+  "snappy": true,
+  "tapToOpen": true,
+  "teacherNote": "Warm-up only; do not count this as a multiplication or division probe. An adult may read a choice on request. Record assistance separately."
+}

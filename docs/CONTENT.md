@@ -206,3 +206,11 @@ not part of this repository.
 ## A new kind of activity
 
 When a printed sheet asks for something no type does yet, add a sheet type: `docs/ENGINE.md`, "A sheet type".
+
+## Opt-in paced question entry
+
+`tapToOpen: true` on `calc-story` and `find-sentence` waits for a tap or hold on the
+question before responses open. Use with `snappy: true` for immediate correct-answer
+progression and the existing wrong-answer penalty. Other sheets keep their behavior.
+`teacherNote` is visible only in the Teacher menu. `find-sentence` supports who, what,
+when, where, why and how; the question must begin with its declared word.
