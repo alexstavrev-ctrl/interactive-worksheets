@@ -1,0 +1,161 @@
+{
+  "id": "E0107-A",
+  "code": "E0107",
+  "form": "A",
+  "type": "word-bank",
+  "title": "Write Four Sentences",
+  "icon": "pictures/book",
+  "strand": "Current Goals",
+  "group": "goals",
+  "directions": "Write about a class trip. Pick words to finish each sentence.",
+  "goalPct": 80,
+  "source": {
+    "packet": "2026-11-30-a",
+    "status": "DRAFT",
+    "created": "2026-12-15",
+    "interactive": "2026-12-15"
+  },
+  "snappy": true,
+  "tapToOpen": true,
+  "bankMode": "phrases",
+  "sentenceCards": false,
+  "cue": "look",
+  "praise": "You made a complete sentence.",
+  "study": "off",
+  "parts": [
+    {
+      "label": "Sentence 1",
+      "name": "Write about a trip",
+      "bank": [
+        "the store",
+        "with my class",
+        "rode"
+      ],
+      "bankShows": "word"
+    },
+    {
+      "label": "Sentence 2",
+      "name": "Write about a trip",
+      "bank": [
+        "my class",
+        "on Tuesday",
+        "bought"
+      ],
+      "bankShows": "word"
+    },
+    {
+      "label": "Sentence 3",
+      "name": "Write about a trip",
+      "bank": [
+        "Monday",
+        "the store",
+        "my class"
+      ],
+      "bankShows": "word"
+    },
+    {
+      "label": "Sentence 4",
+      "name": "Write about a trip",
+      "bank": [
+        "bought juice",
+        "on the bus",
+        "my class"
+      ],
+      "bankShows": "word"
+    },
+    {
+      "label": "Sentence 5",
+      "name": "Write about a trip",
+      "bank": [
+        "happy",
+        "on Monday",
+        "the store"
+      ],
+      "bankShows": "word"
+    }
+  ],
+  "words": {
+    "the store": {
+      "picture": "bus"
+    },
+    "with my class": {
+      "picture": "bus"
+    },
+    "rode": {
+      "picture": "bus"
+    },
+    "my class": {
+      "picture": "cart"
+    },
+    "on Tuesday": {
+      "picture": "bus"
+    },
+    "bought": {
+      "picture": "bus"
+    },
+    "Monday": {
+      "picture": "bus"
+    },
+    "bought juice": {
+      "picture": "cart"
+    },
+    "on the bus": {
+      "picture": "cart"
+    },
+    "happy": {
+      "picture": "bus"
+    },
+    "on Monday": {
+      "picture": "bus"
+    }
+  },
+  "items": [
+    {
+      "id": "1",
+      "label": "Do it together",
+      "part": 0,
+      "picture": "bus",
+      "ask": "Write where you went. Which words finish the sentence?",
+      "frame": "Today I went to ___.",
+      "answer": "the store",
+      "guided": true
+    },
+    {
+      "id": "2",
+      "label": "1",
+      "part": 1,
+      "picture": "bus",
+      "ask": "Write who went with you. Which words finish the sentence?",
+      "frame": "I went with ___.",
+      "answer": "my class"
+    },
+    {
+      "id": "3",
+      "label": "2",
+      "part": 2,
+      "picture": "bus",
+      "ask": "Write when you went. Which words finish the sentence?",
+      "frame": "We went on ___.",
+      "answer": "Monday"
+    },
+    {
+      "id": "4",
+      "label": "3",
+      "part": 3,
+      "picture": "cart",
+      "ask": "Write what you did. Which words finish the sentence?",
+      "frame": "At the store I ___.",
+      "answer": "bought juice"
+    },
+    {
+      "id": "5",
+      "label": "4",
+      "part": 4,
+      "picture": "bus",
+      "ask": "Write how you felt. Which words finish the sentence?",
+      "frame": "I felt ___.",
+      "answer": "happy"
+    }
+  ],
+  "teacherNote": "Four scored completed sentence frames form one writing task. Record prompting and retain the four sentences. This supported selection task does not separately test spelling, typing, or independent punctuation. An adult may read a choice on request."
+}

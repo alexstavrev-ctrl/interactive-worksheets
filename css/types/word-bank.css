@@ -77,3 +77,14 @@
   .wb-card img{height:calc(var(--w)*20)}
 }
 @media (prefers-reduced-motion:reduce){.wb-pic,.wb-blank,.wb-card{transition:none!important;animation:none!important}}
+
+/* Opt-in sentence and phrase cards: fixed readable type, wrapping, no fitting shrink. */
+.wb-phrases .wb-bank .choice.wb-word{white-space:normal;font-size:32px;line-height:1.2;min-height:112px;padding:16px}
+.wb-phrases .wb-frame{font-size:36px;line-height:1.3}
+.wb-phrases .wb-ask{font-size:34px;line-height:1.25}
+.wb-phrases .wb-blank{white-space:normal;height:auto;min-height:1.4em;max-width:100%}
+.wb-phrases .wb-sizer{display:none}
+.wb-phrases .wb-in{white-space:normal}
+.wb-phrases .wb-w.wb-b{max-width:100%;white-space:normal}
+.wb-sentences .wb-frame{width:100%}
+.wb-sentences .wb-blank{width:100%;min-width:5em}

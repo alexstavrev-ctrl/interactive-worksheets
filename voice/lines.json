@@ -3,6 +3,11 @@
  "speed": 0.9,
  "lines": [
   {
+   "id": "552ca3ac",
+   "text": "Warm-up complete. You practiced with help.",
+   "say": "Warm-up complete. You practiced with help."
+  },
+  {
    "id": "62284634",
    "text": "Let's do it together first.",
    "say": "Let's do it together first."
@@ -533,6 +538,76 @@
    "say": "When does Lucy buy the dress?"
   },
   {
+   "id": "f0bd4eed",
+   "text": "Read the moment. Pick what to say.",
+   "say": "Read the moment. Pick what to say."
+  },
+  {
+   "id": "454c68e9",
+   "text": "A customer walks into Mata Mart. What do you say?",
+   "say": "A customer walks into Mata Mart. What do you say?"
+  },
+  {
+   "id": "4f6f23f7",
+   "text": "A customer walks into Mata Mart. What do you say? blank",
+   "say": "A customer walks into Mata Mart. What do you say? blank"
+  },
+  {
+   "id": "6e6f1dc1",
+   "text": "blank",
+   "say": "blank"
+  },
+  {
+   "id": "a8a492e7",
+   "text": "Look at the picture. Read each word.",
+   "say": "Look at the picture. Read each word."
+  },
+  {
+   "id": "8a5d2af3",
+   "text": "You chose a sentence for this moment.",
+   "say": "You chose a sentence for this moment."
+  },
+  {
+   "id": "37d39c47",
+   "text": "A cup costs $2. A customer asks its price. What do you say?",
+   "say": "A cup costs two dollars. A customer asks its price. What do you say?"
+  },
+  {
+   "id": "567955a1",
+   "text": "A cup costs $2. A customer asks its price. What do you say? blank",
+   "say": "A cup costs two dollars. A customer asks its price. What do you say? blank"
+  },
+  {
+   "id": "bbca45e5",
+   "text": "Juice is on the counter. A customer asks for juice. What do you say?",
+   "say": "Juice is on the counter. A customer asks for juice. What do you say?"
+  },
+  {
+   "id": "9c320803",
+   "text": "Juice is on the counter. A customer asks for juice. What do you say? blank",
+   "say": "Juice is on the counter. A customer asks for juice. What do you say? blank"
+  },
+  {
+   "id": "ff134fd1",
+   "text": "A customer pays and says thanks. What do you say?",
+   "say": "A customer pays and says thanks. What do you say?"
+  },
+  {
+   "id": "2e4796cf",
+   "text": "A customer pays and says thanks. What do you say? blank",
+   "say": "A customer pays and says thanks. What do you say? blank"
+  },
+  {
+   "id": "af5a8cc7",
+   "text": "A customer orders two sandwiches. What goes on the order slip?",
+   "say": "A customer orders two sandwiches. What goes on the order slip?"
+  },
+  {
+   "id": "a544c221",
+   "text": "A customer orders two sandwiches. What goes on the order slip? blank",
+   "say": "A customer orders two sandwiches. What goes on the order slip? blank"
+  },
+  {
    "id": "5c771df0",
    "text": "The crew gets ready for a show.",
    "say": "The crew gets ready for a show."
@@ -746,6 +821,261 @@
    "id": "5b310f22",
    "text": "You found the way.",
    "say": "You found the way."
+  },
+  {
+   "id": "dc6a74a5",
+   "text": "Write about a class trip. Pick words to finish each sentence.",
+   "say": "Write about a class trip. Pick words to finish each sentence."
+  },
+  {
+   "id": "020c0486",
+   "text": "Write where you went. Which words finish the sentence?",
+   "say": "Write where you went. Which words finish the sentence?"
+  },
+  {
+   "id": "2f547bb9",
+   "text": "Write where you went. Which words finish the sentence? Today I went to blank.",
+   "say": "Write where you went. Which words finish the sentence? Today I went to blank."
+  },
+  {
+   "id": "419feb02",
+   "text": "Today I went to blank.",
+   "say": "Today I went to blank."
+  },
+  {
+   "id": "338b58d4",
+   "text": "You made a complete sentence.",
+   "say": "You made a complete sentence."
+  },
+  {
+   "id": "91a71605",
+   "text": "Write who went with you. Which words finish the sentence?",
+   "say": "Write who went with you. Which words finish the sentence?"
+  },
+  {
+   "id": "cc878370",
+   "text": "Write who went with you. Which words finish the sentence? I went with blank.",
+   "say": "Write who went with you. Which words finish the sentence? I went with blank."
+  },
+  {
+   "id": "ff106eaa",
+   "text": "I went with blank.",
+   "say": "I went with blank."
+  },
+  {
+   "id": "0328c9d7",
+   "text": "Write when you went. Which words finish the sentence?",
+   "say": "Write when you went. Which words finish the sentence?"
+  },
+  {
+   "id": "c849a6f2",
+   "text": "Write when you went. Which words finish the sentence? We went on blank.",
+   "say": "Write when you went. Which words finish the sentence? We went on blank."
+  },
+  {
+   "id": "64210062",
+   "text": "We went on blank.",
+   "say": "We went on blank."
+  },
+  {
+   "id": "4b796488",
+   "text": "Write what you did. Which words finish the sentence?",
+   "say": "Write what you did. Which words finish the sentence?"
+  },
+  {
+   "id": "79fb4a7c",
+   "text": "Write what you did. Which words finish the sentence? At the store I blank.",
+   "say": "Write what you did. Which words finish the sentence? At the store I blank."
+  },
+  {
+   "id": "9f13731f",
+   "text": "At the store I blank.",
+   "say": "At the store I blank."
+  },
+  {
+   "id": "83aaa57e",
+   "text": "Write how you felt. Which words finish the sentence?",
+   "say": "Write how you felt. Which words finish the sentence?"
+  },
+  {
+   "id": "086ee3ca",
+   "text": "Write how you felt. Which words finish the sentence? I felt blank.",
+   "say": "Write how you felt. Which words finish the sentence? I felt blank."
+  },
+  {
+   "id": "967720eb",
+   "text": "I felt blank.",
+   "say": "I felt blank."
+  },
+  {
+   "id": "7b857875",
+   "text": "Read the story. Pick the sentence that answers. Then finish your answer.",
+   "say": "Read the story. Pick the sentence that answers. Then finish your answer."
+  },
+  {
+   "id": "f2f16a2a",
+   "text": "The class visits the library.",
+   "say": "The class visits the library."
+  },
+  {
+   "id": "02ae3a3a",
+   "text": "A librarian meets the group.",
+   "say": "A librarian meets the group."
+  },
+  {
+   "id": "d51feb57",
+   "text": "She shows them new books.",
+   "say": "She shows them new books."
+  },
+  {
+   "id": "185afd25",
+   "text": "They find a quiet table.",
+   "say": "They find a quiet table."
+  },
+  {
+   "id": "170e6b1d",
+   "text": "They read until noon.",
+   "say": "They read until noon."
+  },
+  {
+   "id": "08b74ecc",
+   "text": "Then they ride back to school.",
+   "say": "Then they ride back to school."
+  },
+  {
+   "id": "9391ba98",
+   "text": "Who meets the group?",
+   "say": "Who meets the group?"
+  },
+  {
+   "id": "8965acc9",
+   "text": "The class plans an outdoor concert.",
+   "say": "The class plans an outdoor concert."
+  },
+  {
+   "id": "04a0003a",
+   "text": "Dark clouds fill the sky.",
+   "say": "Dark clouds fill the sky."
+  },
+  {
+   "id": "8d513671",
+   "text": "Rain begins after lunch.",
+   "say": "Rain begins after lunch."
+  },
+  {
+   "id": "5e340a49",
+   "text": "They move inside because it is raining.",
+   "say": "They move inside because it is raining."
+  },
+  {
+   "id": "f7dee34b",
+   "text": "The band sets up on the stage.",
+   "say": "The band sets up on the stage."
+  },
+  {
+   "id": "5488516c",
+   "text": "The concert starts at two.",
+   "say": "The concert starts at two."
+  },
+  {
+   "id": "de5da520",
+   "text": "Why do they move inside?",
+   "say": "Why do they move inside?"
+  },
+  {
+   "id": "b6ffe808",
+   "text": "The students collect food for a pantry.",
+   "say": "The students collect food for a pantry."
+  },
+  {
+   "id": "dd8b276d",
+   "text": "They put cans in a large box.",
+   "say": "They put cans in a large box."
+  },
+  {
+   "id": "7c945e76",
+   "text": "The box is too heavy to carry.",
+   "say": "The box is too heavy to carry."
+  },
+  {
+   "id": "d36314f5",
+   "text": "They move the box with a cart.",
+   "say": "They move the box with a cart."
+  },
+  {
+   "id": "7e019636",
+   "text": "A worker opens the pantry door.",
+   "say": "A worker opens the pantry door."
+  },
+  {
+   "id": "dd41e9f6",
+   "text": "Everyone helps put the food away.",
+   "say": "Everyone helps put the food away."
+  },
+  {
+   "id": "f30d13f0",
+   "text": "How do they move the box?",
+   "say": "How do they move the box?"
+  },
+  {
+   "id": "048f54c8",
+   "text": "A customer arrives at Mata Mart. What do you say?",
+   "say": "A customer arrives at Mata Mart. What do you say?"
+  },
+  {
+   "id": "676996ee",
+   "text": "A customer arrives at Mata Mart. What do you say? blank",
+   "say": "A customer arrives at Mata Mart. What do you say? blank"
+  },
+  {
+   "id": "f6070eca",
+   "text": "A soda costs $3. A customer asks its price. What do you say?",
+   "say": "A soda costs three dollars. A customer asks its price. What do you say?"
+  },
+  {
+   "id": "89c3bffc",
+   "text": "A soda costs $3. A customer asks its price. What do you say? blank",
+   "say": "A soda costs three dollars. A customer asks its price. What do you say? blank"
+  },
+  {
+   "id": "a1898e85",
+   "text": "A customer orders three cups. What goes on the order slip?",
+   "say": "A customer orders three cups. What goes on the order slip?"
+  },
+  {
+   "id": "283cec23",
+   "text": "A customer orders three cups. What goes on the order slip? blank",
+   "say": "A customer orders three cups. What goes on the order slip? blank"
+  },
+  {
+   "id": "92e78ba5",
+   "text": "Write where you went. Which words finish the sentence? Our class went to blank.",
+   "say": "Write where you went. Which words finish the sentence? Our class went to blank."
+  },
+  {
+   "id": "2f5f2d96",
+   "text": "Our class went to blank.",
+   "say": "Our class went to blank."
+  },
+  {
+   "id": "fe9220ab",
+   "text": "Write what you did. Which words finish the sentence? At the park I blank.",
+   "say": "Write what you did. Which words finish the sentence? At the park I blank."
+  },
+  {
+   "id": "cbd0ff66",
+   "text": "At the park I blank.",
+   "say": "At the park I blank."
+  },
+  {
+   "id": "1815ab7b",
+   "text": "Write how you felt. Which words finish the sentence? The trip was blank.",
+   "say": "Write how you felt. Which words finish the sentence? The trip was blank."
+  },
+  {
+   "id": "f05fac2e",
+   "text": "The trip was blank.",
+   "say": "The trip was blank."
   },
   {
    "id": "292f3d92",
@@ -1571,6 +1901,236 @@
    "id": "d1b24691",
    "text": "Mata Mart started at 10:00. It is going on now.",
    "say": "Mata Mart started at ten o'clock. It is going on now."
+  },
+  {
+   "id": "48538157",
+   "text": "How much for 4 sodas at $3 each?",
+   "say": "How much for four sodas at three dollars each?"
+  },
+  {
+   "id": "d4ed70cc",
+   "text": "$12. 4 times 3 is 12.",
+   "say": "twelve dollars. four times three is twelve."
+  },
+  {
+   "id": "5d68eeb5",
+   "text": "times",
+   "say": "times"
+  },
+  {
+   "id": "d68f8fec",
+   "text": "Press times.",
+   "say": "Press times."
+  },
+  {
+   "id": "7707fac5",
+   "text": "How much for 6 sandwiches at $8 each?",
+   "say": "How much for six sandwiches at eight dollars each?"
+  },
+  {
+   "id": "87684581",
+   "text": "It is $48.",
+   "say": "It is forty-eight dollars."
+  },
+  {
+   "id": "b0332e1d",
+   "text": "$48. 6 times 8 is 48.",
+   "say": "forty-eight dollars. six times eight is forty-eight."
+  },
+  {
+   "id": "d4fa8470",
+   "text": "8",
+   "say": "eight"
+  },
+  {
+   "id": "f02c75e3",
+   "text": "Press 8.",
+   "say": "Press eight."
+  },
+  {
+   "id": "c06852a4",
+   "text": "How much for 7 books at $9 each?",
+   "say": "How much for seven books at nine dollars each?"
+  },
+  {
+   "id": "c0d01585",
+   "text": "It is $63.",
+   "say": "It is sixty-three dollars."
+  },
+  {
+   "id": "35d42805",
+   "text": "$63. 7 times 9 is 63.",
+   "say": "sixty-three dollars. seven times nine is sixty-three."
+  },
+  {
+   "id": "16266f55",
+   "text": "9",
+   "say": "nine"
+  },
+  {
+   "id": "dbb057ce",
+   "text": "Press 9.",
+   "say": "Press nine."
+  },
+  {
+   "id": "e3046a43",
+   "text": "How much for 5 cups at $12 each?",
+   "say": "How much for five cups at twelve dollars each?"
+  },
+  {
+   "id": "84a9f086",
+   "text": "It is $60.",
+   "say": "It is sixty dollars."
+  },
+  {
+   "id": "06d1f2f7",
+   "text": "$60. 5 times 12 is 60.",
+   "say": "sixty dollars. five times twelve is sixty."
+  },
+  {
+   "id": "ba2719ef",
+   "text": "1",
+   "say": "one"
+  },
+  {
+   "id": "14d6cb58",
+   "text": "How much for 8 juice boxes at $11 each?",
+   "say": "How much for eight juice boxes at eleven dollars each?"
+  },
+  {
+   "id": "44f54af7",
+   "text": "It is $88.",
+   "say": "It is eighty-eight dollars."
+  },
+  {
+   "id": "3c9089b0",
+   "text": "$88. 8 times 11 is 88.",
+   "say": "eighty-eight dollars. eight times eleven is eighty-eight."
+  },
+  {
+   "id": "49a56148",
+   "text": "Share $20 from selling sodas equally with 4 workers. How much does each worker get?",
+   "say": "Share twenty dollars from selling sodas equally with four workers. How much does each worker get?"
+  },
+  {
+   "id": "52366843",
+   "text": "It is $5.",
+   "say": "It is five dollars."
+  },
+  {
+   "id": "3ba22e41",
+   "text": "$5. 20 divided by 4 is 5.",
+   "say": "five dollars. twenty divided by four is five."
+  },
+  {
+   "id": "8b6fe763",
+   "text": "0",
+   "say": "zero"
+  },
+  {
+   "id": "ffeb6c21",
+   "text": "divided by",
+   "say": "divided by"
+  },
+  {
+   "id": "98a76d72",
+   "text": "Press divided by.",
+   "say": "Press divided by."
+  },
+  {
+   "id": "b6dd0728",
+   "text": "Share $72 from selling sandwiches equally with 8 workers. How much does each worker get?",
+   "say": "Share seventy-two dollars from selling sandwiches equally with eight workers. How much does each worker get?"
+  },
+  {
+   "id": "a3af42ce",
+   "text": "$9. 72 divided by 8 is 9.",
+   "say": "nine dollars. seventy-two divided by eight is nine."
+  },
+  {
+   "id": "c0396047",
+   "text": "Share $84 from selling books equally with 7 workers. How much does each worker get?",
+   "say": "Share eighty-four dollars from selling books equally with seven workers. How much does each worker get?"
+  },
+  {
+   "id": "8a6cc54c",
+   "text": "$12. 84 divided by 7 is 12.",
+   "say": "twelve dollars. eighty-four divided by seven is twelve."
+  },
+  {
+   "id": "a5261222",
+   "text": "Share $96 from selling cups equally with 6 workers. How much does each worker get?",
+   "say": "Share ninety-six dollars from selling cups equally with six workers. How much does each worker get?"
+  },
+  {
+   "id": "3b082197",
+   "text": "It is $16.",
+   "say": "It is sixteen dollars."
+  },
+  {
+   "id": "cd0f9c82",
+   "text": "$16. 96 divided by 6 is 16.",
+   "say": "sixteen dollars. ninety-six divided by six is sixteen."
+  },
+  {
+   "id": "d9f41804",
+   "text": "Share $100 from selling juice boxes equally with 4 workers. How much does each worker get?",
+   "say": "Share one hundred dollars from selling juice boxes equally with four workers. How much does each worker get?"
+  },
+  {
+   "id": "b84ba5cc",
+   "text": "$25. 100 divided by 4 is 25.",
+   "say": "twenty-five dollars. one hundred divided by four is twenty-five."
+  },
+  {
+   "id": "1192c3a9",
+   "text": "Follow the pointer. Type the keys. Pick how much.",
+   "say": "Follow the pointer. Type the keys. Pick how much."
+  },
+  {
+   "id": "2253b218",
+   "text": "How much for 3 cups at $4 each?",
+   "say": "How much for three cups at four dollars each?"
+  },
+  {
+   "id": "a4066018",
+   "text": "$12. 3 times 4 is 12.",
+   "say": "twelve dollars. three times four is twelve."
+  },
+  {
+   "id": "41e37963",
+   "text": "How much for 5 sodas at $6 each?",
+   "say": "How much for five sodas at six dollars each?"
+  },
+  {
+   "id": "6caf8544",
+   "text": "$30. 5 times 6 is 30.",
+   "say": "thirty dollars. five times six is thirty."
+  },
+  {
+   "id": "c50cb93a",
+   "text": "Share $24 from selling sandwiches equally with 4 workers. How much does each worker get?",
+   "say": "Share twenty-four dollars from selling sandwiches equally with four workers. How much does each worker get?"
+  },
+  {
+   "id": "87a7918b",
+   "text": "It is $6.",
+   "say": "It is six dollars."
+  },
+  {
+   "id": "20426074",
+   "text": "$6. 24 divided by 4 is 6.",
+   "say": "six dollars. twenty-four divided by four is six."
+  },
+  {
+   "id": "7339c427",
+   "text": "Share $36 from selling juice boxes equally with 6 workers. How much does each worker get?",
+   "say": "Share thirty-six dollars from selling juice boxes equally with six workers. How much does each worker get?"
+  },
+  {
+   "id": "b423c80b",
+   "text": "$6. 36 divided by 6 is 6.",
+   "say": "six dollars. thirty-six divided by six is six."
   },
   {
    "id": "275af0be",

@@ -1,12 +1,21 @@
 {
  "voice": "af_bella",
  "speed": 0.9,
- "lines": 410,
- "with_clip": 409,
+ "lines": 522,
+ "with_clip": 514,
  "no_clip": [
-  "They finish the job at two."
+  "They finish the job at two.",
+  "Write when you went. Which words finish the sentence? We went on blank.",
+  "Write what you did. Which words finish the sentence? At the store I blank.",
+  "Write how you felt. Which words finish the sentence? I felt blank.",
+  "They move the box with a cart.",
+  "Write where you went. Which words finish the sentence? Our class went to blank.",
+  "Write what you did. Which words finish the sentence? At the park I blank.",
+  "Write how you felt. Which words finish the sentence? The trip was blank."
  ],
- "listen_to_these": [],
+ "listen_to_these": [
+  "zero"
+ ],
  "clips": {
   "004294e6": {
    "say": "Press plus.",
@@ -32,8 +41,32 @@
    "checked": true,
    "result": "ok"
   },
+  "020c0486": {
+   "say": "Write where you went. Which words finish the sentence?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "02737412": {
    "say": "Where tells a place.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "02ae3a3a": {
+   "say": "A librarian meets the group.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "0328c9d7": {
+   "say": "Write when you went. Which words finish the sentence?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -56,6 +89,22 @@
    "checked": true,
    "result": "ok"
   },
+  "048f54c8": {
+   "say": "A customer arrives at Mata Mart. What do you say?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "04a0003a": {
+   "say": "Dark clouds fill the sky.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "04e955d8": {
    "say": "Jon wins two games.",
    "voice": "af_bella",
@@ -66,6 +115,14 @@
   },
   "069fbac4": {
    "say": "What is this? This is blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "06d1f2f7": {
+   "say": "sixty dollars. five times twelve is sixty.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -106,6 +163,26 @@
   },
   "07cc2b2a": {
    "say": "fifteen",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "086ee3ca": {
+   "say": "Write how you felt. Which words finish the sentence? I felt blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "no clip",
+   "heard": {
+    "parakeet": "Write how you felt. Which words finish the sentence. Felt blank.",
+    "whisper": "Write how you felt which words finish the sentence felt blank"
+   }
+  },
+  "08b74ecc": {
+   "say": "Then they ride back to school.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -184,6 +261,14 @@
    "checked": true,
    "result": "ok"
   },
+  "1192c3a9": {
+   "say": "Follow the pointer. Type the keys. Pick how much.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "12252800": {
    "say": "twelve o'clock. thirty minutes after eleven thirty.",
    "voice": "af_bella",
@@ -248,6 +333,14 @@
    "checked": true,
    "result": "ok"
   },
+  "14d6cb58": {
+   "say": "How much for eight juice boxes at eleven dollars each?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "15422736": {
    "say": "You got it with help.",
    "voice": "af_bella",
@@ -256,8 +349,24 @@
    "checked": true,
    "result": "ok"
   },
+  "16266f55": {
+   "say": "nine",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.87,
+   "checked": true,
+   "result": "ok"
+  },
   "16884189": {
    "say": "Why does the team play inside?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "170e6b1d": {
+   "say": "They read until noon.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -280,8 +389,28 @@
    "checked": true,
    "result": "ok"
   },
+  "1815ab7b": {
+   "say": "Write how you felt. Which words finish the sentence? The trip was blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "no clip",
+   "heard": {
+    "parakeet": "Write how you felt. Which words finished the sentence. The trip was blank.",
+    "whisper": "Write how you felt which words finished the sentence the trip was blank"
+   }
+  },
   "184f3f38": {
    "say": "People wave a blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "185afd25": {
+   "say": "They find a quiet table.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -376,6 +505,14 @@
    "checked": true,
    "result": "ok"
   },
+  "20426074": {
+   "say": "six dollars. twenty-four divided by four is six.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "20bbe7b4": {
    "say": "The coach checks the field at ten.",
    "voice": "af_bella",
@@ -402,6 +539,14 @@
   },
   "21ca3828": {
    "say": "thirty-five",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "2253b218": {
+   "say": "How much for three cups at four dollars each?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -490,6 +635,14 @@
   },
   "27d90cec": {
    "say": "The answer starts with a.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "283cec23": {
+   "say": "A customer orders three cups. What goes on the order slip? blank",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -616,8 +769,32 @@
    "checked": true,
    "result": "ok"
   },
+  "2e4796cf": {
+   "say": "A customer pays and says thanks. What do you say? blank",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "2e6cf135": {
    "say": "His mom takes a picture.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "2f547bb9": {
+   "say": "Write where you went. Which words finish the sentence? Today I went to blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.93,
+   "checked": true,
+   "result": "ok"
+  },
+  "2f5f2d96": {
+   "say": "Our class went to blank.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -720,6 +897,14 @@
    "checked": true,
    "result": "ok"
   },
+  "338b58d4": {
+   "say": "You made a complete sentence.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "3580d69d": {
    "say": "In the pretend week, what is the weather on Friday?",
    "voice": "af_bella",
@@ -744,6 +929,22 @@
    "checked": true,
    "result": "ok"
   },
+  "35d42805": {
+   "say": "sixty-three dollars. seven times nine is sixty-three.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "37d39c47": {
+   "say": "A cup costs two dollars. A customer asks its price. What do you say?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "39def751": {
    "say": "It ends at three thirty.",
    "voice": "af_bella",
@@ -754,6 +955,14 @@
   },
   "39ebe19a": {
    "say": "fifteen dollars. You counted by fives.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "3b082197": {
+   "say": "It is sixteen dollars.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -776,8 +985,24 @@
    "checked": true,
    "result": "ok"
   },
+  "3ba22e41": {
+   "say": "five dollars. twenty divided by four is five.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "3ba9072a": {
    "say": "ten dollars. You stopped at the price.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "3c9089b0": {
+   "say": "eighty-eight dollars. eight times eleven is eighty-eight.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -840,6 +1065,22 @@
    "checked": true,
    "result": "ok"
   },
+  "419feb02": {
+   "say": "Today I went to blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "41e37963": {
+   "say": "How much for five sodas at six dollars each?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "4272a436": {
    "say": "You met your goal. Great work.",
    "voice": "af_bella",
@@ -872,8 +1113,24 @@
    "checked": true,
    "result": "ok"
   },
+  "44f54af7": {
+   "say": "It is eighty-eight dollars.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "451cced5": {
    "say": "Press seven.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "454c68e9": {
+   "say": "A customer walks into Mata Mart. What do you say?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -898,6 +1155,22 @@
   },
   "46d38b60": {
    "say": "When does Art start?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "48538157": {
+   "say": "How much for four sodas at three dollars each?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "49a56148": {
+   "say": "Share twenty dollars from selling sodas equally with four workers. How much does each worker get?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -930,6 +1203,14 @@
   },
   "4aad8b0a": {
    "say": "Press four.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "4b796488": {
+   "say": "Write what you did. Which words finish the sentence?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1024,6 +1305,14 @@
    "checked": true,
    "result": "ok"
   },
+  "4f6f23f7": {
+   "say": "A customer walks into Mata Mart. What do you say? blank",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "513c8d94": {
    "say": "equals",
    "voice": "af_bella",
@@ -1042,6 +1331,14 @@
   },
   "52280ad1": {
    "say": "What is going on now?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "52366843": {
+   "say": "It is five dollars.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1088,8 +1385,24 @@
    "checked": true,
    "result": "ok"
   },
+  "5488516c": {
+   "say": "The concert starts at two.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "54bcdf94": {
    "say": "Count by tens up each line: ten, twenty, thirty, forty, fifty, sixty, seventy.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "552ca3ac": {
+   "say": "Warm-up complete. You practiced with help.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1114,6 +1427,14 @@
   },
   "562992aa": {
    "say": "She eats at a picnic table.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "567955a1": {
+   "say": "A cup costs two dollars. A customer asks its price. What do you say? blank",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1216,8 +1537,24 @@
    "checked": true,
    "result": "ok"
   },
+  "5d68eeb5": {
+   "say": "times",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "5dd38ef8": {
    "say": "Math is next.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "5e340a49": {
+   "say": "They move inside because it is raining.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1312,6 +1649,14 @@
    "checked": true,
    "result": "ok"
   },
+  "64210062": {
+   "say": "We went on blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "648ae254": {
    "say": "Find two o'clock on the line. Look at the card over it.",
    "voice": "af_bella",
@@ -1362,6 +1707,14 @@
   },
   "67277e05": {
    "say": "What is this? This is a blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "676996ee": {
+   "say": "A customer arrives at Mata Mart. What do you say? blank",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1464,6 +1817,22 @@
    "checked": true,
    "result": "ok"
   },
+  "6caf8544": {
+   "say": "thirty dollars. five times six is thirty.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "6e6f1dc1": {
+   "say": "blank",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "6ead1c7a": {
    "say": "That's right.",
    "voice": "af_bella",
@@ -1490,6 +1859,14 @@
   },
   "72e2b0cc": {
    "say": "Everyone helps put the chairs away.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "7339c427": {
+   "say": "Share thirty-six dollars from selling juice boxes equally with six workers. How much does each worker get?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1536,6 +1913,14 @@
    "checked": true,
    "result": "ok"
   },
+  "7707fac5": {
+   "say": "How much for six sandwiches at eight dollars each?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "78723d9e": {
    "say": "Keep practicing. You can try again.",
    "voice": "af_bella",
@@ -1543,6 +1928,18 @@
    "speed": 0.9,
    "checked": true,
    "result": "ok"
+  },
+  "79fb4a7c": {
+   "say": "Write what you did. Which words finish the sentence? At the store I blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "no clip",
+   "heard": {
+    "parakeet": "Write what you did which words finish the sentence at the store a blank.",
+    "whisper": "Write what you did which words finish the sentence at the store a blank"
+   }
   },
   "7a89dbcc": {
    "say": "eight thirty comes next.",
@@ -1576,6 +1973,22 @@
    "checked": true,
    "result": "ok"
   },
+  "7b857875": {
+   "say": "Read the story. Pick the sentence that answers. Then finish your answer.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "7c945e76": {
+   "say": "The box is too heavy to carry.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "7d11d2a7": {
    "say": "Start at eleven thirty.",
    "voice": "af_bella",
@@ -1586,6 +1999,14 @@
   },
   "7d3c6f48": {
    "say": "Touch each bill until you reach ten dollars.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "7e019636": {
+   "say": "A worker opens the pantry door.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1664,6 +2085,14 @@
    "checked": true,
    "result": "ok"
   },
+  "83aaa57e": {
+   "say": "Write how you felt. Which words finish the sentence?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "841cc258": {
    "say": "Good morning! Answer the questions one at a time.",
    "voice": "af_bella",
@@ -1682,6 +2111,14 @@
   },
   "84513efe": {
    "say": "When does Lucy buy the dress?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "84a9f086": {
+   "say": "It is sixty dollars.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1728,6 +2165,22 @@
    "checked": true,
    "result": "ok"
   },
+  "87684581": {
+   "say": "It is forty-eight dollars.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "87a7918b": {
+   "say": "It is six dollars.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "87e36b34": {
    "say": "fifteen dollars. You stopped at the price.",
    "voice": "af_bella",
@@ -1760,6 +2213,22 @@
    "checked": true,
    "result": "ok"
   },
+  "8965acc9": {
+   "say": "The class plans an outdoor concert.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "89c3bffc": {
+   "say": "A soda costs three dollars. A customer asks its price. What do you say? blank",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "89f72c2e": {
    "say": "Find Wednesday on the TV. Look at its picture.",
    "voice": "af_bella",
@@ -1767,6 +2236,34 @@
    "speed": 0.9,
    "checked": true,
    "result": "ok"
+  },
+  "8a5d2af3": {
+   "say": "You chose a sentence for this moment.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "8a6cc54c": {
+   "say": "twelve dollars. eighty-four divided by seven is twelve.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "8b6fe763": {
+   "say": "zero",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok, heard right by one recognizer of two",
+   "heard": {
+    "parakeet": "Zira",
+    "whisper": "Zero."
+   }
   },
   "8c02b412": {
    "say": "It is thirty.",
@@ -1778,6 +2275,14 @@
   },
   "8c3db803": {
    "say": "Mata Mart is going on now.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "8d513671": {
+   "say": "Rain begins after lunch.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1848,8 +2353,36 @@
    "checked": true,
    "result": "ok"
   },
+  "91a71605": {
+   "say": "Write who went with you. Which words finish the sentence?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "91b229f6": {
    "say": "eight dollars. four plus four is eight.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "92e78ba5": {
+   "say": "Write where you went. Which words finish the sentence? Our class went to blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "no clip",
+   "heard": {
+    "parakeet": "Right where you went. Which words finished the sentence? Our class went a blank.",
+    "whisper": "Right where you went, which words finished the sentence, our class went to blank."
+   }
+  },
+  "9391ba98": {
+   "say": "Who meets the group?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1888,6 +2421,14 @@
    "checked": true,
    "result": "ok"
   },
+  "967720eb": {
+   "say": "I felt blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "96d91af5": {
    "say": "They finish the job at two.",
    "voice": "af_bella",
@@ -1910,6 +2451,14 @@
   },
   "97e7046b": {
    "say": "Javan plays the game blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "98a76d72": {
+   "say": "Press divided by.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -1942,6 +2491,14 @@
   },
   "9bbc9841": {
    "say": "Touch each bill until you reach twenty-five dollars.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "9c320803": {
+   "say": "Juice is on the counter. A customer asks for juice. What do you say? blank",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2004,6 +2561,14 @@
    "checked": true,
    "result": "ok"
   },
+  "9f13731f": {
+   "say": "At the store I blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.87,
+   "checked": true,
+   "result": "ok"
+  },
   "9f41b2f9": {
    "say": "Pick it to go on.",
    "voice": "af_bella",
@@ -2014,6 +2579,14 @@
   },
   "a15e7ae4": {
    "say": "It is fifteen dollars.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "a1898e85": {
+   "say": "A customer orders three cups. What goes on the order slip?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2052,6 +2625,14 @@
    "checked": true,
    "result": "ok"
   },
+  "a3af42ce": {
+   "say": "nine dollars. seventy-two divided by eight is nine.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "a3b57686": {
    "say": "English started at eight o'clock. It is going on now.",
    "voice": "af_bella",
@@ -2076,8 +2657,32 @@
    "checked": true,
    "result": "ok"
   },
+  "a4066018": {
+   "say": "twelve dollars. three times four is twelve.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "a4346689": {
    "say": "It started at ten o'clock.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "a5261222": {
+   "say": "Share ninety-six dollars from selling cups equally with six workers. How much does each worker get?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "a544c221": {
+   "say": "A customer orders two sandwiches. What goes on the order slip? blank",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2126,6 +2731,14 @@
   },
   "a877df26": {
    "say": "twenty dollars. You stopped at the price.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "a8a492e7": {
+   "say": "Look at the picture. Read each word.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2228,6 +2841,14 @@
    "checked": true,
    "result": "ok"
   },
+  "af5a8cc7": {
+   "say": "A customer orders two sandwiches. What goes on the order slip?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "af8ec128": {
    "say": "Take attendance. Look around the class.",
    "voice": "af_bella",
@@ -2246,6 +2867,14 @@
   },
   "afffc7b8": {
    "say": "It is twelve dollars.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "b0332e1d": {
+   "say": "forty-eight dollars. six times eight is forty-eight.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2308,6 +2937,14 @@
    "checked": true,
    "result": "ok"
   },
+  "b423c80b": {
+   "say": "six dollars. thirty-six divided by six is six.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "b5d4ca40": {
    "say": "eight dollars. five plus three is eight.",
    "voice": "af_bella",
@@ -2326,6 +2963,22 @@
   },
   "b6aa02f2": {
    "say": "The players bring the ball with them.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "b6dd0728": {
+   "say": "Share seventy-two dollars from selling sandwiches equally with eight workers. How much does each worker get?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "b6ffe808": {
+   "say": "The students collect food for a pantry.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2372,6 +3025,14 @@
    "checked": true,
    "result": "ok"
   },
+  "b84ba5cc": {
+   "say": "twenty-five dollars. one hundred divided by four is twenty-five.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "b87a46f8": {
    "say": "It is seventy.",
    "voice": "af_bella",
@@ -2390,6 +3051,14 @@
   },
   "b9667a92": {
    "say": "Look at the time now. Pick the activity that is going on now.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "ba2719ef": {
+   "say": "one",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2422,6 +3091,14 @@
   },
   "bbc82bb7": {
    "say": "Start at twelve thirty.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "bbca45e5": {
+   "say": "Juice is on the counter. A customer asks for juice. What do you say?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2540,6 +3217,22 @@
    "checked": true,
    "result": "ok"
   },
+  "c0396047": {
+   "say": "Share eighty-four dollars from selling books equally with seven workers. How much does each worker get?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "c06852a4": {
+   "say": "How much for seven books at nine dollars each?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "c0a011ad": {
    "say": "What is this? This is the blank.",
    "voice": "af_bella",
@@ -2550,6 +3243,14 @@
   },
   "c0a2a7d4": {
    "say": "Owen works at the grocery store.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "c0d01585": {
+   "say": "It is sixty-three dollars.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2628,6 +3329,14 @@
    "checked": true,
    "result": "ok"
   },
+  "c50cb93a": {
+   "say": "Share twenty-four dollars from selling sandwiches equally with four workers. How much does each worker get?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "c59908cb": {
    "say": "ten dollars",
    "voice": "af_bella",
@@ -2668,11 +3377,31 @@
    "checked": true,
    "result": "ok"
   },
+  "c849a6f2": {
+   "say": "Write when you went. Which words finish the sentence? We went on blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "no clip",
+   "heard": {
+    "parakeet": "Right when you went. Which words finished the sentence? We went on blank.",
+    "whisper": "Right when you went, which words finished the sentence? We went on blank."
+   }
+  },
   "ca3007ab": {
    "say": "six",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.93,
+   "checked": true,
+   "result": "ok"
+  },
+  "cbd0ff66": {
+   "say": "At the park I blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
    "checked": true,
    "result": "ok"
   },
@@ -2692,8 +3421,24 @@
    "checked": true,
    "result": "ok"
   },
+  "cc878370": {
+   "say": "Write who went with you. Which words finish the sentence? I went with blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.87,
+   "checked": true,
+   "result": "ok"
+  },
   "ccac3f26": {
    "say": "The time now is ten o'clock.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "cd0f9c82": {
+   "say": "sixteen dollars. ninety-six divided by six is sixteen.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2756,6 +3501,18 @@
    "checked": true,
    "result": "ok"
   },
+  "d36314f5": {
+   "say": "They move the box with a cart.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "no clip",
+   "heard": {
+    "parakeet": "They moved the box with a cart.",
+    "whisper": "They moved the box with a cart."
+   }
+  },
   "d3d667f0": {
    "say": "You finished the sentence.",
    "voice": "af_bella",
@@ -2788,6 +3545,14 @@
    "checked": true,
    "result": "ok"
   },
+  "d4ed70cc": {
+   "say": "twelve dollars. four times three is twelve.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "d4f238fd": {
    "say": "P E is next.",
    "voice": "af_bella",
@@ -2796,8 +3561,24 @@
    "checked": true,
    "result": "ok"
   },
+  "d4fa8470": {
+   "say": "eight",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 1.0,
+   "checked": true,
+   "result": "ok"
+  },
   "d5101145": {
    "say": "It ends at one thirty.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "d51feb57": {
+   "say": "She shows them new books.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2852,6 +3633,14 @@
    "checked": true,
    "result": "ok"
   },
+  "d68f8fec": {
+   "say": "Press times.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "d7515f1c": {
    "say": "What is the weather today?",
    "voice": "af_bella",
@@ -2884,6 +3673,22 @@
    "checked": true,
    "result": "ok"
   },
+  "d9f41804": {
+   "say": "Share one hundred dollars from selling juice boxes equally with four workers. How much does each worker get?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "dbb057ce": {
+   "say": "Press nine.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "dc4aaed0": {
    "say": "Not that one. Look again.",
    "voice": "af_bella",
@@ -2892,8 +3697,40 @@
    "checked": true,
    "result": "ok"
   },
+  "dc6a74a5": {
+   "say": "Write about a class trip. Pick words to finish each sentence.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "dd294a6d": {
    "say": "Mata Mart is next.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "dd41e9f6": {
+   "say": "Everyone helps put the food away.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "dd8b276d": {
+   "say": "They put cans in a large box.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "de5da520": {
+   "say": "Why do they move inside?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -2942,6 +3779,14 @@
   },
   "e26daa7c": {
    "say": "Lucy goes to a wedding on Saturday.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "e3046a43": {
+   "say": "How much for five cups at twelve dollars each?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -3108,8 +3953,32 @@
    "checked": true,
    "result": "ok"
   },
+  "f02c75e3": {
+   "say": "Press eight.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "f045ae35": {
    "say": "one o'clock. thirty minutes after twelve thirty.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "f05fac2e": {
+   "say": "The trip was blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "f0bd4eed": {
+   "say": "Read the moment. Pick what to say.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -3132,8 +4001,24 @@
    "checked": true,
    "result": "ok"
   },
+  "f2f16a2a": {
+   "say": "The class visits the library.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "f2fbf1ac": {
    "say": "twenty-five dollars",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "f30d13f0": {
+   "say": "How do they move the box?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -3172,6 +4057,14 @@
    "checked": true,
    "result": "ok"
   },
+  "f6070eca": {
+   "say": "A soda costs three dollars. A customer asks its price. What do you say?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
   "f6b59dec": {
    "say": "Where does Owen work?",
    "voice": "af_bella",
@@ -3190,6 +4083,14 @@
   },
   "f74aa5e2": {
    "say": "The dancer thanks him for his help.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "f7dee34b": {
+   "say": "The band sets up on the stage.",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -3260,8 +4161,36 @@
    "checked": true,
    "result": "ok"
   },
+  "fe9220ab": {
+   "say": "Write what you did. Which words finish the sentence? At the park I blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "no clip",
+   "heard": {
+    "parakeet": "Write what you did which words finish the sentence at the park",
+    "whisper": "Write what you did which words finish the sentence at the park blank"
+   }
+  },
   "fefc03f3": {
    "say": "P E is going on now.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "ff106eaa": {
+   "say": "I went with blank.",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "ff134fd1": {
+   "say": "A customer pays and says thanks. What do you say?",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,
@@ -3286,6 +4215,14 @@
   },
   "ff88701e": {
    "say": "In the pretend week, what is the weather on Wednesday?",
+   "voice": "af_bella",
+   "recipe": 2,
+   "speed": 0.9,
+   "checked": true,
+   "result": "ok"
+  },
+  "ffeb6c21": {
+   "say": "divided by",
    "voice": "af_bella",
    "recipe": 2,
    "speed": 0.9,

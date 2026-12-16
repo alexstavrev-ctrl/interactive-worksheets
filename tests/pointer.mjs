@@ -276,9 +276,15 @@ check('pointer: Morning Routine: the first card of every page is shown by the po
 });
 
 check('home: every sheet tile on a group page of sheets shows its own picture from the art library (Alex 12/04; groups 12/11)', async () => {
-  /* 12/15/2026: the 11/30 goal sheets are hidden (packet.hidden, goals not in force); his two goal sheets show */
-  const want = { 'Add Two Prices': 'pictures/calculator', 'Who, What, When, Why, How?': 'pictures/book',
-    'Javan From Kenya: Words': 'pictures/hpp3-word-grasslands', 'Javan From Kenya: Sentences': 'pictures/hpp3-row-p1-dit-grasslands' };
+  /* Current Goals: four guided warm-ups, five goal sheets; legacy addition hidden. */
+  const want = {
+    'Calculator Warm-up': 'pictures/calculator', 'Times with the Calculator': 'pictures/calculator',
+    'Divide with the Calculator': 'pictures/calculator', 'Mata Mart Warm-up': 'pictures/cart',
+    'Mata Mart: What to Say': 'pictures/cart', 'Reading Warm-up': 'pictures/book',
+    'Who, What, When, Why, How?': 'pictures/book', 'Sentence Writing Warm-up': 'pictures/book',
+    'Write Four Sentences': 'pictures/book',
+    'Javan From Kenya: Words': 'pictures/hpp3-word-grasslands', 'Javan From Kenya: Sentences': 'pictures/hpp3-row-p1-dit-grasslands'
+  };
   const t = await open('test=1&hover=0');
   const { page } = t;
   try {

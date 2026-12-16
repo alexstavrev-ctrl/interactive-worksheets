@@ -214,3 +214,24 @@ question before responses open. Use with `snappy: true` for immediate correct-an
 progression and the existing wrong-answer penalty. Other sheets keep their behavior.
 `teacherNote` is visible only in the Teacher menu. `find-sentence` supports who, what,
 when, where, why and how; the question must begin with its declared word.
+
+
+## Guided practice and sentence banks (opt-in)
+
+`warmup: true` requires every item to have `guided: true, scored: false`.
+The pointer shows each pick; the result says guided practice with no score.
+
+`calc-story` can use `operation: "multiply"` or `"divide"`. Keys are individual
+calculator keys (including each digit of a multi-digit number). Multiplication
+has one pictured thing with `quantity` and unit `price`. Division has one thing
+whose `price` is the total and an item-level `share` divisor. Values must match
+the keys; factors/dividends are 1–100 and answers must be whole numbers.
+The original two-price addition format remains unchanged.
+
+For teacher-authored sentence frames, `word-bank` accepts `bankMode: "phrases"`:
+three to five cards of at most 65 characters, fixed readable type with wrapping,
+and one bank per sentence. `sentenceCards: true` uses a whole sentence as the
+bank card and `frame: "___"`. Word-bank `tapToOpen: true` opens the bank on the
+question tap; guided items open with the pointer. This option advances immediately
+on a correct pick. Completed sentences are retained as response labels. Ordinary
+N2Y word banks still use their converter and existing size/content rules.

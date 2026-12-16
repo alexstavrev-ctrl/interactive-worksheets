@@ -127,7 +127,7 @@ export default {
       const card = el('div', 'cs-thing');
       const pic = el('div', 'cs-picbox');
       pic.appendChild(picture(t.picture));
-      card.append(pic, el('span', 'cs-tname', esc(t.name)), el('span', 'cs-price', '$' + esc(t.price)));
+      card.append(pic, el('span', 'cs-tname', esc(t.name)), el('span', 'cs-price', (t.quantity ? esc(t.quantity) + ' at ' : item.share ? 'Total: ' : '') + '$' + esc(t.price)));
       things.appendChild(card);
     }
 

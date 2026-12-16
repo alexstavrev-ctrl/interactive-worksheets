@@ -1,0 +1,108 @@
+{
+  "id": "E0108-A",
+  "code": "E0108",
+  "form": "A",
+  "type": "find-sentence",
+  "title": "Reading Warm-up",
+  "icon": "pictures/book",
+  "strand": "Current Goals",
+  "group": "goals",
+  "directions": "Read the story. Pick the sentence that answers. Then finish your answer.",
+  "goalPct": 80,
+  "source": {
+    "packet": "2026-11-30-a",
+    "status": "DRAFT",
+    "created": "2026-12-15",
+    "interactive": "2026-12-15"
+  },
+  "snappy": true,
+  "tapToOpen": true,
+  "warmup": true,
+  "items": [
+    {
+      "id": "1",
+      "label": "Together 1",
+      "guided": true,
+      "scored": false,
+      "who": "The class",
+      "sentences": [
+        "The class visits the library.",
+        "A librarian meets the group.",
+        "She shows them new books.",
+        "They find a quiet table.",
+        "They read until noon.",
+        "Then they ride back to school."
+      ],
+      "question": "Who meets the group?",
+      "wh": "who",
+      "answer": 2,
+      "finish": {
+        "starter": "___ meets the group.",
+        "choices": [
+          "The librarian",
+          "The class",
+          "The driver",
+          "The coach"
+        ],
+        "answer": "The librarian"
+      }
+    },
+    {
+      "id": "2",
+      "label": "Together 2",
+      "guided": true,
+      "scored": false,
+      "who": "The class",
+      "sentences": [
+        "The class plans an outdoor concert.",
+        "Dark clouds fill the sky.",
+        "Rain begins after lunch.",
+        "They move inside because it is raining.",
+        "The band sets up on the stage.",
+        "The concert starts at two."
+      ],
+      "question": "Why do they move inside?",
+      "wh": "why",
+      "answer": 4,
+      "finish": {
+        "starter": "They move inside ___.",
+        "choices": [
+          "because it is raining",
+          "after lunch",
+          "at two",
+          "on the stage"
+        ],
+        "answer": "because it is raining"
+      }
+    },
+    {
+      "id": "3",
+      "label": "Together 3",
+      "guided": true,
+      "scored": false,
+      "who": "The class",
+      "sentences": [
+        "The students collect food for a pantry.",
+        "They put cans in a large box.",
+        "The box is too heavy to carry.",
+        "They move the box with a cart.",
+        "A worker opens the pantry door.",
+        "Everyone helps put the food away."
+      ],
+      "question": "How do they move the box?",
+      "wh": "how",
+      "answer": 4,
+      "finish": {
+        "starter": "They move the box ___.",
+        "choices": [
+          "with a cart",
+          "at the pantry",
+          "after lunch",
+          "because it is empty"
+        ],
+        "answer": "with a cart"
+      }
+    }
+  ],
+  "teacherNote": "Guided warm-up only; no scored responses. Stories and choices are never read automatically. Per-line speakers remain available on request."
+}

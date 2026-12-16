@@ -40,7 +40,7 @@ export function showResult(app, sheet, session, info, nav) {
       (isNow ? 'Today' : localDay(s).slice(5).replace('-', '/')) + '</i></span>';
   }).join('');
 
-  const line = met ? (all ? PHRASES.goalMetAll : PHRASES.goalMet) : isBest ? PHRASES.best : info.goal - session.first === 1 ? PHRASES.close : PHRASES.keep;
+  const line = sheet.warmup ? PHRASES.warmupDone : met ? (all ? PHRASES.goalMetAll : PHRASES.goalMet) : isBest ? PHRASES.best : info.goal - session.first === 1 ? PHRASES.close : PHRASES.keep;
   const main = $('resultmain');
   main.className = 'result ' + (met ? 'met' : isBest ? 'best' : 'calm');
   main.innerHTML =
@@ -51,6 +51,7 @@ export function showResult(app, sheet, session, info, nav) {
     (session.parts && session.parts.length > 1 ? '<p class="rparts">' + session.parts.map(p => esc(p.name) + ': ' + p.first + ' of ' + p.scored).join(' &middot; ') + '</p>' : '') +
     (lastFew.length > 1 ? '<div class="rbars" style="--goal:' + (session.goalPct || 80) + '"><span class="goalline"><i>Goal</i></span>' + bars + '</div>' : '') +
     '<p class="rline">' + esc(line) + '</p>';
+  if (sheet.warmup) main.innerHTML = '<p class="rbig">Warm-up complete</p><p class="rline">' + esc(line) + '</p><p class="rgoal">Guided practice · No score</p>';
   if (scoresUnsaved()) main.prepend(UI.unsavedNote());
 
   const kind = celebrate(session, info, isBest);

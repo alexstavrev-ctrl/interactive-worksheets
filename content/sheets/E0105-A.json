@@ -1,0 +1,164 @@
+{
+  "id": "E0105-A",
+  "code": "E0105",
+  "form": "A",
+  "type": "word-bank",
+  "title": "Mata Mart: What to Say",
+  "icon": "pictures/cart",
+  "strand": "Current Goals",
+  "group": "goals",
+  "directions": "Read the moment. Pick what to say.",
+  "goalPct": 80,
+  "source": {
+    "packet": "2026-11-30-a",
+    "status": "DRAFT",
+    "created": "2026-12-15",
+    "interactive": "2026-12-15"
+  },
+  "snappy": true,
+  "tapToOpen": true,
+  "bankMode": "phrases",
+  "sentenceCards": true,
+  "cue": "look",
+  "praise": "You chose a sentence for this moment.",
+  "study": "off",
+  "parts": [
+    {
+      "label": "Moment 1",
+      "name": "Choose a sentence",
+      "bank": [
+        "Welcome to Mata Mart!",
+        "Goodbye!",
+        "It costs $2."
+      ],
+      "bankShows": "word"
+    },
+    {
+      "label": "Moment 2",
+      "name": "Choose a sentence",
+      "bank": [
+        "The cup costs $2.",
+        "Welcome to Mata Mart!",
+        "The cup costs $5."
+      ],
+      "bankShows": "word"
+    },
+    {
+      "label": "Moment 3",
+      "name": "Choose a sentence",
+      "bank": [
+        "The juice is right here.",
+        "We have no juice.",
+        "Thank you. Goodbye!"
+      ],
+      "bankShows": "word"
+    },
+    {
+      "label": "Moment 4",
+      "name": "Choose a sentence",
+      "bank": [
+        "You\u2019re welcome. Have a nice day!",
+        "Welcome to Mata Mart!",
+        "The cup costs $2."
+      ],
+      "bankShows": "word"
+    },
+    {
+      "label": "Moment 5",
+      "name": "Choose a sentence",
+      "bank": [
+        "Sandwiches: 2",
+        "Sandwiches: 1",
+        "Juice boxes: 2"
+      ],
+      "bankShows": "word"
+    }
+  ],
+  "words": {
+    "Welcome to Mata Mart!": {
+      "picture": "cart"
+    },
+    "Goodbye!": {
+      "picture": "cart"
+    },
+    "It costs $2.": {
+      "picture": "cart"
+    },
+    "The cup costs $2.": {
+      "picture": "cart"
+    },
+    "The cup costs $5.": {
+      "picture": "cup"
+    },
+    "The juice is right here.": {
+      "picture": "juicebox"
+    },
+    "We have no juice.": {
+      "picture": "juicebox"
+    },
+    "Thank you. Goodbye!": {
+      "picture": "juicebox"
+    },
+    "You\u2019re welcome. Have a nice day!": {
+      "picture": "cart"
+    },
+    "Sandwiches: 2": {
+      "picture": "sandwich"
+    },
+    "Sandwiches: 1": {
+      "picture": "sandwich"
+    },
+    "Juice boxes: 2": {
+      "picture": "sandwich"
+    }
+  },
+  "items": [
+    {
+      "id": "1",
+      "label": "Do it together",
+      "part": 0,
+      "picture": "cart",
+      "ask": "A customer walks into Mata Mart. What do you say?",
+      "frame": "___",
+      "answer": "Welcome to Mata Mart!",
+      "guided": true
+    },
+    {
+      "id": "2",
+      "label": "1",
+      "part": 1,
+      "picture": "cup",
+      "ask": "A cup costs $2. A customer asks its price. What do you say?",
+      "frame": "___",
+      "answer": "The cup costs $2."
+    },
+    {
+      "id": "3",
+      "label": "2",
+      "part": 2,
+      "picture": "juicebox",
+      "ask": "Juice is on the counter. A customer asks for juice. What do you say?",
+      "frame": "___",
+      "answer": "The juice is right here."
+    },
+    {
+      "id": "4",
+      "label": "3",
+      "part": 3,
+      "picture": "cart",
+      "ask": "A customer pays and says thanks. What do you say?",
+      "frame": "___",
+      "answer": "You\u2019re welcome. Have a nice day!"
+    },
+    {
+      "id": "5",
+      "label": "4",
+      "part": 4,
+      "picture": "sandwich",
+      "ask": "A customer orders two sandwiches. What goes on the order slip?",
+      "frame": "___",
+      "answer": "Sandwiches: 2"
+    }
+  ],
+  "teacherNote": "Four scored role-play moments. An adult may read a choice on request; record support. This is one session."
+}

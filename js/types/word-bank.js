@@ -124,7 +124,7 @@ export default {
     const cue = cueLine(item, sheet), letter = cueKind(item, sheet) === 'letter';
 
     /* ---------- the page: the picture and the line, then the Word Bank ---------- */
-    const page = el('div', 'wb-page');
+    const page = el('div', 'wb-page' + (sheet.bankMode === 'phrases' ? ' wb-phrases' : '') + (sheet.sentenceCards ? ' wb-sentences' : ''));
     const top = page.appendChild(el('div', 'wb-top'));
     const pic = top.appendChild(el('div', 'wb-pic'));
     const im = pic.appendChild(el('img'));
@@ -145,7 +145,7 @@ export default {
        opens, the Word Bank is open right away, and a tap on the line reads it again. Nothing waits on a timer. */
     const lineSaid = (item.ask ? item.ask + ' ' : '') + spokenLine(item.frame);   // the Words sheet: "What is this? This is the blank."
     ctx.hear(frame, [lineSaid]);
-    ctx.say(lineSaid, { role: 'problem' }).catch(() => {});
+    if (!sheet.tapToOpen) ctx.say(lineSaid, { role: 'problem' }).catch(() => {});
 
     const box = page.appendChild(el('div', 'wb-bankbox'));
     box.appendChild(el('span', 'wb-banklabel', 'Word Bank'));
@@ -161,7 +161,7 @@ export default {
       }
       b.appendChild(el('span', '', esc(w)));
       b.setAttribute('aria-label', w);
-      return { el: b, correct: w === item.answer, label: w, point: at };
+      return { el: b, correct: w === item.answer, label: sheet.bankMode === 'phrases' ? item.frame.replace('___', fillOf(item.frame, w)) : w, point: at };
     });
 
     /* one letter size for every line of the sheet: hidden lines hold the sheet's frames, and the letters shrink just
@@ -170,7 +170,7 @@ export default {
     probe.setAttribute('aria-hidden', 'true');
     for (const it of sheet.items) if (it.frame) probe.appendChild(buildFrame(it, sheet, { probe: true }).frame);
     const fit = () => {
-      if (!page.isConnected) return;
+      if (!page.isConnected || sheet.bankMode === 'phrases') return;
       page.style.setProperty('--wb-k', '1');
       const have = q.clientWidth - parseFloat(getComputedStyle(q).paddingLeft) - parseFloat(getComputedStyle(q).paddingRight);
       for (let n = 0; n < 3; n++) {
@@ -194,7 +194,14 @@ export default {
       blank.classList.add('wb-cue');
     };
     try {
+      if (sheet.tapToOpen && !item.guided) {
+        box.style.visibility = 'hidden';
+        await ctx.openQuestion(ask || frame, lineSaid);
+        box.style.visibility = '';
+      }
       await ctx.ask({
+        say: sheet.tapToOpen ? lineSaid : '',
+        sayAlways: !!sheet.tapToOpen,
         targets,
         snappy: true,
         onPage: true,
@@ -213,7 +220,7 @@ export default {
           inn.textContent = fill;
           pic.classList.remove('wb-look');
           ctx.snd.type();
-          await ctx.wait(SEE_MS);
+          if (!sheet.tapToOpen) await ctx.wait(SEE_MS);
         }
       });
     } finally {

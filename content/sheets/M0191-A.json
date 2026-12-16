@@ -1,0 +1,160 @@
+{
+  "id": "M0191-A",
+  "code": "M0191",
+  "form": "A",
+  "type": "calc-story",
+  "title": "Divide with the Calculator",
+  "icon": "pictures/calculator",
+  "strand": "Current Goals",
+  "group": "goals",
+  "directions": "Type what the box shows. Press =. Pick how much.",
+  "goalPct": 90,
+  "source": {
+    "packet": "2026-11-30-a",
+    "status": "DRAFT",
+    "created": "2026-12-15",
+    "interactive": "2026-12-15"
+  },
+  "snappy": true,
+  "tapToOpen": true,
+  "items": [
+    {
+      "id": "t",
+      "label": "Do it together",
+      "story": "Share $20 from selling sodas equally with 4 workers. How much does each worker get?",
+      "keys": [
+        "2",
+        "0",
+        "\u00f7",
+        "4",
+        "="
+      ],
+      "operation": "divide",
+      "things": [
+        {
+          "name": "sodas",
+          "picture": "soda",
+          "price": 20
+        }
+      ],
+      "share": 4,
+      "choices": [
+        16,
+        5,
+        80
+      ],
+      "answer": 5,
+      "guided": true
+    },
+    {
+      "id": "1",
+      "label": "1",
+      "story": "Share $72 from selling sandwiches equally with 8 workers. How much does each worker get?",
+      "keys": [
+        "7",
+        "2",
+        "\u00f7",
+        "8",
+        "="
+      ],
+      "operation": "divide",
+      "things": [
+        {
+          "name": "sandwiches",
+          "picture": "sandwich",
+          "price": 72
+        }
+      ],
+      "share": 8,
+      "choices": [
+        64,
+        9,
+        576
+      ],
+      "answer": 9
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "story": "Share $84 from selling books equally with 7 workers. How much does each worker get?",
+      "keys": [
+        "8",
+        "4",
+        "\u00f7",
+        "7",
+        "="
+      ],
+      "operation": "divide",
+      "things": [
+        {
+          "name": "books",
+          "picture": "book",
+          "price": 84
+        }
+      ],
+      "share": 7,
+      "choices": [
+        77,
+        12,
+        588
+      ],
+      "answer": 12
+    },
+    {
+      "id": "3",
+      "label": "3",
+      "story": "Share $96 from selling cups equally with 6 workers. How much does each worker get?",
+      "keys": [
+        "9",
+        "6",
+        "\u00f7",
+        "6",
+        "="
+      ],
+      "operation": "divide",
+      "things": [
+        {
+          "name": "cups",
+          "picture": "cup",
+          "price": 96
+        }
+      ],
+      "share": 6,
+      "choices": [
+        90,
+        16,
+        576
+      ],
+      "answer": 16
+    },
+    {
+      "id": "4",
+      "label": "4",
+      "story": "Share $100 from selling juice boxes equally with 4 workers. How much does each worker get?",
+      "keys": [
+        "1",
+        "0",
+        "0",
+        "\u00f7",
+        "4",
+        "="
+      ],
+      "operation": "divide",
+      "things": [
+        {
+          "name": "juice boxes",
+          "picture": "juicebox",
+          "price": 100
+        }
+      ],
+      "share": 4,
+      "choices": [
+        96,
+        25,
+        400
+      ],
+      "answer": 25
+    }
+  ],
+  "teacherNote": "Four scored problems; each includes all calculator keys and the final pick. Record prompting separately. An adult may read a choice on request. One session, not mastery."
+}

@@ -41,6 +41,8 @@ fi
 step "Worksheet data: every answer is the right answer, every picture is here"
 node tools/check_content.mjs
 node tests/wh-rules.mjs
+node tests/calculator-rules.mjs
+node tests/current-goals.mjs
 
 step "Morning Routine: every content rule finds its break (no sign-in, Do it together on every page, marks with no right answer, no name in the content, no ties)"
 node tests/content_rules.mjs

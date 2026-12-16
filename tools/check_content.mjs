@@ -102,12 +102,27 @@ const RULES = {
   },
   'calc-story'(i, say, where) {
     const k = i.keys || [];
-    if (k.length !== 4 || k[1] !== '+' || k[3] !== '=') return say('keys must be: number, +, number, =');
-    if (+k[0] + +k[2] !== i.answer) say('the answer is not ' + k[0] + ' + ' + k[2]);
+    const expression = k.join('').replace(/[×*X]/g, 'x').replace(/÷/g, '/');
+    if (i.operation === 'multiply' || i.operation === 'divide') {
+      if (!k.every(x => /^[0-9x×*X/÷=]$/.test(x))) return say('each key must be one calculator key');
+      const m = /^(\d+)(x|\/)(\d+)=$/.exec(expression);
+      if (!m) return say('keys must be one multiplication or division ending in =');
+      const a = +m[1], b = +m[3], times = i.operation === 'multiply';
+      if (m[2] !== (times ? 'x' : '/')) say('operation and keys disagree');
+      if (!(a >= 1 && a <= 100 && b >= 1 && b <= 100)) say('factors/dividends must be 1 to 100');
+      if (!Number.isInteger(i.answer) || i.answer !== (times ? a * b : a / b)) say('answer must be the whole-number result');
+      if (!i.things || i.things.length !== 1) say('needs one pictured thing');
+      else if (times ? i.things[0].quantity !== a || i.things[0].price !== b : i.things[0].price !== a || i.share !== b) say('quantity, price or shares disagree with keys');
+      if (!i.story.includes('$' + (times ? b : a))) say('story must show the price/total');
+    } else {
+      if (k.length !== 4 || k[1] !== '+' || k[3] !== '=') return say('keys must be: number, +, number, =');
+      if (+k[0] + +k[2] !== i.answer) say('the answer is not ' + k[0] + ' + ' + k[2]);
+      if (!i.things || i.things.length !== 2 || i.things[0].price !== +k[0] || i.things[1].price !== +k[2]) say('the two things and their prices do not match the keys');
+      (i.things || []).forEach(t => { if (!i.story.includes('$' + t.price)) say('the story does not show $' + t.price); });
+    }
     if (!i.choices.includes(i.answer)) say('the answer is not among the choices');
     if (!uniq(i.choices) || i.choices.length < 3) say('needs three different choices');
-    if (!i.things || i.things.length !== 2 || i.things[0].price !== +k[0] || i.things[1].price !== +k[2]) say('the two things and their prices do not match the keys');
-    (i.things || []).forEach(t => { picture(t.picture, where); if (!i.story.includes('$' + t.price)) say('the story does not show $' + t.price); });
+    (i.things || []).forEach(t => picture(t.picture, where));
   },
   /* the morning routine: every question has its answer among its picks, and a line for the way. A mark has no
      right answer and no way (his own row is the one that is modelled); a count takes answer and picks from his marks */
@@ -197,6 +212,8 @@ RULES['word-bank'] = () => {};
 function wordBank(s, here) {
   const parts = Array.isArray(s.parts) ? s.parts : [];
   if (!parts.length) return here('word-bank: no parts');
+  if (s.bankMode != null && s.bankMode !== 'phrases') here('word-bank: unknown bankMode');
+  if (s.sentenceCards && (s.bankMode !== 'phrases' || s.items.some(i => i.frame !== '___'))) here('sentenceCards requires phrase banks and a whole-sentence blank');
   if (!s.praise) here('word-bank: "praise" (the written line for a first-try right answer) is missing');
   if (!['hear', 'silent', 'off'].includes(s.study || 'off')) here('word-bank: "study" must be hear, silent or off');
   if (s.cue != null && s.cue !== 'look') here('word-bank: "cue" is "look" or left out');
@@ -209,7 +226,7 @@ function wordBank(s, here) {
     if (!['word', 'picture+word'].includes(p.bankShows)) here(where + '"bankShows" is word or picture+word');
     for (const w of bank) {
       if (!(s.words || {})[w]) here(where + 'the bank word "' + w + '" has no entry in "words" (its picture)');
-      if (w.trim().split(/\s+/).length > 2 || w.replace(/\s/g, '').length > 12) here(where + '"' + w + '" is longer than two words or 12 letters');
+      if (s.bankMode === 'phrases' ? w.length > 65 : (w.trim().split(/\s+/).length > 2 || w.replace(/\s/g, '').length > 12)) here(where + '"' + w + '" is longer than two words or 12 letters');
     }
     const mine = s.items.filter(i => (i.part || 0) === k);
     const studies = mine.filter(i => i.kind === 'study'), qs = mine.filter(i => i.kind !== 'study');
@@ -221,7 +238,7 @@ function wordBank(s, here) {
     }
     if (!qs.length) here(where + 'no questions');
     else if (!s.snappy && !qs[0].guided) here(where + 'the first question must be "Do it together"');   // a snappy sheet starts straight away (the teacher, 12/11/2026)
-    if (qs.slice(1).some(i => i.guided)) here(where + 'only the first question is "Do it together"');
+    if (!s.warmup && qs.slice(1).some(i => i.guided)) here(where + 'only the first question is "Do it together"');
     const used = new Set();
     const firsts = {};
     for (const w of bank) firsts[w[0].toLowerCase()] = (firsts[w[0].toLowerCase()] || 0) + 1;
@@ -265,7 +282,8 @@ for (const f of fs.readdirSync(path.join(root, 'content', 'sheets')).filter(f =>
   }
   if (!Array.isArray(s.items) || !s.items.length) { here('no problems'); continue; }
   if (!uniq(s.items.map(i => i.id))) here('two problems share an id');
-  if (!s.items.some(i => !i.guided)) here('every problem is "Do it together": nothing is scored');
+  if (s.warmup && !s.items.every(i => i.guided && i.scored === false)) here('warmup requires every item guided and unscored');
+  if (!s.warmup && !s.items.some(i => !i.guided)) here('every problem is "Do it together": nothing is scored');
   if (s.type !== 'morning' && s.type !== 'word-bank' && s.items.findIndex(i => i.guided) > 0) here('"Do it together" must be the first problem');   // morning: the first of EVERY page (tools/morning_rules.mjs); word-bank: the first question of every part (WORD_BANK below)
   for (const item of s.items) {
     const where = f + ' problem ' + item.id;
